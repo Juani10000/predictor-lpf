@@ -1069,6 +1069,17 @@
         window.LPFEfectividad.init({ crearBadge, clubStyle });
       }
 
+      if (window.LPFTorneo && typeof window.LPFTorneo.init === "function") {
+        window.LPFTorneo.init({
+          datos: state.datos,
+          simularPartido,
+          crearBadge,
+          clubStyle,
+          norm,
+          toast,
+        });
+      }
+
       document.getElementById("filtro-fecha").addEventListener("input", renderFecha);
       document.getElementById("sel-local").addEventListener("change", renderSimulador);
       document.getElementById("sel-visitante").addEventListener("change", renderSimulador);

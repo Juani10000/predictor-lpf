@@ -124,6 +124,12 @@
 
     <!-- TAB 2: Simulador interactivo -->
     <section id="panel-simulador" class="tab-panel" role="tabpanel">
+      <div class="sim-subtabs" role="tablist" aria-label="Modos del simulador">
+        <button class="sim-subtab-btn active" role="tab" aria-selected="true" data-simtab="partido">Partido</button>
+        <button class="sim-subtab-btn" role="tab" aria-selected="false" data-simtab="torneo">Torneo (Monte Carlo)</button>
+      </div>
+
+      <div id="simpanel-partido" class="sim-subtab-panel active" role="tabpanel">
       <div class="panel-head">
         <div>
           <h2>Simulador interactivo (V3 en tu navegador)</h2>
@@ -164,6 +170,121 @@
       <div id="aviso-pausa" class="banner info hidden" style="margin-top: 1rem;"></div>
 
       <div id="sim-resultado"></div>
+    </div>
+
+      <div id="simpanel-torneo" class="sim-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Simulador de Torneo (Monte Carlo)</h2>
+            <p id="torneo-res-meta">Calcula la probabilidad de salir campeón simulando miles de torneos con el modelo V3.</p>
+          </div>
+          <button id="btn-torneo-copiar" class="btn" type="button">Copiar tabla</button>
+        </div>
+
+        <div class="card">
+          <div class="torneo-controls">
+            <div class="field">
+              <label for="torneo-formato">Formato</label>
+              <select id="torneo-formato" class="select">
+                <option value="liga1">Liga todos contra todos (1 rueda)</option>
+                <option value="liga2">Liga ida y vuelta (2 ruedas)</option>
+                <option value="zonas">2 Zonas + Playoffs</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="torneo-sims">Simulaciones</label>
+              <select id="torneo-sims" class="select">
+                <option value="1000">1.000 (rápida)</option>
+                <option value="2500" selected>2.500 (equilibrada)</option>
+                <option value="5000">5.000 (precisa)</option>
+                <option value="10000">10.000 (máxima)</option>
+              </select>
+            </div>
+            <div class="torneo-btn-group">
+              <button id="btn-torneo-sortear" class="btn hidden" type="button">Sortear zonas</button>
+              <button id="btn-torneo-simular" class="btn btn-primary" type="button">Simular torneo</button>
+            </div>
+          </div>
+
+          <div class="torneo-opts-row">
+            <label class="map-check" style="min-height:auto;">
+              <input id="torneo-pausa" type="checkbox" checked />
+              <span>Aplicar ajuste por pausa (&gt;45 días)</span>
+            </label>
+            <span id="torneo-eq-count" class="muted"></span>
+          </div>
+
+          <details class="torneo-details">
+            <summary>Elegir equipos participantes</summary>
+            <div class="torneo-presets">
+              <button id="btn-eq-todos" type="button" class="preset-btn">Todos activos</button>
+              <button id="btn-eq-top30" type="button" class="preset-btn">Top 30 Elo</button>
+              <button id="btn-eq-top20" type="button" class="preset-btn">Top 20 Elo</button>
+            </div>
+            <div id="torneo-eq-grid" class="torneo-eq-grid"></div>
+          </details>
+
+          <details id="torneo-zonas-box" class="torneo-details hidden">
+            <summary>Ver armado de Zona A y Zona B</summary>
+            <div class="torneo-zonas-grid">
+              <div>
+                <div class="zona-head za-txt">Zona A</div>
+                <div id="torneo-zona-a-list" class="zona-pills"></div>
+              </div>
+              <div>
+                <div class="zona-head zb-txt">Zona B</div>
+                <div id="torneo-zona-b-list" class="zona-pills"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="torneo-progress-wrap" class="torneo-progress hidden">
+          <div class="bar-track"><div id="torneo-progress-bar" class="bar-fill" style="width:0%;"></div></div>
+          <span id="torneo-progress-txt" class="muted">Preparando simulación...</span>
+        </div>
+
+        <div id="torneo-error" class="banner error hidden" style="margin-top:0.85rem;"></div>
+
+        <div id="torneo-salida">
+          <div id="torneo-favs" class="map-kpi-grid" style="margin-top:0.95rem;"></div>
+
+          <div class="card" style="margin-bottom:0.95rem;">
+            <h3 class="section-title">Principales candidatos al título</h3>
+            <div id="torneo-chart-top" class="torneo-bars-list"></div>
+          </div>
+
+          <div class="torneo-layout">
+            <div class="card" style="padding:0.75rem;">
+              <div class="eff-card-head" style="margin-bottom:0.65rem;">
+                <div>
+                  <h3 class="section-title" style="margin:0;">Tabla de probabilidades</h3>
+                  <p class="muted" style="margin:0.15rem 0 0; font-size:0.76rem;">Tocá un club para ver su distribución de puntos y puestos.</p>
+                </div>
+                <input id="torneo-filtro" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en la tabla de torneo" style="max-width:190px;" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table torneo-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th class="sortable torneo-sort" data-tsort="nombre">Club</th>
+                      <th class="sortable torneo-sort" data-tsort="ptsProm">Pts</th>
+                      <th class="sortable torneo-sort hide-sm" data-tsort="dgProm">DG</th>
+                      <th id="th-torneo-clasif" class="sortable torneo-sort" data-tsort="clasif">Top 4</th>
+                      <th id="th-torneo-extra1" class="sortable torneo-sort hide-sm" data-tsort="extra1">Últ. 2</th>
+                      <th class="sortable torneo-sort" data-tsort="campPct">Camp. %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="torneo-tabla-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="torneo-detalle" class="card"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 3: Mapa Ataque vs Defensa -->
@@ -414,6 +535,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./mapa.js"></script>
   <script src="./efectividad.js"></script>
+  <script src="./torneo.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
