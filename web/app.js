@@ -1080,6 +1080,16 @@
         });
       }
 
+      if (window.LPFPortada && typeof window.LPFPortada.init === "function") {
+        window.LPFPortada.init({
+          datos: state.datos,
+          simularPartido,
+          abrirEnSimulador,
+          crearBadge,
+          clubStyle,
+        });
+      }
+
       document.getElementById("filtro-fecha").addEventListener("input", renderFecha);
       document.getElementById("sel-local").addEventListener("change", renderSimulador);
       document.getElementById("sel-visitante").addEventListener("change", renderSimulador);

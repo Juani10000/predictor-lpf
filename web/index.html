@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="hero">
+    <header class="hero hero-compact hero-slim">
       <div class="hero-top">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
@@ -27,38 +27,17 @@
             </svg>
           </div>
           <div>
-            <h1>Predictor LPF Argentina</h1>
-            <p>Analítica estadística, simulador partido a partido y ranking Elo</p>
+            <h1>LPF Argentina</h1>
+            <p>Pronósticos, simulador y chances en vivo</p>
           </div>
         </div>
         <div class="status-pills">
-          <span id="badge-modelo" class="pill pill-live">Cargando modelo...</span>
+          
           <span id="badge-fecha" class="pill">Datos hasta —</span>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Partidos históricos</div>
-          <div id="kpi-partidos" class="kpi-value">—</div>
-          <div id="kpi-partidos-sub" class="kpi-sub">Desde 2012</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Log Loss (Test)</div>
-          <div id="kpi-logloss" class="kpi-value">—</div>
-          <div id="kpi-logloss-sub" class="kpi-sub">Menor = mejor</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">RPS (Test)</div>
-          <div id="kpi-rps" class="kpi-value">—</div>
-          <div id="kpi-rps-sub" class="kpi-sub">Calibración ordenada</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Líder Elo actual</div>
-          <div id="kpi-lider" class="kpi-value">—</div>
-          <div id="kpi-lider-sub" class="kpi-sub">Rating actualizado</div>
-        </div>
-      </div>
+      
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Secciones del predictor">
@@ -111,6 +90,8 @@
 
     <!-- TAB 1: Próxima fecha -->
     <section id="panel-fecha" class="tab-panel active" role="tabpanel">
+      <div id="lpf-hook-root" class="hook-root"></div>
+
       <div class="panel-head">
         <div>
           <h2>Pronósticos de la fecha</h2>
@@ -118,6 +99,8 @@
         </div>
         <input id="filtro-fecha" class="input" type="search" placeholder="Buscar equipo..." aria-label="Buscar equipo en la fecha" />
       </div>
+      
+
 
       <div id="lista-partidos" class="matches-grid"></div>
     </section>
@@ -126,14 +109,14 @@
     <section id="panel-simulador" class="tab-panel" role="tabpanel">
       <div class="sim-subtabs" role="tablist" aria-label="Modos del simulador">
         <button class="sim-subtab-btn active" role="tab" aria-selected="true" data-simtab="partido">Partido</button>
-        <button class="sim-subtab-btn" role="tab" aria-selected="false" data-simtab="torneo">Torneo (Monte Carlo)</button>
+        <button class="sim-subtab-btn" role="tab" aria-selected="false" data-simtab="torneo">Torneo</button>
       </div>
 
       <div id="simpanel-partido" class="sim-subtab-panel active" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Simulador interactivo (V3 en tu navegador)</h2>
-          <p>Calcula probabilidades exactas con el modelo Regresión Logística + Dixon-Coles sin depender de ningún servidor.</p>
+          <h2>Simulador de partidos</h2>
+          <p>Elegí dos clubes y mirá quién llega mejor, sus chances de ganar y los marcadores más probables.</p>
         </div>
         <button id="btn-copiar" class="btn btn-primary" type="button">Copiar pronóstico</button>
       </div>
@@ -157,7 +140,7 @@
 
         <div class="sim-options-bar">
           <div class="checks">
-            <label><input id="chk-pausa" type="checkbox" checked /> Aplicar descanso y ajuste por pausa (&gt;45 días)</label>
+            <label><input id="chk-pausa" type="checkbox" checked /> Tener en cuenta el descanso y los parates (&gt;45 días)</label>
             <label><input id="chk-historicos" type="checkbox" /> Incluir clubes históricos</label>
           </div>
           <div id="presets-clasicos" class="presets"></div>
@@ -175,8 +158,8 @@
       <div id="simpanel-torneo" class="sim-subtab-panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>Simulador de Torneo (Monte Carlo)</h2>
-            <p id="torneo-res-meta">Calcula la probabilidad de salir campeón simulando miles de torneos con el modelo V3.</p>
+            <h2>¿Quién sale campeón?</h2>
+            <p id="torneo-res-meta">Simulamos miles de torneos completos para calcular las chances de título de cada club.</p>
           </div>
           <button id="btn-torneo-copiar" class="btn" type="button">Copiar tabla</button>
         </div>
@@ -209,7 +192,7 @@
           <div class="torneo-opts-row">
             <label class="map-check" style="min-height:auto;">
               <input id="torneo-pausa" type="checkbox" checked />
-              <span>Aplicar ajuste por pausa (&gt;45 días)</span>
+              <span>Tener en cuenta los parates (&gt;45 días)</span>
             </label>
             <span id="torneo-eq-count" class="muted"></span>
           </div>
@@ -273,7 +256,7 @@
                       <th class="sortable torneo-sort hide-sm" data-tsort="dgProm">DG</th>
                       <th id="th-torneo-clasif" class="sortable torneo-sort" data-tsort="clasif">Top 4</th>
                       <th id="th-torneo-extra1" class="sortable torneo-sort hide-sm" data-tsort="extra1">Últ. 2</th>
-                      <th class="sortable torneo-sort" data-tsort="campPct">Camp. %</th>
+                      <th class="sortable torneo-sort" data-tsort="campPct">Campeón</th>
                     </tr>
                   </thead>
                   <tbody id="torneo-tabla-body"></tbody>
@@ -291,7 +274,7 @@
     <section id="panel-mapa" class="tab-panel" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Mapa de Ataque vs Defensa</h2>
+          <h2>¿Quién ataca y quién defiende mejor?</h2>
           <p>Tocá cualquier escudo para resaltarlo. Arriba a la derecha se ubican los equipos más dominantes.</p>
         </div>
         <button id="btn-mapa-zoom" class="btn" type="button">Acercar</button>
@@ -334,8 +317,8 @@
     <section id="panel-ranking" class="tab-panel" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Ranking de fuerza Elo</h2>
-          <p>Hacé clic en cualquier club para cargarlo en el simulador. Tocá un encabezado para ordenar.</p>
+          <h2>Power Ranking de los clubes</h2>
+          <p>Tocá un club para probarlo en el simulador o un título de columna para ordenar.</p>
         </div>
         <div class="ranking-tools">
           <label class="checks" style="margin:0;"><input id="chk-solo-activos" type="checkbox" checked /> Solo activos</label>
@@ -350,10 +333,10 @@
               <tr>
                 <th>#</th>
                 <th class="sortable" data-sort="nombre">Club</th>
-                <th class="sortable" data-sort="elo">Elo</th>
+                <th class="sortable" data-sort="elo">Puntaje</th>
                 <th class="sortable" data-sort="atk">Ataque</th>
                 <th class="sortable" data-sort="def">Defensa</th>
-                <th class="sortable" data-sort="ema_pts">Pts EMA</th>
+                <th class="sortable" data-sort="ema_pts">Forma</th>
                 <th class="sortable" data-sort="pj">PJ</th>
                 <th>Últimos 5</th>
               </tr>
@@ -462,6 +445,8 @@
             <p>Se actualiza y reentrena automáticamente con GitHub Actions dos veces por día.</p>
           </div>
         </div>
+        
+
 
         <div class="model-grid">
           <div class="card">
@@ -505,7 +490,16 @@
             <h4>Dixon-Coles (ρ)</h4>
             <p>Ajusta la distribución Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
           </div>
-        </div>
+        
+          <div class="glossary-item">
+            <h4>Puntaje (Elo)</h4>
+            <p>Índice histórico de fuerza entre equipos: sube más cuando le ganás a un rival difícil o por buena diferencia de gol.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>Forma reciente (EMA)</h4>
+            <p>Promedio móvil de puntos que le da más peso a los últimos partidos jugados para reflejar el momento actual de cada club.</p>
+          </div>
+</div>
       </div>
 
       <!-- SUBTAB 3: Ultimos resultados reales -->
@@ -530,12 +524,42 @@
         <a href="https://github.com/Juani10000/predictor-lpf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
       </div>
     </footer>
+    <details class="tech-drawer">
+      <summary>Info técnica</summary>
+      <div class="tech-drawer-body">
+        <div class="tech-pill-row"><span id="badge-modelo" class="pill pill-live">Cargando modelo...</span></div>
+        <div class="tech-kpi-slot"><div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Partidos históricos</div>
+          <div id="kpi-partidos" class="kpi-value">—</div>
+          <div id="kpi-partidos-sub" class="kpi-sub">Desde 2012</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Log Loss (Test)</div>
+          <div id="kpi-logloss" class="kpi-value">—</div>
+          <div id="kpi-logloss-sub" class="kpi-sub">Menor = mejor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">RPS (Test)</div>
+          <div id="kpi-rps" class="kpi-value">—</div>
+          <div id="kpi-rps-sub" class="kpi-sub">Calibración ordenada</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Líder Elo actual</div>
+          <div id="kpi-lider" class="kpi-value">—</div>
+          <div id="kpi-lider-sub" class="kpi-sub">Rating actualizado</div>
+        </div>
+      </div></div>
+      </div>
+    </details>
+
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./mapa.js"></script>
   <script src="./efectividad.js"></script>
   <script src="./torneo.js"></script>
+  <script src="./portada.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
