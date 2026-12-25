@@ -1090,6 +1090,10 @@
         });
       }
 
+      if (window.LPFConfig && typeof window.LPFConfig.init === "function") {
+        window.LPFConfig.init({ datos: state.datos, crearBadge, simularPartido, abrirEnSimulador, norm, toast });
+      }
+
       document.getElementById("filtro-fecha").addEventListener("input", renderFecha);
       document.getElementById("sel-local").addEventListener("change", renderSimulador);
       document.getElementById("sel-visitante").addEventListener("change", renderSimulador);
