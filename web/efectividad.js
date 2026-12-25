@@ -99,9 +99,9 @@
     if (rachas) {
       rachas.replaceChildren();
       [
-        ["Ult. 20", r.racha_20],
-        ["Ult. 50", r.racha_50],
-        ["Ult. 100", r.racha_100],
+        ["Últ. 20", r.racha_20],
+        ["Últ. 50", r.racha_50],
+        ["Últ. 100", r.racha_100],
       ].forEach(([lbl, obj]) => {
         if (!obj) return;
         const box = el("div", "eff-racha-box");
@@ -127,7 +127,7 @@
       readout.append(
         el("strong", "", `${fecha} (${nAcum} PJ)`),
         el("span", "eff-tag celeste", `Acum: ${accAcum.toFixed(1)}%`),
-        el("span", "eff-tag green", `Mov. 100: ${accMov.toFixed(1)}%`),
+        el("span", "eff-tag green", `Móv. 100: ${accMov.toFixed(1)}%`),
         el("span", "eff-tag gold", `Base: ${baseAcum.toFixed(1)}%`)
       );
     } else {
@@ -149,7 +149,7 @@
 
     const serie = effState.data.serie_temporal || [];
     if (!serie.length) {
-      wrap.append(el("p", "muted", "Sin datos suficientes para la curva historica."));
+      wrap.append(el("p", "muted", "Sin datos suficientes para la curva histórica."));
       return;
     }
 
@@ -199,7 +199,7 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": esAcc ? "Evolucion del acierto historico" : "Evolucion del Log Loss historico",
+      "aria-label": esAcc ? "Evolución del acierto histórico" : "Evolución del Log Loss histórico",
     });
 
     for (let g = 0; g <= 3; g++) {
@@ -282,7 +282,7 @@
 
     const pts = effState.data.calibracion || [];
     if (!pts.length) {
-      wrap.append(el("p", "muted", "Sin datos suficientes para calibracion."));
+      wrap.append(el("p", "muted", "Sin datos suficientes para calibración."));
       return;
     }
 
@@ -305,7 +305,7 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "Grafico de calibracion del modelo V3",
+      "aria-label": "Gráfico de calibración del modelo V3",
     });
 
     [0, 20, 40, 60, 80].forEach((tick) => {
@@ -336,7 +336,7 @@
       x: xOf(76), y: yOf(78),
       fill: "#94a3b8", "font-size": 8.5, "text-anchor": "end",
     });
-    lblIdeal.textContent = "Calibracion ideal";
+    lblIdeal.textContent = "Calibración ideal";
     svg.append(lblIdeal);
 
     const maxN = Math.max(...pts.map((p) => p.n), 1);
@@ -392,7 +392,7 @@
       det.append(
         el("strong", "", `Rango ${selPt.rango}`),
         el("span", "muted", ` · Predicho: ${selPt.pred_pct.toFixed(1)}% · Real: ${selPt.real_pct.toFixed(1)}% `),
-        el("span", Math.abs(diff) <= 3 ? "eff-tag green" : "eff-tag gold", `Desvio: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)} pp (${selPt.n.toLocaleString("es-AR")} casos)`)
+        el("span", Math.abs(diff) <= 3 ? "eff-tag green" : "eff-tag gold", `Desvío: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)} pp (${selPt.n.toLocaleString("es-AR")} casos)`)
       );
     }
   }
@@ -430,8 +430,8 @@
             "div",
             "muted",
             item.precision_pct != null
-              ? `Cuando eligio ${item.label}: ${item.precision_pct.toFixed(1)}% (${item.predichos} veces)`
-              : `No fue la opcion principal`
+              ? `Cuando eligió ${item.label}: ${item.precision_pct.toFixed(1)}% (${item.predichos} veces)`
+              : `No fue la opción principal`
           )
         );
         resWrap.append(box);
@@ -515,7 +515,7 @@
     try {
       const resp = await fetch("./efectividad.json", { cache: "no-store" });
       if (!resp.ok) {
-        throw new Error("Todavia no se genero web/efectividad.json. Corre: python src/evaluar_efectividad.py");
+        throw new Error("Todavía no se generó web/efectividad.json. Corré: python src/evaluar_efectividad.py");
       }
       effState.data = await resp.json();
       if (errBox) errBox.classList.add("hidden");

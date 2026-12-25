@@ -60,8 +60,8 @@
     const goodAtk = m.x >= avgX;
     const goodDef = m.y <= avgY;
     if (goodAtk && goodDef) return { nombre: "Dominante", cls: "q-dom", desc: "Ataca por encima de la media y concede menos goles." };
-    if (goodAtk && !goodDef) return { nombre: "Ofensivo", cls: "q-of", desc: "Genera mas ataque, aunque concede mas de la media." };
-    if (!goodAtk && goodDef) return { nombre: "Solido atras", cls: "q-def", desc: "Recibe pocos goles, con menor produccion ofensiva." };
+    if (goodAtk && !goodDef) return { nombre: "Ofensivo", cls: "q-of", desc: "Genera más ataque, aunque concede más de la media." };
+    if (!goodAtk && goodDef) return { nombre: "Sólido atrás", cls: "q-def", desc: "Recibe pocos goles, con menor producción ofensiva." };
     return { nombre: "Bajo la media", cls: "q-low", desc: "Por debajo del promedio tanto en ataque como en defensa." };
   }
 
@@ -107,8 +107,8 @@
     const items = [
       { titulo: "Mejor ataque", item: mejorAtk, valor: mejorAtk.m.xTxt },
       { titulo: "Mejor defensa", item: mejorDef, valor: mejorDef.m.yTxt },
-      { titulo: "Mas completo", item: masComp, valor: cuadrante(masComp.m, avgX, avgY).nombre },
-      { titulo: "Mas abierto", item: masAbierto, valor: mapState.modo === "historico" ? `${masAbierto.m.abiertos.toFixed(2)} G/PJ` : "Alto ritmo" },
+      { titulo: "Más completo", item: masComp, valor: cuadrante(masComp.m, avgX, avgY).nombre },
+      { titulo: "Más abierto", item: masAbierto, valor: mapState.modo === "historico" ? `${masAbierto.m.abiertos.toFixed(2)} G/PJ` : "Alto ritmo" },
     ];
 
     items.forEach(({ titulo, item, valor }) => {
@@ -134,7 +134,7 @@
 
     const eq = lista.find((e) => e.nombre === mapState.selectedName);
     if (!eq) {
-      cont.append(el("p", "muted", "Toca cualquier escudo del grafico para ver el detalle del club."));
+      cont.append(el("p", "muted", "Tocá cualquier escudo del gráfico para ver el detalle del club."));
       return;
     }
 
@@ -172,7 +172,7 @@
 
     const foot = el("div", "map-det-foot");
     const racha = el("div", "map-det-form");
-    racha.append(el("span", "muted", "Ultimos 5"), mapState.ctx.crearFormPills(eq.ultimos_5));
+    racha.append(el("span", "muted", "Últimos 5"), mapState.ctx.crearFormPills(eq.ultimos_5));
 
     const btnSim = el("button", "btn btn-primary", "Abrir en Simulador");
     btnSim.type = "button";
@@ -402,7 +402,7 @@
     // Etiquetas de cuadrantes
     const qLabels = [
       { x: padL + plotW - 6, y: padT + 14, anchor: "end", color: "#6ee7b7", txt: "DOMINANTES" },
-      { x: padL + 6, y: padT + 14, anchor: "start", color: "#93c5fd", txt: "SOLIDOS ATRAS" },
+      { x: padL + 6, y: padT + 14, anchor: "start", color: "#93c5fd", txt: "SÓLIDOS ATRÁS" },
       { x: padL + plotW - 6, y: padT + plotH - 7, anchor: "end", color: "#fcd34d", txt: "OFENSIVOS" },
       { x: padL + 6, y: padT + plotH - 7, anchor: "start", color: "#fda4af", txt: "BAJO LA MEDIA" },
     ];

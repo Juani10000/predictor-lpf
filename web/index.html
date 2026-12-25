@@ -255,8 +255,8 @@
       <div id="subpanel-efectividad" class="subtab-panel active" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>Efectividad hist?rica del simulador</h2>
-            <p id="eff-meta">Cargando evaluaci?n fuera de muestra...</p>
+            <h2>Efectividad histórica del simulador</h2>
+            <p id="eff-meta">Cargando evaluación fuera de muestra...</p>
           </div>
         </div>
 
@@ -268,21 +268,21 @@
         <div class="eff-charts-grid">
           <div class="card">
             <div class="eff-card-head">
-              <h3 class="section-title" style="margin:0;">Evoluci?n hist?rica</h3>
-              <div class="eff-mode-toggle" role="group" aria-label="Metrica del grafico">
+              <h3 class="section-title" style="margin:0;">Evolución histórica</h3>
+              <div class="eff-mode-toggle" role="group" aria-label="Métrica del gráfico">
                 <button type="button" class="eff-mode-btn active" data-mode="acc">% Acierto</button>
                 <button type="button" class="eff-mode-btn" data-mode="ll">Log Loss</button>
               </div>
             </div>
             <div id="eff-chart-serie" class="svg-chart-wrap" style="margin-top:0.5rem;"></div>
-            <input id="eff-serie-slider" class="eff-slider" type="range" min="0" max="0" value="0" aria-label="Recorrer fecha en el grafico historico" />
+            <input id="eff-serie-slider" class="eff-slider" type="range" min="0" max="0" value="0" aria-label="Recorrer fecha en el gráfico histórico" />
             <div id="eff-serie-readout" class="eff-readout"></div>
             <div id="eff-serie-legend" class="eff-legend"></div>
           </div>
 
           <div class="card">
-            <h3 class="section-title">Calibraci?n (predicho vs real)</h3>
-            <p class="muted" style="margin-top:-0.35rem; margin-bottom:0.55rem;">Toc? un punto para ver cu?ntos casos cayeron en ese rango.</p>
+            <h3 class="section-title">Calibración (predicho vs real)</h3>
+            <p class="muted" style="margin-top:-0.35rem; margin-bottom:0.55rem;">Tocá un punto para ver cuántos casos cayeron en ese rango.</p>
             <div id="eff-chart-cal" class="svg-chart-wrap"></div>
             <div id="eff-cal-det" class="eff-cal-det"></div>
           </div>
@@ -290,7 +290,7 @@
 
         <div class="model-grid" style="margin-top:1rem;">
           <div class="card">
-            <h3 class="section-title">Acierto seg?n nivel de confianza</h3>
+            <h3 class="section-title">Acierto según nivel de confianza</h3>
             <div id="eff-por-confianza" class="eff-bars-list"></div>
           </div>
 
@@ -301,12 +301,12 @@
         </div>
 
         <div class="card" style="margin-top:1rem;">
-          <h3 class="section-title">Rendimiento por a?o</h3>
+          <h3 class="section-title">Rendimiento por año</h3>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>A?o</th>
+                  <th>Año</th>
                   <th>PJ</th>
                   <th>Acierto</th>
                   <th>LL V3</th>
@@ -322,7 +322,7 @@
 
         <div class="card" style="margin-top:1rem;">
           <div class="eff-card-head" style="margin-bottom:0.75rem;">
-            <h3 class="section-title" style="margin:0;">?ltimos 30 partidos evaluados</h3>
+            <h3 class="section-title" style="margin:0;">Últimos 30 partidos evaluados</h3>
             <select id="eff-filtro-ult" class="select" aria-label="Filtrar partidos evaluados">
               <option value="todos">Todos</option>
               <option value="aciertos">Solo aciertos</option>
@@ -338,13 +338,13 @@
         <div class="panel-head">
           <div>
             <h2>Rendimiento del modelo y variables</h2>
-            <p>Se actualiza y reentrena autom?ticamente con GitHub Actions dos veces por d?a.</p>
+            <p>Se actualiza y reentrena automáticamente con GitHub Actions dos veces por día.</p>
           </div>
         </div>
 
         <div class="model-grid">
           <div class="card">
-            <h3 class="section-title">Evoluci?n del Log Loss (corridas)</h3>
+            <h3 class="section-title">Evolución del Log Loss (corridas)</h3>
             <div id="chart-logloss" class="svg-chart-wrap"></div>
             <div class="table-wrap" style="margin-top:0.85rem;">
               <table class="data-table">
@@ -364,7 +364,7 @@
           </div>
 
           <div class="card">
-            <h3 class="section-title">Peso de cada variable (Regresi?n Log?stica V3)</h3>
+            <h3 class="section-title">Peso de cada variable (Regresión Logística V3)</h3>
             <p class="muted" style="margin-top:-0.25rem; margin-bottom:0.8rem;">Importancia relativa sobre entradas estandarizadas.</p>
             <div id="chart-features"></div>
             <div id="modelo-resumen-extra" class="markets-grid" style="margin-top:1rem;"></div>
@@ -374,15 +374,15 @@
         <div class="glossary-grid">
           <div class="glossary-item">
             <h4>Log Loss</h4>
-            <p>Mide qu? tan bien calibradas est?n las probabilidades asignadas. Castiga mucho estar muy seguro y equivocarse. Cuanto m?s bajo, mejor.</p>
+            <p>Mide qué tan bien calibradas están las probabilidades asignadas. Castiga mucho estar muy seguro y equivocarse. Cuanto más bajo, mejor.</p>
           </div>
           <div class="glossary-item">
             <h4>RPS (Ranked Probability Score)</h4>
-            <p>M?trica pensada para f?tbol: respeta el orden Local &gt; Empate &gt; Visitante, penalizando menos si se predice Empate en vez del ganador opuesto.</p>
+            <p>Métrica pensada para fútbol: respeta el orden Local &gt; Empate &gt; Visitante, penalizando menos si se predice Empate en vez del ganador opuesto.</p>
           </div>
           <div class="glossary-item">
-            <h4>Dixon-Coles (?)</h4>
-            <p>Ajusta la distribuci?n Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
+            <h4>Dixon-Coles (ρ)</h4>
+            <p>Ajusta la distribución Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
           </div>
         </div>
       </div>
@@ -391,8 +391,8 @@
       <div id="subpanel-resultados" class="subtab-panel" role="tabpanel">
         <div class="panel-head">
           <div>
-            <h2>?ltimos 20 resultados reales cargados</h2>
-            <p>Partidos m?s recientes incorporados al dataset hist?rico.</p>
+            <h2>Últimos 20 resultados reales cargados</h2>
+            <p>Partidos más recientes incorporados al dataset histórico.</p>
           </div>
         </div>
         <div class="card">
