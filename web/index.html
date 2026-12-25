@@ -62,10 +62,10 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Secciones del predictor">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">📅 Próxima Fecha</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">⚽ Simulador</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">🏆 Ranking Elo</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">📊 Resultados &amp; Modelo</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">Próxima Fecha</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">Simulador</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">Ranking Elo</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">Resultados y Modelo</button>
     </nav>
 
     <div id="error-global" class="banner error hidden"></div>
@@ -74,14 +74,10 @@
     <section id="panel-fecha" class="tab-panel active" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Pronósticos destacados</h2>
+          <h2>Pronósticos de la fecha</h2>
           <p id="fecha-meta">Cargando partidos...</p>
         </div>
         <input id="filtro-fecha" class="input" type="search" placeholder="Buscar equipo..." aria-label="Buscar equipo en la fecha" />
-      </div>
-
-      <div id="banner-ejemplo" class="banner hidden">
-        Mostrando clásicos de ejemplo porque todavía no hay fixture futuro cargado en <strong>data/proximos_partidos.csv</strong>. Podés probar cualquier cruce en la pestaña <strong>Simulador</strong>.
       </div>
 
       <div id="lista-partidos" class="matches-grid"></div>
@@ -94,7 +90,7 @@
           <h2>Simulador interactivo (V3 en tu navegador)</h2>
           <p>Calcula probabilidades exactas con el modelo Regresión Logística + Dixon-Coles sin depender de ningún servidor.</p>
         </div>
-        <button id="btn-copiar" class="btn btn-primary" type="button">📋 Copiar pronóstico</button>
+        <button id="btn-copiar" class="btn btn-primary" type="button">Copiar pronóstico</button>
       </div>
 
       <div class="card">
@@ -103,7 +99,7 @@
             <label for="sel-local">Equipo Local</label>
             <select id="sel-local" class="select"></select>
           </div>
-          <button id="btn-invertir" class="btn" type="button" title="Invertir localía">⇄ Invertir</button>
+          <button id="btn-invertir" class="btn" type="button" title="Invertir localía">Invertir</button>
           <div class="field">
             <label for="sel-visitante">Equipo Visitante</label>
             <select id="sel-visitante" class="select"></select>
@@ -229,7 +225,7 @@
         Predictor estadístico y educativo basado en datos históricos de <strong>football-data.co.uk</strong>. No promueve apuestas ni muestra cuotas.
       </div>
       <div>
-        <a href="https://github.com/Juani10000/predictor-lpf" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
+        <a href="https://github.com/Juani10000/predictor-lpf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
       </div>
     </footer>
   </div>

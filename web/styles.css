@@ -1108,3 +1108,46 @@ table.data-table tbody tr:last-child td { border-bottom: none; }
   .sim-club, .sim-club.away { justify-content: center; text-align: center; }
   .big-prob .val { font-size: 1.28rem; }
 }
+/* Escudos reales (sin recortar a circulo para respetar la silueta) */
+.club-crest {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.club-crest.lg {
+  width: 52px;
+  height: 52px;
+}
+
+.club-crest.sm {
+  width: 26px;
+  height: 26px;
+}
+
+/* Estado vacio cuando no hay partidos futuros */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(160deg, var(--card), #10192b);
+}
+
+.empty-state h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.empty-state p {
+  margin: 0 0 0.45rem;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}

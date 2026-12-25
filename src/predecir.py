@@ -2,6 +2,8 @@ from collections import defaultdict
 from datetime import datetime
 import json
 from pathlib import Path
+import re
+import unicodedata
 
 import joblib
 import numpy as np
@@ -15,14 +17,16 @@ ARCHIVO_HISTORIAL = Path("models/historial_entrenamiento.json")
 ARCHIVO_PROXIMOS = Path("data/proximos_partidos.csv")
 ARCHIVO_SALIDA = Path("web/predicciones.json")
 ARCHIVO_DATOS_WEB = Path("web/datos_web.json")
+CARPETA_ESCUDOS = Path("web/escudos")
+EXTENSIONES_ESCUDOS = [".svg", ".png", ".webp"]
 
 MAX_GOLES = 8
 KS = np.arange(MAX_GOLES + 1)
 
 ETIQUETAS_FEATURES = {
-    "elo_diff": "Diferencia Elo (+ localía)",
-    "lam_l": "Goles esperados Local (λL)",
-    "lam_v": "Goles esperados Visitante (λV)",
+    "elo_diff": "Diferencia Elo (+ localia)",
+    "lam_l": "Goles esperados Local (lambda L)",
+    "lam_v": "Goles esperados Visitante (lambda V)",
     "log_lam_diff": "Ratio ofensivo/defensivo",
     "ema_dg_diff": "Dif. de gol reciente (EMA)",
     "ema_pts_diff": "Puntos recientes (EMA)",
@@ -30,6 +34,30 @@ ETIQUETAS_FEATURES = {
     "mom_pts_diff": "Momentum de puntos",
     "desc_log_diff": "Diferencia de descanso",
 }
+
+
+def slug_equipo(nombre: str) -> str:
+    txt = unicodedata.normalize("NFD", str(nombre).lower())
+    txt = "".join(c for c in txt if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", txt).strip("-")
+
+
+def mapear_escudos() -> dict:
+    mapa = {}
+    if not CARPETA_ESCUDOS.exists():
+        return mapa
+    prioridad = {ext: idx for idx, ext in enumerate(EXTENSIONES_ESCUDOS)}
+    for archivo in sorted(CARPETA_ESCUDOS.iterdir()):
+        if not archivo.is_file():
+            continue
+        ext = archivo.suffix.lower()
+        if ext not in prioridad:
+            continue
+        slug = archivo.stem.lower()
+        actual = mapa.get(slug)
+        if actual is None or prioridad[ext] < actual[0]:
+            mapa[slug] = (prioridad[ext], f"./escudos/{archivo.name}")
+    return {slug: ruta for slug, (_, ruta) in mapa.items()}
 
 
 def matriz_dixon_coles(lam_l: float, lam_v: float, rho: float):
@@ -114,7 +142,7 @@ def redondear_porcentajes(p_loc: float, p_emp: float, p_vis: float):
     return vals[0], vals[1], vals[2]
 
 
-def construir_estadisticas_historicas(estado: dict):
+def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
     stats = defaultdict(lambda: {"pj": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "ga": 0, "ult": []})
     ultimos_partidos = []
     df_hist = None
@@ -184,15 +212,25 @@ def construir_estadisticas_historicas(estado: dict):
 
     equipos = []
     name_to_id = {}
+    activos_total = 0
+    activos_con_escudo = 0
     for idx, eq in enumerate(nombres_ordenados):
         name_to_id[eq] = idx
         st = stats[eq]
         ult_f = estado["ultimo_partido"].get(eq, "")
         activo = bool(ult_f and (fecha_ref - pd.to_datetime(ult_f)).days <= 400)
+        slug = slug_equipo(eq)
+        escudo = escudos_map.get(slug)
+        if activo:
+            activos_total += 1
+            if escudo:
+                activos_con_escudo += 1
         pj = st["pj"]
         equipos.append({
             "id": idx,
             "nombre": eq,
+            "slug": slug,
+            "escudo": escudo,
             "activo": activo,
             "elo": round(float(estado["elo"][eq]), 2),
             "atk": round(float(estado["log_atk"].get(eq, 0.0)), 5),
@@ -227,7 +265,28 @@ def construir_estadisticas_historicas(estado: dict):
                     int(row.goles_visitante),
                 ])
 
-    return equipos, partidos_compactos, ultimos_partidos, total_partidos, fecha_inicio
+    return (
+        equipos,
+        partidos_compactos,
+        ultimos_partidos,
+        total_partidos,
+        fecha_inicio,
+        activos_con_escudo,
+        activos_total,
+    )
+
+
+def leer_proximos() -> pd.DataFrame:
+    if not ARCHIVO_PROXIMOS.exists():
+        return pd.DataFrame()
+    try:
+        df = pd.read_csv(ARCHIVO_PROXIMOS, parse_dates=["fecha"], encoding="utf-8")
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
+    req = {"fecha", "equipo_local", "equipo_visitante"}
+    if not req.issubset(df.columns):
+        return pd.DataFrame()
+    return df.dropna(subset=["fecha", "equipo_local", "equipo_visitante"]).reset_index(drop=True)
 
 
 def predecir():
@@ -242,22 +301,7 @@ def predecir():
     features = bundle["features"]
     rho = float(bundle.get("rho_dc", estado.get("rho_dc", 0.0)))
 
-    if ARCHIVO_PROXIMOS.exists():
-        proximos = pd.read_csv(ARCHIVO_PROXIMOS, parse_dates=["fecha"])
-    else:
-        proximos = pd.DataFrame()
-
-    es_prueba = False
-    if proximos.empty:
-        es_prueba = True
-        print("No hay partidos futuros en data/proximos_partidos.csv. Uso ejemplos de prueba.")
-        proximos = pd.DataFrame([
-            {"fecha": pd.Timestamp("2027-01-24"), "equipo_local": "River Plate", "equipo_visitante": "Boca Juniors"},
-            {"fecha": pd.Timestamp("2027-01-24"), "equipo_local": "Racing Club", "equipo_visitante": "Independiente"},
-            {"fecha": pd.Timestamp("2027-01-25"), "equipo_local": "Rosario Central", "equipo_visitante": "Newells Old Boys"},
-            {"fecha": pd.Timestamp("2027-01-25"), "equipo_local": "Velez Sarsfield", "equipo_visitante": "San Lorenzo"},
-        ])
-
+    proximos = leer_proximos()
     prom_l = float(estado["prom_l"])
     prom_v = float(estado["prom_v"])
     ventaja = float(estado["ventaja_local_elo"])
@@ -300,8 +344,8 @@ def predecir():
 
         resultados.append({
             "fecha": row.fecha.strftime("%Y-%m-%d"),
-            "local": row.equipo_local,
-            "visitante": row.equipo_visitante,
+            "local": str(row.equipo_local),
+            "visitante": str(row.equipo_visitante),
             "prob_local": pct_l,
             "prob_empate": pct_e,
             "prob_visitante": pct_v,
@@ -321,7 +365,8 @@ def predecir():
         "generado_en": ahora_str,
         "datos_hasta": estado["actualizado_hasta"],
         "modelo": bundle["nombre"],
-        "es_ejemplo": es_prueba,
+        "es_ejemplo": False,
+        "sin_partidos": len(resultados) == 0,
         "partidos": resultados,
     }
 
@@ -358,15 +403,28 @@ def predecir():
     aceptados = [h for h in historial if h.get("acepto_modelo") and h.get("logloss_test") is not None]
     ultimo_h = aceptados[-1] if aceptados else {}
 
-    equipos, partidos_compactos, ultimos_partidos, total_partidos, fecha_inicio = (
-        construir_estadisticas_historicas(estado)
+    escudos_map = mapear_escudos()
+    (
+        equipos,
+        partidos_compactos,
+        ultimos_partidos,
+        total_partidos,
+        fecha_inicio,
+        activos_con_escudo,
+        activos_total,
+    ) = construir_estadisticas_historicas(estado, escudos_map)
+
+    fecha_defecto_sim = (
+        proximos.iloc[0]["fecha"].strftime("%Y-%m-%d")
+        if not proximos.empty
+        else datetime.now().strftime("%Y-%m-%d")
     )
 
     datos_web = {
         "generado_en": ahora_str,
         "datos_hasta": estado["actualizado_hasta"],
         "fecha_inicio": fecha_inicio,
-        "fecha_defecto_sim": proximos.iloc[0]["fecha"].strftime("%Y-%m-%d"),
+        "fecha_defecto_sim": fecha_defecto_sim,
         "total_partidos": total_partidos,
         "modelo": {
             "nombre": bundle["nombre"],
@@ -402,8 +460,11 @@ def predecir():
 
     print(
         f"OK ({bundle['nombre']} | rho={rho:+.3f}): {len(resultados)} predicciones en {ARCHIVO_SALIDA} "
-        f"y dashboard exportado en {ARCHIVO_DATOS_WEB}\n"
+        f"y dashboard exportado en {ARCHIVO_DATOS_WEB}"
     )
+    print(f"Escudos locales detectados (clubes activos): {activos_con_escudo}/{activos_total}\n")
+    if not resultados:
+        print("No hay partidos futuros en data/proximos_partidos.csv. La web mostrara el aviso de sin partidos.")
     for p in resultados:
         print(
             f"  {p['local']} vs {p['visitante']} -> "

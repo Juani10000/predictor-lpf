@@ -92,13 +92,31 @@
     };
   }
 
-  function crearBadge(nombre, size = "") {
+  function crearFallbackBadge(nombre, size = "") {
     const st = clubStyle(nombre);
     const b = el("span", size ? `club-badge ${size}` : "club-badge", st.code);
     b.style.background = st.bg;
     b.style.color = st.fg;
     b.setAttribute("aria-hidden", "true");
     return b;
+  }
+
+  function crearBadge(nombre, size = "") {
+    const eq = state.equiposByName.get(nombre);
+    if (eq && eq.escudo) {
+      const img = el("img", size ? `club-crest ${size}` : "club-crest");
+      img.src = eq.escudo;
+      img.alt = `Escudo de ${nombre}`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener(
+        "error",
+        () => img.replaceWith(crearFallbackBadge(nombre, size)),
+        { once: true }
+      );
+      return img;
+    }
+    return crearFallbackBadge(nombre, size);
   }
 
   function toast(msg) {
@@ -232,7 +250,7 @@
     modelo.clf_classes.forEach((cls, idx) => {
       probs[cls] = exps[idx] / sumE;
     });
-    return probs; // [Visitante, Empate, Local]
+    return probs;
   }
 
   function crearBarraProb(pctL, pctE, pctV, thin = false) {
@@ -343,7 +361,6 @@
     return { wL, emp, wV, gL, gV, total: wL + emp + wV, cruces };
   }
 
-  /* Navigation */
   function activarTab(tabId) {
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       const act = btn.dataset.tab === tabId;
@@ -372,10 +389,8 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* Render Header & KPIs */
   function renderHero() {
     const d = state.datos;
-    const p = state.pred;
     document.getElementById("badge-modelo").textContent = d.modelo.nombre;
     document.getElementById("badge-fecha").textContent = `Datos hasta ${d.datos_hasta}`;
 
@@ -403,25 +418,46 @@
       document.getElementById("kpi-lider").textContent = lider.nombre;
       document.getElementById("kpi-lider-sub").textContent = `Elo ${lider.elo.toFixed(1)}`;
     }
-
-    document.getElementById("fecha-meta").textContent =
-      `Generado el ${p.generado_en} · Modelo: ${p.modelo}`;
-    document.getElementById("banner-ejemplo").classList.toggle("hidden", !p.es_ejemplo);
   }
 
-  /* Render Tab 1: Matches */
   function renderFecha() {
-    const q = norm(document.getElementById("filtro-fecha").value.trim());
+    const filtro = document.getElementById("filtro-fecha");
     const cont = document.getElementById("lista-partidos");
+    const meta = document.getElementById("fecha-meta");
     cont.replaceChildren();
 
-    const partidos = (state.pred.partidos || []).filter((p) =>
+    const todos = state.pred.partidos || [];
+    if (todos.length === 0) {
+      filtro.classList.add("hidden");
+      meta.textContent = `Sin partidos programados · Datos hasta ${state.pred.datos_hasta}`;
+      const empty = el("div", "card empty-state");
+      empty.append(
+        el("h3", "", "No hay partidos programados"),
+        el(
+          "p",
+          "",
+          "Por el momento no hay encuentros futuros cargados en data/proximos_partidos.csv. Cuando se actualice el fixture, las proyecciones aparecerán acá automáticamente."
+        )
+      );
+      const btnSim = el("button", "btn btn-primary", "Ir al Simulador");
+      btnSim.type = "button";
+      btnSim.addEventListener("click", () => activarTab("simulador"));
+      empty.append(btnSim);
+      cont.append(empty);
+      return;
+    }
+
+    filtro.classList.remove("hidden");
+    meta.textContent = `Generado el ${state.pred.generado_en} · Modelo: ${state.pred.modelo}`;
+
+    const q = norm(filtro.value.trim());
+    const partidos = todos.filter((p) =>
       !q || norm(p.local).includes(q) || norm(p.visitante).includes(q)
     );
 
     if (!partidos.length) {
-      const empty = el("div", "card", "No se encontraron partidos con ese filtro.");
-      empty.style.gridColumn = "1 / -1";
+      const empty = el("div", "card empty-state");
+      empty.append(el("p", "", "No se encontraron partidos con ese filtro."));
       cont.append(empty);
       return;
     }
@@ -478,7 +514,7 @@
       addMini("Ambos anotan", p.btts != null ? `${p.btts}%` : "—");
 
       const acts = el("div", "match-actions");
-      const btn = el("button", "btn btn-ghost", "Ver análisis completo →");
+      const btn = el("button", "btn btn-ghost", "Ver análisis completo");
       btn.type = "button";
       btn.addEventListener("click", () => abrirEnSimulador(p.local, p.visitante, p.fecha));
       acts.append(btn);
@@ -488,7 +524,6 @@
     });
   }
 
-  /* Render Tab 2: Simulator */
   function poblarSelects() {
     const selL = document.getElementById("sel-local");
     const selV = document.getElementById("sel-visitante");
@@ -506,10 +541,8 @@
 
     lista.forEach((eq) => {
       const lbl = eq.activo ? eq.nombre : `${eq.nombre} (hist.)`;
-      const o1 = new Option(lbl, eq.nombre);
-      const o2 = new Option(lbl, eq.nombre);
-      selL.append(o1);
-      selV.append(o2);
+      selL.append(new Option(lbl, eq.nombre));
+      selV.append(new Option(lbl, eq.nombre));
     });
 
     const defL = state.equiposByName.has(prevL) && lista.some((e) => e.nombre === prevL)
@@ -530,7 +563,7 @@
       ["Superclásico", "River Plate", "Boca Juniors"],
       ["Avellaneda", "Racing Club", "Independiente"],
       ["Rosarino", "Rosario Central", "Newells Old Boys"],
-      ["Vélez–CASLA", "Velez Sarsfield", "San Lorenzo"],
+      ["Vélez-CASLA", "Velez Sarsfield", "San Lorenzo"],
     ];
     candidatos.forEach(([label, loc, vis]) => {
       if (state.equiposByName.has(loc) && state.equiposByName.has(vis)) {
@@ -615,10 +648,8 @@
 
     cont.replaceChildren();
 
-    /* Main Grid */
     const grid = el("div", "sim-grid");
 
-    // Left Card: Probabilities + breakdown + markets
     const leftCard = el("div", "card");
     const hdr = el("div", "sim-header");
 
@@ -655,7 +686,6 @@
 
     const mainBar = crearBarraProb(pctL, pctE, pctV);
 
-    // Breakdown RL vs DC
     const bd = el("div", "breakdown-list");
     bd.append(el("div", "muted", "Desglose del ensamble híbrido V3:"));
     const addBd = (label, a, b, c) => {
@@ -666,7 +696,6 @@
     addBd(`Reg. Logística (${Math.round(state.datos.modelo.peso_rl * 100)}%)`, rlL, rlE, rlV);
     addBd(`Dixon-Coles (${Math.round(state.datos.modelo.peso_dc * 100)}%)`, dcL, dcE, dcV);
 
-    // Statistical Markets
     const mkts = el("div", "markets-grid");
     const addMkt = (label, val) => {
       const box = el("div", "market-box");
@@ -685,7 +714,6 @@
 
     leftCard.append(hdr, bigCards, mainBar, bd, mkts);
 
-    // Right Card: Heatmap + Top 5 exact scores
     const rightCard = el("div", "card");
     rightCard.append(
       el("h3", "section-title", "Matriz de marcadores exactos (Dixon-Coles)"),
@@ -703,7 +731,7 @@
     const tbl = el("table", "heatmap");
     const thead = el("thead");
     const hrow = el("tr");
-    hrow.append(el("th", "", `${clubStyle(eqL.nombre).code} \\ ${clubStyle(eqV.nombre).code}`));
+    hrow.append(el("th", "", `${clubStyle(eqL.nombre).code} / ${clubStyle(eqV.nombre).code}`));
     for (let j = 0; j <= HEAT_SIZE; j++) hrow.append(el("th", "", String(j)));
     thead.append(hrow);
 
@@ -742,7 +770,6 @@
     rightCard.append(hmWrap, topWrap);
     grid.append(leftCard, rightCard);
 
-    /* Compare Grid: Form & H2H */
     const compGrid = el("div", "compare-grid");
 
     const statsCard = el("div", "card");
@@ -768,7 +795,6 @@
     formRow.append(fL, fV);
     statsCard.append(formRow);
 
-    // H2H Card
     const h2hCard = el("div", "card");
     const h2h = calcularH2H(eqL.id, eqV.id);
     h2hCard.append(el("h3", "section-title", `Historial directo (${h2h.total} partidos desde 2012)`));
@@ -799,14 +825,13 @@
       });
       h2hCard.append(list);
     } else {
-      h2hCard.append(el("p", "muted", "No registran cruces en el dataset histórico (2012–actualidad)."));
+      h2hCard.append(el("p", "muted", "No registran cruces en el dataset histórico (2012-actualidad)."));
     }
 
     compGrid.append(statsCard, h2hCard);
     cont.append(grid, compGrid);
   }
 
-  /* Render Tab 3: Ranking Elo */
   function renderRanking() {
     const q = norm(document.getElementById("filtro-ranking").value.trim());
     const soloActivos = document.getElementById("chk-solo-activos").checked;
@@ -867,7 +892,6 @@
     });
   }
 
-  /* Render Tab 4: Model & Recent Results */
   function crearSvgEl(tag, attrs = {}) {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
@@ -895,7 +919,6 @@
 
     const svg = crearSvgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Gráfico de Log Loss" });
 
-    // Gridlines
     for (let g = 0; g <= 3; g++) {
       const yVal = minY + (g / 3) * (maxY - minY);
       const y = yOf(yVal);
@@ -905,13 +928,11 @@
       svg.append(lbl);
     }
 
-    // Baseline line
     const basePts = validos.length === 1
       ? `${padL},${yOf(validos[0].logloss_baseline)} ${W - padR},${yOf(validos[0].logloss_baseline)}`
       : validos.map((h, i) => `${xOf(i)},${yOf(h.logloss_baseline)}`).join(" ");
     svg.append(crearSvgEl("polyline", { points: basePts, fill: "none", stroke: "#f59e0b", "stroke-width": 2, "stroke-dasharray": "5 4" }));
 
-    // Model V3 line
     if (validos.length > 1) {
       const modPts = validos.map((h, i) => `${xOf(i)},${yOf(h.logloss_test)}`).join(" ");
       svg.append(crearSvgEl("polyline", { points: modPts, fill: "none", stroke: "#38bdf8", "stroke-width": 2.6 }));
@@ -1003,7 +1024,6 @@
     });
   }
 
-  /* Init */
   async function iniciar() {
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => activarTab(btn.dataset.tab));
