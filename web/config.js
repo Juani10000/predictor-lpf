@@ -8,6 +8,7 @@
     inicioTab: "fecha",
     mostrarBanner: true,
     resaltarTablas: true,
+    tema: "oscuro",
   };
 
   const cState = {
@@ -50,6 +51,7 @@
           : "fecha",
         mostrarBanner: parsed.mostrarBanner !== false,
         resaltarTablas: parsed.resaltarTablas !== false,
+        tema: parsed.tema === "claro" ? "claro" : "oscuro",
       };
     } catch {
       return { ...DEFAULTS };
@@ -176,6 +178,84 @@
       }
     }
     return null;
+  }
+
+  function aplicarTema(tema) {
+    const modo = tema === "claro" ? "claro" : "oscuro";
+    document.documentElement.setAttribute("data-theme", modo);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", modo === "claro" ? "#f1f5f9" : "#0b1221");
+    }
+    return modo;
+  }
+
+  function setTema(nuevoTema, silencioso = false) {
+    const modo = aplicarTema(nuevoTema);
+    cState.prefs.tema = modo;
+    guardarPrefs();
+    renderPanelConfig();
+    cState.listeners.forEach((fn) => {
+      try { fn({ ...cState.prefs }); } catch {}
+    });
+    if (!silencioso) {
+      avisar(modo === "claro" ? "Tema claro activado" : "Tema oscuro activado");
+    }
+  }
+
+  function crearIconoTema(tipo) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svgNS, "path");
+    if (tipo === "oscuro") {
+      path.setAttribute("d", "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z");
+      svg.appendChild(path);
+    } else {
+      const circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", "12");
+      circle.setAttribute("cy", "12");
+      circle.setAttribute("r", "4");
+      path.setAttribute("d", "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41");
+      svg.appendChild(circle);
+      svg.appendChild(path);
+    }
+    return svg;
+  }
+
+  function crearSelectorTema() {
+    const wrap = el("div", "ep-cfg-field");
+    wrap.append(el("span", "ep-cfg-field-lbl", "Tema de la app"));
+    const picker = el("div", "ep-theme-picker");
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-label", "Elegir tema de la app");
+    const actual = cState.prefs.tema === "claro" ? "claro" : "oscuro";
+    [
+      ["oscuro", "Oscuro (original)"],
+      ["claro", "Claro"],
+    ].forEach(([valor, etiqueta]) => {
+      const btn = el("button", actual === valor ? "ep-theme-btn active" : "ep-theme-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", actual === valor ? "true" : "false");
+      btn.append(crearIconoTema(valor), el("span", "", etiqueta));
+      btn.addEventListener("click", () => {
+        if (cState.prefs.tema !== valor) setTema(valor);
+      });
+      picker.append(btn);
+    });
+    wrap.append(
+      picker,
+      el("span", "ep-cfg-field-hint", "Por defecto abre en oscuro. Se guarda solo en este navegador.")
+    );
+    return wrap;
   }
 
   function irAPestana(tabName) {
@@ -371,6 +451,7 @@
     // Card 2: Preferencias de pantalla
     const cardUi = el("div", "card ep-cfg-card");
     cardUi.append(el("h3", "section-title", "Preferencias"));
+    cardUi.append(crearSelectorTema());
 
     const fieldInicio = el("div", "ep-cfg-field");
     const lblInicio = el("label", "", "Pantalla que se abre al entrar");
@@ -450,6 +531,7 @@
         cState.confirmReset = false;
         try { localStorage.removeItem(STORAGE_KEY); } catch {}
         cState.prefs = { ...DEFAULTS };
+        aplicarTema(cState.prefs.tema);
         renderBanner();
         renderPanelConfig();
         resaltarTablas();
@@ -634,6 +716,7 @@
   function init(ctx) {
     cState.ctx = ctx;
     cState.prefs = leerPrefs();
+    aplicarTema(cState.prefs.tema);
 
     renderBanner();
     renderPanelConfig();
@@ -655,6 +738,7 @@
     init,
     get: () => ({ ...cState.prefs }),
     abrirSelector: () => abrirModalEquipo(false),
+    setTema,
     onChange: (fn) => {
       if (typeof fn === "function") cState.listeners.add(fn);
     },
