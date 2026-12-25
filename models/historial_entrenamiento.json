@@ -1,0 +1,12 @@
+[
+  {
+    "fecha_corrida": "2026-12-25 10:57",
+    "datos_hasta": "2026-12-12",
+    "partidos_totales": 6490,
+    "partidos_nuevos": 0,
+    "logloss_test": 1.0651,
+    "rps_test": 0.2128,
+    "logloss_baseline": 1.0819,
+    "acepto_modelo": true
+  }
+]

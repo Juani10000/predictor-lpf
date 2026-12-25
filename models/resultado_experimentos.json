@@ -1,0 +1,37 @@
+{
+  "config_etapa1": {
+    "nombre": "Pois lento",
+    "k_elo": 20.0,
+    "ventaja_local_elo": 60.0,
+    "lr_poisson": 0.025,
+    "reg_poisson": 0.06
+  },
+  "rho_val": -0.07,
+  "rho_final_trval": -0.08,
+  "features_finales": [
+    "elo_diff",
+    "lam_l",
+    "lam_v",
+    "log_lam_diff",
+    "ema_dg_diff",
+    "ema_pts_diff",
+    "mom_dg_diff",
+    "mom_pts_diff",
+    "desc_log_diff"
+  ],
+  "grupos_dejados": [
+    "momentum_ema",
+    "descanso"
+  ],
+  "grupos_descartados_en_combo": [],
+  "alpha_rl": 100.0,
+  "peso_rl": 0.9,
+  "peso_dc": 0.1,
+  "test_metrics": {
+    "v2_ll": 1.0661,
+    "v3_rl_ll": 1.0653,
+    "v3_mix_ll": 1.0651,
+    "v3_mix_rps": 0.2128,
+    "v3_mix_acc": 0.423
+  }
+}

@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictor Liga Profesional Argentina</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #f8fafc; }
+    h1 { margin-bottom: 0.35rem; }
+    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .card { background: #1e293b; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .titulo { display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 1rem; margin-bottom: 0.65rem; }
+    .fecha { color: #94a3b8; font-weight: 400; font-size: 0.85rem; white-space: nowrap; }
+    .barra { display: flex; height: 30px; border-radius: 8px; overflow: hidden; font-size: 0.82rem; font-weight: 700; }
+    .seg { display: flex; align-items: center; justify-content: center; color: #0f172a; min-width: 38px; }
+    .loc { background: #38bdf8; }
+    .emp { background: #cbd5e1; }
+    .vis { background: #f59e0b; }
+    .leyenda { display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-top: 0.5rem; }
+    .extra { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #94a3b8; }
+    .extra strong { color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <h1>Predictor LPF Argentina</h1>
+  <div id="meta" class="meta">Cargando predicciones...</div>
+  <div id="lista"></div>
+
+  <script>
+    function crearSegmento(clase, ancho, texto) {
+      const div = document.createElement("div");
+      div.className = "seg " + clase;
+      div.style.width = ancho + "%";
+      div.textContent = texto;
+      return div;
+    }
+
+    async function cargar() {
+      const meta = document.getElementById("meta");
+      const lista = document.getElementById("lista");
+      try {
+        const resp = await fetch("./predicciones.json");
+        if (!resp.ok) throw new Error("No se encontro predicciones.json");
+        const data = await resp.json();
+
+        meta.textContent =
+          `Modelo: ${data.modelo} · Datos hasta: ${data.datos_hasta} · Generado: ${data.generado_en}` +
+          (data.es_ejemplo ? " (partidos de prueba)" : "");
+
+        data.partidos.forEach((p) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const titulo = document.createElement("div");
+          titulo.className = "titulo";
+          const cruce = document.createElement("span");
+          cruce.textContent = `${p.local} vs ${p.visitante}`;
+          const fecha = document.createElement("span");
+          fecha.className = "fecha";
+          fecha.textContent = p.fecha;
+          titulo.append(cruce, fecha);
+
+          const barra = document.createElement("div");
+          barra.className = "barra";
+          barra.append(
+            crearSegmento("loc", p.prob_local, `${p.prob_local}%`),
+            crearSegmento("emp", p.prob_empate, `${p.prob_empate}%`),
+            crearSegmento("vis", p.prob_visitante, `${p.prob_visitante}%`)
+          );
+
+          const leyenda = document.createElement("div");
+          leyenda.className = "leyenda";
+          const l1 = document.createElement("span"); l1.textContent = `Local (${p.local})`;
+          const l2 = document.createElement("span"); l2.textContent = "Empate";
+          const l3 = document.createElement("span"); l3.textContent = `Visitante (${p.visitante})`;
+          leyenda.append(l1, l2, l3);
+
+          const extra = document.createElement("div");
+          extra.className = "extra";
+          const xg = document.createElement("span");
+          xg.innerHTML = "Goles esperados (Poisson): ";
+          const xgVal = document.createElement("strong");
+          xgVal.textContent = `${p.xg_local} - ${p.xg_visitante}`;
+          xg.append(xgVal);
+
+          const marc = document.createElement("span");
+          marc.innerHTML = "Marcador mas probable: ";
+          const marcVal = document.createElement("strong");
+          marcVal.textContent = `${p.marcador_probable} (${p.prob_marcador}%)`;
+          marc.append(marcVal);
+
+          extra.append(xg, marc);
+          card.append(titulo, barra, leyenda, extra);
+          lista.append(card);
+        });
+      } catch (err) {
+        meta.textContent = "Error: " + err.message;
+      }
+    }
+    cargar();
+  </script>
+</body>
+</html>

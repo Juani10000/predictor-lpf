@@ -1,0 +1,41 @@
+name: Auto-actualizar y reentrenar LPF
+
+on:
+  schedule:
+    - cron: "0 9,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Buscar datos nuevos y reentrenar
+        run: python src/auto_actualizar.py
+
+      - name: Guardar cambios si hubo partidos nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ models/ web/predicciones.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update datos y modelo [skip ci]"
+            git push
+          else
+            echo "Sin cambios para guardar."
+          fi

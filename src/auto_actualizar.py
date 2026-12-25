@@ -1,0 +1,197 @@
+﻿import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import pandas as pd
+
+RAIZ = Path(__file__).resolve().parent.parent
+ARCHIVO_RAW = RAIZ / "data" / "raw_arg.csv"
+ARCHIVO_LIMPIO = RAIZ / "data" / "partidos_arg.csv"
+ARCHIVO_PROXIMOS = RAIZ / "data" / "proximos_partidos.csv"
+ARCHIVO_MODELO = RAIZ / "models" / "modelo_lpf.joblib"
+ARCHIVO_ESTADO = RAIZ / "models" / "estado_equipos.json"
+ARCHIVO_PRED = RAIZ / "web" / "predicciones.json"
+ARCHIVO_HISTORIAL = RAIZ / "models" / "historial_entrenamiento.json"
+
+RUTAS_PROTEGIDAS = [
+    ARCHIVO_RAW,
+    ARCHIVO_LIMPIO,
+    ARCHIVO_PROXIMOS,
+    ARCHIVO_MODELO,
+    ARCHIVO_ESTADO,
+    ARCHIVO_PRED,
+]
+
+
+def correr_script(ruta_relativa: str) -> str:
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    res = subprocess.run(
+        [sys.executable, ruta_relativa],
+        cwd=RAIZ,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+    )
+    salida = (res.stdout or "") + (res.stderr or "")
+    if res.returncode != 0:
+        raise RuntimeError(f"Fallo {ruta_relativa} (codigo {res.returncode}):\n{salida}")
+    return salida
+
+
+def hacer_backup():
+    return {ruta: ruta.read_bytes() if ruta.exists() else None for ruta in RUTAS_PROTEGIDAS}
+
+
+def restaurar_backup(backup: dict):
+    for ruta, contenido in backup.items():
+        if contenido is None:
+            if ruta.exists():
+                ruta.unlink()
+        else:
+            ruta.parent.mkdir(parents=True, exist_ok=True)
+            ruta.write_bytes(contenido)
+
+
+def leer_resumen_dataset():
+    if not ARCHIVO_LIMPIO.exists():
+        return 0, pd.NaT
+    df = pd.read_csv(ARCHIVO_LIMPIO, parse_dates=["fecha"], encoding="utf-8")
+    if df.empty:
+        return 0, pd.NaT
+    return len(df), df["fecha"].max()
+
+
+def validar_dataset(filas_previas: int):
+    req = {"fecha", "equipo_local", "equipo_visitante", "goles_local", "goles_visitante"}
+    df = pd.read_csv(ARCHIVO_LIMPIO, parse_dates=["fecha"], encoding="utf-8")
+    faltan = req - set(df.columns)
+    if faltan:
+        raise RuntimeError(f"Faltan columnas en partidos_arg.csv: {sorted(faltan)}")
+    if df.empty:
+        raise RuntimeError("partidos_arg.csv quedo vacio.")
+    if len(df) < filas_previas:
+        raise RuntimeError(
+            f"El archivo nuevo tiene menos partidos ({len(df)}) que el anterior ({filas_previas})."
+        )
+    prom_goles = float((df["goles_local"] + df["goles_visitante"]).mean())
+    if not (1.5 <= prom_goles <= 3.5):
+        raise RuntimeError(f"Promedio de goles sospechoso ({prom_goles:.2f}). Aborto por seguridad.")
+    return len(df), df["fecha"].max()
+
+
+def registrar_historial(entrada: dict):
+    ARCHIVO_HISTORIAL.parent.mkdir(parents=True, exist_ok=True)
+    if ARCHIVO_HISTORIAL.exists():
+        hist = json.loads(ARCHIVO_HISTORIAL.read_text(encoding="utf-8"))
+    else:
+        hist = []
+    hist.append(entrada)
+    ARCHIVO_HISTORIAL.write_text(
+        json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def ejecutar(forzar: bool = False):
+    backup = hacer_backup()
+    filas_previas, fecha_previa = leer_resumen_dataset()
+    print(f"Estado previo: {filas_previas} partidos (hasta {fecha_previa.date() if pd.notna(fecha_previa) else 'N/A'})")
+
+    try:
+        # 1. Descargar datos frescos
+        salida_dl = correr_script("src/obtener_datos.py")
+        if "No se pudo descargar" in salida_dl:
+            print("Aviso: no se pudo descargar la fuente remota. Conservo datos actuales.")
+            restaurar_backup(backup)
+            return
+
+        # 2. Limpiar y validar integridad
+        correr_script("src/limpiar_datos.py")
+        filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
+
+        partidos_nuevos = filas_nuevas - filas_previas
+        hay_novedad = partidos_nuevos > 0 or (
+            pd.notna(fecha_nueva) and (pd.isna(fecha_previa) or fecha_nueva > fecha_previa)
+        )
+
+        if not hay_novedad and not forzar and ARCHIVO_MODELO.exists():
+            print(
+                f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos). "
+                "No hace falta reentrenar."
+            )
+            restaurar_backup(backup)
+            return
+
+        motivo = "ejecucion forzada" if (forzar and not hay_novedad) else f"+{partidos_nuevos} partidos nuevos"
+        print(f"Reentrenando modelo ({motivo})...")
+
+        # 3. Reentrenar
+        salida_ent = correr_script("src/entrenar_modelo.py")
+        print(salida_ent.strip())
+
+        m_base = re.search(r"Baseline historico\s*->\s*LogLoss:\s*([0-9.]+)", salida_ent)
+        m_v3 = re.search(r"V3 Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
+
+        ll_base = float(m_base.group(1)) if m_base else None
+        ll_v3 = float(m_v3.group(1)) if m_v3 else None
+        rps_v3 = float(m_v3.group(2)) if m_v3 else None
+
+        modelo_ok = True
+        if ll_base is not None and ll_v3 is not None:
+            modelo_ok = (ll_v3 < ll_base) and (ll_v3 < 1.15)
+        elif not ARCHIVO_MODELO.exists():
+            modelo_ok = False
+
+        if not modelo_ok:
+            print(
+                f"Rechazado: el nuevo modelo (LL={ll_v3}) no supero el control contra Baseline (LL={ll_base}). "
+                "Restauro el modelo anterior."
+            )
+            restaurar_backup(backup)
+            registrar_historial({
+                "fecha_corrida": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                "datos_hasta": fecha_nueva.strftime("%Y-%m-%d"),
+                "partidos_totales": filas_nuevas,
+                "partidos_nuevos": partidos_nuevos,
+                "logloss_test": ll_v3,
+                "rps_test": rps_v3,
+                "logloss_baseline": ll_base,
+                "acepto_modelo": False,
+            })
+            return
+
+        # 4. Regenerar predicciones web
+        salida_pred = correr_script("src/predecir.py")
+        print(salida_pred.strip())
+
+        registrar_historial({
+            "fecha_corrida": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "datos_hasta": fecha_nueva.strftime("%Y-%m-%d"),
+            "partidos_totales": filas_nuevas,
+            "partidos_nuevos": partidos_nuevos,
+            "logloss_test": ll_v3,
+            "rps_test": rps_v3,
+            "logloss_baseline": ll_base,
+            "acepto_modelo": True,
+        })
+        print("OK: pipeline automatico completado.")
+
+    except Exception as err:
+        print(f"ERROR en auto-actualizacion: {err}")
+        print("Restaurando backup para no romper el modelo actual.")
+        restaurar_backup(backup)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--forzar", action="store_true", help="Reentrena aunque no haya partidos nuevos")
+    args = parser.parse_args()
+    ejecutar(forzar=args.forzar)

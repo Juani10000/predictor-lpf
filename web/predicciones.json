@@ -1,0 +1,56 @@
+{
+  "generado_en": "2026-12-25 10:57",
+  "datos_hasta": "2026-12-12",
+  "modelo": "V3 Mezcla RL+Dixon-Coles",
+  "es_ejemplo": true,
+  "partidos": [
+    {
+      "fecha": "2027-01-24",
+      "local": "River Plate",
+      "visitante": "Boca Juniors",
+      "prob_local": 45.2,
+      "prob_empate": 29.9,
+      "prob_visitante": 24.9,
+      "xg_local": 1.33,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.0
+    },
+    {
+      "fecha": "2027-01-24",
+      "local": "Racing Club",
+      "visitante": "Independiente",
+      "prob_local": 40.6,
+      "prob_empate": 30.5,
+      "prob_visitante": 28.9,
+      "xg_local": 1.28,
+      "xg_visitante": 1.1,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.1
+    },
+    {
+      "fecha": "2027-01-25",
+      "local": "Rosario Central",
+      "visitante": "Newells Old Boys",
+      "prob_local": 58.2,
+      "prob_empate": 26.6,
+      "prob_visitante": 15.2,
+      "xg_local": 1.71,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 13.3
+    },
+    {
+      "fecha": "2027-01-25",
+      "local": "Velez Sarsfield",
+      "visitante": "San Lorenzo",
+      "prob_local": 49.5,
+      "prob_empate": 30.5,
+      "prob_visitante": 20.0,
+      "xg_local": 1.28,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.3
+    }
+  ]
+}
