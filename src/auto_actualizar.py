@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 from datetime import datetime
 import json
 import os
@@ -16,6 +16,8 @@ ARCHIVO_PROXIMOS = RAIZ / "data" / "proximos_partidos.csv"
 ARCHIVO_MODELO = RAIZ / "models" / "modelo_lpf.joblib"
 ARCHIVO_ESTADO = RAIZ / "models" / "estado_equipos.json"
 ARCHIVO_PRED = RAIZ / "web" / "predicciones.json"
+ARCHIVO_DATOS_WEB = RAIZ / "web" / "datos_web.json"
+ARCHIVO_EFECTIVIDAD = RAIZ / "web" / "efectividad.json"
 ARCHIVO_HISTORIAL = RAIZ / "models" / "historial_entrenamiento.json"
 
 RUTAS_PROTEGIDAS = [
@@ -25,6 +27,8 @@ RUTAS_PROTEGIDAS = [
     ARCHIVO_MODELO,
     ARCHIVO_ESTADO,
     ARCHIVO_PRED,
+    ARCHIVO_DATOS_WEB,
+    ARCHIVO_EFECTIVIDAD,
 ]
 
 
@@ -167,9 +171,13 @@ def ejecutar(forzar: bool = False):
             })
             return
 
-        # 4. Regenerar predicciones web
+        # 4. Regenerar predicciones y dashboard web
         salida_pred = correr_script("src/predecir.py")
         print(salida_pred.strip())
+
+        # 5. Actualizar efectividad historica sin fuga de datos
+        salida_eff = correr_script("src/evaluar_efectividad.py")
+        print(salida_eff.strip())
 
         registrar_historial({
             "fecha_corrida": datetime.now().strftime("%Y-%m-%d %H:%M"),

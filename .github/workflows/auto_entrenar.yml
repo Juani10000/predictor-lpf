@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ models/ web/predicciones.json web/datos_web.json
+          git add data/ models/ web/predicciones.json web/datos_web.json web/efectividad.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto-update datos y modelo [skip ci]"
             git push

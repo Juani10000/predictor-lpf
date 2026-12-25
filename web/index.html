@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Predictor LPF Argentina · Analítica y Simulador</title>
-  <meta name="description" content="Predicciones estadísticas de la Liga Profesional Argentina con modelo híbrido V3 (Regresión Logística + Dixon-Coles), ranking Elo y simulador interactivo." />
+  <meta name="description" content="Predicciones estadísticas de la Liga Profesional Argentina con modelo híbrido V3 (Regresión Logística + Dixon-Coles), mapa de ataque vs defensa, ranking Elo y simulador interactivo." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
           </div>
           <div>
             <h1>Predictor LPF Argentina</h1>
-            <p>Analítica estadística, simulador partido a partido y ranking Elo en vivo</p>
+            <p>Analítica estadística, simulador partido a partido y ranking Elo</p>
           </div>
         </div>
         <div class="status-pills">
@@ -62,10 +62,49 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Secciones del predictor">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">Próxima Fecha</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">Simulador</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">Ranking Elo</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">Resultados y Modelo</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="tab-lbl">Fecha</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span class="tab-lbl">Simulador</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="mapa">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="20" x2="20" y2="20"></line>
+          <line x1="4" y1="20" x2="4" y2="4"></line>
+          <circle cx="9" cy="14" r="1.5" fill="currentColor"></circle>
+          <circle cx="14" cy="11" r="1.5" fill="currentColor"></circle>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="tab-lbl">Mapa</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4a2 2 0 0 1 0-4h2"></path>
+          <path d="M18 9h2a2 2 0 0 0 0-4h-2"></path>
+          <path d="M6 4h12v6a6 6 0 0 1-12 0V4z"></path>
+          <path d="M12 16v4"></path>
+          <path d="M8 20h8"></path>
+        </svg>
+        <span class="tab-lbl">Ranking</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 9 11 13 14 20 7"></polyline>
+          <polyline points="15 7 20 7 20 12"></polyline>
+        </svg>
+        <span class="tab-lbl">Modelo</span>
+      </button>
     </nav>
 
     <div id="error-global" class="banner error hidden"></div>
@@ -127,14 +166,57 @@
       <div id="sim-resultado"></div>
     </section>
 
-    <!-- TAB 3: Ranking Elo -->
+    <!-- TAB 3: Mapa Ataque vs Defensa -->
+    <section id="panel-mapa" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Mapa de Ataque vs Defensa</h2>
+          <p>Tocá cualquier escudo para resaltarlo. Arriba a la derecha se ubican los equipos más dominantes.</p>
+        </div>
+        <button id="btn-mapa-zoom" class="btn" type="button">Acercar</button>
+      </div>
+
+      <div class="card map-controls-card">
+        <div class="map-controls">
+          <div class="field">
+            <label for="mapa-modo">Métrica</label>
+            <select id="mapa-modo" class="select">
+              <option value="modelo">Modelo V3 (xG relativo)</option>
+              <option value="historico">Histórico (GF vs GC por partido)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mapa-club-sel">Destacar club</label>
+            <select id="mapa-club-sel" class="select"></select>
+          </div>
+          <label class="map-check">
+            <input id="chk-mapa-activos" type="checkbox" checked />
+            <span>Solo activos</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="mapa-resumen" class="map-kpi-grid"></div>
+
+      <div class="map-layout">
+        <div class="card map-chart-card">
+          <div id="mapa-scroll-wrap" class="map-scroll-wrap">
+            <div id="mapa-svg-wrap" class="map-svg-wrap"></div>
+          </div>
+        </div>
+
+        <div id="mapa-detalle" class="card map-detail-card"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Ranking Elo -->
     <section id="panel-ranking" class="tab-panel" role="tabpanel">
       <div class="panel-head">
         <div>
           <h2>Ranking de fuerza Elo</h2>
           <p>Hacé clic en cualquier club para cargarlo en el simulador. Tocá un encabezado para ordenar.</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+        <div class="ranking-tools">
           <label class="checks" style="margin:0;"><input id="chk-solo-activos" type="checkbox" checked /> Solo activos</label>
           <input id="filtro-ranking" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en el ranking" />
         </div>
@@ -161,61 +243,160 @@
       </div>
     </section>
 
-    <!-- TAB 4: Resultados y Modelo -->
+    <!-- TAB 5: Resultados y Modelo -->
     <section id="panel-modelo" class="tab-panel" role="tabpanel">
-      <div class="panel-head">
-        <div>
-          <h2>Rendimiento del modelo y últimos resultados</h2>
-          <p>Se actualiza y reentrena automáticamente con GitHub Actions dos veces por día.</p>
-        </div>
+      <div class="subtabs" role="tablist" aria-label="Vistas del modelo">
+        <button class="subtab-btn active" role="tab" aria-selected="true" data-subtab="efectividad">Efectividad</button>
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="v3">Modelo V3</button>
+        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="resultados">Resultados</button>
       </div>
 
-      <div class="model-grid">
-        <div class="card">
-          <h3 class="section-title">Evolución del Log Loss (menor = mejor)</h3>
-          <div id="chart-logloss" class="svg-chart-wrap"></div>
-          <div class="table-wrap" style="margin-top:0.85rem;">
+      <!-- SUBTAB 1: Efectividad historica -->
+      <div id="subpanel-efectividad" class="subtab-panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Efectividad hist?rica del simulador</h2>
+            <p id="eff-meta">Cargando evaluaci?n fuera de muestra...</p>
+          </div>
+        </div>
+
+        <div id="eff-error" class="banner error hidden"></div>
+
+        <div id="eff-kpis" class="eff-kpi-grid"></div>
+        <div id="eff-rachas" class="eff-rachas-grid"></div>
+
+        <div class="eff-charts-grid">
+          <div class="card">
+            <div class="eff-card-head">
+              <h3 class="section-title" style="margin:0;">Evoluci?n hist?rica</h3>
+              <div class="eff-mode-toggle" role="group" aria-label="Metrica del grafico">
+                <button type="button" class="eff-mode-btn active" data-mode="acc">% Acierto</button>
+                <button type="button" class="eff-mode-btn" data-mode="ll">Log Loss</button>
+              </div>
+            </div>
+            <div id="eff-chart-serie" class="svg-chart-wrap" style="margin-top:0.5rem;"></div>
+            <input id="eff-serie-slider" class="eff-slider" type="range" min="0" max="0" value="0" aria-label="Recorrer fecha en el grafico historico" />
+            <div id="eff-serie-readout" class="eff-readout"></div>
+            <div id="eff-serie-legend" class="eff-legend"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Calibraci?n (predicho vs real)</h3>
+            <p class="muted" style="margin-top:-0.35rem; margin-bottom:0.55rem;">Toc? un punto para ver cu?ntos casos cayeron en ese rango.</p>
+            <div id="eff-chart-cal" class="svg-chart-wrap"></div>
+            <div id="eff-cal-det" class="eff-cal-det"></div>
+          </div>
+        </div>
+
+        <div class="model-grid" style="margin-top:1rem;">
+          <div class="card">
+            <h3 class="section-title">Acierto seg?n nivel de confianza</h3>
+            <div id="eff-por-confianza" class="eff-bars-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Balance por tipo de resultado</h3>
+            <div id="eff-por-resultado" class="eff-res-grid"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3 class="section-title">Rendimiento por a?o</h3>
+          <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Corrida</th>
-                  <th>Datos hasta</th>
-                  <th>Nuevos</th>
-                  <th>Log Loss</th>
-                  <th>Base</th>
-                  <th>Estado</th>
+                  <th>A?o</th>
+                  <th>PJ</th>
+                  <th>Acierto</th>
+                  <th>LL V3</th>
+                  <th>LL Base</th>
+                  <th>RPS V3</th>
+                  <th>vs Base</th>
                 </tr>
               </thead>
-              <tbody id="tabla-historial-body"></tbody>
+              <tbody id="eff-tabla-anio"></tbody>
             </table>
           </div>
         </div>
 
+        <div class="card" style="margin-top:1rem;">
+          <div class="eff-card-head" style="margin-bottom:0.75rem;">
+            <h3 class="section-title" style="margin:0;">?ltimos 30 partidos evaluados</h3>
+            <select id="eff-filtro-ult" class="select" aria-label="Filtrar partidos evaluados">
+              <option value="todos">Todos</option>
+              <option value="aciertos">Solo aciertos</option>
+              <option value="fallos">Solo fallos</option>
+            </select>
+          </div>
+          <div id="eff-ultimos-lista" class="eff-matches-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: Arquitectura y corridas del Modelo V3 -->
+      <div id="subpanel-v3" class="subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Rendimiento del modelo y variables</h2>
+            <p>Se actualiza y reentrena autom?ticamente con GitHub Actions dos veces por d?a.</p>
+          </div>
+        </div>
+
+        <div class="model-grid">
+          <div class="card">
+            <h3 class="section-title">Evoluci?n del Log Loss (corridas)</h3>
+            <div id="chart-logloss" class="svg-chart-wrap"></div>
+            <div class="table-wrap" style="margin-top:0.85rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Corrida</th>
+                    <th>Datos hasta</th>
+                    <th>Nuevos</th>
+                    <th>Log Loss</th>
+                    <th>Base</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-historial-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Peso de cada variable (Regresi?n Log?stica V3)</h3>
+            <p class="muted" style="margin-top:-0.25rem; margin-bottom:0.8rem;">Importancia relativa sobre entradas estandarizadas.</p>
+            <div id="chart-features"></div>
+            <div id="modelo-resumen-extra" class="markets-grid" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <h4>Log Loss</h4>
+            <p>Mide qu? tan bien calibradas est?n las probabilidades asignadas. Castiga mucho estar muy seguro y equivocarse. Cuanto m?s bajo, mejor.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>RPS (Ranked Probability Score)</h4>
+            <p>M?trica pensada para f?tbol: respeta el orden Local &gt; Empate &gt; Visitante, penalizando menos si se predice Empate en vez del ganador opuesto.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>Dixon-Coles (?)</h4>
+            <p>Ajusta la distribuci?n Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: Ultimos resultados reales -->
+      <div id="subpanel-resultados" class="subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>?ltimos 20 resultados reales cargados</h2>
+            <p>Partidos m?s recientes incorporados al dataset hist?rico.</p>
+          </div>
+        </div>
         <div class="card">
-          <h3 class="section-title">Peso de cada variable (Regresión Logística V3)</h3>
-          <p class="muted" style="margin-top:-0.25rem; margin-bottom:0.8rem;">Importancia relativa sobre entradas estandarizadas.</p>
-          <div id="chart-features"></div>
-          <div id="modelo-resumen-extra" class="markets-grid" style="margin-top:1rem;"></div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:1rem;">
-        <h3 class="section-title">Últimos 20 resultados reales cargados</h3>
-        <div id="lista-ultimos-partidos" class="matches-grid" style="grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:0.55rem;"></div>
-      </div>
-
-      <div class="glossary-grid">
-        <div class="glossary-item">
-          <h4>Log Loss</h4>
-          <p>Mide qué tan bien calibradas están las probabilidades asignadas. Castiga mucho estar muy seguro y equivocarse. Cuanto más bajo, mejor.</p>
-        </div>
-        <div class="glossary-item">
-          <h4>RPS (Ranked Probability Score)</h4>
-          <p>Métrica pensada para fútbol: respeta el orden Local &gt; Empate &gt; Visitante, penalizando menos si se predice Empate en vez del ganador opuesto.</p>
-        </div>
-        <div class="glossary-item">
-          <h4>Dixon-Coles (ρ)</h4>
-          <p>Ajusta la distribución Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
+          <div id="lista-ultimos-partidos" class="matches-grid recent-grid"></div>
         </div>
       </div>
     </section>
@@ -231,6 +412,8 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./mapa.js"></script>
+  <script src="./efectividad.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

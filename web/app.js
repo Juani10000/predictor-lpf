@@ -1054,6 +1054,20 @@
       renderSimulador();
       renderRanking();
       renderModelo();
+      if (window.LPFMapa && typeof window.LPFMapa.init === "function") {
+        window.LPFMapa.init({
+          datos: state.datos,
+          abrirEnSimulador,
+          crearBadge,
+          crearFormPills,
+          clubStyle,
+          norm,
+        });
+      }
+
+      if (window.LPFEfectividad && typeof window.LPFEfectividad.init === "function") {
+        window.LPFEfectividad.init({ crearBadge, clubStyle });
+      }
 
       document.getElementById("filtro-fecha").addEventListener("input", renderFecha);
       document.getElementById("sel-local").addEventListener("change", renderSimulador);
