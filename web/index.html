@@ -1,104 +1,240 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Predictor Liga Profesional Argentina</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #f8fafc; }
-    h1 { margin-bottom: 0.35rem; }
-    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
-    .card { background: #1e293b; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
-    .titulo { display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 1rem; margin-bottom: 0.65rem; }
-    .fecha { color: #94a3b8; font-weight: 400; font-size: 0.85rem; white-space: nowrap; }
-    .barra { display: flex; height: 30px; border-radius: 8px; overflow: hidden; font-size: 0.82rem; font-weight: 700; }
-    .seg { display: flex; align-items: center; justify-content: center; color: #0f172a; min-width: 38px; }
-    .loc { background: #38bdf8; }
-    .emp { background: #cbd5e1; }
-    .vis { background: #f59e0b; }
-    .leyenda { display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-top: 0.5rem; }
-    .extra { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #94a3b8; }
-    .extra strong { color: #f8fafc; }
-  </style>
+  <title>Predictor LPF Argentina · Analítica y Simulador</title>
+  <meta name="description" content="Predicciones estadísticas de la Liga Profesional Argentina con modelo híbrido V3 (Regresión Logística + Dixon-Coles), ranking Elo y simulador interactivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <h1>Predictor LPF Argentina</h1>
-  <div id="meta" class="meta">Cargando predicciones...</div>
-  <div id="lista"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 15.5,9.5 14.2,13.8 9.8,13.8 8.5,9.5" fill="rgba(255,255,255,0.22)"></polygon>
+              <line x1="12" y1="3" x2="12" y2="7"></line>
+              <line x1="19.5" y1="8.2" x2="15.5" y2="9.5"></line>
+              <line x1="16.8" y1="18.2" x2="14.2" y2="13.8"></line>
+              <line x1="7.2" y1="18.2" x2="9.8" y2="13.8"></line>
+              <line x1="4.5" y1="8.2" x2="8.5" y2="9.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Predictor LPF Argentina</h1>
+            <p>Analítica estadística, simulador partido a partido y ranking Elo en vivo</p>
+          </div>
+        </div>
+        <div class="status-pills">
+          <span id="badge-modelo" class="pill pill-live">Cargando modelo...</span>
+          <span id="badge-fecha" class="pill">Datos hasta —</span>
+        </div>
+      </div>
 
-  <script>
-    function crearSegmento(clase, ancho, texto) {
-      const div = document.createElement("div");
-      div.className = "seg " + clase;
-      div.style.width = ancho + "%";
-      div.textContent = texto;
-      return div;
-    }
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Partidos históricos</div>
+          <div id="kpi-partidos" class="kpi-value">—</div>
+          <div id="kpi-partidos-sub" class="kpi-sub">Desde 2012</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Log Loss (Test)</div>
+          <div id="kpi-logloss" class="kpi-value">—</div>
+          <div id="kpi-logloss-sub" class="kpi-sub">Menor = mejor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">RPS (Test)</div>
+          <div id="kpi-rps" class="kpi-value">—</div>
+          <div id="kpi-rps-sub" class="kpi-sub">Calibración ordenada</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Líder Elo actual</div>
+          <div id="kpi-lider" class="kpi-value">—</div>
+          <div id="kpi-lider-sub" class="kpi-sub">Rating actualizado</div>
+        </div>
+      </div>
+    </header>
 
-    async function cargar() {
-      const meta = document.getElementById("meta");
-      const lista = document.getElementById("lista");
-      try {
-        const resp = await fetch("./predicciones.json");
-        if (!resp.ok) throw new Error("No se encontro predicciones.json");
-        const data = await resp.json();
+    <nav class="tabs" role="tablist" aria-label="Secciones del predictor">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">📅 Próxima Fecha</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">⚽ Simulador</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">🏆 Ranking Elo</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">📊 Resultados &amp; Modelo</button>
+    </nav>
 
-        meta.textContent =
-          `Modelo: ${data.modelo} · Datos hasta: ${data.datos_hasta} · Generado: ${data.generado_en}` +
-          (data.es_ejemplo ? " (partidos de prueba)" : "");
+    <div id="error-global" class="banner error hidden"></div>
 
-        data.partidos.forEach((p) => {
-          const card = document.createElement("div");
-          card.className = "card";
+    <!-- TAB 1: Próxima fecha -->
+    <section id="panel-fecha" class="tab-panel active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Pronósticos destacados</h2>
+          <p id="fecha-meta">Cargando partidos...</p>
+        </div>
+        <input id="filtro-fecha" class="input" type="search" placeholder="Buscar equipo..." aria-label="Buscar equipo en la fecha" />
+      </div>
 
-          const titulo = document.createElement("div");
-          titulo.className = "titulo";
-          const cruce = document.createElement("span");
-          cruce.textContent = `${p.local} vs ${p.visitante}`;
-          const fecha = document.createElement("span");
-          fecha.className = "fecha";
-          fecha.textContent = p.fecha;
-          titulo.append(cruce, fecha);
+      <div id="banner-ejemplo" class="banner hidden">
+        Mostrando clásicos de ejemplo porque todavía no hay fixture futuro cargado en <strong>data/proximos_partidos.csv</strong>. Podés probar cualquier cruce en la pestaña <strong>Simulador</strong>.
+      </div>
 
-          const barra = document.createElement("div");
-          barra.className = "barra";
-          barra.append(
-            crearSegmento("loc", p.prob_local, `${p.prob_local}%`),
-            crearSegmento("emp", p.prob_empate, `${p.prob_empate}%`),
-            crearSegmento("vis", p.prob_visitante, `${p.prob_visitante}%`)
-          );
+      <div id="lista-partidos" class="matches-grid"></div>
+    </section>
 
-          const leyenda = document.createElement("div");
-          leyenda.className = "leyenda";
-          const l1 = document.createElement("span"); l1.textContent = `Local (${p.local})`;
-          const l2 = document.createElement("span"); l2.textContent = "Empate";
-          const l3 = document.createElement("span"); l3.textContent = `Visitante (${p.visitante})`;
-          leyenda.append(l1, l2, l3);
+    <!-- TAB 2: Simulador interactivo -->
+    <section id="panel-simulador" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Simulador interactivo (V3 en tu navegador)</h2>
+          <p>Calcula probabilidades exactas con el modelo Regresión Logística + Dixon-Coles sin depender de ningún servidor.</p>
+        </div>
+        <button id="btn-copiar" class="btn btn-primary" type="button">📋 Copiar pronóstico</button>
+      </div>
 
-          const extra = document.createElement("div");
-          extra.className = "extra";
-          const xg = document.createElement("span");
-          xg.innerHTML = "Goles esperados (Poisson): ";
-          const xgVal = document.createElement("strong");
-          xgVal.textContent = `${p.xg_local} - ${p.xg_visitante}`;
-          xg.append(xgVal);
+      <div class="card">
+        <div class="sim-controls">
+          <div class="field">
+            <label for="sel-local">Equipo Local</label>
+            <select id="sel-local" class="select"></select>
+          </div>
+          <button id="btn-invertir" class="btn" type="button" title="Invertir localía">⇄ Invertir</button>
+          <div class="field">
+            <label for="sel-visitante">Equipo Visitante</label>
+            <select id="sel-visitante" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="sel-fecha-sim">Fecha simulada</label>
+            <input id="sel-fecha-sim" class="input" type="date" />
+          </div>
+        </div>
 
-          const marc = document.createElement("span");
-          marc.innerHTML = "Marcador mas probable: ";
-          const marcVal = document.createElement("strong");
-          marcVal.textContent = `${p.marcador_probable} (${p.prob_marcador}%)`;
-          marc.append(marcVal);
+        <div class="sim-options-bar">
+          <div class="checks">
+            <label><input id="chk-pausa" type="checkbox" checked /> Aplicar descanso y ajuste por pausa (&gt;45 días)</label>
+            <label><input id="chk-historicos" type="checkbox" /> Incluir clubes históricos</label>
+          </div>
+          <div id="presets-clasicos" class="presets"></div>
+        </div>
+      </div>
 
-          extra.append(xg, marc);
-          card.append(titulo, barra, leyenda, extra);
-          lista.append(card);
-        });
-      } catch (err) {
-        meta.textContent = "Error: " + err.message;
-      }
-    }
-    cargar();
-  </script>
+      <div id="aviso-mismo-equipo" class="banner error hidden" style="margin-top: 1rem;">
+        Elegí dos equipos distintos para simular el partido.
+      </div>
+      <div id="aviso-pausa" class="banner info hidden" style="margin-top: 1rem;"></div>
+
+      <div id="sim-resultado"></div>
+    </section>
+
+    <!-- TAB 3: Ranking Elo -->
+    <section id="panel-ranking" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Ranking de fuerza Elo</h2>
+          <p>Hacé clic en cualquier club para cargarlo en el simulador. Tocá un encabezado para ordenar.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+          <label class="checks" style="margin:0;"><input id="chk-solo-activos" type="checkbox" checked /> Solo activos</label>
+          <input id="filtro-ranking" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en el ranking" />
+        </div>
+      </div>
+
+      <div class="card" style="padding:0.75rem;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="sortable" data-sort="nombre">Club</th>
+                <th class="sortable" data-sort="elo">Elo</th>
+                <th class="sortable" data-sort="atk">Ataque</th>
+                <th class="sortable" data-sort="def">Defensa</th>
+                <th class="sortable" data-sort="ema_pts">Pts EMA</th>
+                <th class="sortable" data-sort="pj">PJ</th>
+                <th>Últimos 5</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ranking-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Resultados y Modelo -->
+    <section id="panel-modelo" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Rendimiento del modelo y últimos resultados</h2>
+          <p>Se actualiza y reentrena automáticamente con GitHub Actions dos veces por día.</p>
+        </div>
+      </div>
+
+      <div class="model-grid">
+        <div class="card">
+          <h3 class="section-title">Evolución del Log Loss (menor = mejor)</h3>
+          <div id="chart-logloss" class="svg-chart-wrap"></div>
+          <div class="table-wrap" style="margin-top:0.85rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Corrida</th>
+                  <th>Datos hasta</th>
+                  <th>Nuevos</th>
+                  <th>Log Loss</th>
+                  <th>Base</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-historial-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Peso de cada variable (Regresión Logística V3)</h3>
+          <p class="muted" style="margin-top:-0.25rem; margin-bottom:0.8rem;">Importancia relativa sobre entradas estandarizadas.</p>
+          <div id="chart-features"></div>
+          <div id="modelo-resumen-extra" class="markets-grid" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <h3 class="section-title">Últimos 20 resultados reales cargados</h3>
+        <div id="lista-ultimos-partidos" class="matches-grid" style="grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:0.55rem;"></div>
+      </div>
+
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <h4>Log Loss</h4>
+          <p>Mide qué tan bien calibradas están las probabilidades asignadas. Castiga mucho estar muy seguro y equivocarse. Cuanto más bajo, mejor.</p>
+        </div>
+        <div class="glossary-item">
+          <h4>RPS (Ranked Probability Score)</h4>
+          <p>Métrica pensada para fútbol: respeta el orden Local &gt; Empate &gt; Visitante, penalizando menos si se predice Empate en vez del ganador opuesto.</p>
+        </div>
+        <div class="glossary-item">
+          <h4>Dixon-Coles (ρ)</h4>
+          <p>Ajusta la distribución Poisson en marcadores bajos (0-0, 1-0, 0-1, 1-1), muy frecuentes en la Liga Profesional Argentina.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        Predictor estadístico y educativo basado en datos históricos de <strong>football-data.co.uk</strong>. No promueve apuestas ni muestra cuotas.
+      </div>
+      <div>
+        <a href="https://github.com/Juani10000/predictor-lpf" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
 </body>
 </html>

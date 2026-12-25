@@ -1,4 +1,5 @@
-﻿from datetime import datetime
+from collections import defaultdict
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -9,11 +10,26 @@ from scipy.stats import poisson
 
 ARCHIVO_MODELO = Path("models/modelo_lpf.joblib")
 ARCHIVO_ESTADO = Path("models/estado_equipos.json")
+ARCHIVO_PARTIDOS = Path("data/partidos_arg.csv")
+ARCHIVO_HISTORIAL = Path("models/historial_entrenamiento.json")
 ARCHIVO_PROXIMOS = Path("data/proximos_partidos.csv")
 ARCHIVO_SALIDA = Path("web/predicciones.json")
+ARCHIVO_DATOS_WEB = Path("web/datos_web.json")
 
 MAX_GOLES = 8
 KS = np.arange(MAX_GOLES + 1)
+
+ETIQUETAS_FEATURES = {
+    "elo_diff": "Diferencia Elo (+ localía)",
+    "lam_l": "Goles esperados Local (λL)",
+    "lam_v": "Goles esperados Visitante (λV)",
+    "log_lam_diff": "Ratio ofensivo/defensivo",
+    "ema_dg_diff": "Dif. de gol reciente (EMA)",
+    "ema_pts_diff": "Puntos recientes (EMA)",
+    "mom_dg_diff": "Momentum dif. de gol",
+    "mom_pts_diff": "Momentum de puntos",
+    "desc_log_diff": "Diferencia de descanso",
+}
 
 
 def matriz_dixon_coles(lam_l: float, lam_v: float, rho: float):
@@ -37,10 +53,29 @@ def matriz_dixon_coles(lam_l: float, lam_v: float, rho: float):
     vec = np.clip(vec, 1e-6, 1.0)
     vec = vec / vec.sum()
 
-    idx = np.unravel_index(int(np.argmax(mat)), mat.shape)
-    marcador = f"{int(idx[0])}-{int(idx[1])}"
-    prob_marcador = float(mat[idx]) * 100.0
-    return vec, marcador, prob_marcador
+    marcadores = []
+    for i in range(MAX_GOLES + 1):
+        for j in range(MAX_GOLES + 1):
+            marcadores.append((f"{i}-{j}", float(mat[i, j]) * 100.0))
+    marcadores.sort(key=lambda x: x[1], reverse=True)
+
+    marcador = marcadores[0][0]
+    prob_marcador = marcadores[0][1]
+    top_marcadores = [{"m": m, "p": round(p, 1)} for m, p in marcadores[:5]]
+
+    over25 = sum(
+        float(mat[i, j])
+        for i in range(MAX_GOLES + 1)
+        for j in range(MAX_GOLES + 1)
+        if i + j >= 3
+    ) * 100.0
+    btts = sum(
+        float(mat[i, j])
+        for i in range(1, MAX_GOLES + 1)
+        for j in range(1, MAX_GOLES + 1)
+    ) * 100.0
+
+    return vec, marcador, prob_marcador, top_marcadores, over25, btts
 
 
 def estado_equipo_en_fecha(eq: str, fecha: pd.Timestamp, estado: dict):
@@ -77,6 +112,122 @@ def redondear_porcentajes(p_loc: float, p_emp: float, p_vis: float):
         idx_max = int(np.argmax(vals))
         vals[idx_max] = round(vals[idx_max] + diff, 1)
     return vals[0], vals[1], vals[2]
+
+
+def construir_estadisticas_historicas(estado: dict):
+    stats = defaultdict(lambda: {"pj": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "ga": 0, "ult": []})
+    ultimos_partidos = []
+    df_hist = None
+    total_partidos = 0
+    fecha_inicio = ""
+
+    if ARCHIVO_PARTIDOS.exists():
+        df_hist = (
+            pd.read_csv(ARCHIVO_PARTIDOS, parse_dates=["fecha"], encoding="utf-8")
+            .sort_values(["fecha", "equipo_local"])
+            .reset_index(drop=True)
+        )
+        total_partidos = len(df_hist)
+        if not df_hist.empty:
+            fecha_inicio = df_hist["fecha"].min().strftime("%Y-%m-%d")
+
+        for row in df_hist.itertuples(index=False):
+            loc = str(row.equipo_local)
+            vis = str(row.equipo_visitante)
+            gl = int(row.goles_local)
+            gv = int(row.goles_visitante)
+            f_str = row.fecha.strftime("%Y-%m-%d")
+
+            sl = stats[loc]
+            sv = stats[vis]
+            sl["pj"] += 1
+            sv["pj"] += 1
+            sl["gf"] += gl
+            sl["ga"] += gv
+            sv["gf"] += gv
+            sv["ga"] += gl
+
+            if gl > gv:
+                sl["g"] += 1
+                sv["p"] += 1
+                res_l, res_v = "G", "P"
+            elif gl == gv:
+                sl["e"] += 1
+                sv["e"] += 1
+                res_l, res_v = "E", "E"
+            else:
+                sl["p"] += 1
+                sv["g"] += 1
+                res_l, res_v = "P", "G"
+
+            sl["ult"].append({"f": f_str, "r": res_l, "rival": vis, "m": f"{gl}-{gv}", "c": "L"})
+            sv["ult"].append({"f": f_str, "r": res_v, "rival": loc, "m": f"{gv}-{gl}", "c": "V"})
+            if len(sl["ult"]) > 5:
+                sl["ult"].pop(0)
+            if len(sv["ult"]) > 5:
+                sv["ult"].pop(0)
+
+        rec = df_hist.tail(20).iloc[::-1]
+        for row in rec.itertuples(index=False):
+            ultimos_partidos.append({
+                "fecha": row.fecha.strftime("%Y-%m-%d"),
+                "local": str(row.equipo_local),
+                "visitante": str(row.equipo_visitante),
+                "gl": int(row.goles_local),
+                "gv": int(row.goles_visitante),
+            })
+
+    fecha_ref = pd.to_datetime(estado["actualizado_hasta"])
+    nombres_ordenados = sorted(
+        estado["elo"].keys(), key=lambda eq: float(estado["elo"][eq]), reverse=True
+    )
+
+    equipos = []
+    name_to_id = {}
+    for idx, eq in enumerate(nombres_ordenados):
+        name_to_id[eq] = idx
+        st = stats[eq]
+        ult_f = estado["ultimo_partido"].get(eq, "")
+        activo = bool(ult_f and (fecha_ref - pd.to_datetime(ult_f)).days <= 400)
+        pj = st["pj"]
+        equipos.append({
+            "id": idx,
+            "nombre": eq,
+            "activo": activo,
+            "elo": round(float(estado["elo"][eq]), 2),
+            "atk": round(float(estado["log_atk"].get(eq, 0.0)), 5),
+            "def": round(float(estado["log_def"].get(eq, 0.0)), 5),
+            "ema_dg": round(float(estado["ema_dg"].get(eq, 0.0)), 5),
+            "ema_pts": round(float(estado["ema_pts"].get(eq, 1.3)), 5),
+            "ema_dg_s": round(float(estado["ema_dg_s"].get(eq, 0.0)), 5),
+            "ema_dg_l": round(float(estado["ema_dg_l"].get(eq, 0.0)), 5),
+            "ema_pts_s": round(float(estado["ema_pts_s"].get(eq, 1.3)), 5),
+            "ema_pts_l": round(float(estado["ema_pts_l"].get(eq, 1.3)), 5),
+            "ultimo_partido": ult_f,
+            "pj": pj,
+            "g": st["g"],
+            "e": st["e"],
+            "p": st["p"],
+            "gf_prom": round(st["gf"] / pj, 2) if pj > 0 else 0.0,
+            "ga_prom": round(st["ga"] / pj, 2) if pj > 0 else 0.0,
+            "ultimos_5": st["ult"],
+        })
+
+    partidos_compactos = []
+    if df_hist is not None and not df_hist.empty:
+        for row in df_hist.itertuples(index=False):
+            id_l = name_to_id.get(str(row.equipo_local))
+            id_v = name_to_id.get(str(row.equipo_visitante))
+            if id_l is not None and id_v is not None:
+                partidos_compactos.append([
+                    row.fecha.strftime("%Y-%m-%d"),
+                    id_l,
+                    id_v,
+                    int(row.goles_local),
+                    int(row.goles_visitante),
+                ])
+
+    return equipos, partidos_compactos, ultimos_partidos, total_partidos, fecha_inicio
 
 
 def predecir():
@@ -124,7 +275,7 @@ def predecir():
 
         lam_l = float(np.clip(prom_l * np.exp(atk_l + def_v), 0.2, 4.5))
         lam_v = float(np.clip(prom_v * np.exp(atk_v + def_l), 0.2, 4.5))
-        p_dc, marcador, prob_marcador = matriz_dixon_coles(lam_l, lam_v, rho)
+        p_dc, marcador, prob_marcador, top_marcadores, over25, btts = matriz_dixon_coles(lam_l, lam_v, rho)
 
         feat = {
             "elo_diff": (elo_l + ventaja) - elo_v,
@@ -158,10 +309,16 @@ def predecir():
             "xg_visitante": round(lam_v, 2),
             "marcador_probable": marcador,
             "prob_marcador": round(prob_marcador, 1),
+            "over25": round(over25, 1),
+            "btts": round(btts, 1),
+            "elo_local": round(elo_l, 1),
+            "elo_visitante": round(elo_v, 1),
+            "top_marcadores": top_marcadores,
         })
 
+    ahora_str = datetime.now().strftime("%Y-%m-%d %H:%M")
     salida = {
-        "generado_en": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generado_en": ahora_str,
         "datos_hasta": estado["actualizado_hasta"],
         "modelo": bundle["nombre"],
         "es_ejemplo": es_prueba,
@@ -170,7 +327,83 @@ def predecir():
 
     ARCHIVO_SALIDA.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVO_SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"OK ({bundle['nombre']} | rho={rho:+.3f}): {len(resultados)} predicciones en {ARCHIVO_SALIDA}\n")
+
+    # Exportar bundle ligero para el simulador interactivo y el dashboard en web/
+    pipe = bundle["modelo_reglog"]
+    scaler = pipe.named_steps["scaler"]
+    clf = pipe.named_steps["clf"]
+    coef_mat = np.asarray(clf.coef_, dtype=float)
+    importancia_raw = np.mean(np.abs(coef_mat), axis=0)
+    suma_imp = float(importancia_raw.sum()) or 1.0
+    importancias = sorted(
+        [
+            {
+                "key": f,
+                "label": ETIQUETAS_FEATURES.get(f, f),
+                "peso": round(float(val / suma_imp) * 100.0, 1),
+            }
+            for f, val in zip(features, importancia_raw)
+        ],
+        key=lambda x: x["peso"],
+        reverse=True,
+    )
+
+    historial = []
+    if ARCHIVO_HISTORIAL.exists():
+        try:
+            historial = json.loads(ARCHIVO_HISTORIAL.read_text(encoding="utf-8"))
+        except Exception:
+            historial = []
+
+    aceptados = [h for h in historial if h.get("acepto_modelo") and h.get("logloss_test") is not None]
+    ultimo_h = aceptados[-1] if aceptados else {}
+
+    equipos, partidos_compactos, ultimos_partidos, total_partidos, fecha_inicio = (
+        construir_estadisticas_historicas(estado)
+    )
+
+    datos_web = {
+        "generado_en": ahora_str,
+        "datos_hasta": estado["actualizado_hasta"],
+        "fecha_inicio": fecha_inicio,
+        "fecha_defecto_sim": proximos.iloc[0]["fecha"].strftime("%Y-%m-%d"),
+        "total_partidos": total_partidos,
+        "modelo": {
+            "nombre": bundle["nombre"],
+            "features": list(features),
+            "rho_dc": rho,
+            "peso_rl": peso_rl,
+            "peso_dc": peso_dc,
+            "prom_l": round(prom_l, 5),
+            "prom_v": round(prom_v, 5),
+            "elo_inicial": float(estado["elo_inicial"]),
+            "ventaja_local_elo": ventaja,
+            "scaler_mean": [round(float(x), 8) for x in scaler.mean_],
+            "scaler_scale": [round(float(x), 8) for x in scaler.scale_],
+            "clf_classes": [int(c) for c in clf.classes_],
+            "clf_coef": [[round(float(v), 8) for v in fila] for fila in coef_mat],
+            "clf_intercept": [round(float(v), 8) for v in clf.intercept_],
+            "importancias": importancias,
+        },
+        "metricas": {
+            "logloss_test": ultimo_h.get("logloss_test"),
+            "rps_test": ultimo_h.get("rps_test"),
+            "logloss_baseline": ultimo_h.get("logloss_baseline"),
+        },
+        "historial_entrenamiento": historial,
+        "equipos": equipos,
+        "ultimos_partidos": ultimos_partidos,
+        "partidos_compactos": partidos_compactos,
+    }
+
+    ARCHIVO_DATOS_WEB.write_text(
+        json.dumps(datos_web, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+
+    print(
+        f"OK ({bundle['nombre']} | rho={rho:+.3f}): {len(resultados)} predicciones en {ARCHIVO_SALIDA} "
+        f"y dashboard exportado en {ARCHIVO_DATOS_WEB}\n"
+    )
     for p in resultados:
         print(
             f"  {p['local']} vs {p['visitante']} -> "
