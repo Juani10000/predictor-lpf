@@ -114,8 +114,16 @@ def matriz_dixon_coles(lam_l: float, lam_v: float, rho: float):
 
 def estado_equipo_en_fecha(eq: str, fecha: pd.Timestamp, estado: dict):
     elo_base = float(estado["elo_inicial"])
+    p_deb = estado.get("prior_debutante") or {}
+    elo_piso = float(p_deb.get("elo", elo_base))
+    atk_piso = float(p_deb.get("log_atk", 0.0))
+    def_piso = float(p_deb.get("log_def", 0.0))
+    dg_piso = float(p_deb.get("ema_dg", 0.0))
+    pts_piso = float(p_deb.get("ema_pts", 1.3))
+
     if eq not in estado["elo"]:
-        print(f"Aviso: '{eq}' no esta en el historial; uso valores promedio.")
+        print(f"Aviso: '{eq}' no esta en el historial; uso prior de debutante (Elo {elo_piso:.1f}).")
+        return elo_piso, atk_piso, def_piso, dg_piso, pts_piso, 0.0, 0.0, 7
 
     elo_val = float(estado["elo"].get(eq, elo_base))
     atk_val = float(estado["log_atk"].get(eq, 0.0))
@@ -128,7 +136,13 @@ def estado_equipo_en_fecha(eq: str, fecha: pd.Timestamp, estado: dict):
     ult = estado["ultimo_partido"].get(eq)
     if ult:
         dias = (fecha - pd.to_datetime(ult)).days
-        if dias > 45:
+        if dias > 250 and p_deb:
+            elo_val = elo_val * 0.60 + elo_piso * 0.40
+            atk_val = atk_val * 0.55 + atk_piso * 0.45
+            def_val = def_val * 0.55 + def_piso * 0.45
+            dg_val = dg_val * 0.55 + dg_piso * 0.45
+            pts_val = pts_val * 0.55 + pts_piso * 0.45
+        elif dias > 45:
             elo_val = elo_val * 0.92 + elo_base * 0.08
             atk_val *= 0.85
             def_val *= 0.85

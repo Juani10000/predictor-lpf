@@ -141,7 +141,7 @@ def ejecutar(forzar: bool = False):
         print(salida_ent.strip())
 
         m_base = re.search(r"Baseline historico\s*->\s*LogLoss:\s*([0-9.]+)", salida_ent)
-        m_v3 = re.search(r"V3 Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
+        m_v3 = re.search(r"V[34] Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
 
         ll_base = float(m_base.group(1)) if m_base else None
         ll_v3 = float(m_v3.group(1)) if m_v3 else None

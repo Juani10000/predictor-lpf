@@ -1,10 +1,12 @@
-﻿from collections import defaultdict
+from collections import defaultdict
 import json
+import math
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize
 from scipy.stats import poisson
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, log_loss
@@ -18,15 +20,21 @@ ARCHIVO_ESTADO = CARPETA_MODELS / "estado_equipos.json"
 
 ELO_INICIAL = 1500.0
 VENTAJA_LOCAL_ELO = 60.0
-K_ELO = 20.0
+K_ELO = 24.0
 
-# Ganadores confirmados en src/experimentos.py (Pois lento + RL alpha=100 + Mezcla 0.9/0.1)
-LR_POISSON = 0.025
-REG_POISSON = 0.06
-ALPHA_EMA_BASE = 0.10
-ALPHA_RL = 100.0
-PESO_RL = 0.9
-PESO_DC = 0.1
+# Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
+XI_MLE = 0.03
+L2_MLE = 42.0
+ALPHA_EMA_BASE = 0.24
+ALPHA_EMA_S = min(0.45, ALPHA_EMA_BASE * 2.0)
+ALPHA_EMA_L = max(0.03, ALPHA_EMA_BASE * 0.5)
+C_RL = 0.3
+PESO_RL = 0.45
+PESO_DC = 0.55
+
+# Fallback incremental para primeros partidos (<250) antes del primer bloque MLE
+ETA_FALLBACK = 0.04
+L2_FALLBACK = 0.005
 
 MAX_GOLES = 8
 KS = np.arange(MAX_GOLES + 1)
@@ -34,6 +42,7 @@ MASK_LOC = np.tril(np.ones((MAX_GOLES + 1, MAX_GOLES + 1), dtype=bool), k=-1)
 MASK_EMP = np.eye(MAX_GOLES + 1, dtype=bool)
 MASK_VIS = np.triu(np.ones((MAX_GOLES + 1, MAX_GOLES + 1), dtype=bool), k=1)
 
+# Mismos 9 nombres que consume el simulador interactivo en web/
 FEATURES = [
     "elo_diff",
     "lam_l",
@@ -96,10 +105,170 @@ def evaluar(nombre: str, y_true: np.ndarray, probas: np.ndarray):
     return ll, rps, acc
 
 
+def _ajustar_poisson_l2(
+    ih: np.ndarray,
+    ia: np.ndarray,
+    gh: np.ndarray,
+    ga: np.ndarray,
+    w: np.ndarray,
+    n_t: int,
+    l2: float,
+    x0: np.ndarray,
+) -> np.ndarray:
+    def loss_and_grad(x: np.ndarray):
+        mu = x[0]
+        hfa = x[1]
+        atk = x[2 : 2 + n_t]
+        dfn = x[2 + n_t : 2 + 2 * n_t]
+        eta_h = np.clip(mu + hfa + atk[ih] + dfn[ia], -3.0, 2.5)
+        eta_a = np.clip(mu + atk[ia] + dfn[ih], -3.0, 2.5)
+        lh = np.exp(eta_h)
+        la = np.exp(eta_a)
+        loss = float(np.sum(w * (lh - gh * eta_h + la - ga * eta_a)))
+        loss += 0.5 * l2 * float(np.sum(atk * atk) + np.sum(dfn * dfn))
+        eh = w * (lh - gh)
+        ea = w * (la - ga)
+        g = np.empty_like(x)
+        g[0] = float(np.sum(eh + ea))
+        g[1] = float(np.sum(eh))
+        g[2 : 2 + n_t] = (
+            np.bincount(ih, weights=eh, minlength=n_t)
+            + np.bincount(ia, weights=ea, minlength=n_t)
+            + l2 * atk
+        )
+        g[2 + n_t : 2 + 2 * n_t] = (
+            np.bincount(ia, weights=eh, minlength=n_t)
+            + np.bincount(ih, weights=ea, minlength=n_t)
+            + l2 * dfn
+        )
+        return loss, g
+
+    res = minimize(
+        loss_and_grad,
+        x0,
+        jac=True,
+        method="L-BFGS-B",
+        options={"maxiter": 80, "ftol": 1e-8},
+    )
+    return res.x
+
+
+def calcular_dixon_coles_mle(df: pd.DataFrame, xi: float = XI_MLE, l2: float = L2_MLE):
+    """
+    Devuelve:
+    - lam_l_wf, lam_v_wf, valido_wf: lambdas mensuales 100% causales (solo partidos previos al mes)
+    - estado_mle: parametros finales ajustados con el 100% de df para prediccion y dashboard
+    """
+    n = len(df)
+    lam_l_wf = np.full(n, 1.28, dtype=np.float64)
+    lam_v_wf = np.full(n, 0.95, dtype=np.float64)
+    valido_wf = np.zeros(n, dtype=bool)
+
+    fechas_d = (df["fecha"] - df["fecha"].iloc[0]).dt.days.to_numpy(dtype=np.float64)
+    gl_fit = np.minimum(df["goles_local"].to_numpy(dtype=np.float64), 4.0)
+    gv_fit = np.minimum(df["goles_visitante"].to_numpy(dtype=np.float64), 4.0)
+
+    locales = df["equipo_local"].astype(str).tolist()
+    visitas = df["equipo_visitante"].astype(str).tolist()
+    team_to_id = {}
+    id_l = np.empty(n, dtype=np.int32)
+    id_v = np.empty(n, dtype=np.int32)
+    for i in range(n):
+        if locales[i] not in team_to_id:
+            team_to_id[locales[i]] = len(team_to_id)
+        if visitas[i] not in team_to_id:
+            team_to_id[visitas[i]] = len(team_to_id)
+        id_l[i] = team_to_id[locales[i]]
+        id_v[i] = team_to_id[visitas[i]]
+
+    periodos = df["fecha"].dt.to_period("M").to_numpy()
+    cambios = np.flatnonzero(periodos[1:] != periodos[:-1]) + 1
+    inicios = np.concatenate([[0], cambios])
+    fines = np.concatenate([cambios, [n]])
+
+    prev_x = None
+    prev_nt = 0
+    for ini, fin in zip(inicios, fines):
+        if ini < 250:
+            continue
+        t_ref = fechas_d[ini]
+        sl = slice(0, ini)
+        ih, ia = id_l[sl], id_v[sl]
+        gh, ga = gl_fit[sl], gv_fit[sl]
+        w = np.exp(-xi * (t_ref - fechas_d[sl]) / 365.25)
+        n_t = int(max(ih.max(), ia.max())) + 1
+
+        x0 = np.zeros(2 * n_t + 2, dtype=np.float64)
+        if prev_x is not None:
+            x0[0], x0[1] = prev_x[0], prev_x[1]
+            x0[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
+            x0[2 + n_t : 2 + n_t + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+        else:
+            x0[0] = math.log(max(0.5, float(np.average(ga, weights=w))))
+            x0[1] = math.log(max(0.5, float(np.average(gh, weights=w)))) - x0[0]
+
+        x = _ajustar_poisson_l2(ih, ia, gh, ga, w, n_t, l2, x0)
+        prev_x = x
+        prev_nt = n_t
+
+        mu, hfa = float(x[0]), float(x[1])
+        atk = x[2 : 2 + n_t]
+        dfn = x[2 + n_t : 2 + 2 * n_t]
+
+        cnt_t = np.bincount(ih, minlength=n_t) + np.bincount(ia, minlength=n_t)
+        last_day = np.full(n_t, -1e9, dtype=np.float64)
+        np.maximum.at(last_day, ih, fechas_d[sl])
+        np.maximum.at(last_day, ia, fechas_d[sl])
+        est = (cnt_t >= 10) & ((t_ref - last_day) <= 400.0)
+        if est.sum() < 10:
+            est = cnt_t >= 10
+        atk_deb = float(np.percentile(atk[est], 12)) if est.sum() >= 10 else 0.0
+        dfn_deb = float(np.percentile(dfn[est], 88)) if est.sum() >= 10 else 0.0
+
+        for j in range(ini, fin):
+            jl, jv = int(id_l[j]), int(id_v[j])
+            a_l = float(atk[jl]) if (jl < n_t and cnt_t[jl] >= 3) else atk_deb
+            d_l = float(dfn[jl]) if (jl < n_t and cnt_t[jl] >= 3) else dfn_deb
+            a_v = float(atk[jv]) if (jv < n_t and cnt_t[jv] >= 3) else atk_deb
+            d_v = float(dfn[jv]) if (jv < n_t and cnt_t[jv] >= 3) else dfn_deb
+            lam_l_wf[j] = float(np.clip(math.exp(mu + hfa + a_l + d_v), 0.15, 4.5))
+            lam_v_wf[j] = float(np.clip(math.exp(mu + a_v + d_l), 0.15, 4.5))
+            valido_wf[j] = True
+
+    # Ajuste final sobre el 100% de los datos para prediccion y mapa Ataque vs. Defensa
+    n_t_all = len(team_to_id)
+    t_end = float(fechas_d[-1])
+    w_all = np.exp(-xi * (t_end - fechas_d) / 365.25)
+    x0_all = np.zeros(2 * n_t_all + 2, dtype=np.float64)
+    if prev_x is not None:
+        x0_all[0], x0_all[1] = prev_x[0], prev_x[1]
+        x0_all[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
+        x0_all[2 + n_t_all : 2 + n_t_all + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+    else:
+        x0_all[0] = math.log(max(0.5, float(np.average(gv_fit, weights=w_all))))
+        x0_all[1] = math.log(max(0.5, float(np.average(gl_fit, weights=w_all)))) - x0_all[0]
+
+    x_final = _ajustar_poisson_l2(id_l, id_v, gl_fit, gv_fit, w_all, n_t_all, l2, x0_all)
+    mu_f, hfa_f = float(x_final[0]), float(x_final[1])
+    atk_f = x_final[2 : 2 + n_t_all]
+    dfn_f = x_final[2 + n_t_all : 2 + 2 * n_t_all]
+
+    id_to_team = {idx: eq for eq, idx in team_to_id.items()}
+    estado_mle = {
+        "prom_l": float(math.exp(mu_f + hfa_f)),
+        "prom_v": float(math.exp(mu_f)),
+        "log_atk": {id_to_team[i]: float(atk_f[i]) for i in range(n_t_all)},
+        "log_def": {id_to_team[i]: float(dfn_f[i]) for i in range(n_t_all)},
+    }
+    return lam_l_wf, lam_v_wf, valido_wf, estado_mle
+
+
 def construir_variables_y_estado(df: pd.DataFrame):
+    lam_l_wf, lam_v_wf, valido_wf, estado_mle = calcular_dixon_coles_mle(df)
+
     elo = {}
-    log_atk = {}
-    log_def = {}
+    log_atk_inc = {}
+    log_def_inc = {}
     ema_dg = {}
     ema_pts = {}
     ema_dg_s, ema_dg_l = {}, {}
@@ -107,47 +276,84 @@ def construir_variables_y_estado(df: pd.DataFrame):
     jugados = defaultdict(int)
     ultimo_partido = {}
 
-    prom_l = 1.28
-    prom_v = 0.95
+    prom_l_inc = 1.28
+    prom_v_inc = 0.95
     filas = []
 
-    def obtener_elo_inicial(eq, fecha):
-        if eq in elo:
-            return elo[eq]
-        establecidos = [
-            elo[k] for k in elo
+    def equipos_establecidos(fecha):
+        return [
+            k for k in elo
             if jugados.get(k, 0) >= 10
             and k in ultimo_partido
             and (fecha - ultimo_partido[k]).days <= 400
         ]
-        if len(establecidos) >= 15:
-            return min(establecidos) - 100.0
-        return ELO_INICIAL
+
+    def priors_deb(fecha):
+        est_eq = equipos_establecidos(fecha)
+        if len(est_eq) < 15:
+            return ELO_INICIAL, 0.0, 0.0, 0.0, 1.3
+        e_piso = min(elo[k] for k in est_eq) - 100.0
+        a_piso = float(np.percentile([log_atk_inc.get(k, 0.0) for k in est_eq], 12))
+        d_piso = float(np.percentile([log_def_inc.get(k, 0.0) for k in est_eq], 88))
+        dg_piso = float(np.percentile([ema_dg.get(k, 0.0) for k in est_eq], 12))
+        pts_piso = float(np.percentile([ema_pts.get(k, 1.3) for k in est_eq], 12))
+        return e_piso, a_piso, d_piso, dg_piso, pts_piso
 
     def aplicar_pausa_larga(eq, fecha):
-        if eq in ultimo_partido and (fecha - ultimo_partido[eq]).days > 45:
+        if eq not in ultimo_partido:
+            return
+        gap = (fecha - ultimo_partido[eq]).days
+        if gap <= 45:
+            return
+        if gap > 250:
+            e_p, a_p, d_p, dg_p, pts_p = priors_deb(fecha)
+            elo[eq] = elo.get(eq, e_p) * 0.60 + e_p * 0.40
+            log_atk_inc[eq] = log_atk_inc.get(eq, a_p) * 0.55 + a_p * 0.45
+            log_def_inc[eq] = log_def_inc.get(eq, d_p) * 0.55 + d_p * 0.45
+            ema_dg[eq] = ema_dg.get(eq, dg_p) * 0.55 + dg_p * 0.45
+            ema_pts[eq] = ema_pts.get(eq, pts_p) * 0.55 + pts_p * 0.45
+        else:
             elo[eq] = elo.get(eq, ELO_INICIAL) * 0.92 + ELO_INICIAL * 0.08
-            log_atk[eq] = log_atk.get(eq, 0.0) * 0.85
-            log_def[eq] = log_def.get(eq, 0.0) * 0.85
+            log_atk_inc[eq] = log_atk_inc.get(eq, 0.0) * 0.85
+            log_def_inc[eq] = log_def_inc.get(eq, 0.0) * 0.85
 
-    for row in df.itertuples(index=False):
-        local = row.equipo_local
-        vis = row.equipo_visitante
-        gl = int(row.goles_local)
-        gv = int(row.goles_visitante)
-        fecha = row.fecha
+    fechas = df["fecha"].tolist()
+    locales = df["equipo_local"].astype(str).tolist()
+    visitas = df["equipo_visitante"].astype(str).tolist()
+    gls = df["goles_local"].to_numpy(dtype=np.int32)
+    gvs = df["goles_visitante"].to_numpy(dtype=np.int32)
 
-        # 1. Regresion leve tras pausas largas (pretemporada / ascenso)
+    for i in range(len(df)):
+        fecha = fechas[i]
+        local = locales[i]
+        vis = visitas[i]
+        gl = int(gls[i])
+        gv = int(gvs[i])
+
         aplicar_pausa_larga(local, fecha)
         aplicar_pausa_larga(vis, fecha)
 
-        # 2. Leer estado PREVIO al partido (sin fuga de datos)
-        elo_l = obtener_elo_inicial(local, fecha)
-        elo_v = obtener_elo_inicial(vis, fecha)
-        atk_l = log_atk.get(local, 0.0)
-        def_l = log_def.get(local, 0.0)
-        atk_v = log_atk.get(vis, 0.0)
-        def_v = log_def.get(vis, 0.0)
+        if local not in elo or vis not in elo:
+            e_p, a_p, d_p, dg_p, pts_p = priors_deb(fecha)
+            if local not in elo:
+                elo[local] = e_p
+                log_atk_inc[local] = a_p
+                log_def_inc[local] = d_p
+                ema_dg[local] = ema_dg_s[local] = ema_dg_l[local] = dg_p
+                ema_pts[local] = ema_pts_s[local] = ema_pts_l[local] = pts_p
+            if vis not in elo:
+                elo[vis] = e_p
+                log_atk_inc[vis] = a_p
+                log_def_inc[vis] = d_p
+                ema_dg[vis] = ema_dg_s[vis] = ema_dg_l[vis] = dg_p
+                ema_pts[vis] = ema_pts_s[vis] = ema_pts_l[vis] = pts_p
+
+        elo_l = elo.get(local, ELO_INICIAL)
+        elo_v = elo.get(vis, ELO_INICIAL)
+        atk_l_inc = log_atk_inc.get(local, 0.0)
+        def_l_inc = log_def_inc.get(local, 0.0)
+        atk_v_inc = log_atk_inc.get(vis, 0.0)
+        def_v_inc = log_def_inc.get(vis, 0.0)
 
         dg_l = ema_dg.get(local, 0.0)
         dg_v = ema_dg.get(vis, 0.0)
@@ -162,8 +368,16 @@ def construir_variables_y_estado(df: pd.DataFrame):
         desc_l = max(1, min((fecha - ultimo_partido[local]).days, 30)) if local in ultimo_partido else 7
         desc_v = max(1, min((fecha - ultimo_partido[vis]).days, 30)) if vis in ultimo_partido else 7
 
-        lam_l = float(np.clip(prom_l * np.exp(atk_l + def_v), 0.2, 4.5))
-        lam_v = float(np.clip(prom_v * np.exp(atk_v + def_l), 0.2, 4.5))
+        lam_l_inc = float(np.clip(prom_l_inc * math.exp(atk_l_inc + def_v_inc), 0.2, 4.5))
+        lam_v_inc = float(np.clip(prom_v_inc * math.exp(atk_v_inc + def_l_inc), 0.2, 4.5))
+
+        if valido_wf[i]:
+            lam_l = float(lam_l_wf[i])
+            lam_v = float(lam_v_wf[i])
+        else:
+            lam_l = lam_l_inc
+            lam_v = lam_v_inc
+
         listo = jugados[local] >= 3 and jugados[vis] >= 3
 
         if gl > gv:
@@ -178,71 +392,95 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "elo_diff": (elo_l + VENTAJA_LOCAL_ELO) - elo_v,
             "lam_l": lam_l,
             "lam_v": lam_v,
-            "log_lam_diff": float(np.log(lam_l / lam_v)),
+            "log_lam_diff": float(math.log(lam_l / lam_v)),
             "ema_dg_diff": dg_l - dg_v,
             "ema_pts_diff": pts_l_e - pts_v_e,
             "mom_dg_diff": mom_dg_l - mom_dg_v,
             "mom_pts_diff": mom_pts_l - mom_pts_v,
-            "desc_log_diff": float(np.log1p(desc_l) - np.log1p(desc_v)),
+            "desc_log_diff": float(math.log1p(desc_l) - math.log1p(desc_v)),
             "listo": listo,
             "target": target,
         })
 
-        # 3. Actualizar estado DESPUES del partido
+        # Actualizacion post-partido (100% causal, tope de goleadas activo)
         exp_l = 1.0 / (1.0 + 10.0 ** ((elo_v - (elo_l + VENTAJA_LOCAL_ELO)) / 400.0))
-        diff_gol = abs(gl - gv)
-        mult_mov = 1.0 if diff_gol <= 1 else (1.5 if diff_gol == 2 else 1.75 + (diff_gol - 3) / 8.0)
-        d_elo = K_ELO * mult_mov * (res_l - exp_l)
+        d_elo = K_ELO * (res_l - exp_l)
         elo[local] = elo_l + d_elo
         elo[vis] = elo_v - d_elo
 
-        err_l = float(np.clip(gl - lam_l, -3.0, 3.0))
-        err_v = float(np.clip(gv - lam_v, -3.0, 3.0))
-        log_atk[local] = float(np.clip(atk_l + LR_POISSON * (err_l - REG_POISSON * atk_l), -1.0, 1.0))
-        log_def[vis] = float(np.clip(def_v + LR_POISSON * (err_l - REG_POISSON * def_v), -1.0, 1.0))
-        log_atk[vis] = float(np.clip(atk_v + LR_POISSON * (err_v - REG_POISSON * atk_v), -1.0, 1.0))
-        log_def[local] = float(np.clip(def_l + LR_POISSON * (err_v - REG_POISSON * def_l), -1.0, 1.0))
+        gl_u = min(gl, 4)
+        gv_u = min(gv, 4)
+        dg_l_u = max(-3.0, min(3.0, float(gl - gv)))
+        dg_v_u = -dg_l_u
 
-        prom_l = 0.997 * prom_l + 0.003 * gl
-        prom_v = 0.997 * prom_v + 0.003 * gv
+        err_l = gl_u - lam_l_inc
+        err_v = gv_u - lam_v_inc
+        log_atk_inc[local] = float(np.clip((1.0 - L2_FALLBACK) * atk_l_inc + ETA_FALLBACK * err_l, -1.2, 1.2))
+        log_def_inc[vis] = float(np.clip((1.0 - L2_FALLBACK) * def_v_inc + ETA_FALLBACK * err_l, -1.2, 1.2))
+        log_atk_inc[vis] = float(np.clip((1.0 - L2_FALLBACK) * atk_v_inc + ETA_FALLBACK * err_v, -1.2, 1.2))
+        log_def_inc[local] = float(np.clip((1.0 - L2_FALLBACK) * def_l_inc + ETA_FALLBACK * err_v, -1.2, 1.2))
 
-        a = ALPHA_EMA_BASE
-        ema_dg[local] = (1.0 - a) * dg_l + a * (gl - gv)
-        ema_dg[vis] = (1.0 - a) * dg_v + a * (gv - gl)
-        ema_pts[local] = (1.0 - a) * pts_l_e + a * pts_l
-        ema_pts[vis] = (1.0 - a) * pts_v_e + a * pts_v
+        ema_dg[local] = (1.0 - ALPHA_EMA_BASE) * dg_l + ALPHA_EMA_BASE * dg_l_u
+        ema_dg[vis] = (1.0 - ALPHA_EMA_BASE) * dg_v + ALPHA_EMA_BASE * dg_v_u
+        ema_pts[local] = (1.0 - ALPHA_EMA_BASE) * pts_l_e + ALPHA_EMA_BASE * pts_l
+        ema_pts[vis] = (1.0 - ALPHA_EMA_BASE) * pts_v_e + ALPHA_EMA_BASE * pts_v
 
-        ema_dg_s[local] = 0.75 * ema_dg_s.get(local, 0.0) + 0.25 * (gl - gv)
-        ema_dg_s[vis] = 0.75 * ema_dg_s.get(vis, 0.0) + 0.25 * (gv - gl)
-        ema_dg_l[local] = 0.96 * ema_dg_l.get(local, 0.0) + 0.04 * (gl - gv)
-        ema_dg_l[vis] = 0.96 * ema_dg_l.get(vis, 0.0) + 0.04 * (gv - gl)
+        ema_dg_s[local] = (1.0 - ALPHA_EMA_S) * ema_dg_s.get(local, 0.0) + ALPHA_EMA_S * dg_l_u
+        ema_dg_s[vis] = (1.0 - ALPHA_EMA_S) * ema_dg_s.get(vis, 0.0) + ALPHA_EMA_S * dg_v_u
+        ema_dg_l[local] = (1.0 - ALPHA_EMA_L) * ema_dg_l.get(local, 0.0) + ALPHA_EMA_L * dg_l_u
+        ema_dg_l[vis] = (1.0 - ALPHA_EMA_L) * ema_dg_l.get(vis, 0.0) + ALPHA_EMA_L * dg_v_u
 
-        ema_pts_s[local] = 0.75 * ema_pts_s.get(local, 1.3) + 0.25 * pts_l
-        ema_pts_s[vis] = 0.75 * ema_pts_s.get(vis, 1.3) + 0.25 * pts_v
-        ema_pts_l[local] = 0.96 * ema_pts_l.get(local, 1.3) + 0.04 * pts_l
-        ema_pts_l[vis] = 0.96 * ema_pts_l.get(vis, 1.3) + 0.04 * pts_v
+        ema_pts_s[local] = (1.0 - ALPHA_EMA_S) * ema_pts_s.get(local, 1.3) + ALPHA_EMA_S * pts_l
+        ema_pts_s[vis] = (1.0 - ALPHA_EMA_S) * ema_pts_s.get(vis, 1.3) + ALPHA_EMA_S * pts_v
+        ema_pts_l[local] = (1.0 - ALPHA_EMA_L) * ema_pts_l.get(local, 1.3) + ALPHA_EMA_L * pts_l
+        ema_pts_l[vis] = (1.0 - ALPHA_EMA_L) * ema_pts_l.get(vis, 1.3) + ALPHA_EMA_L * pts_v
 
         jugados[local] += 1
         jugados[vis] += 1
         ultimo_partido[local] = fecha
         ultimo_partido[vis] = fecha
 
+    fecha_max = df["fecha"].max()
+    est_final = equipos_establecidos(fecha_max)
+    if len(est_final) >= 15:
+        prior_deb_final = {
+            "elo": round(float(min(elo[k] for k in est_final) - 100.0), 2),
+            "log_atk": round(float(np.percentile([estado_mle["log_atk"].get(k, 0.0) for k in est_final], 12)), 5),
+            "log_def": round(float(np.percentile([estado_mle["log_def"].get(k, 0.0) for k in est_final], 88)), 5),
+            "ema_dg": round(float(np.percentile([ema_dg.get(k, 0.0) for k in est_final], 12)), 5),
+            "ema_pts": round(float(np.percentile([ema_pts.get(k, 1.3) for k in est_final], 12)), 5),
+        }
+    else:
+        prior_deb_final = {
+            "elo": ELO_INICIAL - 100.0,
+            "log_atk": -0.25,
+            "log_def": 0.25,
+            "ema_dg": -0.35,
+            "ema_pts": 0.85,
+        }
+
     estado_final = {
+        "modelo_version": "V4",
         "elo_inicial": ELO_INICIAL,
         "ventaja_local_elo": VENTAJA_LOCAL_ELO,
-        "prom_l": prom_l,
-        "prom_v": prom_v,
+        "k_elo": K_ELO,
+        "alpha_ema": ALPHA_EMA_BASE,
+        "xi_mle": XI_MLE,
+        "l2_mle": L2_MLE,
+        "prom_l": estado_mle["prom_l"],
+        "prom_v": estado_mle["prom_v"],
         "elo": elo,
-        "log_atk": log_atk,
-        "log_def": log_def,
+        "log_atk": estado_mle["log_atk"],
+        "log_def": estado_mle["log_def"],
         "ema_dg": ema_dg,
         "ema_pts": ema_pts,
         "ema_dg_s": ema_dg_s,
         "ema_dg_l": ema_dg_l,
         "ema_pts_s": ema_pts_s,
         "ema_pts_l": ema_pts_l,
+        "prior_debutante": prior_deb_final,
         "ultimo_partido": {eq: f.strftime("%Y-%m-%d") for eq, f in ultimo_partido.items()},
-        "actualizado_hasta": df["fecha"].max().strftime("%Y-%m-%d"),
+        "actualizado_hasta": fecha_max.strftime("%Y-%m-%d"),
     }
     return pd.DataFrame(filas), estado_final
 
@@ -250,7 +488,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
 def crear_reglog():
     return Pipeline([
         ("scaler", StandardScaler()),
-        ("clf", LogisticRegression(alpha=ALPHA_RL, max_iter=1000, random_state=42)),
+        ("clf", LogisticRegression(C=C_RL, max_iter=1000, random_state=42)),
     ])
 
 
@@ -295,13 +533,13 @@ def entrenar():
     p_mix_test = PESO_RL * p_rl_test + PESO_DC * p_dc_test
 
     print(f"Partidos usados: {len(df_modelo)} | Train: {len(X_train)} | Test: {len(X_test)}")
-    print(f"Goles esperados liga -> Local: {estado_final['prom_l']:.2f} | Visitante: {estado_final['prom_v']:.2f}")
-    print(f"Dixon-Coles rho (train): {rho_eval:+.3f}\n")
+    print(f"Goles esperados liga (MLE) -> Local: {estado_final['prom_l']:.2f} | Visitante: {estado_final['prom_v']:.2f}")
+    print(f"Dixon-Coles rho (train): {rho_eval:+.3f} | xi={XI_MLE} | l2={L2_MLE} | K={K_ELO} | ema={ALPHA_EMA_BASE}\n")
 
     evaluar("Baseline historico", y_test, np.tile(dist, (len(y_test), 1)))
-    evaluar("Dixon-Coles (Pois lento)", y_test, p_dc_test)
-    evaluar(f"V3 RL (alpha={ALPHA_RL})", y_test, p_rl_test)
-    evaluar(f"V3 Mezcla ({PESO_RL:.1f}/{PESO_DC:.1f})", y_test, p_mix_test)
+    evaluar("Dixon-Coles (MLE)", y_test, p_dc_test)
+    evaluar(f"V4 RL (C={C_RL})", y_test, p_rl_test)
+    evaluar(f"V4 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
 
     top5 = sorted(estado_final["elo"].items(), key=lambda x: x[1], reverse=True)[:5]
     print("\nTop 5 Elo actual:")
@@ -320,7 +558,7 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     bundle = {
-        "nombre": "V3 Mezcla RL+Dixon-Coles",
+        "nombre": "V4 Mezcla RL+Dixon-Coles MLE",
         "features": FEATURES,
         "modelo_reglog": modelo_final,
         "peso_reglog": PESO_RL,
@@ -332,7 +570,7 @@ def entrenar():
     ARCHIVO_ESTADO.write_text(
         json.dumps(estado_final, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"\nGuardado V3 (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
+    print(f"\nGuardado V4 (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
 
 
 if __name__ == "__main__":
