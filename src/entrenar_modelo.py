@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import defaultdict, deque
 import json
 import math
 from pathlib import Path
@@ -19,7 +19,8 @@ ARCHIVO_MODELO = CARPETA_MODELS / "modelo_lpf.joblib"
 ARCHIVO_ESTADO = CARPETA_MODELS / "estado_equipos.json"
 
 ELO_INICIAL = 1500.0
-VENTAJA_LOCAL_ELO = 60.0
+VENTAJA_LOCAL_ELO = 10.0
+HFA_MULT_DC = 1.15
 K_ELO = 24.0
 
 # Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
@@ -42,7 +43,11 @@ MASK_LOC = np.tril(np.ones((MAX_GOLES + 1, MAX_GOLES + 1), dtype=bool), k=-1)
 MASK_EMP = np.eye(MAX_GOLES + 1, dtype=bool)
 MASK_VIS = np.triu(np.ones((MAX_GOLES + 1, MAX_GOLES + 1), dtype=bool), k=1)
 
-# Mismos 9 nombres que consume el simulador interactivo en web/
+H2H_MAX_PARTIDOS = 5
+H2H_DECAY = 0.65
+H2H_SHRINK = 1.5
+
+# Mismos 10 nombres que consume el simulador interactivo en web/
 FEATURES = [
     "elo_diff",
     "lam_l",
@@ -53,7 +58,38 @@ FEATURES = [
     "mom_dg_diff",
     "mom_pts_diff",
     "desc_log_diff",
+    "h2h_gd",
 ]
+
+
+def clave_h2h(eq_a: str, eq_b: str) -> str:
+    a, b = str(eq_a), str(eq_b)
+    return f"{a}|||{b}" if a < b else f"{b}|||{a}"
+
+
+def calcular_h2h_gd(
+    cruces,
+    equipo_local: str,
+    decay: float = H2H_DECAY,
+    shrink: float = H2H_SHRINK,
+    max_p: int = H2H_MAX_PARTIDOS,
+) -> float:
+    if not cruces:
+        return 0.0
+    loc = str(equipo_local)
+    ult = list(cruces)[-max_p:] if max_p > 0 else list(cruces)
+    sw = 0.0
+    sg = 0.0
+    for r, item in enumerate(reversed(ult)):
+        lm = item[1]
+        glm = int(item[3])
+        gvm = int(item[4])
+        gf, ga = (glm, gvm) if lm == loc else (gvm, glm)
+        gd = max(-3.0, min(3.0, float(gf - ga)))
+        w = decay ** r
+        sw += w
+        sg += w * gd
+    return float(sg / (sw + shrink))
 
 
 def probs_dc_batch(lam_l: np.ndarray, lam_v: np.ndarray, rho: float = 0.0) -> np.ndarray:
@@ -153,6 +189,12 @@ def _ajustar_poisson_l2(
     return res.x
 
 
+def _aplicar_mult_hfa(mu: float, hfa: float, mult: float) -> tuple[float, float]:
+    hfa_eff = hfa * mult
+    mu_eff = mu + math.log((math.exp(hfa) + 1.0) / (math.exp(hfa_eff) + 1.0))
+    return mu_eff, hfa_eff
+
+
 def calcular_dixon_coles_mle(df: pd.DataFrame, xi: float = XI_MLE, l2: float = L2_MLE):
     """
     Devuelve:
@@ -211,7 +253,7 @@ def calcular_dixon_coles_mle(df: pd.DataFrame, xi: float = XI_MLE, l2: float = L
         prev_x = x
         prev_nt = n_t
 
-        mu, hfa = float(x[0]), float(x[1])
+        mu, hfa = _aplicar_mult_hfa(float(x[0]), float(x[1]), HFA_MULT_DC)
         atk = x[2 : 2 + n_t]
         dfn = x[2 + n_t : 2 + 2 * n_t]
 
@@ -249,7 +291,7 @@ def calcular_dixon_coles_mle(df: pd.DataFrame, xi: float = XI_MLE, l2: float = L
         x0_all[1] = math.log(max(0.5, float(np.average(gl_fit, weights=w_all)))) - x0_all[0]
 
     x_final = _ajustar_poisson_l2(id_l, id_v, gl_fit, gv_fit, w_all, n_t_all, l2, x0_all)
-    mu_f, hfa_f = float(x_final[0]), float(x_final[1])
+    mu_f, hfa_f = _aplicar_mult_hfa(float(x_final[0]), float(x_final[1]), HFA_MULT_DC)
     atk_f = x_final[2 : 2 + n_t_all]
     dfn_f = x_final[2 + n_t_all : 2 + 2 * n_t_all]
 
@@ -275,6 +317,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
     ema_pts_s, ema_pts_l = {}, {}
     jugados = defaultdict(int)
     ultimo_partido = {}
+    h2h_hist = defaultdict(lambda: deque(maxlen=H2H_MAX_PARTIDOS))
 
     prom_l_inc = 1.28
     prom_v_inc = 0.95
@@ -387,6 +430,8 @@ def construir_variables_y_estado(df: pd.DataFrame):
         else:
             target, res_l, pts_l, pts_v = 0, 0.0, 0.0, 3.0
 
+        h2h_gd_val = calcular_h2h_gd(h2h_hist[clave_h2h(local, vis)], local)
+
         filas.append({
             "fecha": fecha,
             "elo_diff": (elo_l + VENTAJA_LOCAL_ELO) - elo_v,
@@ -398,6 +443,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "mom_dg_diff": mom_dg_l - mom_dg_v,
             "mom_pts_diff": mom_pts_l - mom_pts_v,
             "desc_log_diff": float(math.log1p(desc_l) - math.log1p(desc_v)),
+            "h2h_gd": h2h_gd_val,
             "listo": listo,
             "target": target,
         })
@@ -439,6 +485,9 @@ def construir_variables_y_estado(df: pd.DataFrame):
         jugados[vis] += 1
         ultimo_partido[local] = fecha
         ultimo_partido[vis] = fecha
+        h2h_hist[clave_h2h(local, vis)].append(
+            [fecha.strftime("%Y-%m-%d"), str(local), str(vis), int(gl), int(gv)]
+        )
 
     fecha_max = df["fecha"].max()
     est_final = equipos_establecidos(fecha_max)
@@ -463,6 +512,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
         "modelo_version": "V4",
         "elo_inicial": ELO_INICIAL,
         "ventaja_local_elo": VENTAJA_LOCAL_ELO,
+        "hfa_mult_dc": HFA_MULT_DC,
         "k_elo": K_ELO,
         "alpha_ema": ALPHA_EMA_BASE,
         "xi_mle": XI_MLE,
@@ -479,6 +529,10 @@ def construir_variables_y_estado(df: pd.DataFrame):
         "ema_pts_s": ema_pts_s,
         "ema_pts_l": ema_pts_l,
         "prior_debutante": prior_deb_final,
+        "h2h_max_partidos": H2H_MAX_PARTIDOS,
+        "h2h_decay": H2H_DECAY,
+        "h2h_shrink": H2H_SHRINK,
+        "h2h_hist": {k: list(v) for k, v in h2h_hist.items() if v},
         "ultimo_partido": {eq: f.strftime("%Y-%m-%d") for eq, f in ultimo_partido.items()},
         "actualizado_hasta": fecha_max.strftime("%Y-%m-%d"),
     }
@@ -488,7 +542,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
 def crear_reglog():
     return Pipeline([
         ("scaler", StandardScaler()),
-        ("clf", LogisticRegression(C=C_RL, max_iter=1000, random_state=42)),
+        ("clf", LogisticRegression(alpha=1.0 / C_RL, max_iter=1000, random_state=42)),
     ])
 
 
@@ -558,12 +612,15 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     bundle = {
-        "nombre": "V4 Mezcla RL+Dixon-Coles MLE",
+        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H",
         "features": FEATURES,
         "modelo_reglog": modelo_final,
         "peso_reglog": PESO_RL,
         "peso_dc": PESO_DC,
         "rho_dc": rho_final,
+        "h2h_max_partidos": H2H_MAX_PARTIDOS,
+        "h2h_decay": H2H_DECAY,
+        "h2h_shrink": H2H_SHRINK,
     }
 
     joblib.dump(bundle, ARCHIVO_MODELO)

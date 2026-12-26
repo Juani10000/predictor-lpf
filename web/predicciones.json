@@ -1,7 +1,7 @@
 {
-  "generado_en": "2026-12-25 22:42",
+  "generado_en": "2026-12-26 11:41",
   "datos_hasta": "2026-12-12",
-  "modelo": "V4 Mezcla RL+Dixon-Coles MLE",
+  "modelo": "V4 Mezcla RL+Dixon-Coles MLE + H2H",
   "es_ejemplo": false,
   "sin_partidos": true,
   "partidos": []

@@ -279,6 +279,30 @@
     return wrap;
   }
 
+  function calcularH2HGd(idL, idV, modelo) {
+    const rows = state.datos.partidos_compactos || [];
+    const maxP = Number.isFinite(modelo?.h2h_max_partidos) ? modelo.h2h_max_partidos : 5;
+    const decay = Number.isFinite(modelo?.h2h_decay) ? modelo.h2h_decay : 0.65;
+    const shrink = Number.isFinite(modelo?.h2h_shrink) ? modelo.h2h_shrink : 1.5;
+    let sw = 0;
+    let sg = 0;
+    let rank = 0;
+    for (let i = rows.length - 1; i >= 0 && rank < maxP; i--) {
+      const [, a, b, ga, gb] = rows[i];
+      if ((a === idL && b === idV) || (a === idV && b === idL)) {
+        const esLocalA = a === idL;
+        const gf = esLocalA ? ga : gb;
+        const gCon = esLocalA ? gb : ga;
+        const gd = Math.max(-3, Math.min(3, gf - gCon));
+        const w = Math.pow(decay, rank);
+        sw += w;
+        sg += w * gd;
+        rank++;
+      }
+    }
+    return rank > 0 ? sg / (sw + shrink) : 0;
+  }
+
   function simularPartido(eqL, eqV, fechaIso, aplicarPausa) {
     const m = state.datos.modelo;
     let eloL = eqL.elo, atkL = eqL.atk, defL = eqL.def;
@@ -309,6 +333,7 @@
     const lamV = clip(m.prom_v * Math.exp(atkV + defL), 0.2, 4.5);
     const dc = matrizDixonColes(lamL, lamV, m.rho_dc);
 
+    const h2hGd = calcularH2HGd(eqL.id, eqV.id, m);
     const featMap = {
       elo_diff: (eloL + m.ventaja_local_elo) - eloV,
       lam_l: lamL,
@@ -319,6 +344,7 @@
       mom_dg_diff: (eqL.ema_dg_s - eqL.ema_dg_l) - (eqV.ema_dg_s - eqV.ema_dg_l),
       mom_pts_diff: (eqL.ema_pts_s - eqL.ema_pts_l) - (eqV.ema_pts_s - eqV.ema_pts_l),
       desc_log_diff: Math.log1p(descL) - Math.log1p(descV),
+      h2h_gd: h2hGd,
     };
 
     const pRl = calcularRegLog(featMap, m);
@@ -328,7 +354,7 @@
 
     return {
       eloL, eloV, descL, descV, pausaL, pausaV, diasL, diasV,
-      lamL, lamV, dc, pRl, pFinal,
+      lamL, lamV, dc, pRl, pFinal, h2hGd,
     };
   }
 
@@ -812,12 +838,31 @@
     addH2h(`Triunfos ${clubStyle(eqV.nombre).code}`, h2h.wV, "#fbbf24");
     h2hCard.append(h2hSum);
 
+    const mH2h = state.datos.modelo;
+    const h2hMax = Number.isFinite(mH2h?.h2h_max_partidos) ? mH2h.h2h_max_partidos : 5;
+    const h2hDecay = Number.isFinite(mH2h?.h2h_decay) ? mH2h.h2h_decay : 0.65;
+    const h2hScore = calcularH2HGd(eqL.id, eqV.id, mH2h);
+    const h2hTag = Math.abs(h2hScore) < 0.02
+      ? "neutro"
+      : (h2hScore > 0 ? `ventaja ${clubStyle(eqL.nombre).code}` : `ventaja ${clubStyle(eqV.nombre).code}`);
+    const h2hNote = el(
+      "p",
+      "muted",
+      `Índice H2H últimos ${h2hMax} cruces: ${h2hScore >= 0 ? "+" : ""}${h2hScore.toFixed(2)} (${h2hTag} · factor ${h2hDecay}x por partido)`
+    );
+    h2hNote.style.margin = "8px 0 10px";
+    h2hNote.style.fontSize = "12px";
+    h2hCard.append(h2hNote);
+
     if (h2h.cruces.length) {
       const list = el("div", "compact-list");
-      h2h.cruces.forEach((c) => {
+      h2h.cruces.forEach((c, idx) => {
+        const pesoTxt = idx < h2hMax
+          ? ` · peso ${Math.round(Math.pow(h2hDecay, idx) * 100)}%`
+          : " · solo ref.";
         const it = el("div", "compact-item");
         it.append(
-          el("span", "muted", c.fecha),
+          el("span", "muted", `${c.fecha}${pesoTxt}`),
           el("span", "", `${c.local} vs ${c.visitante}`),
           el("span", "score-badge", `${c.gl} - ${c.gv}`)
         );

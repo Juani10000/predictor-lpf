@@ -39,6 +39,7 @@ ETIQUETAS_FEATURES = {
     "mom_dg_diff": "Momentum dif. de gol",
     "mom_pts_diff": "Momentum de puntos",
     "desc_log_diff": "Diferencia de descanso",
+    "h2h_gd": "Historial directo (ult. 5 pond.)",
 }
 
 
@@ -400,6 +401,30 @@ def leer_proximos() -> pd.DataFrame:
     return df.dropna(subset=["fecha", "equipo_local", "equipo_visitante"]).reset_index(drop=True)
 
 
+def clave_h2h(eq_a: str, eq_b: str) -> str:
+    a, b = str(eq_a), str(eq_b)
+    return f"{a}|||{b}" if a < b else f"{b}|||{a}"
+
+
+def calcular_h2h_gd(cruces, equipo_local: str, decay: float = 0.65, shrink: float = 1.5, max_p: int = 5) -> float:
+    if not cruces:
+        return 0.0
+    loc = str(equipo_local)
+    ult = list(cruces)[-max_p:] if max_p > 0 else list(cruces)
+    sw = 0.0
+    sg = 0.0
+    for r, item in enumerate(reversed(ult)):
+        lm = item[1]
+        glm = int(item[3])
+        gvm = int(item[4])
+        gf, ga = (glm, gvm) if lm == loc else (gvm, glm)
+        gd = max(-3.0, min(3.0, float(gf - ga)))
+        w = decay ** r
+        sw += w
+        sg += w * gd
+    return float(sg / (sw + shrink))
+
+
 def predecir():
     if not ARCHIVO_MODELO.exists() or not ARCHIVO_ESTADO.exists():
         raise SystemExit(
@@ -411,6 +436,10 @@ def predecir():
     estado = json.loads(ARCHIVO_ESTADO.read_text(encoding="utf-8"))
     features = bundle["features"]
     rho = float(bundle.get("rho_dc", estado.get("rho_dc", 0.0)))
+    h2h_hist = estado.get("h2h_hist", {})
+    h2h_max = int(bundle.get("h2h_max_partidos", estado.get("h2h_max_partidos", 5)))
+    h2h_decay = float(bundle.get("h2h_decay", estado.get("h2h_decay", 0.65)))
+    h2h_shrink = float(bundle.get("h2h_shrink", estado.get("h2h_shrink", 1.5)))
 
     proximos = leer_proximos()
     prom_l = float(estado["prom_l"])
@@ -432,6 +461,8 @@ def predecir():
         lam_v = float(np.clip(prom_v * np.exp(atk_v + def_l), 0.2, 4.5))
         p_dc, marcador, prob_marcador, top_marcadores, over25, btts = matriz_dixon_coles(lam_l, lam_v, rho)
 
+        h2h_cruces = h2h_hist.get(clave_h2h(row.equipo_local, row.equipo_visitante), [])
+        h2h_gd_val = calcular_h2h_gd(h2h_cruces, row.equipo_local, h2h_decay, h2h_shrink, h2h_max)
         feat = {
             "elo_diff": (elo_l + ventaja) - elo_v,
             "lam_l": lam_l,
@@ -442,6 +473,7 @@ def predecir():
             "mom_dg_diff": mdg_l - mdg_v,
             "mom_pts_diff": mpts_l - mpts_v,
             "desc_log_diff": float(np.log1p(desc_l) - np.log1p(desc_v)),
+            "h2h_gd": h2h_gd_val,
         }
         X = pd.DataFrame([feat])[features]
         p_rl = bundle["modelo_reglog"].predict_proba(X)[0]
@@ -468,6 +500,7 @@ def predecir():
             "btts": round(btts, 1),
             "elo_local": round(elo_l, 1),
             "elo_visitante": round(elo_v, 1),
+            "h2h_gd": round(h2h_gd_val, 3),
             "top_marcadores": top_marcadores,
         })
 
@@ -547,6 +580,9 @@ def predecir():
             "prom_v": round(prom_v, 5),
             "elo_inicial": float(estado["elo_inicial"]),
             "ventaja_local_elo": ventaja,
+            "h2h_max_partidos": h2h_max,
+            "h2h_decay": h2h_decay,
+            "h2h_shrink": h2h_shrink,
             "scaler_mean": [round(float(x), 8) for x in scaler.mean_],
             "scaler_scale": [round(float(x), 8) for x in scaler.scale_],
             "clf_classes": [int(c) for c in clf.classes_],
