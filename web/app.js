@@ -303,6 +303,25 @@
     return rank > 0 ? sg / (sw + shrink) : 0;
   }
 
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    if (!Number.isFinite(lat1) || !Number.isFinite(lon1) || !Number.isFinite(lat2) || !Number.isFinite(lon2)) return 0;
+    const rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad;
+    const dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+    return 6371.0 * 2.0 * Math.asin(Math.min(1.0, Math.sqrt(a)));
+  }
+
+  function contarCong14(eq, fechaIso, aplicarPausa) {
+    if (!aplicarPausa || !Array.isArray(eq.fechas_recientes)) return 0;
+    let c = 0;
+    for (const f of eq.fechas_recientes) {
+      const diff = diasEntre(f, fechaIso);
+      if (diff >= 0 && diff <= 14) c++;
+    }
+    return c;
+  }
+
   function simularPartido(eqL, eqV, fechaIso, aplicarPausa) {
     const m = state.datos.modelo;
     let eloL = eqL.elo, atkL = eqL.atk, defL = eqL.def;
@@ -328,6 +347,16 @@
       descL = eqL.ultimo_partido ? clip(diasL, 1, 30) : 7;
       descV = eqV.ultimo_partido ? clip(diasV, 1, 30) : 7;
     }
+    let pjEffL = Number.isFinite(eqL.pj_eff) ? eqL.pj_eff : 0;
+    let pjEffV = Number.isFinite(eqV.pj_eff) ? eqV.pj_eff : 0;
+    if (aplicarPausa) {
+      if (eqL.ultimo_partido && diasL > 250) pjEffL *= 0.5;
+      if (eqV.ultimo_partido && diasV > 250) pjEffV *= 0.5;
+    }
+    const cong14L = contarCong14(eqL, fechaIso, aplicarPausa);
+    const cong14V = contarCong14(eqV, fechaIso, aplicarPausa);
+    const muGdh = Number.isFinite(m.mu_gdh) ? m.mu_gdh : 0.27;
+    const viajeLogV = Math.log1p(haversineKm(eqL.lat, eqL.lon, eqV.lat, eqV.lon));
 
     const lamL = clip(m.prom_l * Math.exp(atkL + defV), 0.2, 4.5);
     const lamV = clip(m.prom_v * Math.exp(atkV + defL), 0.2, 4.5);
@@ -346,6 +375,11 @@
       mom_pts_diff: (eqL.ema_pts_s - eqL.ema_pts_l) - (eqV.ema_pts_s - eqV.ema_pts_l),
       desc_log_diff: Math.log1p(descL) - Math.log1p(descV),
       h2h_gd: h2hGd,
+      viaje_log_v: viajeLogV,
+      desc_corto_diff: (descL <= 4 ? 1 : 0) - (descV <= 4 ? 1 : 0),
+      cong14_diff: cong14L - cong14V,
+      lv_dg_diff: (Number.isFinite(eqL.ema_gd_h) ? eqL.ema_gd_h : muGdh) - (Number.isFinite(eqV.ema_gd_a) ? eqV.ema_gd_a : -muGdh),
+      novato_diff: Math.exp(-pjEffL / 15) - Math.exp(-pjEffV / 15),
     };
 
     const pRl = calcularRegLog(featMap, m);

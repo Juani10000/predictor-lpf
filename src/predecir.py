@@ -41,6 +41,11 @@ ETIQUETAS_FEATURES = {
     "desc_log_diff": "Diferencia de descanso",
     "h2h_gd": "Historial directo (ult. 5 pond.)",
     "elo_abs": "Brecha de nivel (|Elo diff|)",
+    "viaje_log_v": "Distancia viajada (visitante)",
+    "desc_corto_diff": "Descanso corto (<=4 dias)",
+    "cong14_diff": "Congestion (PJ ult. 14 dias)",
+    "lv_dg_diff": "Forma local vs visitante (DG)",
+    "novato_diff": "Rodaje en 1ra (recien ascendido)",
 }
 
 
@@ -276,6 +281,9 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             activos_total += 1
             if escudo:
                 activos_con_escudo += 1
+        _coord_eq_fn, _ = _geo_helpers()
+        _c_eq = estado.get("coords", {}).get(eq) or list(_coord_eq_fn(eq))
+        _mu_gdh_w = float(estado.get("mu_gdh", 0.27))
         pj = st["pj"]
         equipos.append({
             "id": idx,
@@ -300,6 +308,12 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             "gf_prom": round(st["gf"] / pj, 2) if pj > 0 else 0.0,
             "ga_prom": round(st["ga"] / pj, 2) if pj > 0 else 0.0,
             "ultimos_5": st["ult"],
+            "lat": round(float(_c_eq[0]), 4),
+            "lon": round(float(_c_eq[1]), 4),
+            "ema_gd_h": round(float(estado.get("ema_gd_h", {}).get(eq, _mu_gdh_w)), 5),
+            "ema_gd_a": round(float(estado.get("ema_gd_a", {}).get(eq, -_mu_gdh_w)), 5),
+            "pj_eff": round(float(estado.get("pj_eff", {}).get(eq, 0.0)), 4),
+            "fechas_recientes": list(estado.get("fechas_recientes", {}).get(eq, [])),
         })
 
     # Inyectar debutantes de temporada_actual.json (Elo = ultimo activo con historial + offset)
@@ -322,6 +336,9 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
         _def_deb = round(max(_e["def"] for _e in _act_hist), 5) if _act_hist else 0.25
         _ema_dg_deb = round(min(_e["ema_dg"] for _e in _act_hist), 5) if _act_hist else -0.35
         _ema_pts_deb = round(min(_e["ema_pts"] for _e in _act_hist), 5) if _act_hist else 0.85
+        _coord_eq_fn_d, _ = _geo_helpers()
+        _c_deb = _coord_eq_fn_d(_n_inc)
+        _mu_gdh_d = float(estado.get("mu_gdh", 0.27))
         _slug_deb = slug_equipo(_n_inc)
         equipos.append({
             "id": len(equipos),
@@ -347,6 +364,12 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             "gf_prom": 0.0,
             "ga_prom": 0.0,
             "ultimos_5": [],
+            "lat": round(float(_c_deb[0]), 4),
+            "lon": round(float(_c_deb[1]), 4),
+            "ema_gd_h": round(_mu_gdh_d, 5),
+            "ema_gd_a": round(-_mu_gdh_d, 5),
+            "pj_eff": 0.0,
+            "fechas_recientes": [],
         })
         _claves_exist.add(_c_inc)
         _nombres_exist.append(_n_inc)
@@ -407,6 +430,15 @@ def clave_h2h(eq_a: str, eq_b: str) -> str:
     return f"{a}|||{b}" if a < b else f"{b}|||{a}"
 
 
+def _geo_helpers():
+    import sys as _sys
+    _dir = str(Path(__file__).resolve().parent)
+    if _dir not in _sys.path:
+        _sys.path.insert(0, _dir)
+    from entrenar_modelo import coord_equipo, haversine_km
+    return coord_equipo, haversine_km
+
+
 def calcular_h2h_gd(cruces, equipo_local: str, decay: float = 0.65, shrink: float = 1.5, max_p: int = 5) -> float:
     if not cruces:
         return 0.0
@@ -465,6 +497,25 @@ def predecir():
         h2h_cruces = h2h_hist.get(clave_h2h(row.equipo_local, row.equipo_visitante), [])
         h2h_gd_val = calcular_h2h_gd(h2h_cruces, row.equipo_local, h2h_decay, h2h_shrink, h2h_max)
         elo_diff_val = (elo_l + ventaja) - elo_v
+        _coord_fn_p, _hav_fn_p = _geo_helpers()
+        _cl_p = estado.get("coords", {}).get(row.equipo_local) or list(_coord_fn_p(row.equipo_local))
+        _cv_p = estado.get("coords", {}).get(row.equipo_visitante) or list(_coord_fn_p(row.equipo_visitante))
+        _viaje_val = float(np.log1p(_hav_fn_p(tuple(_cl_p), tuple(_cv_p))))
+        _desc_corto_val = (1.0 if desc_l <= 4 else 0.0) - (1.0 if desc_v <= 4 else 0.0)
+        _c14_l = sum(1 for _f in estado.get("fechas_recientes", {}).get(row.equipo_local, []) if 0 <= (row.fecha - pd.to_datetime(_f)).days <= 14)
+        _c14_v = sum(1 for _f in estado.get("fechas_recientes", {}).get(row.equipo_visitante, []) if 0 <= (row.fecha - pd.to_datetime(_f)).days <= 14)
+        _cong14_val = float(_c14_l - _c14_v)
+        _mu_gdh_p = float(estado.get("mu_gdh", 0.27))
+        _lv_dg_val = float(estado.get("ema_gd_h", {}).get(row.equipo_local, _mu_gdh_p)) - float(estado.get("ema_gd_a", {}).get(row.equipo_visitante, -_mu_gdh_p))
+        _ult_l_p = estado.get("ultimo_partido", {}).get(row.equipo_local)
+        _ult_v_p = estado.get("ultimo_partido", {}).get(row.equipo_visitante)
+        _pje_l = float(estado.get("pj_eff", {}).get(row.equipo_local, 0.0))
+        _pje_v = float(estado.get("pj_eff", {}).get(row.equipo_visitante, 0.0))
+        if _ult_l_p and (row.fecha - pd.to_datetime(_ult_l_p)).days > 250:
+            _pje_l *= 0.5
+        if _ult_v_p and (row.fecha - pd.to_datetime(_ult_v_p)).days > 250:
+            _pje_v *= 0.5
+        _novato_val = float(np.exp(-_pje_l / 15.0) - np.exp(-_pje_v / 15.0))
         feat = {
             "elo_diff": elo_diff_val,
             "lam_l": lam_l,
@@ -477,6 +528,11 @@ def predecir():
             "desc_log_diff": float(np.log1p(desc_l) - np.log1p(desc_v)),
             "h2h_gd": h2h_gd_val,
             "elo_abs": abs(elo_diff_val),
+            "viaje_log_v": _viaje_val,
+            "desc_corto_diff": _desc_corto_val,
+            "cong14_diff": _cong14_val,
+            "lv_dg_diff": _lv_dg_val,
+            "novato_diff": _novato_val,
         }
         X = pd.DataFrame([feat])[features]
         p_rl = bundle["modelo_reglog"].predict_proba(X)[0]
@@ -586,6 +642,7 @@ def predecir():
             "h2h_max_partidos": h2h_max,
             "h2h_decay": h2h_decay,
             "h2h_shrink": h2h_shrink,
+            "mu_gdh": round(float(estado.get("mu_gdh", 0.27)), 5),
             "scaler_mean": [round(float(x), 8) for x in scaler.mean_],
             "scaler_scale": [round(float(x), 8) for x in scaler.scale_],
             "clf_classes": [int(c) for c in clf.classes_],

@@ -1,6 +1,7 @@
 from collections import defaultdict, deque
 import json
 import math
+import re
 from pathlib import Path
 
 import joblib
@@ -47,7 +48,7 @@ H2H_MAX_PARTIDOS = 5
 H2H_DECAY = 0.65
 H2H_SHRINK = 1.5
 
-# Mismos 11 nombres que consume el simulador interactivo en web/
+# Mismos 16 nombres que consume el simulador interactivo en web/
 FEATURES = [
     "elo_diff",
     "lam_l",
@@ -60,7 +61,71 @@ FEATURES = [
     "desc_log_diff",
     "h2h_gd",
     "elo_abs",
+    "viaje_log_v",
+    "desc_corto_diff",
+    "cong14_diff",
+    "lv_dg_diff",
+    "novato_diff",
 ]
+
+
+ALPHA_LV = 0.12
+
+REGLAS_COORD = [
+    (["independiente riv", "indep riv", "rivadavia"], (-32.89, -68.84)),
+    (["gimnasia mza", "gimnasia mendoza", "gimnasia y esgrima m"], (-32.89, -68.84)),
+    (["gimnasia jujuy", "gimnasia j"], (-24.19, -65.30)),
+    (["gimnasia"], (-34.92, -57.95)),
+    (["estudiantes rc", "rio cuarto"], (-33.13, -64.35)),
+    (["estudiantes caseros", "estudiantes ba"], (-34.60, -58.56)),
+    (["estudiantes"], (-34.92, -57.95)),
+    (["san martin t"], (-26.82, -65.21)),
+    (["san martin s"], (-31.54, -68.54)),
+    (["central cordoba"], (-27.79, -64.26)),
+    (["rosario central", "newell"], (-32.95, -60.65)),
+    (["atletico tucuman", "atl tucuman", "atletico tuc"], (-26.82, -65.21)),
+    (["atletico rafaela", "atl rafaela", "rafaela"], (-31.25, -61.49)),
+    (["independiente", "racing", "arsenal"], (-34.67, -58.37)),
+    (["lanus", "banfield", "temperley"], (-34.74, -58.39)),
+    (["quilmes"], (-34.73, -58.25)),
+    (["defensa"], (-34.82, -58.29)),
+    (["tigre"], (-34.45, -58.54)),
+    (["platense"], (-34.54, -58.48)),
+    (["chacarita"], (-34.57, -58.54)),
+    (["colon", "union"], (-31.63, -60.70)),
+    (["talleres", "belgrano", "instituto"], (-31.42, -64.18)),
+    (["godoy cruz"], (-32.89, -68.84)),
+    (["aldosivi"], (-38.01, -57.55)),
+    (["olimpo"], (-38.72, -62.27)),
+    (["sarmiento"], (-34.59, -60.95)),
+    (["patronato"], (-31.73, -60.53)),
+    (["crucero"], (-27.48, -55.83)),
+    (["madryn"], (-42.77, -65.04)),
+    (["boca", "river", "san lorenzo", "huracan", "velez", "argentinos",
+      "barracas", "riestra", "chicago", "all boys", "ferro", "atlanta", "almagro"], (-34.60, -58.43)),
+]
+
+
+def _norm_eq_coord(nombre: str) -> str:
+    import unicodedata as _ud
+    s = _ud.normalize("NFKD", str(nombre))
+    s = "".join(c for c in s if not _ud.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def coord_equipo(nombre: str) -> tuple[float, float]:
+    nm = _norm_eq_coord(nombre)
+    for pats, coord in REGLAS_COORD:
+        if any(p in nm for p in pats):
+            return coord
+    return (-34.60, -58.43)
+
+
+def haversine_km(c1: tuple[float, float], c2: tuple[float, float]) -> float:
+    lat1, lon1 = map(math.radians, c1)
+    lat2, lon2 = map(math.radians, c2)
+    a = math.sin((lat2 - lat1) / 2.0) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2.0) ** 2
+    return 6371.0 * 2.0 * math.asin(min(1.0, math.sqrt(a)))
 
 
 def clave_h2h(eq_a: str, eq_b: str) -> str:
@@ -319,6 +384,12 @@ def construir_variables_y_estado(df: pd.DataFrame):
     jugados = defaultdict(int)
     ultimo_partido = {}
     h2h_hist = defaultdict(lambda: deque(maxlen=H2H_MAX_PARTIDOS))
+    fechas_q = defaultdict(lambda: deque(maxlen=10))
+    pj_eff = defaultdict(float)
+    ema_gd_h = {}
+    ema_gd_a = {}
+    sum_gd_all = 0.0
+    n_all = 0
 
     prom_l_inc = 1.28
     prom_v_inc = 0.95
@@ -350,6 +421,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
         if gap <= 45:
             return
         if gap > 250:
+            pj_eff[eq] *= 0.5
             e_p, a_p, d_p, dg_p, pts_p = priors_deb(fecha)
             elo[eq] = elo.get(eq, e_p) * 0.60 + e_p * 0.40
             log_atk_inc[eq] = log_atk_inc.get(eq, a_p) * 0.55 + a_p * 0.45
@@ -432,6 +504,14 @@ def construir_variables_y_estado(df: pd.DataFrame):
             target, res_l, pts_l, pts_v = 0, 0.0, 0.0, 3.0
 
         h2h_gd_val = calcular_h2h_gd(h2h_hist[clave_h2h(local, vis)], local)
+        cong14_l = sum(1 for f_prev in fechas_q[local] if (fecha - f_prev).days <= 14)
+        cong14_v = sum(1 for f_prev in fechas_q[vis] if (fecha - f_prev).days <= 14)
+        cong14_diff_val = float(cong14_l - cong14_v)
+        desc_corto_diff_val = (1.0 if desc_l <= 4 else 0.0) - (1.0 if desc_v <= 4 else 0.0)
+        mu_gdh_cur = (sum_gd_all / n_all) if n_all > 0 else 0.27
+        lv_dg_diff_val = ema_gd_h.get(local, mu_gdh_cur) - ema_gd_a.get(vis, -mu_gdh_cur)
+        viaje_log_v_val = float(math.log1p(haversine_km(coord_equipo(local), coord_equipo(vis))))
+        novato_diff_val = float(math.exp(-pj_eff[local] / 15.0) - math.exp(-pj_eff[vis] / 15.0))
 
         elo_diff_val = (elo_l + VENTAJA_LOCAL_ELO) - elo_v
 
@@ -448,6 +528,11 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "desc_log_diff": float(math.log1p(desc_l) - math.log1p(desc_v)),
             "h2h_gd": h2h_gd_val,
             "elo_abs": abs(elo_diff_val),
+            "viaje_log_v": viaje_log_v_val,
+            "desc_corto_diff": desc_corto_diff_val,
+            "cong14_diff": cong14_diff_val,
+            "lv_dg_diff": lv_dg_diff_val,
+            "novato_diff": novato_diff_val,
             "listo": listo,
             "target": target,
         })
@@ -489,6 +574,15 @@ def construir_variables_y_estado(df: pd.DataFrame):
         jugados[vis] += 1
         ultimo_partido[local] = fecha
         ultimo_partido[vis] = fecha
+        gd_raw_val = float(gl - gv)
+        fechas_q[local].append(fecha)
+        fechas_q[vis].append(fecha)
+        pj_eff[local] += 1.0
+        pj_eff[vis] += 1.0
+        ema_gd_h[local] = (1.0 - ALPHA_LV) * ema_gd_h.get(local, mu_gdh_cur) + ALPHA_LV * gd_raw_val
+        ema_gd_a[vis] = (1.0 - ALPHA_LV) * ema_gd_a.get(vis, -mu_gdh_cur) + ALPHA_LV * (-gd_raw_val)
+        sum_gd_all += gd_raw_val
+        n_all += 1
         h2h_hist[clave_h2h(local, vis)].append(
             [fecha.strftime("%Y-%m-%d"), str(local), str(vis), int(gl), int(gv)]
         )
@@ -538,6 +632,12 @@ def construir_variables_y_estado(df: pd.DataFrame):
         "h2h_shrink": H2H_SHRINK,
         "h2h_hist": {k: list(v) for k, v in h2h_hist.items() if v},
         "ultimo_partido": {eq: f.strftime("%Y-%m-%d") for eq, f in ultimo_partido.items()},
+        "mu_gdh": float(sum_gd_all / n_all) if n_all > 0 else 0.27,
+        "ema_gd_h": {eq: float(v) for eq, v in ema_gd_h.items()},
+        "ema_gd_a": {eq: float(v) for eq, v in ema_gd_a.items()},
+        "pj_eff": {eq: float(v) for eq, v in pj_eff.items()},
+        "fechas_recientes": {eq: [f.strftime("%Y-%m-%d") for f in q] for eq, q in fechas_q.items() if q},
+        "coords": {eq: list(coord_equipo(eq)) for eq in elo},
         "actualizado_hasta": fecha_max.strftime("%Y-%m-%d"),
     }
     return pd.DataFrame(filas), estado_final
@@ -616,7 +716,7 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     bundle = {
-        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt",
+        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt + 5f",
         "features": FEATURES,
         "modelo_reglog": modelo_final,
         "peso_reglog": PESO_RL,
