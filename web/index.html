@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./tema.css?v=20261225c">
   <link rel="stylesheet" href="./club.css?v=20261225e">
   <link rel="stylesheet" href="./mobile.css?v=20261226" />
+  <link rel="stylesheet" href="./tablas.css?v=20261226" />
 </head>
 <body>
   <div class="app-shell">
@@ -330,6 +331,14 @@
 
     <!-- TAB 4: Ranking Elo -->
     <section id="panel-ranking" class="tab-panel" role="tabpanel">
+      <div class="rank-subtabs" role="tablist" aria-label="Vistas de tablas">
+        <button class="rank-subtab-btn active" type="button" role="tab" aria-selected="true" data-ranktab="poder">Ranking</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="posiciones">Posiciones</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="goleadores">Goleadores</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="stats">Estadísticas</button>
+      </div>
+
+      <div id="rankpanel-poder" class="rank-subtab-panel active" role="tabpanel">
       <div class="panel-head">
         <div>
           <h2>Ranking de los clubes</h2>
@@ -359,6 +368,80 @@
             <tbody id="tabla-ranking-body"></tbody>
           </table>
         </div>
+      </div>
+          </div>
+
+      <div id="rankpanel-posiciones" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Tabla de posiciones</h2>
+            <p>Suma de todos los partidos del año cargados en el sistema.</p>
+          </div>
+          <div class="tb-tools">
+            <select id="pos-anio" class="select" aria-label="Elegir año"></select>
+            <select id="pos-cond" class="select" aria-label="Local o visitante">
+              <option value="all">Todos</option>
+              <option value="L">De local</option>
+              <option value="V">De visitante</option>
+            </select>
+            <input id="pos-filtro" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en posiciones" />
+          </div>
+        </div>
+        <div class="card" style="padding:0.75rem;">
+          <div class="table-wrap">
+            <table class="data-table tb-table-pos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="sortable pos-sort" data-psort="nombre">Club</th>
+                  <th class="sortable pos-sort num" data-psort="pts">Pts</th>
+                  <th class="sortable pos-sort num" data-psort="pj">PJ</th>
+                  <th class="sortable pos-sort num" data-psort="g">G</th>
+                  <th class="sortable pos-sort num" data-psort="e">E</th>
+                  <th class="sortable pos-sort num" data-psort="p">P</th>
+                  <th class="sortable pos-sort num" data-psort="gf">GF</th>
+                  <th class="sortable pos-sort num" data-psort="gc">GC</th>
+                  <th class="sortable pos-sort num" data-psort="dg">DG</th>
+                  <th>Últ. 5</th>
+                </tr>
+              </thead>
+              <tbody id="pos-tabla-body"></tbody>
+            </table>
+          </div>
+          <p id="pos-nota" class="tb-note"></p>
+        </div>
+      </div>
+
+      <div id="rankpanel-goleadores" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Goleadores</h2>
+            <p id="tb-gol-meta">Cargando lista...</p>
+          </div>
+          <div class="tb-tools">
+            <div id="tb-gol-toggle" class="tb-gol-toggle hidden">
+              <button type="button" class="tb-gol-btn active" data-gmodo="goles">Goles</button>
+              <button type="button" class="tb-gol-btn" data-gmodo="asistencias">Asistencias</button>
+            </div>
+            <input id="tb-gol-filtro" class="input" type="search" placeholder="Buscar jugador o club..." aria-label="Buscar jugador o club" />
+          </div>
+        </div>
+        <div id="tb-gol-body"></div>
+      </div>
+
+      <div id="rankpanel-stats" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Estadísticas del torneo</h2>
+            <p>Números de equipos y partidos armados con los resultados reales.</p>
+          </div>
+          <div class="tb-tools">
+            <select id="stats-anio" class="select" aria-label="Elegir año para estadísticas"></select>
+          </div>
+        </div>
+        <div id="tb-stats-kpis" class="tb-kpi-grid"></div>
+        <div id="tb-stats-split" class="tb-split-row"></div>
+        <div id="tb-stats-grid" class="tb-stats-grid"></div>
       </div>
     </section>
 
@@ -533,6 +616,7 @@
   <script src="./portada.js?v=20261225"></script>
     <script src="./config.js?v=20261225c"></script>
     <script src="./club.js?v=20261225e"></script>
-  <script src="./app.js?v=20261226"></script>
+  <script src="./tablas.js?v=20261226"></script>
+  <script src="./app.js?v=20261226b"></script>
 </body>
 </html>

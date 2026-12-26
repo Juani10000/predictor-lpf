@@ -1,0 +1,307 @@
+/* tablas.css - Subpestañas dentro de Ranking (Posiciones, Goleadores y Estadísticas) */
+.rank-subtabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 0.9rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  background: var(--surface, rgba(15, 23, 42, 0.42));
+}
+
+.rank-subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.rank-subtab-btn {
+  flex: 1 0 auto;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.rank-subtab-btn:hover {
+  opacity: 1;
+}
+
+.rank-subtab-btn.active {
+  opacity: 1;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.rank-subtab-panel {
+  display: none;
+  min-width: 0;
+}
+
+.rank-subtab-panel.active {
+  display: block;
+}
+
+.tb-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.tb-tools .select,
+.tb-tools .input {
+  min-width: 125px;
+  width: auto;
+}
+
+.tb-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.82;
+}
+
+.tb-pills {
+  display: inline-flex;
+  gap: 0.22rem;
+  align-items: center;
+}
+
+.tb-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tb-pill.tb-G {
+  background: rgba(16, 185, 129, 0.22);
+  color: #10b981;
+}
+
+.tb-pill.tb-E {
+  background: rgba(148, 163, 184, 0.24);
+  color: inherit;
+}
+
+.tb-pill.tb-P {
+  background: rgba(244, 63, 94, 0.2);
+  color: #f43f5e;
+}
+
+.tb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.tb-kpi {
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  background: var(--surface, rgba(15, 23, 42, 0.42));
+  min-width: 0;
+}
+
+.tb-kpi-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+  font-weight: 700;
+}
+
+.tb-kpi-val {
+  font-size: 1.38rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  line-height: 1.15;
+}
+
+.tb-kpi-sub {
+  font-size: 0.76rem;
+  opacity: 0.78;
+  margin-top: 0.18rem;
+}
+
+.tb-split-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.tb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.tb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tb-list-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.16));
+}
+
+.tb-club-meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.tb-club-txt {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-club-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-club-sub {
+  font-size: 0.74rem;
+  opacity: 0.74;
+}
+
+.tb-stat-val {
+  font-weight: 800;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.tb-gol-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.tb-gol-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.28));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tb-gol-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.tb-empty {
+  text-align: center;
+  padding: 1.25rem 0.9rem;
+}
+
+.tb-empty h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.tb-empty p {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.tb-table-pos td.num,
+.tb-table-pos th.num {
+  text-align: center;
+}
+
+.tb-pts {
+  font-weight: 800;
+}
+
+.tb-pos-dg {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.tb-neg-dg {
+  color: #f43f5e;
+  font-weight: 700;
+}
+
+.tb-row-click {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .tb-tools {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .tb-tools .select,
+  .tb-tools .input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    min-height: 42px;
+  }
+
+  .tb-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .tb-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .tb-split-row {
+    gap: 0.4rem;
+  }
+
+  .tb-kpi {
+    padding: 0.65rem;
+  }
+
+  .tb-kpi-val {
+    font-size: 1.18rem;
+  }
+}
