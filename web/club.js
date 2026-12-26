@@ -236,7 +236,7 @@
     }
 
     const sumaCero =
-      (palmInfo && palmInfo.estado === "sin_titulos") ||
+      (palmInfo && palmInfo.verificado === true && palmInfo.estado === "sin_titulos") ||
       (info &&
         typeof info.ligas === "number" && info.ligas === 0 &&
         typeof info.copas_nacionales === "number" && info.copas_nacionales === 0 &&
@@ -244,7 +244,7 @@
 
     return {
       items: [],
-      estado: sumaCero ? "sin_titulos" : "pendiente",
+      estado: sumaCero ? "sin_titulos" : (palmInfo?.estado === "sin_detectar" ? "sin_detectar" : "pendiente"),
       actualizado: "",
     };
   }
@@ -447,8 +447,8 @@
 
     if (!pal.items.length) {
       const msg = pal.estado === "sin_titulos"
-        ? "Sin t\u00edtulos oficiales de Primera Divisi\u00f3n registrados."
-        : "Todav\u00eda no se cargaron las copas de este club. Ejecut\u00e1 src/generar_palmares.py para generarlas.";
+        ? "Sin t\u00edtulos oficiales registrados."
+        : "Copas pendientes de cargar para este club. Ejecut\u00e1 src/generar_palmares.py para actualizarlas.";
       bar.append(el("div", "cf-cup-empty", msg));
       container.append(bar);
       return;

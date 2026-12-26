@@ -3,1766 +3,227 @@
   "fuente": "Wikipedia en espanol (es.wikipedia.org)",
   "clubes": {
     "Boca Juniors": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Rosario Central": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Rosario Central",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 37,
-          "ambito": "nacional",
-          "anios": [
-            "2015",
-            "2019"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 7,
-          "ambito": "nacional",
-          "anios": []
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "River Plate": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético River Plate",
-      "copas": [
-        {
-          "tipo": "intercontinental",
-          "nombre": "Copa Intercontinental",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2026"
-          ]
-        },
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 35,
-          "ambito": "nacional",
-          "anios": [
-            "1920",
-            "1932",
-            "1936",
-            "1937",
-            "1941",
-            "1942",
-            "1945",
-            "1947",
-            "1952",
-            "1953",
-            "1955",
-            "1956",
-            "1957",
-            "1975",
-            "1977",
-            "1979",
-            "1980",
-            "1981",
-            "1985-86",
-            "1989-90",
-            "1991",
-            "1993",
-            "1994",
-            "1996",
-            "1997",
-            "1999",
-            "2000",
-            "2002",
-            "2003",
-            "2004",
-            "2008",
-            "2014",
-            "2021",
-            "2023",
-            "2026"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "2015-16",
-            "2016-17",
-            "2018-19"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "2017",
-            "2019",
-            "2023"
-          ]
-        },
-        {
-          "tipo": "trofeo_campeones",
-          "nombre": "Trofeo de Campeones",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "2021",
-            "2023",
-            "2026"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1937",
-            "1941",
-            "1942",
-            "1952"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1941"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1914"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 4,
-          "ambito": "internacional",
-          "anios": [
-            "1986",
-            "1996",
-            "2015",
-            "2018"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2014"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 3,
-          "ambito": "internacional",
-          "anios": [
-            "2015",
-            "2016",
-            "2019"
-          ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1997"
-          ]
-        },
-        {
-          "tipo": "interamericana",
-          "nombre": "Copa Interamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1987"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 5,
-          "ambito": "internacional",
-          "anios": [
-            "1936",
-            "1937",
-            "1941",
-            "1945",
-            "1947"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Tie Cup",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1914"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Argentinos Jrs": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Gimnasia L.P.": {
-      "estado": "ok",
-      "fuente_pagina": "Club de Gimnasia y Esgrima La Plata",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1967"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Centenario",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1993"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Velez Sarsfield": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Vélez Sarsfield",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 11,
-          "ambito": "nacional",
-          "anios": [
-            "1968",
-            "1993",
-            "1995",
-            "1996",
-            "1998",
-            "2005",
-            "2009",
-            "2011",
-            "2012",
-            "2012-13",
-            "2024"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "2013",
-            "2024"
-          ]
-        },
-        {
-          "tipo": "supercopa_int",
-          "nombre": "Supercopa Internacional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2024"
-          ]
-        },
-        {
-          "tipo": "intercontinental",
-          "nombre": "Copa Intercontinental",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1994"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1994"
-          ]
-        },
-        {
-          "tipo": "interamericana",
-          "nombre": "Copa Interamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1996"
-          ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1996"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1997"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Instituto": {
-      "estado": "ok",
-      "fuente_pagina": "Instituto Atlético Central Córdoba",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 12,
-          "ambito": "nacional",
-          "anios": [
-            "1920",
-            "1921",
-            "1924",
-            "1956",
-            "1957",
-            "1962",
-            "1963",
-            "1965",
-            "1969",
-            "1973",
-            "1980",
-            "2007"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Barracas Central": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Independiente": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Independiente",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 16,
-          "ambito": "nacional",
-          "anios": [
-            "1922",
-            "1926",
-            "1938",
-            "1939",
-            "1948",
-            "1960",
-            "1963",
-            "1967",
-            "1970",
-            "1971",
-            "1977",
-            "1978",
-            "1983",
-            "1988/89",
-            "1994",
-            "2002"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1924",
-            "1925",
-            "1926"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1938",
-            "1939"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1918"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1939"
-          ]
-        },
-        {
-          "tipo": "intercontinental",
-          "nombre": "Copa Intercontinental",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1973",
-            "1984"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 7,
-          "ambito": "internacional",
-          "anios": [
-            "1964",
-            "1965",
-            "1972",
-            "1973",
-            "1974",
-            "1975",
-            "1984"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "2010",
-            "2017"
-          ]
-        },
-        {
-          "tipo": "interamericana",
-          "nombre": "Copa Interamericana",
-          "cantidad": 3,
-          "ambito": "internacional",
-          "anios": [
-            "1973",
-            "1974",
-            "1975"
-          ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1994",
-            "1995"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1995"
-          ]
-        },
-        {
-          "tipo": "suruga",
-          "nombre": "Copa J.League-Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2018"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1938",
-            "1939"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Lanus": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Lanús",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "2007",
-            "2016"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2016"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "2013",
-            "2025"
-          ]
-        },
-        {
-          "tipo": "conmebol",
-          "nombre": "Copa Conmebol",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1996"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2026"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Ind. Rivadavia": {
-      "estado": "ok",
-      "fuente_pagina": "Club Sportivo Independiente Rivadavia",
-      "copas": [
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2025"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Belgrano": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Belgrano",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2026"
-          ]
-        },
-        {
-          "tipo": "trofeo_campeones",
-          "nombre": "Trofeo de Campeones",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2026"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1914"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Defensa y Justicia": {
-      "estado": "ok",
-      "fuente_pagina": "Club Social y Deportivo Defensa y Justicia",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "2018-19",
-            "2021"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2023"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2020"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2021"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Huracan": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Huracán",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 9,
-          "ambito": "nacional",
-          "anios": [
-            "1920",
-            "1923",
-            "1936",
-            "1939",
-            "1975",
-            "1976",
-            "1994",
-            "2009",
-            "2025"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2013-14"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2014"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1920"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1922",
-            "1925"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1942",
-            "1943"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2015"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1928"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Estudiantes L.P.": {
-      "estado": "ok",
-      "fuente_pagina": "Club Estudiantes de La Plata",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 7,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1967",
-            "1982",
-            "1983",
-            "2006",
-            "2010",
-            "2025"
-          ]
-        },
-        {
-          "tipo": "trofeo_campeones",
-          "nombre": "Trofeo de Campeones",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "2024",
-            "2025"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2025"
-          ]
-        },
-        {
-          "tipo": "copa_liga",
-          "nombre": "Copa de la Liga Profesional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2024"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2023"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1945"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        },
-        {
-          "tipo": "intercontinental",
-          "nombre": "Copa Intercontinental",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1968"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 4,
-          "ambito": "internacional",
-          "anios": [
-            "1968",
-            "1969",
-            "1970",
-            "2009"
-          ]
-        },
-        {
-          "tipo": "interamericana",
-          "nombre": "Copa Interamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1969"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Newells Old Boys": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Newell's Old Boys",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 6,
-          "ambito": "nacional",
-          "anios": [
-            "1974",
-            "1987/88",
-            "1990/91",
-            "1992",
-            "2004",
-            "2013"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1918",
-            "1922",
-            "1941"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1911"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1949"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1909",
-            "1914"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1988",
-            "1992"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa de Honor Cousenier",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1911"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "San Lorenzo": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético San Lorenzo de Almagro",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 14,
-          "ambito": "nacional",
-          "anios": [
-            "1923",
-            "1924",
-            "1927",
-            "1933",
-            "1936",
-            "1946",
-            "1959",
-            "1968",
-            "1972",
-            "1974",
-            "1995",
-            "2001",
-            "2007",
-            "2013"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2015"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1943"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2014"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2002"
-          ]
-        },
-        {
-          "tipo": "mercosur",
-          "nombre": "Copa Mercosur",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2001"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1927"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Union de Santa Fe": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Unión (Santa Fe)",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 22,
-          "ambito": "nacional",
-          "anios": [
-            "1907",
-            "1908",
-            "1909",
-            "1910",
-            "1912",
-            "1915",
-            "1917",
-            "1919",
-            "1920",
-            "1925",
-            "1926",
-            "1932",
-            "1934",
-            "1935",
-            "1936",
-            "1938",
-            "1939",
-            "1971"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1916",
-            "1917",
-            "1919"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1924"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 12,
-          "ambito": "internacional",
-          "anios": []
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Racing Club": {
-      "estado": "ok",
-      "fuente_pagina": "Racing Club",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 18,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1914",
-            "1915",
-            "1916",
-            "1917",
-            "1918",
-            "1919",
-            "1921",
-            "1925",
-            "1949",
-            "1950",
-            "1951",
-            "1958",
-            "1961",
-            "1966",
-            "2001",
-            "2014",
-            "2018-19"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1912",
-            "1913",
-            "1915",
-            "1917"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 5,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1914",
-            "1916",
-            "1917",
-            "1918"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Beccar Varela",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1932"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1915"
-          ]
-        },
-        {
-          "tipo": "trofeo_campeones",
-          "nombre": "Trofeo de Campeones",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "2019",
-            "2022"
-          ]
-        },
-        {
-          "tipo": "supercopa_int",
-          "nombre": "Supercopa Internacional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2022"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1949"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Suecia",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1958"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2011-12"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2019"
-          ]
-        },
-        {
-          "tipo": "copa_liga",
-          "nombre": "Copa de la Liga Profesional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2021"
-          ]
-        },
-        {
-          "tipo": "libertadores",
-          "nombre": "Copa Libertadores",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1967"
-          ]
-        },
-        {
-          "tipo": "intercontinental",
-          "nombre": "Copa Intercontinental",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1967"
-          ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1988"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2024"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2025"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1917",
-            "1918"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Patronato": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Patronato de la Juventud Católica",
-      "copas": [
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2022"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2022"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Tigre": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Tigre",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "2007",
-            "2008",
-            "2012"
-          ]
-        },
-        {
-          "tipo": "copa_liga",
-          "nombre": "Copa de la Liga Profesional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2019"
-          ]
-        },
-        {
-          "tipo": "trofeo_campeones",
-          "nombre": "Trofeo de Campeones",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2018-19"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2012"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Platense": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Platense",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1949"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "All Boys": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Talleres Cordoba": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Talleres (Córdoba)",
-      "copas": [
-        {
-          "tipo": "supercopa_int",
-          "nombre": "Supercopa Internacional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2023"
-          ]
-        },
-        {
-          "tipo": "conmebol",
-          "nombre": "Copa Conmebol",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1999"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Sarmiento Junin": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Godoy Cruz": {
-      "estado": "ok",
-      "fuente_pagina": "Club Deportivo Godoy Cruz Antonio Tomba",
-      "copas": [
-        {
-          "tipo": "copa_oro",
-          "nombre": "Copa de Oro Nicolás Leoz",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2017"
-          ]
-        },
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 9,
-          "ambito": "nacional",
-          "anios": [
-            "1944",
-            "1947",
-            "1950",
-            "1951",
-            "1954",
-            "1968",
-            "1989",
-            "1990",
-            "2012"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Colon Santa Fe": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Colón",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1947",
-            "1948"
-          ]
-        },
-        {
-          "tipo": "copa_liga",
-          "nombre": "Copa de la Liga Profesional",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2021"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Atl. Tucuman": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Tucumán",
-      "copas": [
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2017"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1915-1926"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Banfield": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Banfield",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1908"
-          ]
-        },
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2009"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1920"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Gimnasia Mendoza": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Temperley": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Dep. Riestra": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Central Cordoba": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Central Córdoba (Santiago del Estero)",
-      "copas": [
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2020"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Atl. Rafaela": {
-      "estado": "ok",
-      "fuente_pagina": "Atlas Fútbol Club",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1950-51",
-            "2021",
-            "2022"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "San Martin S.J.": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Arsenal Sarandi": {
-      "estado": "ok",
-      "fuente_pagina": "Arsenal Fútbol Club",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2012"
-          ]
-        },
-        {
-          "tipo": "copa_argentina",
-          "nombre": "Copa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2012-13"
-          ]
-        },
-        {
-          "tipo": "supercopa_arg",
-          "nombre": "Supercopa Argentina",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2012"
-          ]
-        },
-        {
-          "tipo": "sudamericana",
-          "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2007"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2008"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Quilmes": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Argentino de Quilmes",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1905",
-            "1911",
-            "1922"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Nueva Chicago": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Nueva Chicago",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 6,
-          "ambito": "nacional",
-          "anios": [
-            "1919",
-            "1930",
-            "1981",
-            "2001",
-            "2006",
-            "2014"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Olimpo Bahia Blanca": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     },
     "Aldosivi": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Aldosivi",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 6,
-          "ambito": "nacional",
-          "anios": [
-            "1973",
-            "1974",
-            "1975",
-            "1989",
-            "1993",
-            "1994"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Deportivo Madryn": {
-      "estado": "ok",
-      "fuente_pagina": "Liga de Fútbol Valle del Chubut",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 37,
-          "ambito": "nacional",
-          "anios": []
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 36,
-          "ambito": "nacional",
-          "anios": []
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "San Martin T.": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético San Martín (Tucumán)",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Estudiantes Rio Cuarto": {
-      "estado": "ok",
-      "fuente_pagina": "Asociación Atlética Estudiantes",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1920",
-            "1921",
-            "1923",
-            "1925"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Chacarita Juniors": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Chacarita Juniors",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1924"
-          ]
-        }
-      ]
+      "estado": "pendiente",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Crucero del Norte": {
-      "estado": "sin_titulos",
+      "estado": "pendiente",
       "fuente_pagina": "",
       "copas": []
     }
