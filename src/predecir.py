@@ -160,6 +160,32 @@ def estado_equipo_en_fecha(eq: str, fecha: pd.Timestamp, estado: dict):
     return elo_val, atk_val, def_val, dg_val, pts_val, mom_dg, mom_pts, descanso
 
 
+def estado_dc_en_fecha(eq: str, fecha: pd.Timestamp, estado: dict):
+    """Ataque/defensa para Dixon-Coles (xG en V5, fallback automatico a goles en V4)."""
+    if not estado.get("dc_usa_xg") or "log_atk_dc" not in estado or "log_def_dc" not in estado:
+        _, atk_val, def_val, *_ = estado_equipo_en_fecha(eq, fecha, estado)
+        return atk_val, def_val
+
+    p_deb = estado.get("prior_debutante") or {}
+    atk_piso = float(p_deb.get("log_atk_dc", p_deb.get("log_atk", 0.0)))
+    def_piso = float(p_deb.get("log_def_dc", p_deb.get("log_def", 0.0)))
+    if eq not in estado["log_atk_dc"]:
+        return atk_piso, def_piso
+
+    atk_val = float(estado["log_atk_dc"].get(eq, 0.0))
+    def_val = float(estado["log_def_dc"].get(eq, 0.0))
+    ult = estado["ultimo_partido"].get(eq)
+    if ult:
+        dias = (fecha - pd.to_datetime(ult)).days
+        if dias > 250 and p_deb:
+            atk_val = atk_val * 0.55 + atk_piso * 0.45
+            def_val = def_val * 0.55 + def_piso * 0.45
+        elif dias > 45:
+            atk_val *= 0.85
+            def_val *= 0.85
+    return atk_val, def_val
+
+
 def redondear_porcentajes(p_loc: float, p_emp: float, p_vis: float):
     vals = [round(p_loc * 100.0, 1), round(p_emp * 100.0, 1), round(p_vis * 100.0, 1)]
     diff = round(100.0 - sum(vals), 1)
@@ -294,6 +320,8 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             "elo": round(float(estado["elo"][eq]), 2),
             "atk": round(float(estado["log_atk"].get(eq, 0.0)), 5),
             "def": round(float(estado["log_def"].get(eq, 0.0)), 5),
+            "atk_dc": round(float(estado.get("log_atk_dc", estado["log_atk"]).get(eq, 0.0)), 5),
+            "def_dc": round(float(estado.get("log_def_dc", estado["log_def"]).get(eq, 0.0)), 5),
             "ema_dg": round(float(estado["ema_dg"].get(eq, 0.0)), 5),
             "ema_pts": round(float(estado["ema_pts"].get(eq, 1.3)), 5),
             "ema_dg_s": round(float(estado["ema_dg_s"].get(eq, 0.0)), 5),
@@ -334,6 +362,8 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
         _elo_deb = round(float(_elo_piso) + elo_debut_offset, 2)
         _atk_deb = round(min(_e["atk"] for _e in _act_hist), 5) if _act_hist else -0.25
         _def_deb = round(max(_e["def"] for _e in _act_hist), 5) if _act_hist else 0.25
+        _atk_deb_dc = round(min(_e.get("atk_dc", _e["atk"]) for _e in _act_hist), 5) if _act_hist else -0.25
+        _def_deb_dc = round(max(_e.get("def_dc", _e["def"]) for _e in _act_hist), 5) if _act_hist else 0.25
         _ema_dg_deb = round(min(_e["ema_dg"] for _e in _act_hist), 5) if _act_hist else -0.35
         _ema_pts_deb = round(min(_e["ema_pts"] for _e in _act_hist), 5) if _act_hist else 0.85
         _coord_eq_fn_d, _ = _geo_helpers()
@@ -350,6 +380,8 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             "elo": _elo_deb,
             "atk": _atk_deb,
             "def": _def_deb,
+            "atk_dc": _atk_deb_dc,
+            "def_dc": _def_deb_dc,
             "ema_dg": _ema_dg_deb,
             "ema_pts": _ema_pts_deb,
             "ema_dg_s": _ema_dg_deb,
@@ -477,6 +509,8 @@ def predecir():
     proximos = leer_proximos()
     prom_l = float(estado["prom_l"])
     prom_v = float(estado["prom_v"])
+    prom_l_dc = float(estado.get("prom_l_dc", prom_l))
+    prom_v_dc = float(estado.get("prom_v_dc", prom_v))
     ventaja = float(estado["ventaja_local_elo"])
     peso_rl = float(bundle["peso_reglog"])
     peso_dc = float(bundle["peso_dc"])
@@ -492,7 +526,11 @@ def predecir():
 
         lam_l = float(np.clip(prom_l * np.exp(atk_l + def_v), 0.2, 4.5))
         lam_v = float(np.clip(prom_v * np.exp(atk_v + def_l), 0.2, 4.5))
-        p_dc, marcador, prob_marcador, top_marcadores, over25, btts = matriz_dixon_coles(lam_l, lam_v, rho)
+        atk_l_dc, def_l_dc = estado_dc_en_fecha(row.equipo_local, row.fecha, estado)
+        atk_v_dc, def_v_dc = estado_dc_en_fecha(row.equipo_visitante, row.fecha, estado)
+        lam_l_dc = float(np.clip(prom_l_dc * np.exp(atk_l_dc + def_v_dc), 0.15, 4.5))
+        lam_v_dc = float(np.clip(prom_v_dc * np.exp(atk_v_dc + def_l_dc), 0.15, 4.5))
+        p_dc, marcador, prob_marcador, top_marcadores, over25, btts = matriz_dixon_coles(lam_l_dc, lam_v_dc, rho)
 
         h2h_cruces = h2h_hist.get(clave_h2h(row.equipo_local, row.equipo_visitante), [])
         h2h_gd_val = calcular_h2h_gd(h2h_cruces, row.equipo_local, h2h_decay, h2h_shrink, h2h_max)
@@ -551,8 +589,8 @@ def predecir():
             "prob_local": pct_l,
             "prob_empate": pct_e,
             "prob_visitante": pct_v,
-            "xg_local": round(lam_l, 2),
-            "xg_visitante": round(lam_v, 2),
+            "xg_local": round(lam_l_dc, 2),
+            "xg_visitante": round(lam_v_dc, 2),
             "marcador_probable": marcador,
             "prob_marcador": round(prob_marcador, 1),
             "over25": round(over25, 1),
@@ -637,6 +675,11 @@ def predecir():
             "peso_dc": peso_dc,
             "prom_l": round(prom_l, 5),
             "prom_v": round(prom_v, 5),
+            "dc_usa_xg": bool(bundle.get("dc_usa_xg", estado.get("dc_usa_xg", False))),
+            "prom_l_dc": round(prom_l_dc, 5),
+            "prom_v_dc": round(prom_v_dc, 5),
+            "xi_mle_dc": float(estado.get("xi_mle_dc", estado.get("xi_mle", 0.25))),
+            "l2_mle_dc": float(estado.get("l2_mle_dc", estado.get("l2_mle", 22.0))),
             "elo_inicial": float(estado["elo_inicial"]),
             "ventaja_local_elo": ventaja,
             "h2h_max_partidos": h2h_max,

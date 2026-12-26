@@ -15,6 +15,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 ARCHIVO_LIMPIO = Path("data/partidos_arg.csv")
+ARCHIVO_STATS = Path("data/stats_arg.csv")
 CARPETA_MODELS = Path("models")
 ARCHIVO_MODELO = CARPETA_MODELS / "modelo_lpf.joblib"
 ARCHIVO_ESTADO = CARPETA_MODELS / "estado_equipos.json"
@@ -27,6 +28,9 @@ K_ELO = 24.0
 # Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
 XI_MLE = 0.25
 L2_MLE = 22.0
+XI_MLE_XG = 0.50
+L2_MLE_XG = 10.0
+MIN_STATS_DC_XG = 30
 ALPHA_EMA_BASE = 0.06
 ALPHA_EMA_S = min(0.45, ALPHA_EMA_BASE * 2.0)
 ALPHA_EMA_L = max(0.03, ALPHA_EMA_BASE * 0.5)
@@ -216,6 +220,7 @@ def _ajustar_poisson_l2(
     n_t: int,
     l2: float,
     x0: np.ndarray,
+    maxiter: int = 80,
 ) -> np.ndarray:
     def loss_and_grad(x: np.ndarray):
         mu = x[0]
@@ -250,7 +255,7 @@ def _ajustar_poisson_l2(
         x0,
         jac=True,
         method="L-BFGS-B",
-        options={"maxiter": 80, "ftol": 1e-8},
+        options={"maxiter": maxiter, "ftol": 1e-8},
     )
     return res.x
 
@@ -371,8 +376,195 @@ def calcular_dixon_coles_mle(df: pd.DataFrame, xi: float = XI_MLE, l2: float = L
     return lam_l_wf, lam_v_wf, valido_wf, estado_mle
 
 
+def cargar_xg_alineado(df: pd.DataFrame):
+    """Alinea xg_l / xg_v desde data/stats_arg.csv (capa opcional; fallback seguro)."""
+    n = len(df)
+    xg_l = np.full(n, np.nan, dtype=np.float64)
+    xg_v = np.full(n, np.nan, dtype=np.float64)
+    if not ARCHIVO_STATS.exists():
+        return xg_l, xg_v, 0
+    try:
+        st = pd.read_csv(ARCHIVO_STATS, encoding="utf-8-sig")
+    except Exception as exc:
+        print(f"AVISO: no se pudo leer {ARCHIVO_STATS} ({exc}); uso fallback V4 (goles).")
+        return xg_l, xg_v, 0
+    req = {"fecha", "equipo_local", "equipo_visitante", "xg_l", "xg_v"}
+    if st.empty or not req.issubset(st.columns):
+        return xg_l, xg_v, 0
+
+    st["fecha_iso"] = pd.to_datetime(st["fecha"], errors="coerce").dt.strftime("%Y-%m-%d")
+    st_map = {}
+    for rec in st.to_dict("records"):
+        f_iso = rec.get("fecha_iso")
+        if not isinstance(f_iso, str) or not f_iso:
+            continue
+        st_map[(f_iso, str(rec["equipo_local"]), str(rec["equipo_visitante"]))] = rec
+
+    fechas_iso = df["fecha"].dt.strftime("%Y-%m-%d").tolist()
+    locales = df["equipo_local"].astype(str).tolist()
+    visitas = df["equipo_visitante"].astype(str).tolist()
+    cruzados = 0
+    for i in range(n):
+        rec = st_map.get((fechas_iso[i], locales[i], visitas[i]))
+        if rec is None:
+            continue
+        try:
+            fl = float(rec.get("xg_l"))
+            fv = float(rec.get("xg_v"))
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(fl) and math.isfinite(fv) and fl >= 0.0 and fv >= 0.0 and (fl + fv) > 0.0:
+            xg_l[i] = fl
+            xg_v[i] = fv
+            cruzados += 1
+    return xg_l, xg_v, cruzados
+
+
+def calcular_dixon_coles_xg_mle(
+    df: pd.DataFrame,
+    xg_l: np.ndarray,
+    xg_v: np.ndarray,
+    xi: float = XI_MLE_XG,
+    l2: float = L2_MLE_XG,
+):
+    """
+    Quasi-Poisson causal mensual entrenado sobre xG escalado al promedio real de goles.
+    Cuando aun hay menos de MIN_STATS_DC_XG partidos con xG, deja valido_wf=False
+    para usar fallback a goles sin fuga temporal.
+    """
+    n = len(df)
+    lam_l_wf = np.full(n, 1.28, dtype=np.float64)
+    lam_v_wf = np.full(n, 0.95, dtype=np.float64)
+    valido_wf = np.zeros(n, dtype=bool)
+
+    ok_all = np.isfinite(xg_l) & np.isfinite(xg_v)
+    if int(ok_all.sum()) < MIN_STATS_DC_XG:
+        return lam_l_wf, lam_v_wf, valido_wf, None
+
+    fechas_d = (df["fecha"] - df["fecha"].iloc[0]).dt.days.to_numpy(dtype=np.float64)
+    gl_raw = df["goles_local"].to_numpy(dtype=np.float64)
+    gv_raw = df["goles_visitante"].to_numpy(dtype=np.float64)
+
+    locales = df["equipo_local"].astype(str).tolist()
+    visitas = df["equipo_visitante"].astype(str).tolist()
+    team_to_id = {}
+    id_l = np.empty(n, dtype=np.int32)
+    id_v = np.empty(n, dtype=np.int32)
+    for i in range(n):
+        if locales[i] not in team_to_id:
+            team_to_id[locales[i]] = len(team_to_id)
+        if visitas[i] not in team_to_id:
+            team_to_id[visitas[i]] = len(team_to_id)
+        id_l[i] = team_to_id[locales[i]]
+        id_v[i] = team_to_id[visitas[i]]
+
+    periodos = df["fecha"].dt.to_period("M").to_numpy()
+    cambios = np.flatnonzero(periodos[1:] != periodos[:-1]) + 1
+    inicios = np.concatenate([[0], cambios])
+    fines = np.concatenate([cambios, [n]])
+
+    prev_x = None
+    prev_nt = 0
+    for ini, fin in zip(inicios, fines):
+        if ini < 250:
+            continue
+        sl = slice(0, ini)
+        ok_s = np.isfinite(xg_l[sl]) & np.isfinite(xg_v[sl])
+        if int(ok_s.sum()) < MIN_STATS_DC_XG:
+            continue
+        sum_xg = float(xg_l[sl][ok_s].sum() + xg_v[sl][ok_s].sum())
+        if sum_xg <= 0.0:
+            continue
+
+        t_ref = fechas_d[ini]
+        ih, ia = id_l[sl], id_v[sl]
+        rat = float(gl_raw[sl][ok_s].sum() + gv_raw[sl][ok_s].sum()) / sum_xg
+        gh = gl_raw[sl].copy()
+        ga = gv_raw[sl].copy()
+        gh[ok_s] = xg_l[sl][ok_s] * rat
+        ga[ok_s] = xg_v[sl][ok_s] * rat
+
+        w = np.exp(-xi * (t_ref - fechas_d[sl]) / 365.25)
+        n_t = int(max(ih.max(), ia.max())) + 1
+
+        x0 = np.zeros(2 * n_t + 2, dtype=np.float64)
+        if prev_x is not None:
+            x0[0], x0[1] = prev_x[0], prev_x[1]
+            x0[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
+            x0[2 + n_t : 2 + n_t + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+        else:
+            x0[0] = math.log(max(0.5, float(np.average(ga, weights=w))))
+            x0[1] = math.log(max(0.5, float(np.average(gh, weights=w)))) - x0[0]
+
+        x = _ajustar_poisson_l2(ih, ia, gh, ga, w, n_t, l2, x0, maxiter=120)
+        prev_x = x
+        prev_nt = n_t
+
+        mu, hfa = _aplicar_mult_hfa(float(x[0]), float(x[1]), HFA_MULT_DC)
+        atk = x[2 : 2 + n_t]
+        dfn = x[2 + n_t : 2 + 2 * n_t]
+
+        cnt_t = np.bincount(ih, minlength=n_t) + np.bincount(ia, minlength=n_t)
+        last_day = np.full(n_t, -1e9, dtype=np.float64)
+        np.maximum.at(last_day, ih, fechas_d[sl])
+        np.maximum.at(last_day, ia, fechas_d[sl])
+        est = (cnt_t >= 10) & ((t_ref - last_day) <= 400.0)
+        if est.sum() < 10:
+            est = cnt_t >= 10
+        atk_deb = float(np.percentile(atk[est], 12)) if est.sum() >= 10 else 0.0
+        dfn_deb = float(np.percentile(dfn[est], 88)) if est.sum() >= 10 else 0.0
+
+        for j in range(ini, fin):
+            jl, jv = int(id_l[j]), int(id_v[j])
+            a_l = float(atk[jl]) if (jl < n_t and cnt_t[jl] >= 3) else atk_deb
+            d_l = float(dfn[jl]) if (jl < n_t and cnt_t[jl] >= 3) else dfn_deb
+            a_v = float(atk[jv]) if (jv < n_t and cnt_t[jv] >= 3) else atk_deb
+            d_v = float(dfn[jv]) if (jv < n_t and cnt_t[jv] >= 3) else dfn_deb
+            lam_l_wf[j] = float(np.clip(math.exp(mu + hfa + a_l + d_v), 0.15, 4.5))
+            lam_v_wf[j] = float(np.clip(math.exp(mu + a_v + d_l), 0.15, 4.5))
+            valido_wf[j] = True
+
+    sum_xg_all = float(xg_l[ok_all].sum() + xg_v[ok_all].sum())
+    if sum_xg_all <= 0.0:
+        return lam_l_wf, lam_v_wf, valido_wf, None
+
+    rat_all = float(gl_raw[ok_all].sum() + gv_raw[ok_all].sum()) / sum_xg_all
+    gh_all = gl_raw.copy()
+    ga_all = gv_raw.copy()
+    gh_all[ok_all] = xg_l[ok_all] * rat_all
+    ga_all[ok_all] = xg_v[ok_all] * rat_all
+
+    n_t_all = len(team_to_id)
+    t_end = float(fechas_d[-1])
+    w_all = np.exp(-xi * (t_end - fechas_d) / 365.25)
+    x0_all = np.zeros(2 * n_t_all + 2, dtype=np.float64)
+    if prev_x is not None:
+        x0_all[0], x0_all[1] = prev_x[0], prev_x[1]
+        x0_all[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
+        x0_all[2 + n_t_all : 2 + n_t_all + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+    else:
+        x0_all[0] = math.log(max(0.5, float(np.average(ga_all, weights=w_all))))
+        x0_all[1] = math.log(max(0.5, float(np.average(gh_all, weights=w_all)))) - x0_all[0]
+
+    x_final = _ajustar_poisson_l2(id_l, id_v, gh_all, ga_all, w_all, n_t_all, l2, x0_all, maxiter=120)
+    mu_f, hfa_f = _aplicar_mult_hfa(float(x_final[0]), float(x_final[1]), HFA_MULT_DC)
+    atk_f = x_final[2 : 2 + n_t_all]
+    dfn_f = x_final[2 + n_t_all : 2 + 2 * n_t_all]
+
+    id_to_team = {idx: eq for eq, idx in team_to_id.items()}
+    estado_mle_xg = {
+        "prom_l": float(math.exp(mu_f + hfa_f)),
+        "prom_v": float(math.exp(mu_f)),
+        "log_atk": {id_to_team[i]: float(atk_f[i]) for i in range(n_t_all)},
+        "log_def": {id_to_team[i]: float(dfn_f[i]) for i in range(n_t_all)},
+    }
+    return lam_l_wf, lam_v_wf, valido_wf, estado_mle_xg
+
+
 def construir_variables_y_estado(df: pd.DataFrame):
     lam_l_wf, lam_v_wf, valido_wf, estado_mle = calcular_dixon_coles_mle(df)
+    xg_l_arr, xg_v_arr, cobertura_xg = cargar_xg_alineado(df)
+    lam_l_xg_wf, lam_v_xg_wf, valido_xg_wf, estado_mle_xg = calcular_dixon_coles_xg_mle(df, xg_l_arr, xg_v_arr)
 
     elo = {}
     log_atk_inc = {}
@@ -493,6 +685,14 @@ def construir_variables_y_estado(df: pd.DataFrame):
         else:
             lam_l = lam_l_inc
             lam_v = lam_v_inc
+        if valido_xg_wf[i]:
+            lam_l_dc = float(lam_l_xg_wf[i])
+            lam_v_dc = float(lam_v_xg_wf[i])
+            dc_xg_row = True
+        else:
+            lam_l_dc = lam_l
+            lam_v_dc = lam_v
+            dc_xg_row = False
 
         listo = jugados[local] >= 3 and jugados[vis] >= 3
 
@@ -520,6 +720,9 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "elo_diff": elo_diff_val,
             "lam_l": lam_l,
             "lam_v": lam_v,
+            "lam_l_dc": lam_l_dc,
+            "lam_v_dc": lam_v_dc,
+            "dc_xg_row": dc_xg_row,
             "log_lam_diff": float(math.log(lam_l / lam_v)),
             "ema_dg_diff": dg_l - dg_v,
             "ema_pts_diff": pts_l_e - pts_v_e,
@@ -606,8 +809,29 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "ema_pts": 0.85,
         }
 
+    if estado_mle_xg is not None:
+        if len(est_final) >= 15:
+            prior_deb_final["log_atk_dc"] = round(
+                float(np.percentile([estado_mle_xg["log_atk"].get(k, 0.0) for k in est_final], 12)), 5
+            )
+            prior_deb_final["log_def_dc"] = round(
+                float(np.percentile([estado_mle_xg["log_def"].get(k, 0.0) for k in est_final], 88)), 5
+            )
+        else:
+            prior_deb_final["log_atk_dc"] = -0.25
+            prior_deb_final["log_def_dc"] = 0.25
+
+    dc_usa_xg = estado_mle_xg is not None
     estado_final = {
-        "modelo_version": "V4",
+        "modelo_version": "V5" if dc_usa_xg else "V4",
+        "dc_usa_xg": dc_usa_xg,
+        "prom_l_dc": estado_mle_xg["prom_l"] if dc_usa_xg else estado_mle["prom_l"],
+        "prom_v_dc": estado_mle_xg["prom_v"] if dc_usa_xg else estado_mle["prom_v"],
+        "log_atk_dc": estado_mle_xg["log_atk"] if dc_usa_xg else estado_mle["log_atk"],
+        "log_def_dc": estado_mle_xg["log_def"] if dc_usa_xg else estado_mle["log_def"],
+        "xi_mle_dc": XI_MLE_XG if dc_usa_xg else XI_MLE,
+        "l2_mle_dc": L2_MLE_XG if dc_usa_xg else L2_MLE,
+        "cobertura_xg": int(cobertura_xg),
         "elo_inicial": ELO_INICIAL,
         "ventaja_local_elo": VENTAJA_LOCAL_ELO,
         "hfa_mult_dc": HFA_MULT_DC,
@@ -673,31 +897,69 @@ def entrenar():
     X_test = df_modelo[FEATURES].iloc[corte:]
     y_test = df_modelo["target"].iloc[corte:].to_numpy()
 
+    dc_usa_xg = bool(estado_final.get("dc_usa_xg", False))
     dist = pd.Series(y_train).value_counts(normalize=True).reindex([0, 1, 2], fill_value=0.0).to_numpy()
-    rho_eval = ajustar_rho_dc(
+
+    rho_eval_v4 = ajustar_rho_dc(
         df_modelo["lam_l"].iloc[:corte].to_numpy(),
         df_modelo["lam_v"].iloc[:corte].to_numpy(),
         y_train,
     )
-    p_dc_test = probs_dc_batch(
+    p_dc_v4_test = probs_dc_batch(
         df_modelo["lam_l"].iloc[corte:].to_numpy(),
         df_modelo["lam_v"].iloc[corte:].to_numpy(),
+        rho_eval_v4,
+    )
+
+    rho_eval = ajustar_rho_dc(
+        df_modelo["lam_l_dc"].iloc[:corte].to_numpy(),
+        df_modelo["lam_v_dc"].iloc[:corte].to_numpy(),
+        y_train,
+    )
+    p_dc_test = probs_dc_batch(
+        df_modelo["lam_l_dc"].iloc[corte:].to_numpy(),
+        df_modelo["lam_v_dc"].iloc[corte:].to_numpy(),
         rho_eval,
     )
 
     mod_eval = crear_reglog()
     mod_eval.fit(X_train, y_train)
     p_rl_test = mod_eval.predict_proba(X_test)
+    p_mix_v4_test = PESO_RL * p_rl_test + PESO_DC * p_dc_v4_test
     p_mix_test = PESO_RL * p_rl_test + PESO_DC * p_dc_test
 
     print(f"Partidos usados: {len(df_modelo)} | Train: {len(X_train)} | Test: {len(X_test)}")
-    print(f"Goles esperados liga (MLE) -> Local: {estado_final['prom_l']:.2f} | Visitante: {estado_final['prom_v']:.2f}")
+    print(f"Goles esperados liga (MLE goles) -> Local: {estado_final['prom_l']:.2f} | Visitante: {estado_final['prom_v']:.2f}")
+    if dc_usa_xg:
+        print(
+            f"Goles esperados liga (MLE xG, n={estado_final['cobertura_xg']}) -> "
+            f"Local: {estado_final['prom_l_dc']:.2f} | Visitante: {estado_final['prom_v_dc']:.2f} "
+            f"(xi={XI_MLE_XG}, l2={L2_MLE_XG})"
+        )
     print(f"Dixon-Coles rho (train): {rho_eval:+.3f} | xi={XI_MLE} | l2={L2_MLE} | K={K_ELO} | ema={ALPHA_EMA_BASE}\n")
 
     evaluar("Baseline historico", y_test, np.tile(dist, (len(y_test), 1)))
-    evaluar("Dixon-Coles (MLE)", y_test, p_dc_test)
-    evaluar(f"V4 RL (C={C_RL})", y_test, p_rl_test)
-    evaluar(f"V4 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
+    evaluar("DC goles (V4)", y_test, p_dc_v4_test)
+    if dc_usa_xg:
+        evaluar("DC xG (V5)", y_test, p_dc_test)
+    evaluar(f"RL (C={C_RL})", y_test, p_rl_test)
+    evaluar(f"V4 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_v4_test)
+    if dc_usa_xg:
+        evaluar(f"V5 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
+        m_xg = df_modelo["dc_xg_row"].iloc[corte:].to_numpy(dtype=bool)
+        if int(m_xg.sum()) >= 30:
+            p4s = np.clip(p_mix_v4_test[m_xg], 1e-6, 1.0)
+            p4s = p4s / p4s.sum(axis=1, keepdims=True)
+            p5s = np.clip(p_mix_test[m_xg], 1e-6, 1.0)
+            p5s = p5s / p5s.sum(axis=1, keepdims=True)
+            ys = y_test[m_xg]
+            c4 = p4s.max(axis=1) >= 0.50
+            c5 = p5s.max(axis=1) >= 0.50
+            a4c = f"{accuracy_score(ys[c4], np.argmax(p4s[c4], axis=1))*100:.1f}%({int(c4.sum())})" if c4.sum() else "n/a"
+            a5c = f"{accuracy_score(ys[c5], np.argmax(p5s[c5], axis=1))*100:.1f}%({int(c5.sum())})" if c5.sum() else "n/a"
+            print(f"\nSubconjunto test con xG activo (n={int(m_xg.sum())}):")
+            print(f"  V4 -> LL: {log_loss(ys, p4s, labels=[0,1,2]):.5f} | Acc: {accuracy_score(ys, np.argmax(p4s, axis=1))*100:.2f}% | C50: {a4c}")
+            print(f"  V5 -> LL: {log_loss(ys, p5s, labels=[0,1,2]):.5f} | Acc: {accuracy_score(ys, np.argmax(p5s, axis=1))*100:.2f}% | C50: {a5c}")
 
     top5 = sorted(estado_final["elo"].items(), key=lambda x: x[1], reverse=True)[:5]
     print("\nTop 5 Elo actual:")
@@ -707,21 +969,27 @@ def entrenar():
     # Reentrenar modelo final y rho_dc con el 100% de los datos
     y_all = df_modelo["target"].to_numpy()
     rho_final = ajustar_rho_dc(
-        df_modelo["lam_l"].to_numpy(),
-        df_modelo["lam_v"].to_numpy(),
+        df_modelo["lam_l_dc"].to_numpy(),
+        df_modelo["lam_v_dc"].to_numpy(),
         y_all,
     )
     modelo_final = crear_reglog()
     modelo_final.fit(df_modelo[FEATURES], y_all)
 
     estado_final["rho_dc"] = rho_final
+    nombre_bundle = (
+        f"V5 Mezcla RL + Dixon-Coles xG (xi={XI_MLE_XG}, l2={L2_MLE_XG})"
+        if dc_usa_xg
+        else "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt + 5f"
+    )
     bundle = {
-        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt + 5f",
+        "nombre": nombre_bundle,
         "features": FEATURES,
         "modelo_reglog": modelo_final,
         "peso_reglog": PESO_RL,
         "peso_dc": PESO_DC,
         "rho_dc": rho_final,
+        "dc_usa_xg": dc_usa_xg,
         "h2h_max_partidos": H2H_MAX_PARTIDOS,
         "h2h_decay": H2H_DECAY,
         "h2h_shrink": H2H_SHRINK,
@@ -731,7 +999,8 @@ def entrenar():
     ARCHIVO_ESTADO.write_text(
         json.dumps(estado_final, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"\nGuardado V4 (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
+    tag_v = "V5" if dc_usa_xg else "V4"
+    print(f"\nGuardado {tag_v} (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
 
 
 if __name__ == "__main__":
