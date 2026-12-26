@@ -322,10 +322,24 @@
     return c;
   }
 
+  function ratingDc(eq, campo) {
+    const usaXg = Boolean(state.datos && state.datos.modelo && state.datos.modelo.dc_usa_xg);
+    if (usaXg) {
+      const k = `${campo}_dc`;
+      if (Number.isFinite(eq && eq[k])) return eq[k];
+    }
+    return Number.isFinite(eq && eq[campo]) ? eq[campo] : 0;
+  }
+
   function simularPartido(eqL, eqV, fechaIso, aplicarPausa) {
     const m = state.datos.modelo;
+    const dcUsaXg = Boolean(m.dc_usa_xg);
     let eloL = eqL.elo, atkL = eqL.atk, defL = eqL.def;
     let eloV = eqV.elo, atkV = eqV.atk, defV = eqV.def;
+    let atkLDc = dcUsaXg && Number.isFinite(eqL.atk_dc) ? eqL.atk_dc : eqL.atk;
+    let defLDc = dcUsaXg && Number.isFinite(eqL.def_dc) ? eqL.def_dc : eqL.def;
+    let atkVDc = dcUsaXg && Number.isFinite(eqV.atk_dc) ? eqV.atk_dc : eqV.atk;
+    let defVDc = dcUsaXg && Number.isFinite(eqV.def_dc) ? eqV.def_dc : eqV.def;
     let descL = 7, descV = 7;
     let pausaL = false, pausaV = false;
     const diasL = diasEntre(eqL.ultimo_partido, fechaIso);
@@ -336,12 +350,16 @@
         eloL = eloL * 0.92 + m.elo_inicial * 0.08;
         atkL *= 0.85;
         defL *= 0.85;
+        atkLDc *= 0.85;
+        defLDc *= 0.85;
         pausaL = true;
       }
       if (eqV.ultimo_partido && diasV > 45) {
         eloV = eloV * 0.92 + m.elo_inicial * 0.08;
         atkV *= 0.85;
         defV *= 0.85;
+        atkVDc *= 0.85;
+        defVDc *= 0.85;
         pausaV = true;
       }
       descL = eqL.ultimo_partido ? clip(diasL, 1, 30) : 7;
@@ -360,7 +378,11 @@
 
     const lamL = clip(m.prom_l * Math.exp(atkL + defV), 0.2, 4.5);
     const lamV = clip(m.prom_v * Math.exp(atkV + defL), 0.2, 4.5);
-    const dc = matrizDixonColes(lamL, lamV, m.rho_dc);
+    const promLDc = dcUsaXg && Number.isFinite(m.prom_l_dc) ? m.prom_l_dc : m.prom_l;
+    const promVDc = dcUsaXg && Number.isFinite(m.prom_v_dc) ? m.prom_v_dc : m.prom_v;
+    const lamLDc = dcUsaXg ? clip(promLDc * Math.exp(atkLDc + defVDc), 0.15, 4.5) : lamL;
+    const lamVDc = dcUsaXg ? clip(promVDc * Math.exp(atkVDc + defLDc), 0.15, 4.5) : lamV;
+    const dc = matrizDixonColes(lamLDc, lamVDc, m.rho_dc);
 
     const h2hGd = calcularH2HGd(eqL.id, eqV.id, m);
     const featMap = {
@@ -389,7 +411,8 @@
 
     return {
       eloL, eloV, descL, descV, pausaL, pausaV, diasL, diasV,
-      lamL, lamV, dc, pRl, pFinal, h2hGd,
+      lamL: lamLDc, lamV: lamVDc, lamLRl: lamL, lamVRl: lamV, dcUsaXg,
+      dc, pRl, pFinal, h2hGd,
     };
   }
 
@@ -705,7 +728,7 @@
       `Local: ${pctL.toFixed(1)}% | Empate: ${pctE.toFixed(1)}% | Visitante: ${pctV.toFixed(1)}%\n` +
       `xG esperado: ${sim.lamL.toFixed(2)} - ${sim.lamV.toFixed(2)} | Más probable: ${sim.dc.top5[0].m} (${sim.dc.top5[0].p.toFixed(1)}%)\n` +
       `+2.5 goles: ${sim.dc.over25.toFixed(1)}% | Ambos anotan: ${sim.dc.btts.toFixed(1)}%\n` +
-      `Predictor LPF V3: ${window.location.href}`;
+      `Predictor LPF ${sim.dcUsaXg ? "V5" : "V4"}: ${window.location.href}`;
 
     cont.replaceChildren();
 
@@ -723,7 +746,10 @@
     cL.append(crearBadge(eqL.nombre, "lg"), iL);
 
     const xgBox = el("div", "sim-xg-box");
-    xgBox.append(el("span", "", "xG Poisson"), el("strong", "", `${sim.lamL.toFixed(2)} - ${sim.lamV.toFixed(2)}`));
+    xgBox.append(
+      el("span", "", sim.dcUsaXg ? "xG esperado (DC)" : "xG Poisson"),
+      el("strong", "", `${sim.lamL.toFixed(2)} - ${sim.lamV.toFixed(2)}`)
+    );
 
     const cV = el("div", "sim-club away");
     const iV = el("div");
@@ -748,14 +774,14 @@
     const mainBar = crearBarraProb(pctL, pctE, pctV);
 
     const bd = el("div", "breakdown-list");
-    bd.append(el("div", "muted", "Desglose del ensamble híbrido V3:"));
+    bd.append(el("div", "muted", `Desglose del ensamble híbrido ${sim.dcUsaXg ? "V5" : "V4"}:`));
     const addBd = (label, a, b, c) => {
       const row = el("div", "breakdown-row");
       row.append(el("span", "", label), crearBarraProb(a, b, c, true));
       bd.append(row);
     };
     addBd(`Reg. Logística (${Math.round(state.datos.modelo.peso_rl * 100)}%)`, rlL, rlE, rlV);
-    addBd(`Dixon-Coles (${Math.round(state.datos.modelo.peso_dc * 100)}%)`, dcL, dcE, dcV);
+    addBd(`${sim.dcUsaXg ? "Dixon-Coles xG" : "Dixon-Coles"} (${Math.round(state.datos.modelo.peso_dc * 100)}%)`, dcL, dcE, dcV);
 
     const mkts = el("div", "markets-grid");
     const addMkt = (label, val) => {
@@ -835,14 +861,14 @@
 
     const statsCard = el("div", "card");
     statsCard.append(el("h3", "section-title", "Comparativa de momento y fuerza"));
-    const atkMultL = Math.exp(eqL.atk);
-    const atkMultV = Math.exp(eqV.atk);
-    const defMultL = Math.exp(eqL.def);
-    const defMultV = Math.exp(eqV.def);
+    const atkMultL = Math.exp(ratingDc(eqL, "atk"));
+    const atkMultV = Math.exp(ratingDc(eqV, "atk"));
+    const defMultL = Math.exp(ratingDc(eqL, "def"));
+    const defMultV = Math.exp(ratingDc(eqV, "def"));
 
     agregarCompRow(statsCard, "Rating Elo", eqL.elo, eqV.elo, eqL.elo.toFixed(0), eqV.elo.toFixed(0));
-    agregarCompRow(statsCard, "Poder ofensivo (vs media)", atkMultL, atkMultV, `${atkMultL.toFixed(2)}x`, `${atkMultV.toFixed(2)}x`);
-    agregarCompRow(statsCard, "Goles recibidos (menor=mejor)", 2 - defMultL, 2 - defMultV, `${defMultL.toFixed(2)}x`, `${defMultV.toFixed(2)}x`);
+    agregarCompRow(statsCard, sim.dcUsaXg ? "Poder ofensivo (xG vs media)" : "Poder ofensivo (vs media)", atkMultL, atkMultV, `${atkMultL.toFixed(2)}x`, `${atkMultV.toFixed(2)}x`);
+    agregarCompRow(statsCard, sim.dcUsaXg ? "xG recibidos (menor=mejor)" : "Goles recibidos (menor=mejor)", 2 - defMultL, 2 - defMultV, `${defMultL.toFixed(2)}x`, `${defMultV.toFixed(2)}x`);
     agregarCompRow(statsCard, "Puntos recientes (EMA)", eqL.ema_pts, eqV.ema_pts, eqL.ema_pts.toFixed(2), eqV.ema_pts.toFixed(2));
     agregarCompRow(statsCard, "Promedio goles a favor (hist.)", eqL.gf_prom, eqV.gf_prom, eqL.gf_prom.toFixed(2), eqV.gf_prom.toFixed(2));
 
@@ -925,7 +951,9 @@
     const dir = state.sortDir === "asc" ? 1 : -1;
     rows.sort((a, b) => {
       if (state.sortKey === "nombre") return a.nombre.localeCompare(b.nombre, "es") * dir;
-      if (state.sortKey === "def") return (a.def - b.def) * dir;
+      if (state.sortKey === "atk" || state.sortKey === "def") {
+        return (ratingDc(a, state.sortKey) - ratingDc(b, state.sortKey)) * dir;
+      }
       return (a[state.sortKey] - b[state.sortKey]) * dir;
     });
 
@@ -954,8 +982,8 @@
       eb.append(el("strong", "", eq.elo.toFixed(1)), trk);
       tdElo.append(eb);
 
-      const atkM = Math.exp(eq.atk);
-      const defM = Math.exp(eq.def);
+      const atkM = Math.exp(ratingDc(eq, "atk"));
+      const defM = Math.exp(ratingDc(eq, "def"));
       const tdAtk = el("td", "", `${atkM.toFixed(2)}x`);
       const tdDef = el("td", "", `${defM.toFixed(2)}x`);
       const tdPts = el("td", "", eq.ema_pts.toFixed(2));
@@ -1028,7 +1056,7 @@
 
       if (validos.length === 1) {
         const t1 = crearSvgEl("text", { x: cx + 10, y: cy + 4, fill: "#38bdf8", "font-size": 11, "font-weight": 700 });
-        t1.textContent = `V3: ${h.logloss_test.toFixed(4)}`;
+        t1.textContent = `${state.datos.modelo?.dc_usa_xg ? "V5" : "V4"}: ${h.logloss_test.toFixed(4)}`;
         const t2 = crearSvgEl("text", { x: cx + 10, y: cb + 4, fill: "#f59e0b", "font-size": 11, "font-weight": 700 });
         t2.textContent = `Baseline: ${h.logloss_baseline.toFixed(4)}`;
         svg.append(t1, t2);
@@ -1087,9 +1115,11 @@
       b.append(el("div", "ml", lbl), el("div", "mv", val));
       extra.append(b);
     };
-    addEx("Goles promedio Local", d.modelo.prom_l.toFixed(2));
-    addEx("Goles promedio Visit.", d.modelo.prom_v.toFixed(2));
-    addEx("Total liga / partido", (d.modelo.prom_l + d.modelo.prom_v).toFixed(2));
+    const promLShow = d.modelo.dc_usa_xg && Number.isFinite(d.modelo.prom_l_dc) ? d.modelo.prom_l_dc : d.modelo.prom_l;
+    const promVShow = d.modelo.dc_usa_xg && Number.isFinite(d.modelo.prom_v_dc) ? d.modelo.prom_v_dc : d.modelo.prom_v;
+    addEx(d.modelo.dc_usa_xg ? "Media Local (DC xG)" : "Goles promedio Local", promLShow.toFixed(2));
+    addEx(d.modelo.dc_usa_xg ? "Media Visit. (DC xG)" : "Goles promedio Visit.", promVShow.toFixed(2));
+    addEx("Total liga / partido", (promLShow + promVShow).toFixed(2));
 
     const ultWrap = document.getElementById("lista-ultimos-partidos");
     ultWrap.replaceChildren();
