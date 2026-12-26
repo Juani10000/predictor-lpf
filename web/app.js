@@ -1094,6 +1094,10 @@
         window.LPFConfig.init({ datos: state.datos, crearBadge, simularPartido, abrirEnSimulador, norm, toast });
       }
 
+      if (window.LPFClub && typeof window.LPFClub.init === "function") {
+        window.LPFClub.init({ datos: state.datos, crearBadge, simularPartido, abrirEnSimulador, clubStyle, norm, toast });
+      }
+
       document.getElementById("filtro-fecha").addEventListener("input", renderFecha);
       document.getElementById("sel-local").addEventListener("change", renderSimulador);
       document.getElementById("sel-visitante").addEventListener("change", renderSimulador);

@@ -101,6 +101,19 @@ WIKI_TITLES = {
         "Club Atlético Vélez Sarsfield",
         "Club Atlético Vélez Sarsfield",
     ),
+    "deportivo-madryn": ("Club Social y Deportivo Madryn", "Deportivo Madryn"),
+    "patronato": ("Club Atlético Patronato", "Patronato"),
+    "all-boys": ("Club Atlético All Boys", "All Boys"),
+    "colon-santa-fe": ("Club Atlético Colón", "Club Atlético Colón"),
+    "atl-rafaela": ("Asociación Mutual Social y Deportiva Atlético de Rafaela", "Atlético de Rafaela"),
+    "arsenal-sarandi": ("Arsenal Fútbol Club", "Arsenal de Sarandí"),
+    "temperley": ("Club Atlético Temperley", "Club Atlético Temperley"),
+    "nueva-chicago": ("Club Atlético Nueva Chicago", "Nueva Chicago"),
+    "quilmes": ("Quilmes Atlético Club", "Quilmes Atlético Club"),
+    "olimpo-bahia-blanca": ("Club Olimpo", "Club Olimpo"),
+    "san-martin-t": ("Club Atlético San Martín (Tucumán)", "San Martín de Tucumán"),
+    "chacarita-juniors": ("Club Atlético Chacarita Juniors", "Chacarita Juniors"),
+    "crucero-del-norte": ("Club Mutual Crucero del Norte", "Crucero del Norte"),
 }
 
 # (consulta, tokens requeridos en nombre de archivo, tokens a excluir)
@@ -589,13 +602,15 @@ def main():
     parser.add_argument("--auto", action="store_true", help="Descarga escudos faltantes desde Wikidata, Wikipedia y Commons")
     parser.add_argument("--sobrescribir", action="store_true", help="Vuelve a descargar todos los escudos")
     parser.add_argument("--reemplazar", nargs="*", default=[], help="Slugs a volver a descargar aunque ya existan")
+    parser.add_argument("--solo-activos", action="store_true", help="Procesa solo los equipos activos")
     args = parser.parse_args()
 
     if not ARCHIVO_DATOS.exists():
         raise SystemExit("No encontre web/datos_web.json. Corre primero: python src/predecir.py")
 
     datos = json.loads(ARCHIVO_DATOS.read_text(encoding="utf-8"))
-    activos = sorted([e for e in datos["equipos"] if e.get("activo")], key=lambda x: x["nombre"])
+    pool = [e for e in datos["equipos"] if e.get("activo")] if args.solo_activos else datos["equipos"]
+    activos = sorted(pool, key=lambda x: x["nombre"])
     CARPETA_ESCUDOS.mkdir(parents=True, exist_ok=True)
     reemplazar_set = {s.strip().lower() for s in args.reemplazar}
 
@@ -629,7 +644,8 @@ def main():
             print(f"{eq['nombre']:<24} {estado}")
 
     ok = generar_preview(activos)
-    print(f"\nVista previa generada: {ARCHIVO_PREVIEW} ({ok}/{len(activos)} clubes activos con escudo)")
+    etiqueta_pool = "activos" if args.solo_activos else "totales"
+    print(f"\nVista previa generada: {ARCHIVO_PREVIEW} ({ok}/{len(activos)} clubes {etiqueta_pool} con escudo)")
 
 
 if __name__ == "__main__":

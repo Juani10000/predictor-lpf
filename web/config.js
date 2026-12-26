@@ -738,6 +738,7 @@
     init,
     get: () => ({ ...cState.prefs }),
     abrirSelector: () => abrirModalEquipo(false),
+    setMiEquipo,
     setTema,
     onChange: (fn) => {
       if (typeof fn === "function") cState.listeners.add(fn);

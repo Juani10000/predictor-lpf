@@ -4,3 +4,4 @@ venv/
 __pycache__/
 *.pyc
 desktop.ini
+tmp_escudos_preview.html

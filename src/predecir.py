@@ -10,6 +10,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import poisson
 
+try:
+    from normalizar_equipos import clave_canonica, buscar_coincidencia
+except ImportError:
+    from src.normalizar_equipos import clave_canonica, buscar_coincidencia
+
+
 ARCHIVO_MODELO = Path("models/modelo_lpf.joblib")
 ARCHIVO_ESTADO = Path("models/estado_equipos.json")
 ARCHIVO_PARTIDOS = Path("data/partidos_arg.csv")
@@ -206,6 +212,27 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             })
 
     fecha_ref = pd.to_datetime(estado["actualizado_hasta"])
+    anio_ref = int(fecha_ref.year)
+    equipos_ultimo_anio = {
+        _eq for _eq, _uf in estado["ultimo_partido"].items()
+        if _uf and pd.to_datetime(_uf).year == anio_ref
+    }
+    usar_filtro_anio = len(equipos_ultimo_anio) >= 26
+    excluir_claves = set()
+    incluir_map = {}
+    elo_debut_offset = -100.0
+    ruta_temp = Path(__file__).resolve().parent.parent / "data" / "temporada_actual.json"
+    if ruta_temp.exists():
+        try:
+            cfg_temp = json.loads(ruta_temp.read_text(encoding="utf-8"))
+            if int(cfg_temp.get("anio", 0)) >= anio_ref:
+                elo_debut_offset = float(cfg_temp.get("elo_debut_offset", -100.0))
+                for _n in cfg_temp.get("excluir", []):
+                    excluir_claves.add(clave_canonica(_n))
+                for _n in cfg_temp.get("incluir", []):
+                    incluir_map[clave_canonica(_n)] = str(_n).strip()
+        except Exception as _exc:
+            print(f"AVISO: no se pudo leer {ruta_temp}: {_exc}")
     nombres_ordenados = sorted(
         estado["elo"].keys(), key=lambda eq: float(estado["elo"][eq]), reverse=True
     )
@@ -218,7 +245,15 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
         name_to_id[eq] = idx
         st = stats[eq]
         ult_f = estado["ultimo_partido"].get(eq, "")
-        activo = bool(ult_f and (fecha_ref - pd.to_datetime(ult_f)).days <= 400)
+        _clave_eq = clave_canonica(eq)
+        if usar_filtro_anio:
+            activo = eq in equipos_ultimo_anio
+        else:
+            activo = bool(ult_f and (fecha_ref - pd.to_datetime(ult_f)).days <= 200)
+        if _clave_eq in excluir_claves:
+            activo = False
+        elif _clave_eq in incluir_map:
+            activo = True
         slug = slug_equipo(eq)
         escudo = escudos_map.get(slug)
         if activo:
@@ -250,6 +285,68 @@ def construir_estadisticas_historicas(estado: dict, escudos_map: dict):
             "ga_prom": round(st["ga"] / pj, 2) if pj > 0 else 0.0,
             "ultimos_5": st["ult"],
         })
+
+    # Inyectar debutantes de temporada_actual.json (Elo = ultimo activo con historial + offset)
+    _claves_exist = {clave_canonica(_e["nombre"]) for _e in equipos}
+    _nombres_exist = [_e["nombre"] for _e in equipos]
+    _act_hist = [_e for _e in equipos if _e["activo"] and _e.get("pj", 0) > 0]
+    for _c_inc, _n_inc in incluir_map.items():
+        if _c_inc in _claves_exist:
+            continue
+        _m_fuz = buscar_coincidencia(_n_inc, _nombres_exist)
+        if _m_fuz is not None:
+            for _e in equipos:
+                if _e["nombre"] == _m_fuz:
+                    _e["activo"] = True
+                    break
+            continue
+        _elo_piso = min(_e["elo"] for _e in _act_hist) if _act_hist else 1400.0
+        _elo_deb = round(float(_elo_piso) + elo_debut_offset, 2)
+        _atk_deb = round(min(_e["atk"] for _e in _act_hist), 5) if _act_hist else -0.25
+        _def_deb = round(max(_e["def"] for _e in _act_hist), 5) if _act_hist else 0.25
+        _ema_dg_deb = round(min(_e["ema_dg"] for _e in _act_hist), 5) if _act_hist else -0.35
+        _ema_pts_deb = round(min(_e["ema_pts"] for _e in _act_hist), 5) if _act_hist else 0.85
+        _slug_deb = slug_equipo(_n_inc)
+        equipos.append({
+            "id": len(equipos),
+            "nombre": _n_inc,
+            "slug": _slug_deb,
+            "escudo": escudos_map.get(_slug_deb),
+            "activo": True,
+            "debutante": True,
+            "elo": _elo_deb,
+            "atk": _atk_deb,
+            "def": _def_deb,
+            "ema_dg": _ema_dg_deb,
+            "ema_pts": _ema_pts_deb,
+            "ema_dg_s": _ema_dg_deb,
+            "ema_dg_l": _ema_dg_deb,
+            "ema_pts_s": _ema_pts_deb,
+            "ema_pts_l": _ema_pts_deb,
+            "ultimo_partido": "",
+            "pj": 0,
+            "g": 0,
+            "e": 0,
+            "p": 0,
+            "gf_prom": 0.0,
+            "ga_prom": 0.0,
+            "ultimos_5": [],
+        })
+        _claves_exist.add(_c_inc)
+        _nombres_exist.append(_n_inc)
+
+    # Reordenar por Elo y reconstruir ids y contadores activos
+    equipos.sort(key=lambda _e: float(_e["elo"]), reverse=True)
+    name_to_id = {}
+    activos_total = 0
+    activos_con_escudo = 0
+    for _new_idx, _e in enumerate(equipos):
+        _e["id"] = _new_idx
+        name_to_id[_e["nombre"]] = _new_idx
+        if _e["activo"]:
+            activos_total += 1
+            if _e.get("escudo"):
+                activos_con_escudo += 1
 
     partidos_compactos = []
     if df_hist is not None and not df_hist.empty:

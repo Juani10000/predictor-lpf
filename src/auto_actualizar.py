@@ -32,11 +32,11 @@ RUTAS_PROTEGIDAS = [
 ]
 
 
-def correr_script(ruta_relativa: str) -> str:
+def correr_script(ruta_relativa: str, extra_args=None) -> str:
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
     res = subprocess.run(
-        [sys.executable, ruta_relativa],
+        [sys.executable, ruta_relativa, *(extra_args or [])],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -174,6 +174,16 @@ def ejecutar(forzar: bool = False):
         # 4. Regenerar predicciones y dashboard web
         salida_pred = correr_script("src/predecir.py")
         print(salida_pred.strip())
+
+        # 4b. Descargar escudos faltantes (activos, descendidos e historicos) sin frenar el pipeline
+        try:
+            salida_esc = correr_script("src/gestionar_escudos.py", ["--auto"])
+            print(salida_esc.strip())
+            if re.search(r"Descargados/actualizados:\s*[1-9]\d*", salida_esc):
+                salida_pred = correr_script("src/predecir.py")
+                print(salida_pred.strip())
+        except Exception as esc_err:
+            print(f"Aviso: no se pudieron actualizar escudos ({esc_err}). Continuo igual.")
 
         # 5. Actualizar efectividad historica sin fuga de datos
         salida_eff = correr_script("src/evaluar_efectividad.py")

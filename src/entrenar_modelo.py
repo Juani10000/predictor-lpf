@@ -111,6 +111,19 @@ def construir_variables_y_estado(df: pd.DataFrame):
     prom_v = 0.95
     filas = []
 
+    def obtener_elo_inicial(eq, fecha):
+        if eq in elo:
+            return elo[eq]
+        establecidos = [
+            elo[k] for k in elo
+            if jugados.get(k, 0) >= 10
+            and k in ultimo_partido
+            and (fecha - ultimo_partido[k]).days <= 400
+        ]
+        if len(establecidos) >= 15:
+            return min(establecidos) - 100.0
+        return ELO_INICIAL
+
     def aplicar_pausa_larga(eq, fecha):
         if eq in ultimo_partido and (fecha - ultimo_partido[eq]).days > 45:
             elo[eq] = elo.get(eq, ELO_INICIAL) * 0.92 + ELO_INICIAL * 0.08
@@ -129,8 +142,8 @@ def construir_variables_y_estado(df: pd.DataFrame):
         aplicar_pausa_larga(vis, fecha)
 
         # 2. Leer estado PREVIO al partido (sin fuga de datos)
-        elo_l = elo.get(local, ELO_INICIAL)
-        elo_v = elo.get(vis, ELO_INICIAL)
+        elo_l = obtener_elo_inicial(local, fecha)
+        elo_v = obtener_elo_inicial(vis, fecha)
         atk_l = log_atk.get(local, 0.0)
         def_l = log_def.get(local, 0.0)
         atk_v = log_atk.get(vis, 0.0)

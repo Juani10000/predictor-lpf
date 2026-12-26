@@ -1,0 +1,14 @@
+{
+  "anio": 2027,
+  "comentario": "Ajuste de receso 2026->2027. Se desactiva automaticamente cuando el CSV avanza a 2028.",
+  "elo_debut_offset": -100,
+  "excluir": [
+    "Aldosivi",
+    "Estudiantes Rio Cuarto",
+    "San Martin S.J."
+  ],
+  "incluir": [
+    "Godoy Cruz",
+    "Deportivo Madryn"
+  ]
+}
