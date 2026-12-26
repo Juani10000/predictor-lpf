@@ -21,7 +21,7 @@ INFO_PATH = WEB / "clubes_info.json"
 OUT_PATH = WEB / "palmares.json"
 CACHE_DIR = ROOT / "data" / "wiki_palmares_cache"
 
-USER_AGENT = "LPFEstadisticasBot/1.3 (proyecto-educativo-personal; python-urllib)"
+USER_AGENT = "LPFEstadisticasBot/1.4 (proyecto-educativo-personal; python-urllib)"
 WIKI_API = "https://es.wikipedia.org/w/api.php"
 _LAST_REQ_TS = 0.0
 
@@ -33,6 +33,19 @@ PALMARES_HDR_RE = re.compile(
     r"\bpalmares\b|\btitulos oficiales\b|\btitulos locales\b|"
     r"\btitulos nacionales\b|\btitulos internacionales\b|\bcampeonatos oficiales\b|"
     r"\btitulos\b|\blogros\b"
+)
+
+SKIP_SPORTS_RE = re.compile(
+    r"(?:femenin|damas|caballeros|reserva|tercera|inferior|juvenil|infantil|formativ|"
+    r"senior|veteran|master|amistoso|no oficial|"
+    r"basquet|baloncesto|voley|voleibol|futsal|futbol\s*sala|futbol\s*de\s*salon|"
+    r"handball|balonmano|hockey|rugby|tenis|natacion|atletismo|patin|boxeo|"
+    r"softbol|beisbol|waterpolo|cestoball|ajedrez|\bpolo\b|\bgolf\b|\bremo\b|"
+    r"ciclismo|esgrima|judo|karate|taekwondo|squash|bowling|pesas|levantamiento|"
+    r"\btiro\b|yacht|adaptad|ciego|amputad|silla\s*de\s*ruedas|paralimp|"
+    r"beach|playa|e\s*sport|esport|gaming|"
+    r"liga\s*nacional|supercopa\s*de\s*la\s*liga|division\s*de\s*honor|"
+    r"sub\s*(?:23|20|19|18|17|16|15))"
 )
 
 SKIP_REGIONAL_RE = re.compile(
@@ -53,78 +66,60 @@ SKIP_REGIONAL_RE = re.compile(
 )
 
 SKIP_HEADING_RE = re.compile(
-    r"(?:femenin|reserva|tercera|inferior|juvenil|infantil|formativ|amistoso|no oficial|"
-    r"basquet|baloncesto|voley|voleibol|futsal|handball|hockey|rugby|tenis|"
-    r"natacion|atletismo|patin|boxeo|otros deportes|otras disciplinas|polideportiv|"
-    r"distincion|record|premios|individual|sub\s*(?:23|20|19|18|17|16|15)|playa|esport|"
-    r"segunda div|tercera div|cuarta div|otras div|otras categ|ascenso|"
-    r"subcampe|participacion|cronolog|honorific|referencia|vease tambien|enlaces externos|"
-    r"seccion.*deport)|" + SKIP_REGIONAL_RE.pattern
+    SKIP_SPORTS_RE.pattern
+    + r"|(?:otros\s*deportes|otras\s*disciplinas|disciplinas|otras\s*actividades|"
+    r"otras\s*secciones|otras\s*ramas|seccion(?:es)?\s+deportiv\w*|polideportiv|"
+    r"distincion|record|premios|individual|"
+    r"segunda\s*div|tercera\s*div|cuarta\s*div|otras\s*div|otras\s*categ|ascenso|"
+    r"subcampe|participacion|cronolog|honorific|referencia|vease\s*tambien|enlaces\s*externos)|"
+    + SKIP_REGIONAL_RE.pattern
 )
 
 SKIP_HDR_TBL_RE = re.compile(
-    r"(?:femenin|reserva|juvenil|inferior|infantil|amistoso|"
-    r"segunda|tercera|cuarta|ascenso|basquet|baloncesto|voley|futsal|hockey|rugby|handball)|"
+    SKIP_SPORTS_RE.pattern
+    + r"|(?:segunda|tercera|cuarta|ascenso|otros\s*deportes|otras\s*disciplinas|polideportiv)|"
     + SKIP_REGIONAL_RE.pattern
 )
 
 SKIP_ANEXO_RE = re.compile(
-    r"(?:femenin|basquet|baloncesto|voley|futsal|hockey|rugby|reserva|"
-    r"jugador|futbolista|entrenador|uniforme|rivalidad|temporada|partido)"
+    r"(?:femenin|basquet|baloncesto|voley|futsal|futbol\s*sala|hockey|rugby|handball|"
+    r"balonmano|tenis|reserva|jugador|futbolista|entrenador|uniforme|rivalidad|temporada|partido)"
 )
 
 SKIP_LINE_RE = re.compile(
-    r"(?:subcampe|subtitul|finalista|tercer puesto|femenin|reserva|tercera|juvenil|"
-    r"inferior|infantil|amistoso|no oficial|sub\s*(?:23|20|19|18|17|16|15)|playa|futsal|"
-    r"primera\s+(?:division\s+)?[bcd]\b|primera\s+nacional\b|\bb\s+nacional\b|"
-    r"segunda\s+division|tercera\s+division|cuarta\s+division|torneo\s+argentino\s+[ab]|"
-    r"torneo\s+federal|copa\s+provincia\s+de\b)|" + SKIP_REGIONAL_RE.pattern
+    SKIP_SPORTS_RE.pattern
+    + r"|(?:subcampe|subtitul|finalista|tercer\s*puesto|"
+    r"primera\s+(?:division\s+)?[bcd]\b|primera\s+nacional\b|\bb\s+nacional\b|\bnacional\s+b\b|"
+    r"\bprimera\s+[bcd]\b|\b[bc]\s+metropolitan\w*|\bfederal\s+[abc]\b|"
+    r"segunda\s+division|tercera\s+division|cuarta\s+division|torneo\s+argentino\s+[abc]\b|"
+    r"torneo\s+federal|ascenso|promocion|reducido|liguilla|pre\s*libertadores|pre\s*sudamericana|"
+    r"clasificatori\w*|desempate|copa\s+provincia\s+de\b|"
+    r"copa\s*campeonato|copa\s*de\s*competencia|copa\s*de\s*honor|campeonato\s*de\s*honor|"
+    r"copa\s*escobar|escobar\s*gerona|ibarguren|jockey\s*club|beccar\s*varela|"
+    r"estimulo|copa\s*suecia|centenario|bicentenario|bullrich|pedro\s*ramirez|sarmiento|"
+    r"aldao|tie\s*cup|cup\s*tie|cousenier|chevallier\s*boutell|suruga|"
+    r"copa\s*de\s*oro|copa\s*de\s*verano|torneo\s*de\s*verano|copa\s*de\s*la\s*republica|"
+    r"copa\s*britanica|competencia\s*britanica)|"
+    + SKIP_REGIONAL_RE.pattern
 )
 
+# Lista blanca: solo torneos principales (nacionales e internacionales)
 COMP_PATTERNS = [
-    ("supercopa_int", "Supercopa Internacional", "nacional", r"supercopa\s*internacional"),
-    ("supercopa_arg", "Supercopa Argentina", "nacional", r"supercopa\s*argentina"),
-    ("supercopa_sud", "Supercopa Sudamericana", "internacional", r"supercopa\s*sudamericana|supercopa\s*joao\s*havelange"),
-    ("recopa", "Recopa Sudamericana", "internacional", r"recopa\s*sudamericana"),
-    ("master_supercopa", "Copa M\u00e1ster de Supercopa", "internacional", r"master\s*de\s*supercopa"),
-    ("master_supercopa", "Copa M\u00e1ster de Conmebol", "internacional", r"master\s*de\s*conmebol"),
-    ("copa_oro", "Copa de Oro Nicol\u00e1s Leoz", "internacional", r"copa\s*de\s*oro"),
-    ("mercosur", "Copa Mercosur", "internacional", r"copa\s*mercosur"),
-    ("suruga", "Copa Suruga Bank", "internacional", r"suruga\s*bank|j\s*league\s*sudamericana"),
-    ("conmebol", "Copa Conmebol", "internacional", r"copa\s*conmebol"),
-    ("interamericana", "Copa Interamericana", "internacional", r"copa\s*interamericana"),
     ("mundial_clubes", "Mundial de Clubes", "internacional", r"mundial\s*de\s*clubes"),
     ("intercontinental", "Copa Intercontinental", "internacional", r"copa\s*intercontinental|europea\s*sudamericana"),
     ("libertadores", "Copa Libertadores", "internacional", r"copa\s*libertadores"),
     ("sudamericana", "Copa Sudamericana", "internacional", r"copa\s*sudamericana"),
+    ("recopa", "Recopa Sudamericana", "internacional", r"recopa\s*sudamericana"),
+    ("supercopa_sud", "Supercopa Sudamericana", "internacional", r"supercopa\s*sudamericana|supercopa\s*joao\s*havelange"),
+    ("mercosur", "Copa Mercosur", "internacional", r"copa\s*mercosur"),
+    ("conmebol", "Copa Conmebol", "internacional", r"copa\s*conmebol"),
+    ("interamericana", "Copa Interamericana", "internacional", r"copa\s*interamericana"),
+    ("supercopa_int", "Supercopa Internacional", "nacional", r"supercopa\s*internacional"),
+    ("supercopa_arg", "Supercopa Argentina", "nacional", r"supercopa\s*(?:de\s*)?argentina"),
     ("trofeo_campeones", "Trofeo de Campeones", "nacional", r"trofeo\s*de\s*campeones"),
     ("copa_liga", "Copa de la Liga Profesional", "nacional", r"copa\s*de\s*la\s*liga|copa\s*diego\s*armando\s*maradona"),
     ("copa_liga", "Copa de la Superliga", "nacional", r"copa\s*de\s*la\s*superliga"),
     ("copa_argentina", "Copa Argentina", "nacional", r"copa\s*argentina"),
-    ("rioplatense", "Copa Escobar-Gerona", "internacional", r"escobar\s*gerona"),
-    ("rioplatense", "Copa Aldao", "internacional", r"copa.*aldao"),
-    ("rioplatense", "Cup Tie Competition", "internacional", r"\btie\s*cup\b|\bcup\s*tie\b"),
-    ("rioplatense", "Copa de Honor Cousenier", "internacional", r"honor\s*cousenier"),
-    ("rioplatense", "Copa Chevallier Boutell", "internacional", r"chevallier\s*boutell"),
-    ("copa_nacional", "Copa Campeonato", "nacional", r"copa\s*campeonato"),
-    ("copa_nacional", "Copa Dr. Carlos Ibarguren", "nacional", r"ibarguren"),
-    ("copa_nacional", "Copa Adri\u00e1n C. Escobar", "nacional", r"adrian.*escobar|copa\s*escobar"),
-    ("copa_nacional", "Copa de Competencia Brit\u00e1nica", "nacional", r"competencia\s*britanica|britanica\s*george"),
-    ("copa_nacional", "Copa de Competencia Jockey Club", "nacional", r"competencia.*jockey\s*club|\bjockey\s*club\b"),
-    ("copa_nacional", "Copa de Competencia LAF", "nacional", r"competencia\s*laf"),
-    ("copa_nacional", "Copa de Competencia \u00abLa Naci\u00f3n\u00bb", "nacional", r"competencia.*la\s*nacion"),
-    ("copa_nacional", "Copa de Competencia de la Asociaci\u00f3n Amateurs", "nacional", r"competencia.*asociacion\s*amateurs"),
-    ("copa_nacional", "Copa de Competencia", "nacional", r"copa\s*de\s*competencia"),
-    ("copa_nacional", "Copa de Honor", "nacional", r"copa\s*de\s*honor"),
-    ("copa_nacional", "Copa Centenario", "nacional", r"copa\s*centenario"),
-    ("copa_nacional", "Copa de la Rep\u00fablica", "nacional", r"copa\s*de\s*la\s*republica"),
-    ("copa_nacional", "Copa Beccar Varela", "nacional", r"beccar\s*varela"),
-    ("copa_nacional", "Copa Suecia", "nacional", r"copa\s*suecia"),
-    ("copa_nacional", "Copa Est\u00edmulo", "nacional", r"copa\s*estimulo"),
-    ("copa_nacional", "Copa del Bicentenario", "nacional", r"copa\s*del\s*bicentenario"),
-    ("copa_nacional", "Copa Bullrich", "nacional", r"copa\s*bullrich"),
-    ("copa_nacional", "Copa General Pedro Ram\u00edrez", "nacional", r"pedro\s*ramirez"),
-    ("copa_nacional", "Copa Domingo F. Sarmiento", "nacional", r"domingo.*sarmiento"),
     ("liga", "Primera Divisi\u00f3n", "nacional", r"primera\s*division|liga\s*profesional"),
 ]
 
@@ -483,13 +478,18 @@ class WikiPalmaresParser(HTMLParser):
                             SKIP_HEADING_RE.search(bn)
                             or any(
                                 w in bn
-                                for w in ("amateur", "profesional", "nacional", "internacional", "regional", "provincial", "femenin", "reserva", "juvenil", "inferior", "liga ")
+                                for w in (
+                                    "amateur", "profesional", "nacional", "internacional",
+                                    "regional", "provincial", "femenin", "reserva",
+                                    "juvenil", "inferior", "liga ", "futbol masculino",
+                                )
                             )
                         ):
                             tbl["sub_ctx"] = bn
                     elif tbl["is_hdr_row"] and (not tbl["rows"] or len(non_empty) >= 2):
                         tbl["headers"] = row
-                        tbl["sub_ctx"] = ""
+                        if not SKIP_HEADING_RE.search(tbl["sub_ctx"]):
+                            tbl["sub_ctx"] = ""
                     else:
                         ctx, in_palm, skip = self._ctx_estado(tbl["sub_ctx"])
                         if in_palm and not skip:
@@ -876,9 +876,8 @@ def resumen_linea(nombre: str, res: dict) -> str:
     nac = sum(int(c["cantidad"]) for c in copas if c.get("ambito") == "nacional")
     intl = sum(int(c["cantidad"]) for c in copas if c.get("ambito") == "internacional")
     tot = nac + intl
-    det = ", ".join(f"{c['nombre']} x{c['cantidad']}" for c in copas[:5])
-    extra = f" (+{len(copas) - 5} mas)" if len(copas) > 5 else ""
-    return f"{nombre}: {tot} tit. ({nac} nac / {intl} int) -> {det}{extra} [{res.get('fuente_pagina','')}]"
+    det = ", ".join(f"{c['nombre']} x{c['cantidad']}" for c in copas)
+    return f"{nombre}: {tot} tit. ({nac} nac / {intl} int) -> {det} [{res.get('fuente_pagina','')}]"
 
 
 def save_doc(salida: dict[str, dict]) -> None:

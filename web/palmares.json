@@ -83,47 +83,6 @@
           ]
         },
         {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Jockey Club",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1919",
-            "1925"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 5,
-          "ambito": "nacional",
-          "anios": [
-            "1919",
-            "1923",
-            "1924",
-            "1940",
-            "1944"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1926"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Británica",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1946"
-          ]
-        },
-        {
           "tipo": "intercontinental",
           "nombre": "Copa Intercontinental",
           "cantidad": 3,
@@ -151,17 +110,6 @@
         {
           "tipo": "sudamericana",
           "nombre": "Copa Sudamericana",
-          "cantidad": 3,
-          "ambito": "internacional",
-          "anios": [
-            "2004",
-            "2005",
-            "2026"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
           "cantidad": 4,
           "ambito": "internacional",
           "anios": [
@@ -170,61 +118,6 @@
             "2006",
             "2008"
           ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1989"
-          ]
-        },
-        {
-          "tipo": "master_supercopa",
-          "nombre": "Copa Máster de Supercopa",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1992"
-          ]
-        },
-        {
-          "tipo": "copa_oro",
-          "nombre": "Copa de Oro Nicolás Leoz",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1993"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Escobar-Gerona",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1945",
-            "1946"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Cup Tie Competition",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1919"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa de Honor Cousenier",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1920"
-          ]
         }
       ]
     },
@@ -232,13 +125,6 @@
       "estado": "ok",
       "fuente_pagina": "Club Atlético Rosario Central",
       "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 7,
-          "ambito": "nacional",
-          "anios": []
-        },
         {
           "tipo": "liga",
           "nombre": "Primera División",
@@ -277,51 +163,6 @@
           "ambito": "nacional",
           "anios": [
             "2023"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1915"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Jockey Club",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1916"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia de la Asociación Amateurs",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1920"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1916"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia «La Nación»",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1913"
           ]
         },
         {
@@ -416,54 +257,6 @@
           ]
         },
         {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1937",
-            "1941",
-            "1942",
-            "1952"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1941"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Jockey Club",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1914"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Campeonato",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "2014"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia LAF",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1932"
-          ]
-        },
-        {
           "tipo": "intercontinental",
           "nombre": "Copa Intercontinental",
           "cantidad": 1,
@@ -487,15 +280,6 @@
         {
           "tipo": "sudamericana",
           "nombre": "Copa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2014"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
           "cantidad": 3,
           "ambito": "internacional",
           "anios": [
@@ -505,52 +289,12 @@
           ]
         },
         {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1997"
-          ]
-        },
-        {
           "tipo": "interamericana",
           "nombre": "Copa Interamericana",
           "cantidad": 1,
           "ambito": "internacional",
           "anios": [
             "1987"
-          ]
-        },
-        {
-          "tipo": "suruga",
-          "nombre": "Copa Suruga Bank",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2015"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 5,
-          "ambito": "internacional",
-          "anios": [
-            "1936",
-            "1937",
-            "1941",
-            "1945",
-            "1947"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Cup Tie Competition",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1914"
           ]
         }
       ]
@@ -601,15 +345,6 @@
           "ambito": "nacional",
           "anios": [
             "1929"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Centenario",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1993"
           ]
         }
       ]
@@ -684,21 +419,12 @@
           ]
         },
         {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
+          "tipo": "sudamericana",
+          "nombre": "Copa Sudamericana",
           "cantidad": 1,
           "ambito": "internacional",
           "anios": [
             "1996"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1997"
           ]
         }
       ]
@@ -739,63 +465,6 @@
             "1988/89",
             "1994",
             "2002"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia de la Asociación Amateurs",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1924",
-            "1925",
-            "1926"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1938",
-            "1939"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Jockey Club",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1917"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1918"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia «La Nación»",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1914"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1939"
           ]
         },
         {
@@ -843,44 +512,6 @@
             "1974",
             "1975"
           ]
-        },
-        {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1994",
-            "1995"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1995"
-          ]
-        },
-        {
-          "tipo": "suruga",
-          "nombre": "Copa Suruga Bank",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2018"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1938",
-            "1939"
-          ]
         }
       ]
     },
@@ -924,15 +555,6 @@
           "ambito": "internacional",
           "anios": [
             "1996"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2026"
           ]
         }
       ]
@@ -988,15 +610,6 @@
           "anios": [
             "2020"
           ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2021"
-          ]
         }
       ]
     },
@@ -1033,44 +646,6 @@
           "ambito": "nacional",
           "anios": [
             "2014"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1920"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1922",
-            "1925"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 2,
-          "ambito": "nacional",
-          "anios": [
-            "1942",
-            "1943"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Británica",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
           ]
         }
       ]
@@ -1132,24 +707,6 @@
           ]
         },
         {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1945"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        },
-        {
           "tipo": "intercontinental",
           "nombre": "Copa Intercontinental",
           "cantidad": 1,
@@ -1198,33 +755,6 @@
             "2004",
             "2013"
           ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1921"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1911"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Adrián C. Escobar",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1949"
-          ]
         }
       ]
     },
@@ -1264,15 +794,6 @@
           ]
         },
         {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1943"
-          ]
-        },
-        {
           "tipo": "libertadores",
           "nombre": "Copa Libertadores",
           "cantidad": 1,
@@ -1297,24 +818,6 @@
           "ambito": "internacional",
           "anios": [
             "2001"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1927"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Campeonato",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1923"
           ]
         }
       ]
@@ -1348,32 +851,12 @@
             "1939",
             "1971"
           ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1916",
-            "1917",
-            "1919"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Estímulo",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1924"
-          ]
         }
       ]
     },
     "Racing Club": {
       "estado": "ok",
-      "fuente_pagina": "Anexo:Palmarés del Racing Club",
+      "fuente_pagina": "Racing Club",
       "copas": [
         {
           "tipo": "liga",
@@ -1399,67 +882,6 @@
             "2001",
             "2014",
             "2018-19"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Bullrich",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1910"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 4,
-          "ambito": "nacional",
-          "anios": [
-            "1912",
-            "1913",
-            "1915",
-            "1917"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Dr. Carlos Ibarguren",
-          "cantidad": 8,
-          "ambito": "nacional",
-          "anios": [
-            "1913",
-            "1914",
-            "1916",
-            "1917",
-            "1918"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa Beccar Varela",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1932"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1933"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia Británica",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1945"
           ]
         },
         {
@@ -1500,40 +922,12 @@
           ]
         },
         {
-          "tipo": "supercopa_sud",
-          "nombre": "Supercopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "1988"
-          ]
-        },
-        {
           "tipo": "sudamericana",
           "nombre": "Copa Sudamericana",
           "cantidad": 1,
           "ambito": "internacional",
           "anios": [
-            "2024"
-          ]
-        },
-        {
-          "tipo": "recopa",
-          "nombre": "Recopa Sudamericana",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2025"
-          ]
-        },
-        {
-          "tipo": "rioplatense",
-          "nombre": "Copa Aldao",
-          "cantidad": 2,
-          "ambito": "internacional",
-          "anios": [
-            "1917",
-            "1918"
+            "1988"
           ]
         }
       ]
@@ -1618,24 +1012,9 @@
       "copas": []
     },
     "Godoy Cruz": {
-      "estado": "ok",
-      "fuente_pagina": "Club Deportivo Godoy Cruz Antonio Tomba",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 7,
-          "ambito": "nacional",
-          "anios": [
-            "1987",
-            "1989",
-            "1993",
-            "2007",
-            "2012",
-            "2014"
-          ]
-        }
-      ]
+      "estado": "sin_detectar",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Colon Santa Fe": {
       "estado": "ok",
@@ -1668,15 +1047,6 @@
           "ambito": "nacional",
           "anios": [
             "2009"
-          ]
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1920"
           ]
         }
       ]
@@ -1772,34 +1142,13 @@
           "anios": [
             "2007"
           ]
-        },
-        {
-          "tipo": "suruga",
-          "nombre": "Copa Suruga Bank",
-          "cantidad": 1,
-          "ambito": "internacional",
-          "anios": [
-            "2008"
-          ]
         }
       ]
     },
     "Quilmes": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Argentino de Quilmes",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 3,
-          "ambito": "nacional",
-          "anios": [
-            "1905",
-            "1911",
-            "1922"
-          ]
-        }
-      ]
+      "estado": "sin_detectar",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Nueva Chicago": {
       "estado": "sin_detectar",
@@ -1812,59 +1161,19 @@
       "copas": []
     },
     "Aldosivi": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético Aldosivi",
-      "copas": [
-        {
-          "tipo": "liga",
-          "nombre": "Primera División",
-          "cantidad": 6,
-          "ambito": "nacional",
-          "anios": [
-            "1973",
-            "1974",
-            "1975",
-            "1989",
-            "1993",
-            "1994"
-          ]
-        }
-      ]
+      "estado": "sin_detectar",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Deportivo Madryn": {
-      "estado": "ok",
-      "fuente_pagina": "Liga de Fútbol Valle del Chubut",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Honor",
-          "cantidad": 37,
-          "ambito": "nacional",
-          "anios": []
-        },
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de Competencia",
-          "cantidad": 19,
-          "ambito": "nacional",
-          "anios": []
-        }
-      ]
+      "estado": "sin_detectar",
+      "fuente_pagina": "",
+      "copas": []
     },
     "San Martin T.": {
-      "estado": "ok",
-      "fuente_pagina": "Club Atlético San Martín (Tucumán)",
-      "copas": [
-        {
-          "tipo": "copa_nacional",
-          "nombre": "Copa de la República",
-          "cantidad": 1,
-          "ambito": "nacional",
-          "anios": [
-            "1944"
-          ]
-        }
-      ]
+      "estado": "sin_detectar",
+      "fuente_pagina": "",
+      "copas": []
     },
     "Estudiantes Rio Cuarto": {
       "estado": "sin_detectar",
