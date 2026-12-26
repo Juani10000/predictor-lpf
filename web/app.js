@@ -743,7 +743,12 @@
       el("div", "sim-club-name", eqL.nombre),
       el("div", "sim-club-meta", `Elo ${sim.eloL.toFixed(1)} · Local (+${state.datos.modelo.ventaja_local_elo})`)
     );
-    cL.append(crearBadge(eqL.nombre, "lg"), iL);
+    const bSimL = crearBadge(eqL.nombre, "lg");
+    bSimL.setAttribute("data-club-open", eqL.nombre);
+    bSimL.setAttribute("role", "button");
+    bSimL.setAttribute("tabindex", "0");
+    bSimL.setAttribute("title", `Ver historia y palmarés de ${eqL.nombre}`);
+    cL.append(bSimL, iL);
 
     const xgBox = el("div", "sim-xg-box");
     xgBox.append(
@@ -757,7 +762,12 @@
       el("div", "sim-club-name", eqV.nombre),
       el("div", "sim-club-meta", `Elo ${sim.eloV.toFixed(1)} · Visitante`)
     );
-    cV.append(iV, crearBadge(eqV.nombre, "lg"));
+    const bSimV = crearBadge(eqV.nombre, "lg");
+    bSimV.setAttribute("data-club-open", eqV.nombre);
+    bSimV.setAttribute("role", "button");
+    bSimV.setAttribute("tabindex", "0");
+    bSimV.setAttribute("title", `Ver historia y palmarés de ${eqV.nombre}`);
+    cV.append(iV, bSimV);
 
     hdr.append(cL, xgBox, cV);
 

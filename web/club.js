@@ -4,16 +4,40 @@
   const mState = {
     ctx: null,
     infoMap: null,
-    predData: null,
+    palmData: null,
     clubActual: null,
-    tabActual: "resumen",
     historial: [],
     byNorm: new Map(),
-    activos: [],
-    statsLiga: null,
+    copaSelIdx: null,
   };
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  let gradSeq = 0;
+
+  const ORDEN_COPAS = {
+    intercontinental: 1,
+    mundial_clubes: 2,
+    libertadores: 3,
+    sudamericana: 4,
+    recopa: 5,
+    supercopa_sud: 6,
+    conmebol: 7,
+    mercosur: 8,
+    interamericana: 9,
+    master_supercopa: 10,
+    copa_oro: 11,
+    suruga: 12,
+    rioplatense: 13,
+    copa_int: 14,
+    liga: 20,
+    copa_argentina: 21,
+    copa_liga: 22,
+    trofeo_campeones: 23,
+    supercopa_arg: 24,
+    supercopa_int: 25,
+    copa_nacional: 26,
+    otros: 30,
+  };
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -29,22 +53,6 @@
     return node;
   }
 
-  function svgEl(paths, size = 16) {
-    const s = svgNode("svg", {
-      viewBox: "0 0 24 24",
-      width: size,
-      height: size,
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": 2,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-    });
-    paths.forEach(([tag, attrs]) => s.appendChild(svgNode(tag, attrs)));
-    return s;
-  }
-
   function normTxt(s) {
     if (mState.ctx && typeof mState.ctx.norm === "function") {
       return mState.ctx.norm(String(s || ""));
@@ -58,109 +66,11 @@
       .trim();
   }
 
-  function clamp(n, lo, hi) {
-    return Math.max(lo, Math.min(hi, n));
-  }
-
   function badge(nombre, size = "lg") {
     if (mState.ctx && typeof mState.ctx.crearBadge === "function") {
       return mState.ctx.crearBadge(nombre, size);
     }
     return el("span", "cf-badge-fallback", String(nombre || "?").slice(0, 2).toUpperCase());
-  }
-
-  function avisar(msg) {
-    if (mState.ctx && typeof mState.ctx.toast === "function") {
-      mState.ctx.toast(msg);
-    }
-  }
-
-  // Lectura defensiva de campos en datos_web.json
-  function getForma(eq) {
-    for (const k of ["pts_ema", "ema_pts", "forma", "pts_recientes"]) {
-      if (typeof eq[k] === "number" && Number.isFinite(eq[k])) return eq[k];
-    }
-    return null;
-  }
-
-  function getPJ(eq) {
-    for (const k of ["pj", "partidos", "partidos_jugados", "n_partidos"]) {
-      if (typeof eq[k] === "number" && Number.isFinite(eq[k])) return Math.round(eq[k]);
-    }
-    return null;
-  }
-
-  function getUltimos(eq) {
-    for (const k of ["ultimos_5", "ultimos5", "racha", "forma_5", "last5"]) {
-      const val = eq[k];
-      if (Array.isArray(val) && val.length) {
-        return val
-          .map((x) => String(x).trim().toUpperCase().slice(0, 1))
-          .filter((c) => ["G", "E", "P", "V", "D", "W", "L"].includes(c));
-      }
-      if (typeof val === "string" && val.trim()) {
-        const clean = val.toUpperCase().replace(/[^GEPVDWL]/g, "");
-        if (clean.length) return clean.split("").slice(-5);
-      }
-    }
-    return [];
-  }
-
-  function getHistorialPartidos(eq) {
-    for (const k of ["ultimos_partidos", "historial_reciente", "partidos_recientes"]) {
-      if (Array.isArray(eq[k]) && eq[k].length) return eq[k];
-    }
-    return [];
-  }
-
-  function getExtraNum(eq, keys) {
-    for (const k of keys) {
-      if (typeof eq[k] === "number" && Number.isFinite(eq[k])) return eq[k];
-    }
-    return null;
-  }
-
-  function normalizarResChar(c) {
-    if (c === "G" || c === "V" || c === "W") return { cls: "win", lbl: "G" };
-    if (c === "P" || c === "D" || c === "L") return { cls: "loss", lbl: "P" };
-    return { cls: "draw", lbl: "E" };
-  }
-
-  function statsResumen(arr) {
-    if (!arr.length) return { mean: 0, std: 1, min: 0, max: 1, values: [] };
-    const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
-    const v = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / arr.length;
-    return {
-      mean,
-      std: Math.max(Math.sqrt(v), 1e-6),
-      min: Math.min(...arr),
-      max: Math.max(...arr),
-      values: arr.slice(),
-    };
-  }
-
-  function percentilDe(values, val, invertir = false) {
-    if (!values || !values.length || typeof val !== "number" || !Number.isFinite(val)) return null;
-    let peores = 0;
-    let iguales = 0;
-    for (const x of values) {
-      if (x === val) iguales++;
-      else if (invertir ? x > val : x < val) peores++;
-    }
-    return Math.round(((peores + 0.5 * iguales) / values.length) * 100);
-  }
-
-  function zScoreDe(val, stat, invertir = false) {
-    if (typeof val !== "number" || !Number.isFinite(val) || !stat || stat.std <= 1e-6) return null;
-    const z = (val - stat.mean) / stat.std;
-    return invertir ? -z : z;
-  }
-
-  function bandaPercentil(pct) {
-    if (pct === null) return "mid";
-    if (pct >= 75) return "high";
-    if (pct >= 40) return "mid";
-    return "low";
   }
 
   function indexarEquipos() {
@@ -171,188 +81,326 @@
     lista.forEach((eq) => {
       if (eq && eq.nombre) mState.byNorm.set(normTxt(eq.nombre), eq);
     });
-    mState.activos = lista.filter((e) => e.activo).slice().sort((a, b) => (b.elo || 0) - (a.elo || 0));
-
-    const elos = mState.activos.map((e) => e.elo).filter((n) => typeof n === "number");
-    const atks = mState.activos.map((e) => e.atk).filter((n) => typeof n === "number");
-    const defs = mState.activos.map((e) => e.def).filter((n) => typeof n === "number");
-    const frms = mState.activos.map((e) => getForma(e)).filter((n) => typeof n === "number");
-
-    mState.statsLiga = {
-      elo: statsResumen(elos),
-      atk: statsResumen(atks),
-      def: statsResumen(defs),
-      frm: statsResumen(frms),
-      porElo: mState.activos.slice().sort((a, b) => (b.elo || 0) - (a.elo || 0)),
-      porAtk: mState.activos.filter((e) => typeof e.atk === "number").sort((a, b) => b.atk - a.atk),
-      porDef: mState.activos.filter((e) => typeof e.def === "number").sort((a, b) => a.def - b.def),
-      porFrm: mState.activos.filter((e) => getForma(e) !== null).sort((a, b) => getForma(b) - getForma(a)),
-    };
   }
 
   function buscarEquipo(nombre) {
     if (!nombre) return null;
-    return mState.byNorm.get(normTxt(nombre)) || null;
+    const raw = String(nombre).replace(/\s*\(hist\.\)\s*$/i, "").trim();
+    return mState.byNorm.get(normTxt(raw)) || null;
   }
 
-  function obtenerInfoClub(nombre) {
-    if (!mState.infoMap || !nombre) return null;
-    if (mState.infoMap[nombre]) return mState.infoMap[nombre];
+  function buscarEnMapa(mapObj, nombre) {
+    if (!mapObj || !nombre) return null;
+    if (mapObj[nombre]) return mapObj[nombre];
     const q = normTxt(nombre);
-    for (const [k, v] of Object.entries(mState.infoMap)) {
+    for (const [k, v] of Object.entries(mapObj)) {
       if (normTxt(k) === q) return v;
     }
     return null;
   }
 
-  function rankDe(arr, eq) {
-    const idx = arr.findIndex((x) => x.nombre === eq.nombre);
-    return idx === -1 ? null : { pos: idx + 1, total: arr.length };
+  function obtenerInfoClub(nombre) {
+    return buscarEnMapa(mState.infoMap, nombre);
   }
 
-  function detectarPerfiles(eq) {
-    const tags = [];
-    const st = mState.statsLiga;
-    const rElo = rankDe(st.porElo, eq);
-    const rAtk = rankDe(st.porAtk, eq);
-    const rDef = rankDe(st.porDef, eq);
-    const rFrm = rankDe(st.porFrm, eq);
-
-    if (!eq.activo) {
-      tags.push({ txt: "Fuera de LPF actual", cls: "muted" });
-      return tags;
-    }
-    if (rElo && rElo.pos === 1) tags.push({ txt: "L\u00edder Elo", cls: "accent" });
-    else if (rElo && rElo.pos <= 5) tags.push({ txt: "Top 5 Elo", cls: "accent" });
-
-    if (rAtk && rAtk.pos <= 5) tags.push({ txt: "Top 5 ofensivo", cls: "good" });
-    if (rDef && rDef.pos <= 5) tags.push({ txt: "Top 5 defensivo", cls: "good" });
-    if (rFrm && rFrm.pos <= 5) tags.push({ txt: "Top 5 en forma", cls: "good" });
-    if (rAtk && rDef && rAtk.pos <= 10 && rDef.pos > 16) tags.push({ txt: "Perfil ofensivo abierto", cls: "slate" });
-    if (rAtk && rDef && rDef.pos <= 10 && rAtk.pos > 16) tags.push({ txt: "Perfil conservador", cls: "slate" });
-    if (!tags.length && rElo && rElo.pos <= Math.ceil(rElo.total / 2)) {
-      tags.push({ txt: "Mitad superior", cls: "slate" });
-    }
-    if (!tags.length) tags.push({ txt: "Bajo la media LPF", cls: "muted" });
-    return tags.slice(0, 4);
+  function obtenerPalmClub(nombre) {
+    if (!mState.palmData) return null;
+    const root = (mState.palmData.clubes && typeof mState.palmData.clubes === "object")
+      ? mState.palmData.clubes
+      : mState.palmData;
+    return buscarEnMapa(root, nombre);
   }
 
-  function normalizarProb(val) {
-    if (typeof val !== "number" || !Number.isFinite(val)) return null;
-    return val <= 1.001 ? val * 100 : val;
+  function clasificarTipoPorNombre(texto) {
+    const n = normTxt(texto);
+    if (n.includes("supercopa internacional")) return "supercopa_int";
+    if (n.includes("supercopa argentina")) return "supercopa_arg";
+    if (n.includes("supercopa sudamericana") || n.includes("joao havelange")) return "supercopa_sud";
+    if (n.includes("recopa")) return "recopa";
+    if (n.includes("master de supercopa") || n.includes("master de conmebol")) return "master_supercopa";
+    if (n.includes("copa de oro")) return "copa_oro";
+    if (n.includes("mercosur")) return "mercosur";
+    if (n.includes("suruga") || n.includes("j league")) return "suruga";
+    if (n.includes("conmebol")) return "conmebol";
+    if (n.includes("interamericana")) return "interamericana";
+    if (n.includes("mundial de clubes")) return "mundial_clubes";
+    if (n.includes("intercontinental") || n.includes("europea sudamericana")) return "intercontinental";
+    if (n.includes("libertadores")) return "libertadores";
+    if (n.includes("sudamericana")) return "sudamericana";
+    if (n.includes("trofeo de campeones")) return "trofeo_campeones";
+    if (n.includes("copa de la liga") || n.includes("copa de la superliga") || n.includes("diego armando maradona")) return "copa_liga";
+    if (n.includes("copa argentina")) return "copa_argentina";
+    if (n.includes("aldao") || n.includes("tie cup") || n.includes("cousenier") || n.includes("escobar gerona")) return "rioplatense";
+    if (n.includes("primera division") || n.includes("liga profesional") || n === "ligas locales") return "liga";
+    if (n.includes("internacional")) return "copa_int";
+    if (n.includes("copa ")) return "copa_nacional";
+    return "otros";
   }
 
-  function calcularChances(eqL, eqV, fechaIso) {
-    const ctx = mState.ctx;
-    const f = fechaIso || (ctx && ctx.datos && (ctx.datos.fecha_defecto_sim || ctx.datos.datos_hasta)) || "2026-12-25";
-    if (eqL && eqV && ctx && typeof ctx.simularPartido === "function") {
-      try {
-        const sim = ctx.simularPartido(eqL, eqV, f, true);
-        if (sim && Array.isArray(sim.pFinal) && sim.pFinal.length === 3) {
-          return { pL: sim.pFinal[2] * 100, pE: sim.pFinal[1] * 100, pV: sim.pFinal[0] * 100 };
-        }
-      } catch {}
-    }
-    const diff = ((eqL.elo || 1500) + 60) - (eqV.elo || 1500);
-    const eL = 1 / (1 + Math.pow(10, -diff / 400));
-    const pE = Math.max(18, 30 - Math.abs(diff) * 0.04);
-    const r = 100 - pE;
-    return { pL: r * eL, pE, pV: r * (1 - eL) };
-  }
-
-  function buscarProximosPartidos(nombreClub) {
-    const q = normTxt(nombreClub);
-    const fuentes = [];
-    if (mState.predData) fuentes.push(mState.predData);
-    if (mState.ctx && mState.ctx.datos) fuentes.push(mState.ctx.datos);
-    const claves = ["predicciones", "proximos_partidos", "proximos", "fecha_proxima", "partidos_fecha", "partidos"];
-    const encontrados = [];
-    const vistos = new Set();
-
-    for (const src of fuentes) {
-      let lista = null;
-      if (Array.isArray(src)) lista = src;
-      else if (src && typeof src === "object") {
-        for (const k of claves) {
-          if (Array.isArray(src[k]) && src[k].length) {
-            lista = src[k];
-            break;
-          }
-        }
+  function parsearDetalleTitulos(arr) {
+    if (!Array.isArray(arr) || !arr.length) return [];
+    const out = [];
+    arr.forEach((raw) => {
+      const txt = String(raw || "").trim();
+      if (!txt) return;
+      const m1 = txt.match(/^([^:(]+?)\s*\((\d{1,2})\)(?:\s*:\s*(.*))?$/);
+      const m2 = txt.match(/^(\d{1,2})\s*[x×]?\s+([^:(]+?)(?:\s*:\s*(.*))?$/i);
+      let nombre = "";
+      let cantidad = 0;
+      let resto = "";
+      if (m1) {
+        nombre = m1[1].trim();
+        cantidad = Number(m1[2]);
+        resto = (m1[3] || "").trim();
+      } else if (m2) {
+        cantidad = Number(m2[1]);
+        nombre = m2[2].trim();
+        resto = (m2[3] || "").trim();
       }
-      if (!lista) continue;
+      if (!nombre || !Number.isFinite(cantidad) || cantidad <= 0) return;
+      const anios = resto.match(/\b(?:18|19|20)\d{2}(?:\s*[-–/]\s*(?:\d{2}|\d{4}))?\b/g) || [];
+      out.push({
+        tipo: clasificarTipoPorNombre(nombre),
+        nombre,
+        cantidad,
+        anios: Array.from(new Set(anios)),
+      });
+    });
+    return out;
+  }
 
-      for (const item of lista) {
-        if (!item || typeof item !== "object") continue;
-        if (typeof item.goles_local === "number" || typeof item.gl === "number") continue;
-        const nL = item.local || item.equipo_local;
-        const nV = item.visitante || item.equipo_visitante;
-        if (typeof nL !== "string" || typeof nV !== "string") continue;
-        if (normTxt(nL) !== q && normTxt(nV) !== q) continue;
-        const fecha = item.fecha ? String(item.fecha) : "";
-        const key = `${normTxt(nL)}-${normTxt(nV)}-${fecha}`;
-        if (vistos.has(key)) continue;
-        vistos.add(key);
+  function ordenarCopas(lista) {
+    return lista.slice().sort((a, b) => {
+      const oa = ORDEN_COPAS[a.tipo] ?? 29;
+      const ob = ORDEN_COPAS[b.tipo] ?? 29;
+      if (oa !== ob) return oa - ob;
+      return (Number(b.cantidad) || 0) - (Number(a.cantidad) || 0);
+    });
+  }
 
-        const eqL = buscarEquipo(nL);
-        const eqV = buscarEquipo(nV);
-        const loc = normalizarProb(item.prob_local ?? item.p_local ?? (item.probs && item.probs.local));
-        const emp = normalizarProb(item.prob_empate ?? item.p_empate ?? (item.probs && item.probs.empate));
-        const vis = normalizarProb(item.prob_visitante ?? item.p_visitante ?? (item.probs && item.probs.visitante));
-        const probs = (loc !== null && emp !== null && vis !== null)
-          ? { pL: loc, pE: emp, pV: vis }
-          : (eqL && eqV ? calcularChances(eqL, eqV, fecha) : null);
-
-        encontrados.push({
-          local: nL,
-          visitante: nV,
-          esLocal: normTxt(nL) === q,
-          rival: normTxt(nL) === q ? nV : nL,
-          fecha,
-          torneo: item.torneo || item.competencia || item.jornada || "",
-          probs,
-        });
+  function obtenerCopasClub(info, palmInfo) {
+    if (palmInfo && Array.isArray(palmInfo.copas) && palmInfo.copas.length) {
+      const limpias = palmInfo.copas.filter((c) => Number(c.cantidad) > 0);
+      if (limpias.length) {
+        return {
+          items: ordenarCopas(limpias),
+          estado: "ok",
+          actualizado: mState.palmData?.actualizado || palmInfo.actualizado || "",
+        };
       }
     }
-    return encontrados.slice(0, 6);
-  }
 
-  function esMiEquipo(nombreClub) {
-    if (!window.LPFConfig || typeof window.LPFConfig.get !== "function") return false;
-    const p = window.LPFConfig.get();
-    return Boolean(p && p.miEquipo && normTxt(p.miEquipo) === normTxt(nombreClub));
-  }
-
-  function alternarMiEquipo(nombreClub) {
-    const yaEs = esMiEquipo(nombreClub);
-    const nuevo = yaEs ? null : nombreClub;
-    if (window.LPFConfig && typeof window.LPFConfig.setMiEquipo === "function") {
-      window.LPFConfig.setMiEquipo(nuevo);
-    } else {
-      try {
-        const key = "esporahi_user_prefs_v1";
-        const cur = JSON.parse(localStorage.getItem(key) || "{}");
-        cur.miEquipo = nuevo;
-        cur.onboardingDone = true;
-        localStorage.setItem(key, JSON.stringify(cur));
-      } catch {}
-      avisar(nuevo ? `Tu equipo ahora es ${nuevo}` : "Se quit\u00f3 tu equipo favorito");
+    if (info && Array.isArray(info.copas) && info.copas.length) {
+      const limpias = info.copas.filter((c) => Number(c.cantidad) > 0);
+      if (limpias.length) {
+        return {
+          items: ordenarCopas(limpias),
+          estado: "ok",
+          actualizado: info.actualizado || "",
+        };
+      }
     }
-    renderModal();
+
+    if (info && Array.isArray(info.titulos_detalle) && info.titulos_detalle.length) {
+      const parseadas = parsearDetalleTitulos(info.titulos_detalle);
+      if (parseadas.length) {
+        return {
+          items: ordenarCopas(parseadas),
+          estado: "ok",
+          actualizado: info.actualizado || "",
+        };
+      }
+    }
+
+    const agregadas = [];
+    if (info) {
+      if (typeof info.copas_internacionales === "number" && info.copas_internacionales > 0) {
+        agregadas.push({ tipo: "copa_int", nombre: "Copas internacionales", cantidad: info.copas_internacionales, anios: [] });
+      }
+      if (typeof info.ligas === "number" && info.ligas > 0) {
+        agregadas.push({ tipo: "liga", nombre: "Ligas locales", cantidad: info.ligas, anios: [] });
+      }
+      if (typeof info.copas_nacionales === "number" && info.copas_nacionales > 0) {
+        agregadas.push({ tipo: "copa_nacional", nombre: "Copas nacionales", cantidad: info.copas_nacionales, anios: [] });
+      }
+      if (typeof info.otros_titulos === "number" && info.otros_titulos > 0) {
+        agregadas.push({ tipo: "otros", nombre: "Otros t\u00edtulos", cantidad: info.otros_titulos, anios: [] });
+      }
+    }
+    if (agregadas.length) {
+      return {
+        items: ordenarCopas(agregadas),
+        estado: "agregado",
+        actualizado: info.actualizado || "",
+      };
+    }
+
+    const sumaCero =
+      (palmInfo && palmInfo.estado === "sin_titulos") ||
+      (info &&
+        typeof info.ligas === "number" && info.ligas === 0 &&
+        typeof info.copas_nacionales === "number" && info.copas_nacionales === 0 &&
+        typeof info.copas_internacionales === "number" && info.copas_internacionales === 0);
+
+    return {
+      items: [],
+      estado: sumaCero ? "sin_titulos" : "pendiente",
+      actualizado: "",
+    };
   }
 
-  function simularCruce(local, visitante) {
-    cerrarModal();
-    if (mState.ctx && typeof mState.ctx.abrirEnSimulador === "function") {
-      mState.ctx.abrirEnSimulador(local, visitante);
+  function crearTrofeoSvg(tipo) {
+    const idBase = `cft-${++gradSeq}`;
+    const sId = `${idBase}-sil`;
+    const gId = `${idBase}-gld`;
+    const wId = `${idBase}-wd`;
+    const dId = `${idBase}-drk`;
+    const cId = `${idBase}-cel`;
+
+    const svg = svgNode("svg", {
+      viewBox: "0 0 64 80",
+      class: "cf-cup-svg",
+      "aria-hidden": "true",
+    });
+
+    const defs = svgNode("defs");
+    const addGrad = (id, stops) => {
+      const lg = svgNode("linearGradient", { id, x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+      stops.forEach(([off, col]) => lg.appendChild(svgNode("stop", { offset: off, "stop-color": col })));
+      defs.appendChild(lg);
+    };
+    addGrad(sId, [["0%", "#7c8798"], ["30%", "#f3f6fa"], ["52%", "#cbd5e1"], ["82%", "#6b7688"], ["100%", "#94a3b8"]]);
+    addGrad(gId, [["0%", "#9a6c11"], ["28%", "#fde68a"], ["54%", "#d4a017"], ["80%", "#8a5a0c"], ["100%", "#eab308"]]);
+    addGrad(wId, [["0%", "#2b160d"], ["35%", "#6d3b21"], ["70%", "#472312"], ["100%", "#241109"]]);
+    addGrad(dId, [["0%", "#111827"], ["40%", "#374151"], ["100%", "#0f172a"]]);
+    addGrad(cId, [["0%", "#0284c7"], ["50%", "#7dd3fc"], ["100%", "#0369a1"]]);
+    svg.appendChild(defs);
+
+    const sil = `url(#${sId})`;
+    const gld = `url(#${gId})`;
+    const wd = `url(#${wId})`;
+    const drk = `url(#${dId})`;
+    const cel = `url(#${cId})`;
+
+    if (tipo === "intercontinental" || tipo === "copa_int") {
+      // Copa Intercontinental: globo plateado sobre cono concavo y base negra
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 71, rx: 16, ry: 4, fill: drk }));
+      svg.appendChild(svgNode("rect", { x: 18, y: 63, width: 28, height: 8, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("path", { d: "M21 64 C23 52, 26 42, 22 33 L42 33 C38 42, 41 52, 43 64 Z", fill: sil }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 33, rx: 11, ry: 2.6, fill: "#e2e8f0" }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 20, r: 14.5, fill: sil, stroke: "#64748b", "stroke-width": 0.6 }));
+      svg.appendChild(svgNode("path", { d: "M19 20 C24 14, 40 14, 45 20 M25 8 C29 14, 29 26, 25 32 M39 8 C35 14, 35 26, 39 32", fill: "none", stroke: "#94a3b8", "stroke-width": 0.9, opacity: 0.7 }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 22, r: 3.4, fill: "#facc15", stroke: "#92400e", "stroke-width": 0.7 }));
+      svg.appendChild(svgNode("circle", { cx: 26, cy: 14, r: 2.5, fill: "#ffffff", opacity: 0.65 }));
+    } else if (tipo === "libertadores") {
+      // Copa Libertadores: base de madera escalonada con placas + anfora + pelotita/jugador
+      svg.appendChild(svgNode("rect", { x: 14, y: 64, width: 36, height: 10, rx: 1.5, fill: wd }));
+      svg.appendChild(svgNode("rect", { x: 17, y: 46, width: 30, height: 19, rx: 1, fill: wd }));
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          svg.appendChild(svgNode("rect", { x: 19 + c * 6.8, y: 48.5 + r * 5.2, width: 5, height: 3.6, rx: 0.4, fill: "#cbd5e1", opacity: 0.78 }));
+        }
+      }
+      svg.appendChild(svgNode("path", { d: "M24 46 L26 39 L38 39 L40 46 Z", fill: sil }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 38.5, rx: 7.5, ry: 2, fill: "#94a3b8" }));
+      svg.appendChild(svgNode("path", { d: "M21 19 C21 31, 25 38, 32 38 C39 38, 43 31, 43 19 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M22 22 C16 22, 16 32, 24 33 M42 22 C48 22, 48 32, 40 33", fill: "none", stroke: "#cbd5e1", "stroke-width": 2.4, "stroke-linecap": "round" }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 19, rx: 11.2, ry: 2.8, fill: "#e2e8f0" }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 13.5, r: 4.5, fill: sil, stroke: "#64748b", "stroke-width": 0.5 }));
+      svg.appendChild(svgNode("path", { d: "M32 9 L32 4 M30 6.5 L34.5 5.5", stroke: "#e2e8f0", "stroke-width": 1.8, "stroke-linecap": "round" }));
+    } else if (tipo === "sudamericana") {
+      // Copa Sudamericana: esfera plateada grande sobre base escalonada
+      svg.appendChild(svgNode("rect", { x: 16, y: 63, width: 32, height: 11, rx: 2, fill: wd }));
+      svg.appendChild(svgNode("rect", { x: 20, y: 51, width: 24, height: 13, rx: 1.5, fill: sil }));
+      svg.appendChild(svgNode("rect", { x: 22, y: 54, width: 20, height: 6, rx: 0.6, fill: "#475569", opacity: 0.45 }));
+      svg.appendChild(svgNode("path", { d: "M23 51 L26 39 L38 39 L41 51 Z", fill: sil }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 25, r: 16, fill: sil, stroke: "#64748b", "stroke-width": 0.6 }));
+      svg.appendChild(svgNode("path", { d: "M17 25 C25 22, 39 22, 47 25", fill: "none", stroke: "#64748b", "stroke-width": 1, opacity: 0.55 }));
+      svg.appendChild(svgNode("circle", { cx: 26, cy: 18, r: 3.4, fill: "#ffffff", opacity: 0.65 }));
+    } else if (tipo === "recopa") {
+      // Recopa Sudamericana: soportes en V plateados + esfera dorada arriba
+      svg.appendChild(svgNode("rect", { x: 14, y: 65, width: 36, height: 9, rx: 1.5, fill: drk }));
+      svg.appendChild(svgNode("rect", { x: 22, y: 68, width: 20, height: 3.2, rx: 0.5, fill: "#cbd5e1", opacity: 0.75 }));
+      svg.appendChild(svgNode("rect", { x: 19, y: 59, width: 26, height: 7, rx: 1, fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M22 59 L18 29 L24 29 L28 59 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M42 59 L46 29 L40 29 L36 59 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M30 59 L30 29 L34 29 L34 59 Z", fill: gld }));
+      svg.appendChild(svgNode("rect", { x: 17, y: 26, width: 30, height: 4.5, rx: 1.5, fill: sil }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 16.5, r: 10.8, fill: gld, stroke: "#8a5a0c", "stroke-width": 0.6 }));
+      svg.appendChild(svgNode("circle", { cx: 28, cy: 12.5, r: 2.5, fill: "#fef3c7", opacity: 0.7 }));
+    } else if (tipo === "supercopa_sud") {
+      // Supercopa Sudamericana: urna clasica plateada con tapa y dos asas sobre base oscura
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 69, rx: 16, ry: 5.5, fill: wd }));
+      svg.appendChild(svgNode("rect", { x: 18, y: 60, width: 28, height: 9, rx: 2, fill: wd }));
+      svg.appendChild(svgNode("path", { d: "M25 60 C27 52, 27 49, 25 45 L39 45 C37 49, 37 52, 39 60 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M19 21 L45 21 C45 36, 40 46, 32 46 C24 46, 19 36, 19 21 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M19 24 C11 23, 11 38, 21 37 M45 24 C53 23, 53 38, 43 37", fill: "none", stroke: "#cbd5e1", "stroke-width": 2.6, "stroke-linecap": "round" }));
+      svg.appendChild(svgNode("path", { d: "M18 21 C20 13, 44 13, 46 21 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M29 14 L32 8 L35 14 Z", fill: "#e2e8f0" }));
+    } else if (tipo === "trofeo_campeones" || tipo === "supercopa_int") {
+      // Trofeo moderno alto dorado con esfera brillante arriba (estilo columna con balon)
+      svg.appendChild(svgNode("rect", { x: 14, y: 65, width: 36, height: 9, rx: 1.5, fill: drk }));
+      svg.appendChild(svgNode("rect", { x: 20, y: 58, width: 24, height: 8, rx: 1, fill: gld }));
+      svg.appendChild(svgNode("rect", { x: 22, y: 29, width: 5.5, height: 30, rx: 1, fill: gld }));
+      svg.appendChild(svgNode("rect", { x: 29.2, y: 27, width: 5.6, height: 32, rx: 1, fill: sil }));
+      svg.appendChild(svgNode("rect", { x: 36.5, y: 29, width: 5.5, height: 30, rx: 1, fill: gld }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 18, r: 10.5, fill: gld, stroke: "#8a5a0c", "stroke-width": 0.6 }));
+      svg.appendChild(svgNode("path", { d: "M27 14 L32 11 L37 14 L35 20 L29 20 Z", fill: "none", stroke: "#fef3c7", "stroke-width": 1.1, opacity: 0.75 }));
+    } else if (tipo === "liga") {
+      // Liga Profesional / Primera Division: copa dorada clasica con cinta celeste
+      svg.appendChild(svgNode("rect", { x: 17, y: 63, width: 30, height: 10, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("rect", { x: 22, y: 66, width: 20, height: 3.4, rx: 0.6, fill: gld }));
+      svg.appendChild(svgNode("path", { d: "M24 63 C26 53, 27 48, 26 42 L38 42 C37 48, 38 53, 40 63 Z", fill: gld }));
+      svg.appendChild(svgNode("path", { d: "M16 14 L48 14 C48 31, 42 43, 32 43 C22 43, 16 31, 16 14 Z", fill: gld }));
+      svg.appendChild(svgNode("rect", { x: 17.5, y: 24, width: 29, height: 4.5, rx: 1, fill: cel, opacity: 0.85 }));
+      svg.appendChild(svgNode("path", { d: "M16 18 C8 18, 9 32, 19 33 M48 18 C56 18, 55 32, 45 33", fill: "none", stroke: "#eab308", "stroke-width": 2.9, "stroke-linecap": "round" }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 14, rx: 16, ry: 3, fill: "#fef08a" }));
+    } else if (tipo === "copa_argentina") {
+      // Copa Argentina: caliz plateado estilizado con detalle celeste
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 70, rx: 15, ry: 4.2, fill: drk }));
+      svg.appendChild(svgNode("path", { d: "M22 69 L25 56 L39 56 L42 69 Z", fill: sil }));
+      svg.appendChild(svgNode("rect", { x: 25, y: 50, width: 14, height: 6.5, rx: 1.5, fill: cel }));
+      svg.appendChild(svgNode("path", { d: "M15 11 L49 11 L43 44 C41 49, 37 51, 32 51 C27 51, 23 49, 21 44 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M19 11 L45 11 L41 43 L23 43 Z", fill: "#ffffff", opacity: 0.22 }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 11, rx: 17, ry: 2.8, fill: "#f1f5f9" }));
+    } else if (tipo === "copa_liga") {
+      // Copa de la Liga: copa ancha moderna plateada
+      svg.appendChild(svgNode("rect", { x: 18, y: 63, width: 28, height: 10, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("path", { d: "M26 63 L28 45 L36 45 L38 63 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M14 20 L50 20 L46 40 C44 45, 38 47, 32 47 C26 47, 20 45, 18 40 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M14 23 L9 23 L12 36 L19 36 M50 23 L55 23 L52 36 L45 36", fill: "none", stroke: "#cbd5e1", "stroke-width": 2.4, "stroke-linejoin": "round" }));
+      svg.appendChild(svgNode("rect", { x: 17, y: 27, width: 30, height: 3.5, fill: cel, opacity: 0.8 }));
+    } else if (tipo === "supercopa_arg") {
+      // Supercopa Argentina: trofeo moderno dorado y plateado con estrella
+      svg.appendChild(svgNode("rect", { x: 18, y: 64, width: 28, height: 9, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("path", { d: "M24 64 L27 32 L37 32 L40 64 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M27 34 L20 12 L44 12 L37 34 Z", fill: gld }));
+      svg.appendChild(svgNode("polygon", { points: "32,16 34,21 39,21 35,24 36.5,29 32,26 27.5,29 29,24 25,21 30,21", fill: "#fef9c3" }));
+    } else if (tipo === "mundial_clubes") {
+      // Mundial de Clubes: anillo/orbe dorado moderno
+      svg.appendChild(svgNode("rect", { x: 17, y: 64, width: 30, height: 9, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("rect", { x: 24, y: 55, width: 16, height: 10, rx: 1.5, fill: gld }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 32, r: 20, fill: "none", stroke: gld, "stroke-width": 5 }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 32, rx: 9, ry: 20, fill: "none", stroke: gld, "stroke-width": 3.5 }));
+      svg.appendChild(svgNode("line", { x1: 12, y1: 32, x2: 52, y2: 32, stroke: "#fef08a", "stroke-width": 2.6 }));
+    } else if (tipo === "master_supercopa" || tipo === "copa_oro" || tipo === "otros") {
+      // Copa dorada con tapa clasica
+      svg.appendChild(svgNode("rect", { x: 18, y: 63, width: 28, height: 10, rx: 2, fill: wd }));
+      svg.appendChild(svgNode("path", { d: "M26 63 L28 45 L36 45 L38 63 Z", fill: gld }));
+      svg.appendChild(svgNode("path", { d: "M19 21 L45 21 C45 36, 40 46, 32 46 C24 46, 19 36, 19 21 Z", fill: gld }));
+      svg.appendChild(svgNode("path", { d: "M19 24 C11 23, 12 37, 21 37 M45 24 C53 23, 52 37, 43 37", fill: "none", stroke: "#eab308", "stroke-width": 2.5, "stroke-linecap": "round" }));
+      svg.appendChild(svgNode("path", { d: "M20 21 C22 14, 42 14, 44 21 Z", fill: gld }));
+      svg.appendChild(svgNode("circle", { cx: 32, cy: 11.5, r: 3, fill: "#fef08a" }));
     } else {
-      const btn = document.querySelector('.tab-btn[data-tab="simulador"]');
-      if (btn) btn.click();
+      // Generica elegante de plata (conmebol, mercosur, interamericana, rioplatense, copa_nacional)
+      svg.appendChild(svgNode("rect", { x: 18, y: 63, width: 28, height: 10, rx: 2, fill: drk }));
+      svg.appendChild(svgNode("path", { d: "M26 63 C27 53, 28 49, 27 43 L37 43 C36 49, 37 53, 38 63 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M17 16 L47 16 C47 32, 41 44, 32 44 C23 44, 17 32, 17 16 Z", fill: sil }));
+      svg.appendChild(svgNode("path", { d: "M17 20 C9 20, 10 34, 20 35 M47 20 C55 20, 54 34, 44 35", fill: "none", stroke: "#cbd5e1", "stroke-width": 2.5, "stroke-linecap": "round" }));
+      svg.appendChild(svgNode("ellipse", { cx: 32, cy: 16, rx: 15, ry: 2.8, fill: "#f1f5f9" }));
     }
-    setTimeout(() => {
-      const sub = document.querySelector('.sim-subtab-btn[data-simtab="partido"]');
-      if (sub) sub.click();
-    }, 45);
+
+    return svg;
   }
 
   function agregarItemDato(grid, label, valor) {
@@ -360,524 +408,6 @@
     const box = el("div", "cf-fact");
     box.append(el("span", "cf-fact-lbl", label), el("strong", "cf-fact-val", String(valor)));
     grid.append(box);
-  }
-
-  function crearGraficoDispersion(eq) {
-    const st = mState.statsLiga;
-    const pts = mState.activos.filter((e) => typeof e.atk === "number" && typeof e.def === "number");
-    if (pts.length < 4 || typeof eq.atk !== "number" || typeof eq.def !== "number") return null;
-
-    const allAtk = pts.map((e) => e.atk).concat([eq.atk]);
-    const allDef = pts.map((e) => e.def).concat([eq.def]);
-    const minA = Math.min(...allAtk);
-    const maxA = Math.max(...allAtk);
-    const minD = Math.min(...allDef);
-    const maxD = Math.max(...allDef);
-    const spanA = Math.max(maxA - minA, 0.2);
-    const spanD = Math.max(maxD - minD, 0.2);
-
-    const xLo = minA - spanA * 0.12;
-    const xHi = maxA + spanA * 0.12;
-    const yLo = minD - spanD * 0.14;
-    const yHi = maxD + spanD * 0.14;
-
-    const W = 360;
-    const H = 220;
-    const pad = { l: 34, r: 16, t: 18, b: 28 };
-    const iw = W - pad.l - pad.r;
-    const ih = H - pad.t - pad.b;
-
-    const xOf = (a) => pad.l + ((a - xLo) / (xHi - xLo)) * iw;
-    // Menor def = mejor defensa = arriba del grafico
-    const yOf = (d) => pad.t + ((d - yLo) / (yHi - yLo)) * ih;
-
-    const mx = clamp(xOf(st.atk.mean), pad.l, W - pad.r);
-    const my = clamp(yOf(st.def.mean), pad.t, H - pad.b);
-
-    const svg = svgNode("svg", {
-      viewBox: `0 0 ${W} ${H}`,
-      class: "cf-scatter-svg",
-      role: "img",
-      "aria-label": `Mapa de ataque y defensa de la liga destacando a ${eq.nombre}`,
-    });
-
-    // Marco
-    svg.appendChild(svgNode("rect", {
-      x: pad.l,
-      y: pad.t,
-      width: iw,
-      height: ih,
-      rx: 6,
-      class: "cf-plot-bg",
-    }));
-
-    // Lineas de media de liga
-    svg.appendChild(svgNode("line", {
-      x1: mx, y1: pad.t, x2: mx, y2: H - pad.b, class: "cf-mean-line",
-    }));
-    svg.appendChild(svgNode("line", {
-      x1: pad.l, y1: my, x2: W - pad.r, y2: my, class: "cf-mean-line",
-    }));
-
-    // Etiquetas de cuadrantes
-    svg.appendChild(svgNode("text", { x: W - pad.r - 5, y: pad.t + 11, "text-anchor": "end", class: "cf-quad-lbl" }, "Equilibrado / \u00c9lite"));
-    svg.appendChild(svgNode("text", { x: pad.l + 5, y: pad.t + 11, "text-anchor": "start", class: "cf-quad-lbl" }, "S\u00f3lido / Cerrado"));
-    svg.appendChild(svgNode("text", { x: W - pad.r - 5, y: H - pad.b - 5, "text-anchor": "end", class: "cf-quad-lbl" }, "Ofensivo abierto"));
-    svg.appendChild(svgNode("text", { x: pad.l + 5, y: H - pad.b - 5, "text-anchor": "start", class: "cf-quad-lbl" }, "Bajo la media"));
-
-    // Ejes
-    svg.appendChild(svgNode("text", { x: pad.l + iw / 2, y: H - 7, "text-anchor": "middle", class: "cf-axis-lbl" }, "Ataque (mayor \u2192 mejor)"));
-    svg.appendChild(svgNode("text", {
-      x: 12,
-      y: pad.t + ih / 2,
-      "text-anchor": "middle",
-      transform: `rotate(-90 12 ${pad.t + ih / 2})`,
-      class: "cf-axis-lbl",
-    }, "Defensa (arriba = m\u00e1s s\u00f3lida)"));
-
-    // Resto de clubes activos
-    pts.forEach((other) => {
-      if (other.nombre === eq.nombre) return;
-      const cx = xOf(other.atk);
-      const cy = yOf(other.def);
-      const c = svgNode("circle", {
-        cx: cx.toFixed(1),
-        cy: cy.toFixed(1),
-        r: 4.2,
-        class: "cf-dot",
-        "data-club-open": other.nombre,
-      });
-      c.appendChild(svgNode("title", {}, `${other.nombre} \u00b7 Elo ${typeof other.elo === "number" ? other.elo.toFixed(1) : "-"} \u00b7 Atq ${other.atk.toFixed(2)} \u00b7 Def ${other.def.toFixed(2)}`));
-      svg.appendChild(c);
-    });
-
-    // Club actual destacado
-    const ax = xOf(eq.atk);
-    const ay = yOf(eq.def);
-    svg.appendChild(svgNode("circle", { cx: ax.toFixed(1), cy: ay.toFixed(1), r: 10, class: "cf-dot-halo" }));
-    const activeDot = svgNode("circle", { cx: ax.toFixed(1), cy: ay.toFixed(1), r: 5.5, class: "cf-dot-active" });
-    activeDot.appendChild(svgNode("title", {}, `${eq.nombre} \u00b7 Atq ${eq.atk.toFixed(2)} \u00b7 Def ${eq.def.toFixed(2)}`));
-    svg.appendChild(activeDot);
-
-    const etiqueta = eq.nombre.length > 16 ? `${eq.nombre.slice(0, 15)}\u2026` : eq.nombre;
-    const alignRight = ax > W - 120;
-    const ly = ay < pad.t + 16 ? ay + 15 : ay + 3;
-    svg.appendChild(svgNode("text", {
-      x: (alignRight ? ax - 10 : ax + 10).toFixed(1),
-      y: ly.toFixed(1),
-      "text-anchor": alignRight ? "end" : "start",
-      class: "cf-dot-label",
-    }, etiqueta));
-
-    return svg;
-  }
-
-  function renderTabResumen(body, eq, info, perfiles) {
-    const st = mState.statsLiga;
-
-    // 1. Perfil estadistico real por percentiles (reemplaza las notas FIFA)
-    const pctCard = el("div", "cf-section cf-pct-card");
-    const pHead = el("div", "cf-section-head");
-    pHead.append(
-      el("h3", "", "Perfil estad\u00edstico del modelo"),
-      el("span", "cf-micro-note", `Percentil entre ${mState.activos.length} clubes LPF (P50 = media)`)
-    );
-    pctCard.append(pHead);
-
-    const metricas = [
-      {
-        lbl: "Rating Elo",
-        val: eq.elo,
-        fmt: (v) => v.toFixed(1),
-        stat: st.elo,
-        rank: rankDe(st.porElo, eq),
-        inv: false,
-      },
-      {
-        lbl: "Fuerza ofensiva (atk)",
-        val: eq.atk,
-        fmt: (v) => v.toFixed(2),
-        stat: st.atk,
-        rank: rankDe(st.porAtk, eq),
-        inv: false,
-      },
-      {
-        lbl: "Solidez defensiva (def, menor = mejor)",
-        val: eq.def,
-        fmt: (v) => v.toFixed(2),
-        stat: st.def,
-        rank: rankDe(st.porDef, eq),
-        inv: true,
-      },
-    ];
-    const frmVal = getForma(eq);
-    if (frmVal !== null) {
-      metricas.push({
-        lbl: "Forma reciente (EMA)",
-        val: frmVal,
-        fmt: (v) => v.toFixed(2),
-        stat: st.frm,
-        rank: rankDe(st.porFrm, eq),
-        inv: false,
-      });
-    }
-
-    const listPct = el("div", "cf-pct-list");
-    metricas.forEach((m) => {
-      if (typeof m.val !== "number" || !Number.isFinite(m.val)) return;
-      const pct = percentilDe(m.stat.values, m.val, m.inv);
-      const z = zScoreDe(m.val, m.stat, m.inv);
-      const banda = bandaPercentil(pct);
-
-      const row = el("div", "cf-pct-row");
-      const top = el("div", "cf-pct-top");
-      top.append(el("span", "cf-pct-name", m.lbl));
-
-      const meta = el("div", "cf-pct-meta");
-      meta.append(el("strong", "", m.fmt(m.val)));
-      if (m.rank) meta.append(el("span", "cf-pct-rank", `#${m.rank.pos}/${m.rank.total}`));
-      if (pct !== null) meta.append(el("span", `cf-pct-tag ${banda}`, `P${pct}`));
-      top.append(meta);
-
-      const track = el("div", "cf-pct-track");
-      const mid = el("span", "cf-pct-mid");
-      mid.title = "Media LPF (P50)";
-      const fill = el("div", `cf-pct-fill ${banda}`);
-      fill.style.width = `${clamp(pct ?? 50, 3, 100)}%`;
-      track.append(fill, mid);
-
-      const sub = el("div", "cf-pct-sub");
-      const zTxt = z !== null ? `${z >= 0 ? "+" : ""}${z.toFixed(2)} \u03c3 respecto a la media` : "";
-      sub.append(el("span", "", `Media LPF: ${m.fmt(m.stat.mean)}`), el("span", "", zTxt));
-
-      row.append(top, track, sub);
-      listPct.append(row);
-    });
-    pctCard.append(listPct);
-
-    if (perfiles.length) {
-      const pills = el("div", "cf-style-pills");
-      perfiles.forEach((t) => pills.append(el("span", `cf-pill ${t.cls}`, t.txt)));
-      pctCard.append(pills);
-    }
-    body.append(pctCard);
-
-    // 2. Referencia cuantitativa en cancha neutral vs media LPF
-    if (typeof eq.elo === "number" && Number.isFinite(eq.elo)) {
-      const diffElo = eq.elo - st.elo.mean;
-      const expScore = (1 / (1 + Math.pow(10, -diffElo / 400))) * 100;
-      const zElo = zScoreDe(eq.elo, st.elo, false);
-      const nSec = el("div", "cf-section cf-neutral-box");
-      nSec.append(el("h3", "", "Desempe\u00f1o esperado vs. club promedio LPF"));
-      const nGrid = el("div", "cf-kpi-grid");
-      agregarItemDato(nGrid, "Brecha Elo vs. media", `${diffElo >= 0 ? "+" : ""}${diffElo.toFixed(1)} pts`);
-      agregarItemDato(nGrid, "Puntaje esperado (neutral)", `${expScore.toFixed(1)}%`);
-      if (zElo !== null) agregarItemDato(nGrid, "Desv\u00edo est\u00e1ndar (z)", `${zElo >= 0 ? "+" : ""}${zElo.toFixed(2)} \u03c3`);
-      const pj = getPJ(eq);
-      agregarItemDato(nGrid, "Muestra hist\u00f3rica (2012+)", pj !== null ? `${pj} PJ` : (eq.activo ? "Activo" : "Hist\u00f3rico"));
-      nSec.append(
-        nGrid,
-        el("p", "cf-micro-note", "C\u00e1lculo Elo est\u00e1ndar en cancha neutral frente al promedio de los clubes activos actuales.")
-      );
-      body.append(nSec);
-    }
-
-    // 3. Mapa de dispersion Ataque vs Defensa
-    const scatterSvg = crearGraficoDispersion(eq);
-    if (scatterSvg) {
-      const sSec = el("div", "cf-section cf-scatter-card");
-      const sHead = el("div", "cf-section-head");
-      sHead.append(
-        el("h3", "", "Mapa Ataque vs. Defensa (LPF)"),
-        el("span", "cf-micro-note", "Toc\u00e1 cualquier punto para abrir ese club")
-      );
-      sSec.append(sHead, scatterSvg);
-      body.append(sSec);
-    }
-
-    // 4. Ultimos resultados si estan presentes
-    const ult = getUltimos(eq);
-    if (ult.length) {
-      const rSec = el("div", "cf-section");
-      rSec.append(el("h3", "", "\u00daltimos resultados"));
-      const balls = el("div", "cf-form-balls");
-      ult.forEach((ch) => {
-        const mapped = normalizarResChar(ch);
-        balls.append(el("span", `cf-ball ${mapped.cls}`, mapped.lbl));
-      });
-      rSec.append(balls);
-      body.append(rSec);
-    }
-
-    // 5. Historia y origen (desde clubes_info.json)
-    const bioSec = el("div", "cf-section");
-    bioSec.append(el("h3", "", "Historia y datos institucionales"));
-    if (info && (info.resumen || info.fundacion || info.estadio || info.ciudad || info.apodo)) {
-      if (info.resumen) {
-        bioSec.append(el("p", "cf-bio-text", info.resumen));
-      }
-      const fGrid = el("div", "cf-facts-grid");
-      agregarItemDato(fGrid, "Fundaci\u00f3n", info.fundacion);
-      agregarItemDato(fGrid, "Ciudad / Barrio", info.ciudad);
-      agregarItemDato(fGrid, "Apodo", info.apodo);
-      agregarItemDato(fGrid, "Estadio", info.estadio);
-      agregarItemDato(fGrid, "Capacidad", info.capacidad);
-      agregarItemDato(fGrid, "Cl\u00e1sico rival", info.clasico);
-      if (fGrid.children.length) bioSec.append(fGrid);
-
-      if (info.url_wikipedia) {
-        const link = el("a", "cf-ext-link", "Ver art\u00edculo completo en Wikipedia");
-        link.href = info.url_wikipedia;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        bioSec.append(link);
-      }
-    } else {
-      bioSec.append(
-        el(
-          "p",
-          "cf-empty-note",
-          "Todav\u00eda no se carg\u00f3 la rese\u00f1a hist\u00f3rica de este club. Ejecut\u00e1 src/generar_info_clubes.py para generar web/clubes_info.json."
-        )
-      );
-    }
-    body.append(bioSec);
-  }
-
-  function renderTabPalmares(body, eq, info) {
-    const sec = el("div", "cf-section");
-    sec.append(el("h3", "", "Copas y t\u00edtulos"));
-
-    const tieneConteos = info && (
-      typeof info.ligas === "number" ||
-      typeof info.copas_nacionales === "number" ||
-      typeof info.copas_internacionales === "number" ||
-      typeof info.otros_titulos === "number"
-    );
-
-    if (tieneConteos) {
-      const grid = el("div", "cf-trophy-grid");
-      const addT = (lbl, num, cls) => {
-        if (typeof num !== "number") return;
-        const c = el("div", `cf-trophy-card ${cls}`);
-        c.append(
-          svgEl([
-            ["path", { d: "M6 9H4a2 2 0 0 1 0-4h2" }],
-            ["path", { d: "M18 9h2a2 2 0 0 0 0-4h-2" }],
-            ["path", { d: "M6 4h12v6a6 6 0 0 1-12 0V4z" }],
-            ["path", { d: "M12 16v4" }],
-            ["path", { d: "M8 20h8" }],
-          ], 18),
-          el("strong", "", String(num)),
-          el("span", "", lbl)
-        );
-        grid.append(c);
-      };
-      addT("Ligas locales", info.ligas, "accent");
-      addT("Copas nacionales", info.copas_nacionales, "slate");
-      addT("Copas internacionales", info.copas_internacionales, "good");
-      addT("Otros t\u00edtulos", info.otros_titulos, "slate");
-      sec.append(grid);
-
-      if (Array.isArray(info.titulos_detalle) && info.titulos_detalle.length) {
-        const list = el("ul", "cf-trophy-list");
-        info.titulos_detalle.forEach((item) => list.append(el("li", "", String(item))));
-        sec.append(el("h4", "cf-subhead", "T\u00edtulos destacados"), list);
-      }
-      if (info.actualizado) {
-        sec.append(el("p", "cf-micro-note", `Datos de palmar\u00e9s actualizados: ${info.actualizado}`));
-      }
-    } else {
-      sec.append(
-        el(
-          "p",
-          "cf-empty-note",
-          "No se muestran recuentos sin verificar para evitar cifras desactualizadas. Pod\u00e9s completar los t\u00edtulos en web/clubes_info.json o consultar la fuente directa."
-        )
-      );
-    }
-
-    const urlPalm = info && (info.url_palmares || info.url_wikipedia);
-    if (urlPalm) {
-      const a = el("a", "cf-ext-link btn-like", "Ver palmar\u00e9s completo en Wikipedia");
-      a.href = urlPalm;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      sec.append(a);
-    }
-    body.append(sec);
-  }
-
-  function renderTabPartidos(body, eq) {
-    const prox = buscarProximosPartidos(eq.nombre);
-    const sec = el("div", "cf-section");
-    sec.append(el("h3", "", "Pr\u00f3ximos partidos"));
-
-    if (!prox.length) {
-      sec.append(
-        el("p", "cf-empty-note", "No hay partidos pr\u00f3ximos cargados para este club en este momento (receso o sin fixture publicado).")
-      );
-      const btnSim = el("button", "cf-action-btn primary", "Probar un cruce en el Simulador");
-      btnSim.type = "button";
-      btnSim.addEventListener("click", () => {
-        const rival = mState.activos.find((x) => x.nombre !== eq.nombre);
-        simularCruce(eq.nombre, rival ? rival.nombre : eq.nombre);
-      });
-      sec.append(btnSim);
-    } else {
-      const list = el("div", "cf-match-list");
-      prox.forEach((p) => {
-        const card = el("div", "cf-match-card");
-        const top = el("div", "cf-match-top");
-        top.append(
-          el("span", "cf-match-tag", p.esLocal ? "LOCAL" : "VISITANTE"),
-          el("span", "cf-match-date", [p.fecha, p.torneo].filter(Boolean).join(" \u00b7 ") || "Pr\u00f3xima fecha")
-        );
-
-        const vs = el("div", "cf-match-vs");
-        const rivalBtn = el("button", "cf-rival-jump");
-        rivalBtn.type = "button";
-        rivalBtn.setAttribute("data-club-open", p.rival);
-        rivalBtn.append(badge(p.rival, "sm"), el("span", "", `vs ${p.rival}`));
-        vs.append(rivalBtn);
-
-        const btnS = el("button", "cf-mini-sim", "Simular");
-        btnS.type = "button";
-        btnS.addEventListener("click", () => simularCruce(p.local, p.visitante));
-        vs.append(btnS);
-
-        card.append(top, vs);
-
-        if (p.probs) {
-          const miP = Math.round(p.esLocal ? p.probs.pL : p.probs.pV);
-          const empP = Math.round(p.probs.pE);
-          const rivP = Math.max(0, 100 - miP - empP);
-          const bar = el("div", "cf-prob-bar");
-          const s1 = el("div", "seg win"); s1.style.width = `${miP}%`;
-          const s2 = el("div", "seg draw"); s2.style.width = `${empP}%`;
-          const s3 = el("div", "seg loss"); s3.style.width = `${rivP}%`;
-          bar.append(s1, s2, s3);
-
-          const lbls = el("div", "cf-prob-lbls");
-          lbls.append(
-            el("span", "win", `Gana ${miP}%`),
-            el("span", "draw", `Empate ${empP}%`),
-            el("span", "loss", `Rival ${rivP}%`)
-          );
-          card.append(bar, lbls);
-        }
-        list.append(card);
-      });
-      sec.append(list);
-    }
-    body.append(sec);
-
-    const hist = getHistorialPartidos(eq);
-    if (hist.length) {
-      const hSec = el("div", "cf-section");
-      hSec.append(el("h3", "", "\u00daltimos jugados"));
-      const hList = el("div", "cf-hist-list");
-      hist.slice(0, 8).forEach((m) => {
-        const row = el("div", "cf-hist-row");
-        const txt = (typeof m === "string")
-          ? m
-          : `${m.fecha || ""} ${m.local || ""} ${m.gl ?? m.goles_local ?? ""}-${m.gv ?? m.goles_visitante ?? ""} ${m.visitante || ""}`.trim();
-        row.append(el("span", "", txt));
-        hList.append(row);
-      });
-      hSec.append(hList);
-      body.append(hSec);
-    }
-  }
-
-  function renderTabStats(body, eq, info) {
-    const st = mState.statsLiga;
-    const sec = el("div", "cf-section");
-    sec.append(el("h3", "", "Comparaci\u00f3n frente a la media LPF"));
-
-    const addCompare = (label, val, avg, rankObj, fmt, invertir = false) => {
-      if (typeof val !== "number" || !Number.isFinite(val)) return;
-      const diff = val - avg;
-      const bueno = invertir ? diff <= 0 : diff >= 0;
-      const row = el("div", "cf-cmp-row");
-      const top = el("div", "cf-cmp-top");
-      const right = el("div", "cf-cmp-right");
-      right.append(
-        el("strong", "", fmt(val)),
-        el("span", bueno ? "cf-diff good" : "cf-diff bad", `${diff >= 0 ? "+" : ""}${fmt(diff)} vs media`)
-      );
-      top.append(
-        el("span", "cf-cmp-lbl", rankObj ? `${label} (#${rankObj.pos})` : label),
-        right
-      );
-      const track = el("div", "cf-bar-track");
-      const pct = clamp(50 + ((invertir ? -diff : diff) / (Math.max(Math.abs(avg), 1) * 0.45 + 0.001)) * 42, 8, 96);
-      const fill = el("div", `cf-bar-fill ${bueno ? "good" : "low"}`);
-      fill.style.width = `${pct.toFixed(0)}%`;
-      track.append(fill);
-      row.append(top, track);
-      sec.append(row);
-    };
-
-    addCompare("Rating Elo", eq.elo, st.elo.mean, rankDe(st.porElo, eq), (x) => x.toFixed(1), false);
-    addCompare("Fuerza ofensiva (atk)", eq.atk, st.atk.mean, rankDe(st.porAtk, eq), (x) => x.toFixed(2), false);
-    addCompare("Solidez defensiva (menor = mejor)", eq.def, st.def.mean, rankDe(st.porDef, eq), (x) => x.toFixed(2), true);
-    const frm = getForma(eq);
-    if (frm !== null) {
-      addCompare("Forma reciente (pts EMA)", frm, st.frm.mean, rankDe(st.porFrm, eq), (x) => x.toFixed(2), false);
-    }
-
-    const extraGrid = el("div", "cf-facts-grid");
-    agregarItemDato(extraGrid, "Goles a favor", getExtraNum(eq, ["gf", "goles_favor", "goles_a_favor"]));
-    agregarItemDato(extraGrid, "Goles en contra", getExtraNum(eq, ["gc", "goles_contra", "goles_en_contra"]));
-    agregarItemDato(extraGrid, "Victorias", getExtraNum(eq, ["v", "victorias", "g", "ganados"]));
-    agregarItemDato(extraGrid, "Empates", getExtraNum(eq, ["e", "empates"]));
-    agregarItemDato(extraGrid, "Derrotas", getExtraNum(eq, ["d", "derrotas", "p", "perdidos"]));
-    if (extraGrid.children.length) sec.append(extraGrid);
-    body.append(sec);
-
-    // Cruces rapidos de referencia
-    const duels = [];
-    const lider = st.porElo.find((x) => x.nombre !== eq.nombre);
-    if (lider) duels.push({ tag: "L\u00edder actual", rival: lider });
-    if (info && info.clasico) {
-      const clasObj = buscarEquipo(info.clasico);
-      if (clasObj && clasObj.nombre !== eq.nombre && (!lider || clasObj.nombre !== lider.nombre)) {
-        duels.unshift({ tag: "Cl\u00e1sico", rival: clasObj });
-      }
-    }
-    const topAtk = st.porAtk.find((x) => x.nombre !== eq.nombre && !duels.some((d) => d.rival.nombre === x.nombre));
-    if (topAtk) duels.push({ tag: "Mejor ataque", rival: topAtk });
-
-    if (duels.length) {
-      const dSec = el("div", "cf-section");
-      dSec.append(el("h3", "", "Probabilidades de referencia (de local)"));
-      const dList = el("div", "cf-match-list");
-      duels.slice(0, 3).forEach(({ tag, rival }) => {
-        const ch = calcularChances(eq, rival);
-        const card = el("div", "cf-match-card compact");
-        const vs = el("div", "cf-match-vs");
-        const rBtn = el("button", "cf-rival-jump");
-        rBtn.type = "button";
-        rBtn.setAttribute("data-club-open", rival.nombre);
-        rBtn.append(badge(rival.nombre, "sm"), el("span", "", `${rival.nombre} (${tag})`));
-        const sBtn = el("button", "cf-mini-sim", "Simular");
-        sBtn.type = "button";
-        sBtn.addEventListener("click", () => simularCruce(eq.nombre, rival.nombre));
-        vs.append(rBtn, sBtn);
-        card.append(vs);
-        const lbls = el("div", "cf-prob-lbls");
-        lbls.append(
-          el("span", "win", `Gana ${Math.round(ch.pL)}%`),
-          el("span", "draw", `Empate ${Math.round(ch.pE)}%`),
-          el("span", "loss", `Rival ${Math.round(ch.pV)}%`)
-        );
-        card.append(lbls);
-        dList.append(card);
-      });
-      dSec.append(dList);
-      body.append(dSec);
-    }
   }
 
   function asegurarModal() {
@@ -894,7 +424,7 @@
     dialog.id = "cf-dialog";
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-label", "Ficha t\u00e9cnica del club");
+    dialog.setAttribute("aria-label", "Historia y palmar\u00e9s del club");
     back.append(dialog);
     document.body.append(back);
 
@@ -907,6 +437,113 @@
     return back;
   }
 
+  function renderPalmaresBar(container, eq, info, palmInfo) {
+    const pal = obtenerCopasClub(info, palmInfo);
+
+    const bar = el("div", "cf-palmares-bar");
+    const shieldBox = el("div", "cf-palm-shield");
+    shieldBox.append(badge(eq.nombre, "lg"));
+    bar.append(shieldBox);
+
+    if (!pal.items.length) {
+      const msg = pal.estado === "sin_titulos"
+        ? "Sin t\u00edtulos oficiales de Primera Divisi\u00f3n registrados."
+        : "Todav\u00eda no se cargaron las copas de este club. Ejecut\u00e1 src/generar_palmares.py para generarlas.";
+      bar.append(el("div", "cf-cup-empty", msg));
+      container.append(bar);
+      return;
+    }
+
+    const carousel = el("div", "cf-cup-carousel");
+    const btnPrev = el("button", "cf-cup-nav prev hidden", "\u2039");
+    btnPrev.type = "button";
+    btnPrev.setAttribute("aria-label", "Ver copas anteriores");
+
+    const strip = el("div", "cf-cup-strip");
+    strip.setAttribute("role", "list");
+
+    const btnNext = el("button", "cf-cup-nav next hidden", "\u203a");
+    btnNext.type = "button";
+    btnNext.setAttribute("aria-label", "Ver m\u00e1s copas");
+
+    const detailBox = el("div", "cf-cup-detail hidden");
+
+    const actualizarDetalle = () => {
+      strip.querySelectorAll(".cf-cup-item").forEach((b, i) => {
+        b.classList.toggle("active", i === mState.copaSelIdx);
+      });
+      if (mState.copaSelIdx === null || !pal.items[mState.copaSelIdx]) {
+        detailBox.classList.add("hidden");
+        detailBox.replaceChildren();
+        return;
+      }
+      const c = pal.items[mState.copaSelIdx];
+      const cant = Number(c.cantidad) || 0;
+      const lblCant = `${cant} ${cant === 1 ? "t\u00edtulo" : "t\u00edtulos"}`;
+      detailBox.replaceChildren();
+      detailBox.append(el("strong", "", c.nombre || "Trofeo"), el("span", "cf-cup-det-cnt", lblCant));
+      if (Array.isArray(c.anios) && c.anios.length) {
+        detailBox.append(el("div", "cf-cup-det-yrs", c.anios.join(", ")));
+      }
+      detailBox.classList.remove("hidden");
+    };
+
+    pal.items.forEach((cup, idx) => {
+      const btn = el("button", "cf-cup-item");
+      btn.type = "button";
+      btn.setAttribute("role", "listitem");
+      btn.title = `${cup.nombre || "Trofeo"} (${cup.cantidad})`;
+      btn.setAttribute("aria-label", `${cup.nombre || "Trofeo"}: ${cup.cantidad}`);
+
+      if (cup.imagen) {
+        const img = el("img", "cf-cup-img");
+        img.src = cup.imagen;
+        img.alt = cup.nombre || "Trofeo";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => img.replaceWith(crearTrofeoSvg(cup.tipo)), { once: true });
+        btn.append(img);
+      } else {
+        btn.append(crearTrofeoSvg(cup.tipo));
+      }
+
+      btn.append(el("span", "cf-cup-count", String(cup.cantidad)));
+      btn.addEventListener("click", () => {
+        mState.copaSelIdx = mState.copaSelIdx === idx ? null : idx;
+        actualizarDetalle();
+      });
+      strip.append(btn);
+    });
+
+    const actualizarFlechas = () => {
+      const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+      btnPrev.classList.toggle("hidden", strip.scrollLeft <= 4 || maxScroll <= 4);
+      btnNext.classList.toggle("hidden", strip.scrollLeft >= maxScroll - 4 || maxScroll <= 4);
+    };
+
+    btnPrev.addEventListener("click", () => {
+      strip.scrollBy({ left: -Math.max(120, Math.round(strip.clientWidth * 0.72)), behavior: "smooth" });
+    });
+    btnNext.addEventListener("click", () => {
+      strip.scrollBy({ left: Math.max(120, Math.round(strip.clientWidth * 0.72)), behavior: "smooth" });
+    });
+    strip.addEventListener("scroll", actualizarFlechas, { passive: true });
+
+    carousel.append(btnPrev, strip, btnNext);
+    bar.append(carousel);
+    container.append(bar, detailBox);
+
+    if (pal.actualizado) {
+      container.append(el("p", "cf-palm-meta", `Toc\u00e1 una copa para ver el detalle \u00b7 Actualizado: ${pal.actualizado}`));
+    } else {
+      container.append(el("p", "cf-palm-meta", "Toc\u00e1 una copa para ver el nombre y los a\u00f1os."));
+    }
+
+    actualizarDetalle();
+    requestAnimationFrame(actualizarFlechas);
+    setTimeout(actualizarFlechas, 120);
+  }
+
   function renderModal() {
     const dialog = document.getElementById("cf-dialog");
     if (!dialog || !mState.clubActual) return;
@@ -914,11 +551,8 @@
 
     const eq = mState.clubActual;
     const info = obtenerInfoClub(eq.nombre);
-    const perfiles = detectarPerfiles(eq);
-    const rElo = rankDe(mState.statsLiga.porElo, eq);
-    const mio = esMiEquipo(eq.nombre);
+    const palmInfo = obtenerPalmClub(eq.nombre);
 
-    // Hero sobrio
     const hero = el("div", "cf-hero");
 
     const navRow = el("div", "cf-hero-nav");
@@ -929,13 +563,17 @@
         const prev = mState.historial.pop();
         if (prev) {
           mState.clubActual = prev;
-          mState.tabActual = "resumen";
+          mState.copaSelIdx = null;
           renderModal();
         }
       });
       navRow.append(btnBack);
     } else {
-      navRow.append(el("span", "cf-hero-kicker", "Informe del club"));
+      const subParts = [];
+      if (info && info.apodo) subParts.push(info.apodo);
+      if (info && info.fundacion) subParts.push(`Est. ${info.fundacion}`);
+      if (info && info.ciudad) subParts.push(info.ciudad);
+      navRow.append(el("span", "cf-hero-kicker", subParts.join(" \u00b7 ") || "Historia y palmar\u00e9s"));
     }
 
     const btnClose = el("button", "cf-close-btn", "\u00d7");
@@ -945,73 +583,40 @@
     navRow.append(btnClose);
     hero.append(navRow);
 
-    const idRow = el("div", "cf-id-row");
-    const shieldWrap = el("div", "cf-shield-wrap");
-    shieldWrap.append(badge(eq.nombre, "lg"));
-
-    const titleWrap = el("div", "cf-title-wrap");
-    titleWrap.append(el("h2", "cf-club-name", eq.nombre));
-    const subParts = [];
-    if (info && info.apodo) subParts.push(info.apodo);
-    if (info && info.fundacion) subParts.push(`Est. ${info.fundacion}`);
-    if (info && info.ciudad) subParts.push(info.ciudad);
-    if (subParts.length) titleWrap.append(el("p", "cf-club-meta", subParts.join(" \u00b7 ")));
-    else titleWrap.append(el("p", "cf-club-meta", eq.activo ? "Liga Profesional Argentina" : "Club hist\u00f3rico LPF"));
-
-    // Puesto real en lugar de OVR de videojuego
-    const rankBox = el("div", "cf-rank-box");
-    rankBox.title = "Puesto actual seg\u00fan rating Elo";
-    if (rElo) {
-      rankBox.append(el("strong", "", `#${rElo.pos}`), el("span", "", `de ${rElo.total} LPF`));
-    } else {
-      rankBox.append(el("strong", "is-hist", "HIST"), el("span", "", "Fuera LPF"));
-    }
-
-    idRow.append(shieldWrap, titleWrap, rankBox);
-    hero.append(idRow);
-
-    const heroBtns = el("div", "cf-hero-actions");
-    const bFav = el("button", mio ? "cf-action-btn fav active" : "cf-action-btn fav", mio ? "Es tu equipo \u2713" : "Marcar Mi equipo");
-    bFav.type = "button";
-    bFav.addEventListener("click", () => alternarMiEquipo(eq.nombre));
-
-    const bSim = el("button", "cf-action-btn primary", "Simular partido");
-    bSim.type = "button";
-    bSim.addEventListener("click", () => {
-      const rival = mState.activos.find((x) => x.nombre !== eq.nombre);
-      simularCruce(eq.nombre, rival ? rival.nombre : eq.nombre);
-    });
-
-    heroBtns.append(bFav, bSim);
-    hero.append(heroBtns);
-
-    // Sub-pestanas
-    const tabs = el("div", "cf-tabs");
-    tabs.setAttribute("role", "tablist");
-    [
-      ["resumen", "Resumen"],
-      ["palmares", "Palmar\u00e9s"],
-      ["partidos", "Partidos"],
-      ["stats", "Stats"],
-    ].forEach(([id, lbl]) => {
-      const t = el("button", mState.tabActual === id ? "cf-tab active" : "cf-tab", lbl);
-      t.type = "button";
-      t.setAttribute("role", "tab");
-      t.setAttribute("aria-selected", mState.tabActual === id ? "true" : "false");
-      t.addEventListener("click", () => {
-        mState.tabActual = id;
-        renderModal();
-      });
-      tabs.append(t);
-    });
+    hero.append(el("h2", "cf-club-name", eq.nombre));
+    renderPalmaresBar(hero, eq, info, palmInfo);
 
     const body = el("div", "cf-body");
-    if (mState.tabActual === "resumen") renderTabResumen(body, eq, info, perfiles);
-    else if (mState.tabActual === "palmares") renderTabPalmares(body, eq, info);
-    else if (mState.tabActual === "partidos") renderTabPartidos(body, eq);
-    else renderTabStats(body, eq, info);
+    const bioSec = el("div", "cf-section");
+    bioSec.append(el("h3", "", "Historia y datos institucionales"));
 
-    dialog.append(hero, tabs, body);
+    if (
+      info &&
+      (info.resumen || info.fundacion || info.estadio || info.ciudad || info.apodo || info.capacidad || info.clasico)
+    ) {
+      if (info.resumen) {
+        bioSec.append(el("p", "cf-bio-text", info.resumen));
+      }
+      const fGrid = el("div", "cf-facts-grid");
+      agregarItemDato(fGrid, "Fundaci\u00f3n", info.fundacion);
+      agregarItemDato(fGrid, "Ciudad / Barrio", info.ciudad);
+      agregarItemDato(fGrid, "Apodo", info.apodo);
+      agregarItemDato(fGrid, "Estadio", info.estadio);
+      agregarItemDato(fGrid, "Capacidad", info.capacidad);
+      agregarItemDato(fGrid, "Cl\u00e1sico rival", info.clasico);
+      if (fGrid.children.length) bioSec.append(fGrid);
+    } else {
+      bioSec.append(
+        el(
+          "p",
+          "cf-empty-note",
+          "Todav\u00eda no se carg\u00f3 la rese\u00f1a hist\u00f3rica de este club. Ejecut\u00e1 src/generar_info_clubes.py para generar web/clubes_info.json."
+        )
+      );
+    }
+
+    body.append(bioSec);
+    dialog.append(hero, body);
   }
 
   function abrirClub(nombreOObj, pushHistory = false) {
@@ -1023,7 +628,7 @@
       mState.historial = [];
     }
     mState.clubActual = eq;
-    mState.tabActual = "resumen";
+    mState.copaSelIdx = null;
     const back = asegurarModal();
     renderModal();
     back.classList.remove("hidden");
@@ -1035,6 +640,7 @@
     if (back) back.classList.add("hidden");
     document.body.classList.remove("cf-modal-open");
     mState.historial = [];
+    mState.copaSelIdx = null;
   }
 
   function detectarClubEnClick(target) {
@@ -1046,8 +652,16 @@
       return { club: exp.getAttribute("data-club-open"), push: dentroModal };
     }
 
-    if (target.closest("#esporahi-club-modal, #esporahi-modal-equipo, #panel-config, .tech-drawer")) {
+    if (target.closest("#esporahi-club-modal, #esporahi-modal-equipo, #panel-config, .tech-drawer, #rankpanel-goleadores")) {
       return { club: null, push: false };
+    }
+
+    // Escudo o badge dentro del Simulador
+    const simBadge = target.closest(".sim-club .club-crest, .sim-club .club-badge");
+    if (simBadge) {
+      const box = simBadge.closest(".sim-club");
+      const nm = box && box.querySelector(".sim-club-name");
+      if (nm) return { club: nm.textContent.trim(), push: false };
     }
 
     const hookTeam = target.closest(".hook-team");
@@ -1062,7 +676,7 @@
       if (nm) return { club: nm.textContent.trim(), push: false };
     }
 
-    const rankTr = target.closest("#panel-ranking tbody tr");
+    const rankTr = target.closest("#rankpanel-poder tbody tr, #rankpanel-posiciones tbody tr, #tabla-ranking-body tr");
     if (rankTr && !target.closest("button, a, input, select")) {
       const td = rankTr.querySelector(".club-cell") || rankTr.children[1];
       if (td) {
@@ -1111,18 +725,36 @@
       ev.stopPropagation();
       abrirClub(eq, push);
     }, true);
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const target = ev.target;
+      if (!(target instanceof Element)) return;
+      const exp = target.closest("[data-club-open]");
+      if (!exp) return;
+      const eq = buscarEquipo(exp.getAttribute("data-club-open"));
+      if (!eq) return;
+      ev.preventDefault();
+      abrirClub(eq, Boolean(exp.closest("#esporahi-club-modal")));
+    });
+
+    window.addEventListener("resize", () => {
+      const strip = document.querySelector("#esporahi-club-modal .cf-cup-strip");
+      if (!strip) return;
+      strip.dispatchEvent(new Event("scroll"));
+    });
   }
 
   async function cargarExtras() {
-    const [rInfo, rPred] = await Promise.allSettled([
+    const [rInfo, rPalm] = await Promise.allSettled([
       fetch("./clubes_info.json", { cache: "no-store" }),
-      fetch("./predicciones.json", { cache: "no-store" }),
+      fetch("./palmares.json", { cache: "no-store" }),
     ]);
     if (rInfo.status === "fulfilled" && rInfo.value.ok) {
       try { mState.infoMap = await rInfo.value.json(); } catch {}
     }
-    if (rPred.status === "fulfilled" && rPred.value.ok) {
-      try { mState.predData = await rPred.value.json(); } catch {}
+    if (rPalm.status === "fulfilled" && rPalm.value.ok) {
+      try { mState.palmData = await rPalm.value.json(); } catch {}
     }
     if (mState.clubActual) renderModal();
   }
