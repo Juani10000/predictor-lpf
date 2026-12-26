@@ -1,0 +1,323 @@
+{
+  "cv_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "holdout_year": 2026,
+  "raw_info": {
+    "existe": true,
+    "columnas": [
+      "Country",
+      "League",
+      "Season",
+      "Date",
+      "Time",
+      "Home",
+      "Away",
+      "HG",
+      "AG",
+      "Res",
+      "PSCH",
+      "PSCD",
+      "PSCA",
+      "MaxCH",
+      "MaxCD",
+      "MaxCA",
+      "AvgCH",
+      "AvgCD",
+      "AvgCA",
+      "BFECH",
+      "BFECD",
+      "BFECA",
+      "B365CH",
+      "B365CD",
+      "B365CA",
+      "Unnamed: 25",
+      "Unnamed: 26",
+      "Unnamed: 27",
+      "Unnamed: 28",
+      "Unnamed: 29",
+      "Unnamed: 30",
+      "Unnamed: 31"
+    ],
+    "odds_usadas": {
+      "PSCH": 5928,
+      "AvgCH": 562
+    },
+    "odds_cobertura_total": 1.0,
+    "tiros_disponibles": false,
+    "tiros_cobertura_total": 0.0
+  },
+  "dejadas": [
+    "tope_goles_upd",
+    "prior_debutante",
+    "dixon_coles_mle",
+    "descanso_relativo",
+    "blend_hgb"
+  ],
+  "sacadas": [
+    "prom_dinamico",
+    "elo_margen_log",
+    "split_local_visita",
+    "forma_rival_ponderada",
+    "calibracion_temp",
+    "calibracion_empate"
+  ],
+  "config_ganadora": {
+    "prom_dinamico": false,
+    "elo_margen_log": false,
+    "tope_goles_upd": true,
+    "prior_debutante": true,
+    "dixon_coles_mle": true,
+    "split_local_visita": false,
+    "descanso_relativo": true,
+    "forma_rival_ponderada": false,
+    "stats_tiros_ema": false,
+    "blend_hgb": true,
+    "calibracion_temp": false,
+    "calibracion_empate": false,
+    "k_elo": 24.0,
+    "hfa_elo": 60.0,
+    "lr_C": 0.3,
+    "ema_alpha": 0.18,
+    "rho_dc": -0.08,
+    "xi_mle": 0.2,
+    "l2_mle": 6.0,
+    "peso_dc_mode": 0.45
+  },
+  "baseline_cv": {
+    "n": 2781,
+    "ll": 1.071073,
+    "rps": 0.215823,
+    "acc": 0.427184
+  },
+  "ganador_cv": {
+    "n": 2781,
+    "ll": 1.063917,
+    "rps": 0.213595,
+    "acc": 0.431859,
+    "peso_dc_medio": 0.45,
+    "temp_media": 1.0,
+    "bias_empate_medio": 0.0
+  },
+  "baseline_holdout": {
+    "n": 509,
+    "ll": 1.050441,
+    "rps": 0.211867,
+    "acc": 0.440079
+  },
+  "ganador_holdout": {
+    "n": 509,
+    "ll": 1.044439,
+    "rps": 0.209929,
+    "acc": 0.451866
+  },
+  "mercado": {
+    "n_holdout": 509,
+    "mercado_ll": 1.026551,
+    "mercado_rps": 0.204411,
+    "mercado_acc": 0.438114,
+    "hibrido_ll": 1.035226,
+    "hibrido_rps": 0.206678,
+    "hibrido_acc": 0.438114
+  },
+  "historial": [
+    {
+      "fase": "forward",
+      "cambio": "prom_dinamico",
+      "descripcion": "Promedio goles dinamico (en vez de 1.28/0.95)",
+      "decision": "SACAR",
+      "ll": 1.071611,
+      "delta_ll": 0.000538,
+      "rps": 0.21606,
+      "delta_rps": 0.000237,
+      "acc": 0.424308,
+      "folds_mejorados": "2/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "elo_margen_log",
+      "descripcion": "Elo margen de goles amortiguado (log)",
+      "decision": "SACAR",
+      "ll": 1.070934,
+      "delta_ll": -0.000139,
+      "rps": 0.215782,
+      "delta_rps": -4.1e-05,
+      "acc": 0.425027,
+      "folds_mejorados": "3/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "tope_goles_upd",
+      "descripcion": "Tope goleadas en updates (DG<=3, goles<=4)",
+      "decision": "DEJAR",
+      "ll": 1.070607,
+      "delta_ll": -0.000466,
+      "rps": 0.215676,
+      "delta_rps": -0.000147,
+      "acc": 0.425387,
+      "folds_mejorados": "3/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "prior_debutante",
+      "descripcion": "Prior coherente debutante (Elo -100 + atk/def piso)",
+      "decision": "DEJAR",
+      "ll": 1.07004,
+      "delta_ll": -0.000568,
+      "rps": 0.215591,
+      "delta_rps": -8.6e-05,
+      "acc": 0.422869,
+      "folds_mejorados": "3/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "dixon_coles_mle",
+      "descripcion": "Dixon-Coles MLE conjunto con time-decay + rho auto",
+      "decision": "DEJAR",
+      "ll": 1.067616,
+      "delta_ll": -0.002424,
+      "rps": 0.214774,
+      "delta_rps": -0.000817,
+      "acc": 0.426825,
+      "folds_mejorados": "4/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "split_local_visita",
+      "descripcion": "Split ataque/defensa/Elo local vs visitante",
+      "decision": "SACAR",
+      "ll": 1.068025,
+      "delta_ll": 0.00041,
+      "rps": 0.214962,
+      "delta_rps": 0.000188,
+      "acc": 0.429342,
+      "folds_mejorados": "1/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "descanso_relativo",
+      "descripcion": "Descanso relativo log + congestion <=4d",
+      "decision": "DEJAR",
+      "ll": 1.067239,
+      "delta_ll": -0.000377,
+      "rps": 0.214589,
+      "delta_rps": -0.000184,
+      "acc": 0.427184,
+      "folds_mejorados": "2/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "forma_rival_ponderada",
+      "descripcion": "Forma EMA ponderada por Elo rival",
+      "decision": "DEJAR",
+      "ll": 1.067034,
+      "delta_ll": -0.000205,
+      "rps": 0.21458,
+      "delta_rps": -9e-06,
+      "acc": 0.427184,
+      "folds_mejorados": "3/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "blend_hgb",
+      "descripcion": "Mezcla con HistGradientBoosting regularizado",
+      "decision": "DEJAR",
+      "ll": 1.06682,
+      "delta_ll": -0.000214,
+      "rps": 0.214544,
+      "delta_rps": -3.6e-05,
+      "acc": 0.428623,
+      "folds_mejorados": "2/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "calibracion_temp",
+      "descripcion": "Calibracion de temperatura (T)",
+      "decision": "DEJAR",
+      "ll": 1.066449,
+      "delta_ll": -0.00037,
+      "rps": 0.214522,
+      "delta_rps": -2.3e-05,
+      "acc": 0.428623,
+      "folds_mejorados": "4/5"
+    },
+    {
+      "fase": "forward",
+      "cambio": "calibracion_empate",
+      "descripcion": "Calibracion de sesgo de empate",
+      "decision": "SACAR",
+      "ll": 1.066509,
+      "delta_ll": 6e-05,
+      "rps": 0.21455,
+      "delta_rps": 2.8e-05,
+      "acc": 0.432219,
+      "folds_mejorados": "1/5"
+    },
+    {
+      "fase": "tuning",
+      "cambio": "k_elo=24.0",
+      "descripcion": "20.0 -> 24.0",
+      "decision": "DEJAR",
+      "ll": 1.066289,
+      "delta_ll": -0.000161,
+      "rps": 0.214461
+    },
+    {
+      "fase": "tuning",
+      "cambio": "ema_alpha=0.18",
+      "descripcion": "0.12 -> 0.18",
+      "decision": "DEJAR",
+      "ll": 1.066119,
+      "delta_ll": -0.00017,
+      "rps": 0.214426
+    },
+    {
+      "fase": "tuning",
+      "cambio": "peso_dc_mode=0.45",
+      "descripcion": "auto -> 0.45",
+      "decision": "DEJAR",
+      "ll": 1.065625,
+      "delta_ll": -0.000494,
+      "rps": 0.214297
+    },
+    {
+      "fase": "tuning",
+      "cambio": "xi_mle=0.2",
+      "descripcion": "0.45 -> 0.2",
+      "decision": "DEJAR",
+      "ll": 1.06455,
+      "delta_ll": -0.001075,
+      "rps": 0.213856
+    },
+    {
+      "fase": "tuning",
+      "cambio": "l2_mle=6.0",
+      "descripcion": "3.0 -> 6.0",
+      "decision": "DEJAR",
+      "ll": 1.064229,
+      "delta_ll": -0.000321,
+      "rps": 0.213762
+    },
+    {
+      "fase": "poda",
+      "cambio": "forma_rival_ponderada",
+      "descripcion": "No aporta mejora neta combinada",
+      "decision": "SACAR",
+      "ll": 1.064116,
+      "delta_ll": -0.000114
+    },
+    {
+      "fase": "poda",
+      "cambio": "calibracion_temp",
+      "descripcion": "No aporta mejora neta combinada",
+      "decision": "SACAR",
+      "ll": 1.063917,
+      "delta_ll": -0.000199
+    }
+  ],
+  "duracion_seg": 201.6
+}
