@@ -445,3 +445,26 @@ html[data-theme="claro"] .cf-fact-lbl { color: #64748b; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Fix recorte lateral en ficha de club */
+.cf-hero,
+.cf-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cf-hero-nav {
+  min-width: 0;
+}
+.cf-hero-kicker {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cf-palmares-bar,
+.cf-cup-carousel,
+.cf-cup-empty,
+.cf-club-name {
+  min-width: 0;
+  max-width: 100%;
+}
+.cf-cup-empty {
+  overflow-wrap: break-word;
+}
