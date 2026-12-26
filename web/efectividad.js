@@ -10,6 +10,7 @@
     metricaSerie: "acc", // "acc" | "ll"
     scrubIdx: 0,
     calSelIdx: 0,
+    anioSelIdx: 0,
     filtroUlt: "todos", // "todos" | "aciertos" | "fallos"
   };
 
@@ -298,17 +299,19 @@
     const plotH = H - padT - padB;
 
     const minV = 0;
-    const maxV = 80;
+    const maxDato = Math.max(...pts.map((p) => Math.max(p.pred_pct, p.real_pct)), 0);
+    const maxV = maxDato > 74 ? 100 : 80;
     const xOf = (v) => padL + (clip(v, minV, maxV) / maxV) * plotW;
     const yOf = (v) => padT + ((maxV - clip(v, minV, maxV)) / maxV) * plotH;
 
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "Gráfico de calibración del modelo V3",
+      "aria-label": "Gráfico de calibración del modelo actual",
     });
 
-    [0, 20, 40, 60, 80].forEach((tick) => {
+    const ticks = maxV === 100 ? [0, 20, 40, 60, 80, 100] : [0, 20, 40, 60, 80];
+    ticks.forEach((tick) => {
       const px = xOf(tick);
       const py = yOf(tick);
       svg.append(svgEl("line", {
@@ -328,15 +331,21 @@
     });
 
     svg.append(svgEl("line", {
-      x1: xOf(0), y1: yOf(0), x2: xOf(80), y2: yOf(80),
+      x1: xOf(0), y1: yOf(0), x2: xOf(maxV), y2: yOf(maxV),
       stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.65,
     }));
 
+    const legIdealX = padL + 10;
+    const legIdealY = padT + 11;
+    svg.append(svgEl("line", {
+      x1: legIdealX, y1: legIdealY - 3, x2: legIdealX + 18, y2: legIdealY - 3,
+      stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "4 3", opacity: 0.75,
+    }));
     const lblIdeal = svgEl("text", {
-      x: xOf(76), y: yOf(78),
-      fill: "#94a3b8", "font-size": 8.5, "text-anchor": "end",
+      x: legIdealX + 23, y: legIdealY,
+      fill: "#94a3b8", "font-size": 8.8, "text-anchor": "start",
     });
-    lblIdeal.textContent = "Calibración ideal";
+    lblIdeal.textContent = "Calibración ideal (predicho = real)";
     svg.append(lblIdeal);
 
     const maxN = Math.max(...pts.map((p) => p.n), 1);
@@ -392,8 +401,266 @@
       det.append(
         el("strong", "", `Rango ${selPt.rango}`),
         el("span", "muted", ` · Predicho: ${selPt.pred_pct.toFixed(1)}% · Real: ${selPt.real_pct.toFixed(1)}% `),
-        el("span", Math.abs(diff) <= 3 ? "eff-tag green" : "eff-tag gold", `Desvío: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)} pp (${selPt.n.toLocaleString("es-AR")} casos)`)
+        el("span", Math.abs(diff) <= 3 ? "eff-tag green" : "eff-tag gold", `Desvío: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)} pp (${selPt.n.toLocaleString("es-AR")} casos${selPt.n < 100 ? " · muestra chica" : ""})`)
       );
+    }
+  }
+
+  function renderCurvaAnios() {
+    const tbodyAnio = document.getElementById("eff-tabla-anio");
+    if (!tbodyAnio) return;
+
+    const anios = (effState.data.por_anio || [])
+      .slice()
+      .sort((a, b) => Number(a.anio) - Number(b.anio));
+    if (!anios.length) return;
+
+    let box = document.getElementById("eff-anio-chart-block");
+    if (!box) {
+      box = el("div", "eff-anio-chart-block");
+      box.id = "eff-anio-chart-block";
+      box.style.margin = "0 0 14px";
+
+      const intro = el(
+        "p",
+        "muted",
+        "Porcentaje de aciertos año por año. Tocá un punto para ver el detalle y cómo cambió respecto al año anterior."
+      );
+      intro.style.margin = "0 0 8px";
+      intro.style.fontSize = "13px";
+
+      const chartWrap = el("div", "svg-chart-wrap");
+      chartWrap.id = "eff-chart-anio";
+
+      const detBox = el("div", "eff-cal-det");
+      detBox.id = "eff-anio-det";
+      detBox.style.marginTop = "8px";
+
+      const legBox = el("div", "eff-legend");
+      legBox.id = "eff-anio-legend";
+      legBox.style.marginTop = "8px";
+
+      box.append(intro, chartWrap, detBox, legBox);
+
+      const tabla = tbodyAnio.closest("table");
+      const anchor = tabla
+        ? (tabla.closest(".table-wrap, .table-scroll, .tabla-wrap") || tabla)
+        : tbodyAnio;
+      if (anchor.parentNode) {
+        anchor.parentNode.insertBefore(box, anchor);
+      } else {
+        return;
+      }
+    }
+
+    const wrap = document.getElementById("eff-chart-anio");
+    const det = document.getElementById("eff-anio-det");
+    const legend = document.getElementById("eff-anio-legend");
+    if (!wrap) return;
+    wrap.replaceChildren();
+
+    effState.anioSelIdx = clip(effState.anioSelIdx, 0, anios.length - 1);
+
+    const baseAcc = Number(effState.data.resumen?.acc_baseline ?? 43.0);
+    const vals = anios.map((a) => Number(a.acc_pct));
+    const minRaw = Math.min(...vals, baseAcc) - 2.2;
+    const maxRaw = Math.max(...vals, baseAcc) + 2.6;
+    const spanRaw = Math.max(maxRaw - minRaw, 8);
+    const step = spanRaw <= 10 ? 2 : (spanRaw <= 20 ? 4 : 5);
+    const minY = Math.floor(minRaw / step) * step;
+    const maxY = Math.ceil(maxRaw / step) * step;
+
+    const W = 680;
+    const H = 225;
+    const padL = 44;
+    const padR = 22;
+    const padT = 22;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const xOf = (i) => (anios.length === 1 ? padL + plotW / 2 : padL + (i / (anios.length - 1)) * plotW);
+    const yOf = (v) => padT + ((maxY - v) / (maxY - minY || 1)) * plotH;
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Evolución anual del porcentaje de acierto",
+    });
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+    svg.style.display = "block";
+
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", { id: "effAnioGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
+    grad.append(
+      svgEl("stop", { offset: "0%", "stop-color": "#38bdf8", "stop-opacity": "0.24" }),
+      svgEl("stop", { offset: "100%", "stop-color": "#38bdf8", "stop-opacity": "0.01" })
+    );
+    defs.append(grad);
+    svg.append(defs);
+
+    for (let yv = minY; yv <= maxY + 0.001; yv += step) {
+      const y = yOf(yv);
+      svg.append(svgEl("line", {
+        x1: padL, y1: y, x2: padL + plotW, y2: y,
+        stroke: "rgba(148,163,184,0.14)", "stroke-width": 1,
+      }));
+      const ly = svgEl("text", {
+        x: padL - 7, y: y + 3.5,
+        fill: "#94a3b8", "font-size": 10, "text-anchor": "end",
+      });
+      ly.textContent = `${yv.toFixed(0)}%`;
+      svg.append(ly);
+    }
+
+    const yBase = yOf(baseAcc);
+    svg.append(svgEl("line", {
+      x1: padL, y1: yBase, x2: padL + plotW, y2: yBase,
+      stroke: "#f59e0b", "stroke-width": 1.6, "stroke-dasharray": "5 4", opacity: 0.85,
+    }));
+
+    const lineCoords = anios.map((a, i) => `${xOf(i).toFixed(1)},${yOf(Number(a.acc_pct)).toFixed(1)}`);
+    const yBottom = padT + plotH;
+    const areaPath =
+      `M ${xOf(0).toFixed(1)},${yBottom.toFixed(1)} ` +
+      anios.map((a, i) => `L ${xOf(i).toFixed(1)},${yOf(Number(a.acc_pct)).toFixed(1)}`).join(" ") +
+      ` L ${xOf(anios.length - 1).toFixed(1)},${yBottom.toFixed(1)} Z`;
+
+    svg.append(svgEl("path", { d: areaPath, fill: "url(#effAnioGrad)" }));
+    svg.append(svgEl("polyline", {
+      points: lineCoords.join(" "),
+      fill: "none",
+      stroke: "#38bdf8",
+      "stroke-width": 2.6,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round",
+    }));
+
+    const mostrarTodosLbl = anios.length <= 15;
+    let idxMin = 0;
+    let idxMax = 0;
+    anios.forEach((a, i) => {
+      if (Number(a.acc_pct) < Number(anios[idxMin].acc_pct)) idxMin = i;
+      if (Number(a.acc_pct) > Number(anios[idxMax].acc_pct)) idxMax = i;
+    });
+
+    anios.forEach((a, idx) => {
+      const sel = idx === effState.anioSelIdx;
+      const val = Number(a.acc_pct);
+      const cx = xOf(idx);
+      const cy = yOf(val);
+      const arriba = val >= baseAcc;
+      const colorPt = arriba ? "#10b981" : "#f59e0b";
+
+      const lx = svgEl("text", {
+        x: cx,
+        y: H - 10,
+        fill: sel ? "#f8fafc" : "#94a3b8",
+        "font-size": mostrarTodosLbl ? 10 : 8.5,
+        "font-weight": sel ? 700 : 400,
+        "text-anchor": "middle",
+      });
+      lx.textContent = mostrarTodosLbl ? String(a.anio) : `'${String(a.anio).slice(-2)}`;
+      svg.append(lx);
+
+      if (sel || mostrarTodosLbl || idx === idxMin || idx === idxMax || idx === anios.length - 1) {
+        const valTxt = svgEl("text", {
+          x: cx,
+          y: cy - (sel ? 11 : 9),
+          fill: sel ? "#f8fafc" : "#cbd5e1",
+          "font-size": sel ? 10 : 9,
+          "font-weight": sel ? 700 : 500,
+          "text-anchor": "middle",
+        });
+        valTxt.textContent = `${val.toFixed(1)}%`;
+        svg.append(valTxt);
+      }
+
+      const g = svgEl("g", {
+        class: "eff-cal-pt",
+        tabindex: "0",
+        role: "button",
+        "aria-label": `Año ${a.anio}: ${val.toFixed(1)}% de acierto en ${a.partidos} partidos`,
+      });
+      const title = svgEl("title");
+      title.textContent = `${a.anio}: ${val.toFixed(1)}% (${a.partidos} PJ)`;
+      g.append(title);
+
+      g.append(svgEl("circle", { cx, cy, r: 16, fill: "transparent" }));
+      if (sel) {
+        g.append(svgEl("circle", {
+          cx, cy, r: 8.5,
+          fill: "rgba(56,189,248,0.24)",
+          stroke: "#7dd3fc",
+          "stroke-width": 1.8,
+        }));
+      }
+      g.append(svgEl("circle", {
+        cx, cy, r: sel ? 5 : 4,
+        fill: colorPt,
+        stroke: "#070d19",
+        "stroke-width": 1.5,
+      }));
+
+      const activar = () => {
+        effState.anioSelIdx = idx;
+        renderCurvaAnios();
+      };
+      g.addEventListener("click", activar);
+      g.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          activar();
+        }
+      });
+      svg.append(g);
+    });
+
+    wrap.append(svg);
+
+    if (det) {
+      const selA = anios[effState.anioSelIdx];
+      const prevA = effState.anioSelIdx > 0 ? anios[effState.anioSelIdx - 1] : null;
+      const diffBase = Number(selA.acc_pct) - baseAcc;
+      const llMejor = Number(selA.ll_v3) < Number(selA.ll_base);
+
+      det.replaceChildren();
+      det.append(
+        el("strong", "", `Año ${selA.anio}`),
+        el("span", "muted", ` · ${Number(selA.partidos).toLocaleString("es-AR")} partidos · Acierto: ${Number(selA.acc_pct).toFixed(1)}% `),
+        el(
+          "span",
+          diffBase >= 0 ? "eff-tag green" : "eff-tag gold",
+          `${diffBase >= 0 ? "+" : ""}${diffBase.toFixed(1)} pp vs base`
+        )
+      );
+      if (prevA) {
+        const diffPrev = Number(selA.acc_pct) - Number(prevA.acc_pct);
+        det.append(
+          document.createTextNode(" "),
+          el(
+            "span",
+            diffPrev >= 0 ? "eff-tag celeste" : "eff-tag gold",
+            `${diffPrev >= 0 ? "+" : ""}${diffPrev.toFixed(1)} pp vs ${prevA.anio}`
+          )
+        );
+      }
+      det.append(
+        el("span", "muted", ` · Probabilidades: ${llMejor ? "mejor que base" : "debajo de base"}`)
+      );
+    }
+
+    if (legend) {
+      legend.replaceChildren();
+      const addLeg = (cls, txt) => {
+        const s = el("span");
+        s.append(el("span", `eff-dot ${cls}`), document.createTextNode(txt));
+        legend.append(s);
+      };
+      addLeg("celeste", "% acierto por año");
+      addLeg("green", "Sobre la base");
+      addLeg("gold", `Ref. base (${baseAcc.toFixed(1)}%)`);
     }
   }
 
@@ -524,10 +791,13 @@
       effState.scrubIdx = Math.max(0, serieLen - 1);
       const calLen = (effState.data.calibracion || []).length;
       effState.calSelIdx = Math.min(2, Math.max(0, calLen - 1));
+      const aniosLen = (effState.data.por_anio || []).length;
+      effState.anioSelIdx = Math.max(0, aniosLen - 1);
 
       renderKpis();
       renderSerie();
       renderCalibracion();
+      renderCurvaAnios();
       renderDesgloses();
       renderUltimosEvaluados();
 
