@@ -1,0 +1,353 @@
+/* mobile.css - Ajustes responsivos para celular en vertical (no fuerza colores de tema) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: min(100%, 1240px);
+  overflow-x: clip;
+}
+
+.app-shell > *,
+.tab-panel,
+.subtab-panel,
+.sim-subtab-panel,
+.card,
+.field,
+.eff-match-item,
+.eff-club-inline,
+.eff-bar-row,
+.eff-res-card,
+.map-layout > *,
+.torneo-layout > *,
+.model-grid > * {
+  min-width: 0;
+}
+
+.svg-chart-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.svg-chart-wrap svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding-left: max(0.65rem, env(safe-area-inset-left));
+    padding-right: max(0.65rem, env(safe-area-inset-right));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    gap: 0.6rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .brand h1 {
+    font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .brand p {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .status-pills {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Barra de pestañas sin desborde lateral */
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    max-width: 100%;
+    scroll-snap-type: x proximity;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex: 1 0 auto;
+    min-width: 56px;
+    padding: 0.48rem 0.5rem;
+    gap: 0.2rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .tab-lbl {
+    font-size: 0.68rem;
+    line-height: 1.1;
+  }
+
+  .sim-subtabs,
+  .subtabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    max-width: 100%;
+  }
+
+  .sim-subtabs::-webkit-scrollbar,
+  .subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sim-subtab-btn,
+  .subtab-btn {
+    flex: 1 0 auto;
+    min-height: 40px;
+    white-space: nowrap;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  /* Cabeceras y controles apilados en vertical */
+  .panel-head,
+  .eff-card-head,
+  .ranking-tools,
+  .sim-options-bar,
+  .torneo-opts-row,
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .panel-head h2 {
+    font-size: 1.18rem;
+    line-height: 1.25;
+  }
+
+  .panel-head p {
+    font-size: 0.86rem;
+    line-height: 1.38;
+  }
+
+  .panel-head > .input,
+  .panel-head > .btn,
+  .ranking-tools > .input,
+  .eff-card-head > .select,
+  .eff-card-head > .input {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  /* Evita zoom automático en iOS y agranda área táctil */
+  input[type="text"],
+  input[type="search"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  .input,
+  .select {
+    font-size: 16px;
+    min-height: 42px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .btn {
+    min-height: 42px;
+    justify-content: center;
+  }
+
+  .card {
+    padding: 0.85rem;
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  /* Grillas a 1 columna (o 2 donde son compactas) */
+  .matches-grid,
+  .sim-controls,
+  .torneo-controls,
+  .torneo-layout,
+  .torneo-zonas-grid,
+  .map-controls,
+  .map-layout,
+  .model-grid,
+  .glossary-grid,
+  .eff-res-grid,
+  .eff-matches-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.75rem;
+  }
+
+  .map-kpi-grid,
+  .kpi-grid,
+  .markets-grid,
+  .torneo-eq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem;
+  }
+
+  .eff-rachas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.45rem;
+  }
+
+  .eff-racha-box {
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+  }
+
+  .eff-racha-box strong {
+    font-size: 1.05rem;
+  }
+
+  .torneo-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .torneo-btn-group .btn,
+  #btn-invertir {
+    width: 100%;
+  }
+
+  .presets,
+  .torneo-presets,
+  .checks {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .checks label,
+  .map-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    line-height: 1.3;
+  }
+
+  .map-scroll-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .eff-bar-head {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.84rem;
+  }
+
+  .eff-match-mid {
+    gap: 0.35rem;
+    font-size: 0.86rem;
+  }
+
+  .eff-club-inline {
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .eff-club-inline span {
+    overflow-wrap: anywhere;
+  }
+
+  .eff-match-bot {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .eff-cal-det {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .eff-legend {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .breakdown-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .data-table {
+    font-size: 0.8rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.48rem 0.42rem;
+    white-space: nowrap;
+  }
+
+  .footer {
+    text-align: left;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 420px) {
+  .tab-btn {
+    min-width: 52px;
+    padding: 0.45rem 0.4rem;
+  }
+
+  .kpi-value {
+    font-size: 1.25rem;
+  }
+
+  .eff-match-mid .score-badge {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.8rem;
+  }
+}

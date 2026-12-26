@@ -49,52 +49,10 @@
     const meta = document.getElementById("eff-meta");
     if (meta) {
       meta.textContent =
-        `${d.total_evaluados.toLocaleString("es-AR")} partidos evaluados fuera de muestra ` +
-        `(${d.fecha_inicio_eval} a ${d.datos_hasta}) con ${d.bloques_reajuste} reajustes progresivos.`;
+        `${d.total_evaluados.toLocaleString("es-AR")} partidos analizados ` +
+        `(${d.fecha_inicio_eval} a ${d.datos_hasta}).`;
     }
 
-    const kpis = document.getElementById("eff-kpis");
-    if (kpis) {
-      kpis.replaceChildren();
-      const addKpi = (lbl, val, sub, good) => {
-        const c = el("div", "eff-kpi");
-        c.append(el("div", "kpi-label", lbl), el("div", "kpi-value", val));
-        const s = el("div", good ? "kpi-sub good" : "kpi-sub", sub);
-        c.append(s);
-        kpis.append(c);
-      };
-
-      const diffAcc = r.acc_1x2 - r.acc_baseline;
-      addKpi(
-        "Acierto 1X2",
-        `${r.acc_1x2.toFixed(1)}%`,
-        `${diffAcc >= 0 ? "+" : ""}${diffAcc.toFixed(1)} pp vs base (${r.acc_baseline.toFixed(1)}%)`,
-        diffAcc > 0
-      );
-
-      addKpi(
-        "Confianza >=50%",
-        r.acc_alta_conf != null ? `${r.acc_alta_conf.toFixed(1)}%` : "-",
-        `${r.n_alta_conf.toLocaleString("es-AR")} partidos | Top 2: ${r.acc_doble_op.toFixed(1)}%`,
-        r.acc_alta_conf != null && r.acc_alta_conf > r.acc_1x2
-      );
-
-      const diffLL = r.logloss_v3 - r.logloss_baseline;
-      addKpi(
-        "Log Loss V3",
-        r.logloss_v3.toFixed(4),
-        `${diffLL.toFixed(4)} vs base (${r.logloss_baseline.toFixed(4)})`,
-        diffLL < 0
-      );
-
-      const diffRps = r.rps_v3 - r.rps_baseline;
-      addKpi(
-        "RPS V3",
-        r.rps_v3.toFixed(4),
-        `${diffRps.toFixed(4)} vs base (${r.rps_baseline.toFixed(4)})`,
-        diffRps < 0
-      );
-    }
 
     const rachas = document.getElementById("eff-rachas");
     if (rachas) {
@@ -470,12 +428,12 @@
     const minY = Math.floor(minRaw / step) * step;
     const maxY = Math.ceil(maxRaw / step) * step;
 
-    const W = 680;
-    const H = 225;
-    const padL = 44;
-    const padR = 22;
+    const W = 460;
+    const H = 215;
+    const padL = 38;
+    const padR = 16;
     const padT = 22;
-    const padB = 30;
+    const padB = 28;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
@@ -537,7 +495,7 @@
       "stroke-linecap": "round",
     }));
 
-    const mostrarTodosLbl = anios.length <= 15;
+    const mostrarTodosLbl = anios.length <= 8;
     let idxMin = 0;
     let idxMax = 0;
     anios.forEach((a, i) => {
@@ -557,7 +515,7 @@
         x: cx,
         y: H - 10,
         fill: sel ? "#f8fafc" : "#94a3b8",
-        "font-size": mostrarTodosLbl ? 10 : 8.5,
+        "font-size": mostrarTodosLbl ? 11 : 10.5,
         "font-weight": sel ? 700 : 400,
         "text-anchor": "middle",
       });
@@ -632,7 +590,7 @@
         el(
           "span",
           diffBase >= 0 ? "eff-tag green" : "eff-tag gold",
-          `${diffBase >= 0 ? "+" : ""}${diffBase.toFixed(1)} pp vs base`
+          `${diffBase >= 0 ? "+" : ""}${diffBase.toFixed(1)} pp vs promedio`
         )
       );
       if (prevA) {
@@ -646,9 +604,6 @@
           )
         );
       }
-      det.append(
-        el("span", "muted", ` · Probabilidades: ${llMejor ? "mejor que base" : "debajo de base"}`)
-      );
     }
 
     if (legend) {
@@ -659,8 +614,8 @@
         legend.append(s);
       };
       addLeg("celeste", "% acierto por año");
-      addLeg("green", "Sobre la base");
-      addLeg("gold", `Ref. base (${baseAcc.toFixed(1)}%)`);
+      addLeg("green", "Sobre el promedio");
+      addLeg("gold", `Promedio (${baseAcc.toFixed(1)}%)`);
     }
   }
 
@@ -673,7 +628,7 @@
         const head = el("div", "eff-bar-head");
         head.append(
           el("strong", "", item.rango),
-          el("span", "muted", `${item.partidos.toLocaleString("es-AR")} PJ · Pred. prom. ${item.conf_prom_pct.toFixed(1)}%`),
+          el("span", "muted", `${item.partidos.toLocaleString("es-AR")} partidos`),
           el("strong", "eff-val", `${item.acc_pct.toFixed(1)}%`)
         );
         const trk = el("div", "bar-track");
@@ -692,12 +647,12 @@
         const box = el("div", "eff-res-card");
         box.append(
           el("div", "eff-res-title", item.label),
-          el("div", "eff-res-nums", `Real ${item.real_pct.toFixed(1)}% vs Pred. ${item.pred_prom_pct.toFixed(1)}%`),
+          el("div", "eff-res-nums", `Pasó ${item.real_pct.toFixed(1)}% de las veces`),
           el(
             "div",
             "muted",
             item.precision_pct != null
-              ? `Cuando eligió ${item.label}: ${item.precision_pct.toFixed(1)}% (${item.predichos} veces)`
+              ? `Cuando lo eligió, acertó ${item.precision_pct.toFixed(1)}% (${item.predichos} veces)`
               : `No fue la opción principal`
           )
         );
@@ -708,19 +663,17 @@
     const tbodyAnio = document.getElementById("eff-tabla-anio");
     if (tbodyAnio) {
       tbodyAnio.replaceChildren();
+      const baseAccTabla = Number(effState.data.resumen?.acc_baseline ?? 43.0);
       (effState.data.por_anio || []).slice().reverse().forEach((a) => {
         const tr = el("tr");
-        const mejora = a.ll_v3 < a.ll_base;
+        const arriba = Number(a.acc_pct) >= baseAccTabla;
         tr.append(
           el("td", "", String(a.anio)),
           el("td", "", String(a.partidos)),
-          el("td", "", `${a.acc_pct.toFixed(1)}%`),
-          el("td", "", a.ll_v3.toFixed(4)),
-          el("td", "", a.ll_base.toFixed(4)),
-          el("td", "", a.rps_v3.toFixed(4))
+          el("td", "", `${Number(a.acc_pct).toFixed(1)}%`)
         );
         const tdEst = el("td");
-        tdEst.append(el("span", mejora ? "badge-ok" : "badge-no", mejora ? "Mejor" : "Debajo"));
+        tdEst.append(el("span", arriba ? "badge-ok" : "badge-no", arriba ? "Sobre prom." : "Bajo prom."));
         tr.append(tdEst);
         tbodyAnio.append(tr);
       });
@@ -763,7 +716,7 @@
       const bot = el("div", "eff-match-bot");
       bot.append(
         el("span", "muted", `L ${it.p_l}% · E ${it.p_e}% · V ${it.p_v}%`),
-        el("span", "muted", `Pred: ${ETIQ_RES[it.pred] || it.pred} · LL ${it.logloss.toFixed(2)}`)
+        el("span", "muted", `Pronóstico: ${ETIQ_RES[it.pred] || it.pred}`)
       );
 
       card.append(top, mid, bot);
@@ -795,29 +748,9 @@
       effState.anioSelIdx = Math.max(0, aniosLen - 1);
 
       renderKpis();
-      renderSerie();
-      renderCalibracion();
       renderCurvaAnios();
       renderDesgloses();
       renderUltimosEvaluados();
-
-      document.querySelectorAll(".eff-mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          effState.metricaSerie = btn.dataset.mode;
-          document.querySelectorAll(".eff-mode-btn").forEach((b) =>
-            b.classList.toggle("active", b.dataset.mode === effState.metricaSerie)
-          );
-          renderSerie();
-        });
-      });
-
-      const slider = document.getElementById("eff-serie-slider");
-      if (slider) {
-        slider.addEventListener("input", () => {
-          effState.scrubIdx = Number(slider.value);
-          renderSerie();
-        });
-      }
 
       const selFiltro = document.getElementById("eff-filtro-ult");
       if (selFiltro) {
