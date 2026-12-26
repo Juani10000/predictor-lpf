@@ -40,6 +40,7 @@ ETIQUETAS_FEATURES = {
     "mom_pts_diff": "Momentum de puntos",
     "desc_log_diff": "Diferencia de descanso",
     "h2h_gd": "Historial directo (ult. 5 pond.)",
+    "elo_abs": "Brecha de nivel (|Elo diff|)",
 }
 
 
@@ -463,8 +464,9 @@ def predecir():
 
         h2h_cruces = h2h_hist.get(clave_h2h(row.equipo_local, row.equipo_visitante), [])
         h2h_gd_val = calcular_h2h_gd(h2h_cruces, row.equipo_local, h2h_decay, h2h_shrink, h2h_max)
+        elo_diff_val = (elo_l + ventaja) - elo_v
         feat = {
-            "elo_diff": (elo_l + ventaja) - elo_v,
+            "elo_diff": elo_diff_val,
             "lam_l": lam_l,
             "lam_v": lam_v,
             "log_lam_diff": float(np.log(lam_l / lam_v)),
@@ -474,6 +476,7 @@ def predecir():
             "mom_pts_diff": mpts_l - mpts_v,
             "desc_log_diff": float(np.log1p(desc_l) - np.log1p(desc_v)),
             "h2h_gd": h2h_gd_val,
+            "elo_abs": abs(elo_diff_val),
         }
         X = pd.DataFrame([feat])[features]
         p_rl = bundle["modelo_reglog"].predict_proba(X)[0]

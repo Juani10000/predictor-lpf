@@ -20,18 +20,18 @@ ARCHIVO_ESTADO = CARPETA_MODELS / "estado_equipos.json"
 
 ELO_INICIAL = 1500.0
 VENTAJA_LOCAL_ELO = 10.0
-HFA_MULT_DC = 1.15
+HFA_MULT_DC = 1.0
 K_ELO = 24.0
 
 # Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
-XI_MLE = 0.03
-L2_MLE = 42.0
-ALPHA_EMA_BASE = 0.24
+XI_MLE = 0.25
+L2_MLE = 22.0
+ALPHA_EMA_BASE = 0.06
 ALPHA_EMA_S = min(0.45, ALPHA_EMA_BASE * 2.0)
 ALPHA_EMA_L = max(0.03, ALPHA_EMA_BASE * 0.5)
-C_RL = 0.3
-PESO_RL = 0.45
-PESO_DC = 0.55
+C_RL = 0.006
+PESO_RL = 0.55
+PESO_DC = 0.45
 
 # Fallback incremental para primeros partidos (<250) antes del primer bloque MLE
 ETA_FALLBACK = 0.04
@@ -47,7 +47,7 @@ H2H_MAX_PARTIDOS = 5
 H2H_DECAY = 0.65
 H2H_SHRINK = 1.5
 
-# Mismos 10 nombres que consume el simulador interactivo en web/
+# Mismos 11 nombres que consume el simulador interactivo en web/
 FEATURES = [
     "elo_diff",
     "lam_l",
@@ -59,6 +59,7 @@ FEATURES = [
     "mom_pts_diff",
     "desc_log_diff",
     "h2h_gd",
+    "elo_abs",
 ]
 
 
@@ -432,9 +433,11 @@ def construir_variables_y_estado(df: pd.DataFrame):
 
         h2h_gd_val = calcular_h2h_gd(h2h_hist[clave_h2h(local, vis)], local)
 
+        elo_diff_val = (elo_l + VENTAJA_LOCAL_ELO) - elo_v
+
         filas.append({
             "fecha": fecha,
-            "elo_diff": (elo_l + VENTAJA_LOCAL_ELO) - elo_v,
+            "elo_diff": elo_diff_val,
             "lam_l": lam_l,
             "lam_v": lam_v,
             "log_lam_diff": float(math.log(lam_l / lam_v)),
@@ -444,6 +447,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
             "mom_pts_diff": mom_pts_l - mom_pts_v,
             "desc_log_diff": float(math.log1p(desc_l) - math.log1p(desc_v)),
             "h2h_gd": h2h_gd_val,
+            "elo_abs": abs(elo_diff_val),
             "listo": listo,
             "target": target,
         })
@@ -612,7 +616,7 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     bundle = {
-        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H",
+        "nombre": "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt",
         "features": FEATURES,
         "modelo_reglog": modelo_final,
         "peso_reglog": PESO_RL,

@@ -336,6 +336,7 @@
     const h2hGd = calcularH2HGd(eqL.id, eqV.id, m);
     const featMap = {
       elo_diff: (eloL + m.ventaja_local_elo) - eloV,
+      elo_abs: Math.abs((eloL + m.ventaja_local_elo) - eloV),
       lam_l: lamL,
       lam_v: lamV,
       log_lam_diff: Math.log(lamL / lamV),
