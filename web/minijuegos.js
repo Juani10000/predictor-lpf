@@ -388,6 +388,9 @@
         ]),
         el("div", { className: "mj-card-arrow", text: "›" }),
       ]),
+      window.LPFDueloBot && window.LPFDueloBot.crearTarjeta
+        ? window.LPFDueloBot.crearTarjeta(el, () => window.LPFDueloBot.abrir({ bodyEl, titleEl, backBtnEl, volver: () => abrir("hub") }))
+        : null,
       el("div", { className: "mj-card mj-card-soon" }, [
         el("div", { className: "mj-card-icon", text: "✨" }),
         el("div", { className: "mj-card-content" }, [
