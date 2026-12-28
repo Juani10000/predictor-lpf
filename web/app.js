@@ -462,7 +462,7 @@
     const eqL = state.equiposByName.get(local);
     const eqV = state.equiposByName.get(visitante);
     if ((eqL && !eqL.activo) || (eqV && !eqV.activo)) {
-      chkHist.checked = true;
+      if (chkHist) { chkHist.checked = true; }
       poblarSelects();
     }
     document.getElementById("sel-local").value = local;
@@ -613,7 +613,7 @@
     const selV = document.getElementById("sel-visitante");
     const prevL = selL.value;
     const prevV = selV.value;
-    const incluirHist = document.getElementById("chk-historicos").checked;
+    const incluirHist = false;
 
     const lista = state.datos.equipos
       .filter((e) => incluirHist || e.activo)
@@ -949,8 +949,8 @@
   }
 
   function renderRanking() {
-    const q = norm(document.getElementById("filtro-ranking").value.trim());
-    const soloActivos = document.getElementById("chk-solo-activos").checked;
+    const q = norm("");
+    const soloActivos = true;
     const tbody = document.getElementById("tabla-ranking-body");
     tbody.replaceChildren();
 
@@ -1018,6 +1018,7 @@
 
   function renderChartLogLoss(hist) {
     const wrap = document.getElementById("chart-logloss");
+    if (!wrap) return;
     wrap.replaceChildren();
     const validos = hist.filter((h) => h.logloss_test != null && h.logloss_baseline != null);
     if (!validos.length) {
@@ -1088,6 +1089,7 @@
     renderChartLogLoss(hist);
 
     const tbodyH = document.getElementById("tabla-historial-body");
+    if (!tbodyH) return;
     tbodyH.replaceChildren();
     hist.slice().reverse().slice(0, 12).forEach((h) => {
       const tr = el("tr");
@@ -1105,6 +1107,7 @@
     });
 
     const fWrap = document.getElementById("chart-features");
+    if (!fWrap) return;
     fWrap.replaceChildren();
     const imps = d.modelo.importancias || [];
     const maxImp = Math.max(...imps.map((x) => x.peso), 1);
@@ -1227,7 +1230,7 @@
       document.getElementById("sel-visitante").addEventListener("change", renderSimulador);
       document.getElementById("sel-fecha-sim").addEventListener("change", renderSimulador);
       document.getElementById("chk-pausa").addEventListener("change", renderSimulador);
-      document.getElementById("chk-historicos").addEventListener("change", () => {
+      document.getElementById("chk-historicos")?.addEventListener("change", () => {
         poblarSelects();
         renderSimulador();
       });
@@ -1255,8 +1258,8 @@
         }
       });
 
-      document.getElementById("filtro-ranking").addEventListener("input", renderRanking);
-      document.getElementById("chk-solo-activos").addEventListener("change", renderRanking);
+      document.getElementById("filtro-ranking")?.addEventListener("input", renderRanking);
+      document.getElementById("chk-solo-activos")?.addEventListener("change", renderRanking);
       document.querySelectorAll("th.sortable").forEach((th) => {
         th.addEventListener("click", () => {
           const key = th.dataset.sort;

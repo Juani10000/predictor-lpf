@@ -243,7 +243,7 @@
       className: "mj-fab",
       "aria-label": "Abrir minijuegos",
       onClick: () => abrir("hub"),
-    }, ["🎮", " Minijuegos"]);
+    }, ["Minijuegos"]);
 
     backBtnEl = el("button", {
       type: "button",

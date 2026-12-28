@@ -158,7 +158,6 @@
         <div class="sim-options-bar">
           <div class="checks">
             <label><input id="chk-pausa" type="checkbox" checked /> Tener en cuenta el descanso y los parates (&gt;45 días)</label>
-            <label><input id="chk-historicos" type="checkbox" /> Incluir clubes históricos</label>
           </div>
           <div id="presets-clasicos" class="presets"></div>
         </div>
@@ -310,10 +309,6 @@
             <label for="mapa-club-sel">Destacar club</label>
             <select id="mapa-club-sel" class="select"></select>
           </div>
-          <label class="map-check">
-            <input id="chk-mapa-activos" type="checkbox" checked />
-            <span>Solo activos</span>
-          </label>
         </div>
       </div>
 
@@ -344,10 +339,6 @@
         <div>
           <h2>Ranking de los clubes</h2>
           <p>Tocá un club para ver su historia, copas, números y próximos partidos.</p>
-        </div>
-        <div class="ranking-tools">
-          <label class="checks" style="margin:0;"><input id="chk-solo-activos" type="checkbox" checked /> Solo activos</label>
-          <input id="filtro-ranking" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en el ranking" />
         </div>
       </div>
 
@@ -385,7 +376,6 @@
               <option value="L">De local</option>
               <option value="V">De visitante</option>
             </select>
-            <input id="pos-filtro" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en posiciones" />
           </div>
         </div>
         <div class="card" style="padding:0.75rem;">
@@ -424,7 +414,6 @@
               <button type="button" class="tb-gol-btn active" data-gmodo="goles">Goles</button>
               <button type="button" class="tb-gol-btn" data-gmodo="asistencias">Asistencias</button>
             </div>
-            <input id="tb-gol-filtro" class="input" type="search" placeholder="Buscar jugador o club..." aria-label="Buscar jugador o club" />
           </div>
         </div>
         <div id="tb-gol-body"></div>
@@ -448,10 +437,6 @@
 
     <!-- TAB 5: Resultados y Modelo -->
     <section id="panel-modelo" class="tab-panel" role="tabpanel">
-      <div class="subtabs" role="tablist" aria-label="Vistas de aciertos">
-        <button class="subtab-btn active" role="tab" aria-selected="true" data-subtab="efectividad">Aciertos</button>
-        <button class="subtab-btn" role="tab" aria-selected="false" data-subtab="v3">Cómo funciona</button>
-      </div>
 
       <!-- SUBTAB 1: Efectividad historica -->
       <div id="subpanel-efectividad" class="subtab-panel active" role="tabpanel">
@@ -510,61 +495,6 @@
       </div>
 
       <!-- SUBTAB 2: Arquitectura y corridas del Modelo V3 -->
-      <div id="subpanel-v3" class="subtab-panel" role="tabpanel">
-        <div class="panel-head">
-          <div>
-            <h2>¿Cómo calcula los pronósticos?</h2>
-            <p>Se actualiza solo dos veces por día con los últimos partidos jugados.</p>
-          </div>
-        </div>
-        
-
-
-        <div class="model-grid">
-          <div class="card">
-            <h3 class="section-title">Últimas actualizaciones</h3>
-            <div id="chart-logloss" class="svg-chart-wrap"></div>
-            <div class="table-wrap" style="margin-top:0.85rem;">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Corrida</th>
-                    <th>Datos hasta</th>
-                    <th>Nuevos</th>
-                    <th>Error</th>
-                    <th>Prom.</th>
-                    <th>Estado</th>
-                  </tr>
-                </thead>
-                <tbody id="tabla-historial-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="section-title">Qué pesa más al calcular</h3>
-            <p class="muted" style="margin-top:-0.25rem; margin-bottom:0.8rem;">Importancia de cada dato en el pronóstico.</p>
-            <div id="chart-features"></div>
-            <div id="modelo-resumen-extra" class="markets-grid" style="margin-top:1rem;"></div>
-          </div>
-        </div>
-
-        <div class="glossary-grid">
-          <div class="glossary-item">
-            <h4>Puntaje de nivel</h4>
-            <p>Mide la fuerza de cada club: sube más si le ganás a un rival difícil o por más goles.</p>
-          </div>
-          <div class="glossary-item">
-            <h4>Momento actual</h4>
-            <p>Le da más peso a los últimos partidos para mostrar cómo llega cada equipo.</p>
-          </div>
-          <div class="glossary-item">
-            <h4>Goles esperados</h4>
-            <p>Calcula cuántos goles suele hacer y recibir cada club según su ataque y su defensa.</p>
-          </div>
-        </div>
-
-      </div>
 
       <div id="lista-ultimos-partidos" hidden aria-hidden="true"></div>
     </section>
