@@ -1,0 +1,46 @@
+name: Actualizar Copa Argentina
+
+on:
+  schedule:
+    # Todos los dias a las 12:00 UTC (09:00 hora Argentina)
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-copa
+  cancel-in-progress: false
+
+jobs:
+  actualizar-copa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install --quiet requests beautifulsoup4
+
+      - name: Detectar edicion mas nueva y actualizar cuadro
+        run: python src/generar_copa_argentina.py --edicion auto --refresh
+
+      - name: Commit y push si hubo cambios
+        run: |
+          if git diff --quiet web/copa_argentina.json && [ -z "$(git status --porcelain web/copa_argentina.json)" ]; then
+            echo "Sin novedades en Copa Argentina."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ED=$(python -c 'import json; print(json.load(open("web/copa_argentina.json", encoding="utf-8")).get("edicion", ""))')
+          git add web/copa_argentina.json
+          git commit -m "Auto: actualizar Copa Argentina ${ED}"
+          git pull --rebase --autostash
+          git push

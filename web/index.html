@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./mobile.css?v=20261226" />
   <link rel="stylesheet" href="./tablas.css?v=20261226" />
   <link rel="stylesheet" href="minijuegos.css">
+  <link rel="stylesheet" href="copa.css">
 </head>
 <body>
   <div class="app-shell">
@@ -172,6 +173,11 @@
     </div>
 
       <div id="simpanel-torneo" class="sim-subtab-panel" role="tabpanel">
+        <div class="torneo-subtabs" role="tablist" aria-label="Tipo de torneo">
+          <button class="torneo-subtab-btn active" type="button" role="tab" aria-selected="true" data-torneotab="liga">Liga</button>
+          <button class="torneo-subtab-btn" type="button" role="tab" aria-selected="false" data-torneotab="copa">Copa Argentina</button>
+        </div>
+        <div id="torneopanel-liga" class="torneo-subpanel active" role="tabpanel">
         <div class="panel-head">
           <div>
             <h2>¿Quién sale campeón?</h2>
@@ -283,6 +289,8 @@
             <div id="torneo-detalle" class="card"></div>
           </div>
         </div>
+              </div>
+        <div id="torneopanel-copa" class="torneo-subpanel" role="tabpanel"></div>
       </div>
     </section>
 
@@ -332,6 +340,7 @@
         <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="posiciones">Posiciones</button>
         <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="goleadores">Goleadores</button>
         <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="stats">Estadísticas</button>
+              <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="copa">Copa Argentina</button>
       </div>
 
       <div id="rankpanel-poder" class="rank-subtab-panel active" role="tabpanel">
@@ -433,6 +442,8 @@
         <div id="tb-stats-split" class="tb-split-row"></div>
         <div id="tb-stats-grid" class="tb-stats-grid"></div>
       </div>
+    
+      <div id="rankpanel-copa" class="rank-subtab-panel" role="tabpanel"></div>
     </section>
 
     <!-- TAB 5: Resultados y Modelo -->
@@ -550,5 +561,6 @@
   <script src="./tablas.js?v=20261226"></script>
   <script src="./app.js?v=20261226p"></script>
   <script src="minijuegos.js" defer></script>
+  <script src="copa.js" defer></script>
 </body>
 </html>
