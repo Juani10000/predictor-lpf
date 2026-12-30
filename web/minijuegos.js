@@ -258,7 +258,7 @@
       className: "mj-header-btn",
       "aria-label": "Cerrar minijuegos",
       onClick: cerrar,
-    }, ["✕"]);
+    }, ["Cerrar"]);
 
     const header = el("div", { className: "mj-header" }, [backBtnEl, titleEl, closeBtn]);
     bodyEl = el("div", { className: "mj-body" });
@@ -380,7 +380,7 @@
         className: "mj-card",
         onClick: abrirJuegoEscudos,
       }, [
-        el("div", { className: "mj-card-icon", text: "🛡️" }),
+        el("div", { className: "mj-card-icon mj-ico-escudo", text: "" }),
         el("div", { className: "mj-card-content" }, [
           el("div", { className: "mj-card-title", text: "Adiviná el escudo" }),
           el("p", { className: "mj-card-desc", text: "Primera, Nacional, B Metro, Federal A y Primera C. Con silueta, desenfoque y pistas." }),
@@ -391,13 +391,6 @@
       window.LPFDueloBot && window.LPFDueloBot.crearTarjeta
         ? window.LPFDueloBot.crearTarjeta(el, () => window.LPFDueloBot.abrir({ bodyEl, titleEl, backBtnEl, volver: () => abrir("hub") }))
         : null,
-      el("div", { className: "mj-card mj-card-soon" }, [
-        el("div", { className: "mj-card-icon", text: "✨" }),
-        el("div", { className: "mj-card-content" }, [
-          el("div", { className: "mj-card-title", text: "Más minijuegos próximamente" }),
-          el("p", { className: "mj-card-desc", text: "Esta sección ya quedó preparada para sumar el próximo juego cuando quieras." }),
-        ]),
-      ]),
     ]);
 
     container.appendChild(cards);
@@ -593,10 +586,10 @@
           hintBtn.disabled = true;
           hintBtn.textContent = "Sin más pistas";
         } else {
-          hintBtn.textContent = "💡 Pista (" + (pistasMostradas + 1) + "/" + pistas.length + ")";
+          hintBtn.textContent = "Pista (" + (pistasMostradas + 1) + "/" + pistas.length + ")";
         }
       },
-    }, [pistas.length ? "💡 Pista (1/" + pistas.length + ")" : "Sin pistas disponibles"]);
+    }, [pistas.length ? "Pista (1/" + pistas.length + ")" : "Sin pistas disponibles"]);
 
     const revealSlot = el("div", { style: "width:100%;" });
 

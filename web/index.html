@@ -2,23 +2,24 @@
 <html lang="es" data-theme="oscuro">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#071a13" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Es por ahí — LPF Argentina</title>
   <meta name="description" content="Pronósticos de la Liga Profesional Argentina: fecha, simulador de partidos y torneo, mapa de ataque y defensa y ranking de clubes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <script>/* esporahi-tema-init */try{var p=JSON.parse(localStorage.getItem("esporahi_user_prefs_v1")||"{}");if(p&&p.tema==="claro"){document.documentElement.setAttribute("data-theme","claro");}}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script>/* esporahi-tema-init-v5 */try{var k="esporahi_user_prefs_v1",m="esporahi_v5_mig_1";var p=JSON.parse(localStorage.getItem(k)||"{}");if(!localStorage.getItem(m)){p.tema="oscuro";localStorage.setItem(k,JSON.stringify(p));localStorage.setItem(m,"1");}document.documentElement.setAttribute("data-theme",p&&p.tema==="claro"?"claro":"oscuro");}catch(e){document.documentElement.setAttribute("data-theme","oscuro");}</script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=20261225" />
   <link rel="stylesheet" href="./portada.css?v=20261225">
   <link rel="stylesheet" href="./config.css?v=20261225b">
-  <link rel="stylesheet" href="./tema.css?v=20261225c">
   <link rel="stylesheet" href="./club.css?v=20261226p3">
   <link rel="stylesheet" href="./mobile.css?v=20261226" />
   <link rel="stylesheet" href="./tablas.css?v=20261226" />
   <link rel="stylesheet" href="minijuegos.css">
   <link rel="stylesheet" href="duelo_bot.css">
   <link rel="stylesheet" href="copa.css">
+  <link rel="stylesheet" href="./v2.css?v=v51_213613" />
 </head>
 <body>
   <div class="app-shell">
@@ -38,12 +39,27 @@
           </div>
           <div>
             <h1>Es por ahí</h1>
-            <p>LPF Argentina · Pronósticos, simulador y chances en vivo</p>
+            <p>Fútbol Argentino</p>
           </div>
         </div>
         <div class="status-pills">
           
           <span id="badge-fecha" class="pill">Datos hasta —</span>
+        </div>
+        <div class="v2-top-actions" aria-label="Accesos rápidos">
+          <button type="button" class="v2-top-btn" data-v2-tab="modelo" aria-label="Aciertos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
+            </svg>
+            <span>Aciertos</span>
+          </button>
+          <button type="button" class="v2-top-btn" data-v2-tab="config" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+              <circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>
+            </svg>
+            <span>Ajustes</span>
+          </button>
         </div>
       </div>
 
@@ -65,7 +81,7 @@
           <circle cx="12" cy="12" r="9"></circle>
           <path d="M12 7v5l3 2"></path>
         </svg>
-        <span class="tab-lbl">Simulador</span>
+        <span class="tab-lbl">Simular</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="mapa">
         <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -85,21 +101,30 @@
           <path d="M12 16v4"></path>
           <path d="M8 20h8"></path>
         </svg>
-        <span class="tab-lbl">Ranking</span>
+        <span class="tab-lbl">Tablas</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="modelo">
+      <button class="tab-btn v2-tab-header-mirror" role="tab" aria-selected="false" data-tab="modelo">
         <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="4 17 9 11 13 14 20 7"></polyline>
           <polyline points="15 7 20 7 20 12"></polyline>
         </svg>
         <span class="tab-lbl">Aciertos</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="config" aria-label="Configuración">
+      <button class="tab-btn v2-tab-header-mirror" role="tab" aria-selected="false" data-tab="config" aria-label="Configuración">
         <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
         <span class="tab-lbl">Ajustes</span>
+      </button>
+      <button class="v2-nav-juegos" type="button" data-open-minijuegos="hub" aria-label="Juegos">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="4"/>
+          <path d="M7.5 12h4M9.5 10v4"/>
+          <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="tab-lbl">Juegos</span>
       </button>
     </nav>
 
@@ -113,8 +138,8 @@
 
       <div class="panel-head">
         <div>
-          <h2>Pronósticos de la fecha</h2>
-          <p id="fecha-meta">Cargando partidos...</p>
+          <h2>Próxima fecha</h2>
+          <p id="fecha-meta"></p>
         </div>
         <input id="filtro-fecha" class="input" type="search" placeholder="Buscar equipo..." aria-label="Buscar equipo en la fecha" />
       </div>
@@ -564,5 +589,6 @@
   <script src="duelo_bot.js" defer></script>
   <script src="minijuegos.js" defer></script>
   <script src="copa.js" defer></script>
+  <script src="./v2.js?v=v51_213613" defer></script>
 </body>
 </html>

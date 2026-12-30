@@ -170,7 +170,7 @@
       }));
       const lbl = svgEl("text", {
         x: padL - 6, y: y + 3.5,
-        fill: "#94a3b8", "font-size": 9.5, "text-anchor": "end",
+        fill: "var(--v2-muted)", "font-size": 9.5, "text-anchor": "end",
       });
       lbl.textContent = esAcc ? `${yv.toFixed(0)}%` : yv.toFixed(2);
       svg.append(lbl);
@@ -183,7 +183,7 @@
       const x = xOf(idx);
       const lbl = svgEl("text", {
         x, y: H - 9,
-        fill: "#94a3b8", "font-size": 9,
+        fill: "var(--v2-muted)", "font-size": 9,
         "text-anchor": posIdx === 0 ? "start" : (posIdx === 2 ? "end" : "middle"),
       });
       lbl.textContent = serie[idx][0].slice(0, 7);
@@ -194,20 +194,20 @@
 
     if (esAcc) {
       svg.append(svgEl("polyline", {
-        points: mkPts(4), fill: "none", stroke: "#f59e0b", "stroke-width": 1.8, "stroke-dasharray": "4 3",
+        points: mkPts(4), fill: "none", stroke: "var(--v2-gold)", "stroke-width": 1.8, "stroke-dasharray": "4 3",
       }));
       svg.append(svgEl("polyline", {
-        points: mkPts(3), fill: "none", stroke: "#10b981", "stroke-width": 1.6, opacity: 0.78,
+        points: mkPts(3), fill: "none", stroke: "var(--v2-accent)", "stroke-width": 1.6, opacity: 0.78,
       }));
       svg.append(svgEl("polyline", {
-        points: mkPts(2), fill: "none", stroke: "#38bdf8", "stroke-width": 2.4,
+        points: mkPts(2), fill: "none", stroke: "var(--v2-accent)", "stroke-width": 2.4,
       }));
     } else {
       svg.append(svgEl("polyline", {
-        points: mkPts(6), fill: "none", stroke: "#f59e0b", "stroke-width": 1.8, "stroke-dasharray": "4 3",
+        points: mkPts(6), fill: "none", stroke: "var(--v2-gold)", "stroke-width": 1.8, "stroke-dasharray": "4 3",
       }));
       svg.append(svgEl("polyline", {
-        points: mkPts(5), fill: "none", stroke: "#38bdf8", "stroke-width": 2.4,
+        points: mkPts(5), fill: "none", stroke: "var(--v2-accent)", "stroke-width": 2.4,
       }));
     }
 
@@ -220,12 +220,12 @@
     }));
     svg.append(svgEl("circle", {
       cx: sx, cy: yOf(esAcc ? pt[2] : pt[5]), r: 4.5,
-      fill: "#38bdf8", stroke: "#070d19", "stroke-width": 1.6,
+      fill: "var(--v2-accent)", stroke: "var(--v2-ink-box)", "stroke-width": 1.6,
     }));
     if (esAcc) {
       svg.append(svgEl("circle", {
         cx: sx, cy: yOf(pt[3]), r: 3.5,
-        fill: "#10b981", stroke: "#070d19", "stroke-width": 1.2,
+        fill: "var(--v2-accent)", stroke: "var(--v2-ink-box)", "stroke-width": 1.2,
       }));
     }
 
@@ -280,35 +280,35 @@
         x1: padL, y1: py, x2: padL + plotW, y2: py,
         stroke: "rgba(148,163,184,0.1)", "stroke-width": 1,
       }));
-      const lx = svgEl("text", { x: px, y: padT + plotH + 15, fill: "#94a3b8", "font-size": 9, "text-anchor": "middle" });
+      const lx = svgEl("text", { x: px, y: padT + plotH + 15, fill: "var(--v2-muted)", "font-size": 9, "text-anchor": "middle" });
       lx.textContent = `${tick}%`;
       svg.append(lx);
-      const ly = svgEl("text", { x: padL - 6, y: py + 3.5, fill: "#94a3b8", "font-size": 9, "text-anchor": "end" });
+      const ly = svgEl("text", { x: padL - 6, y: py + 3.5, fill: "var(--v2-muted)", "font-size": 9, "text-anchor": "end" });
       ly.textContent = `${tick}%`;
       svg.append(ly);
     });
 
     svg.append(svgEl("line", {
       x1: xOf(0), y1: yOf(0), x2: xOf(maxV), y2: yOf(maxV),
-      stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.65,
+      stroke: "var(--v2-text-soft)", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.65,
     }));
 
     const legIdealX = padL + 10;
     const legIdealY = padT + 11;
     svg.append(svgEl("line", {
       x1: legIdealX, y1: legIdealY - 3, x2: legIdealX + 18, y2: legIdealY - 3,
-      stroke: "#cbd5e1", "stroke-width": 1.3, "stroke-dasharray": "4 3", opacity: 0.75,
+      stroke: "var(--v2-text-soft)", "stroke-width": 1.3, "stroke-dasharray": "4 3", opacity: 0.75,
     }));
     const lblIdeal = svgEl("text", {
       x: legIdealX + 23, y: legIdealY,
-      fill: "#94a3b8", "font-size": 8.8, "text-anchor": "start",
+      fill: "var(--v2-muted)", "font-size": 8.8, "text-anchor": "start",
     });
     lblIdeal.textContent = "Calibración ideal (predicho = real)";
     svg.append(lblIdeal);
 
     const maxN = Math.max(...pts.map((p) => p.n), 1);
     const polyPts = pts.map((p) => `${xOf(p.pred_pct).toFixed(1)},${yOf(p.real_pct).toFixed(1)}`).join(" ");
-    svg.append(svgEl("polyline", { points: polyPts, fill: "none", stroke: "#38bdf8", "stroke-width": 2 }));
+    svg.append(svgEl("polyline", { points: polyPts, fill: "none", stroke: "var(--v2-accent)", "stroke-width": 2 }));
 
     pts.forEach((p, idx) => {
       const sel = idx === effState.calSelIdx;
@@ -319,7 +319,7 @@
         cy: yOf(p.real_pct),
         r: sel ? r + 3 : r,
         fill: sel ? "rgba(56,189,248,0.28)" : "rgba(56,189,248,0.18)",
-        stroke: sel ? "#7dd3fc" : "#38bdf8",
+        stroke: sel ? "var(--v2-accent)" : "var(--v2-accent)",
         "stroke-width": sel ? 2.2 : 1.4,
       }));
       g.append(svgEl("circle", {
@@ -339,12 +339,12 @@
       svg.append(g);
     });
 
-    const xt = svgEl("text", { x: padL + plotW / 2, y: H - 5, fill: "#cbd5e1", "font-size": 9.5, "font-weight": 700, "text-anchor": "middle" });
+    const xt = svgEl("text", { x: padL + plotW / 2, y: H - 5, fill: "var(--v2-text-soft)", "font-size": 9.5, "font-weight": 700, "text-anchor": "middle" });
     xt.textContent = "Probabilidad predicha por el modelo";
     svg.append(xt);
 
     const yt = svgEl("text", {
-      x: 11, y: padT + plotH / 2, fill: "#cbd5e1", "font-size": 9.5, "font-weight": 700, "text-anchor": "middle",
+      x: 11, y: padT + plotH / 2, fill: "var(--v2-text-soft)", "font-size": 9.5, "font-weight": 700, "text-anchor": "middle",
       transform: `rotate(-90 11 ${padT + plotH / 2})`,
     });
     yt.textContent = "Frecuencia real";
@@ -452,8 +452,8 @@
     const defs = svgEl("defs");
     const grad = svgEl("linearGradient", { id: "effAnioGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
     grad.append(
-      svgEl("stop", { offset: "0%", "stop-color": "#38bdf8", "stop-opacity": "0.24" }),
-      svgEl("stop", { offset: "100%", "stop-color": "#38bdf8", "stop-opacity": "0.01" })
+      svgEl("stop", { offset: "0%", "stop-color": "var(--v2-accent)", "stop-opacity": "0.24" }),
+      svgEl("stop", { offset: "100%", "stop-color": "var(--v2-accent)", "stop-opacity": "0.01" })
     );
     defs.append(grad);
     svg.append(defs);
@@ -466,7 +466,7 @@
       }));
       const ly = svgEl("text", {
         x: padL - 7, y: y + 3.5,
-        fill: "#94a3b8", "font-size": 10, "text-anchor": "end",
+        fill: "var(--v2-muted)", "font-size": 10, "text-anchor": "end",
       });
       ly.textContent = `${yv.toFixed(0)}%`;
       svg.append(ly);
@@ -475,7 +475,7 @@
     const yBase = yOf(baseAcc);
     svg.append(svgEl("line", {
       x1: padL, y1: yBase, x2: padL + plotW, y2: yBase,
-      stroke: "#f59e0b", "stroke-width": 1.6, "stroke-dasharray": "5 4", opacity: 0.85,
+      stroke: "var(--v2-gold)", "stroke-width": 1.6, "stroke-dasharray": "5 4", opacity: 0.85,
     }));
 
     const lineCoords = anios.map((a, i) => `${xOf(i).toFixed(1)},${yOf(Number(a.acc_pct)).toFixed(1)}`);
@@ -489,7 +489,7 @@
     svg.append(svgEl("polyline", {
       points: lineCoords.join(" "),
       fill: "none",
-      stroke: "#38bdf8",
+      stroke: "var(--v2-accent)",
       "stroke-width": 2.6,
       "stroke-linejoin": "round",
       "stroke-linecap": "round",
@@ -509,12 +509,12 @@
       const cx = xOf(idx);
       const cy = yOf(val);
       const arriba = val >= baseAcc;
-      const colorPt = arriba ? "#10b981" : "#f59e0b";
+      const colorPt = arriba ? "var(--v2-accent)" : "var(--v2-gold)";
 
       const lx = svgEl("text", {
         x: cx,
         y: H - 10,
-        fill: sel ? "#f8fafc" : "#94a3b8",
+        fill: sel ? "#f8fafc" : "var(--v2-muted)",
         "font-size": mostrarTodosLbl ? 11 : 10.5,
         "font-weight": sel ? 700 : 400,
         "text-anchor": "middle",
@@ -526,7 +526,7 @@
         const valTxt = svgEl("text", {
           x: cx,
           y: cy - (sel ? 11 : 9),
-          fill: sel ? "#f8fafc" : "#cbd5e1",
+          fill: sel ? "#f8fafc" : "var(--v2-text-soft)",
           "font-size": sel ? 10 : 9,
           "font-weight": sel ? 700 : 500,
           "text-anchor": "middle",
@@ -550,14 +550,14 @@
         g.append(svgEl("circle", {
           cx, cy, r: 8.5,
           fill: "rgba(56,189,248,0.24)",
-          stroke: "#7dd3fc",
+          stroke: "var(--v2-accent)",
           "stroke-width": 1.8,
         }));
       }
       g.append(svgEl("circle", {
         cx, cy, r: sel ? 5 : 4,
         fill: colorPt,
-        stroke: "#070d19",
+        stroke: "var(--v2-ink-box)",
         "stroke-width": 1.5,
       }));
 

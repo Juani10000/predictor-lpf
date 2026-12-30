@@ -5,3 +5,14 @@ __pycache__/
 *.pyc
 desktop.ini
 tmp_escudos_preview.html
+
+data/pitchapi_cache/
+
+# Credenciales privadas de Firebase / FCM
+secrets/
+*-firebase-adminsdk-*.json
+firebase-service-account*.json
+google-services.json
+
+# Backups locales de diseno
+web_backup_*_saved/

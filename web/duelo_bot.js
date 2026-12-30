@@ -604,12 +604,12 @@
             el("div", { className: "vvb-pick-card " + (registro.userOk ? "ok" : "err") }, [
               el("span", { className: "vvb-pick-who", text: "Vos elegiste" }),
               el("span", { className: "vvb-pick-val", text: etiquetaPickCorta(registro.userPick) }),
-              el("span", { className: "vvb-pick-res", text: registro.userOk ? "✓ +1 punto" : "✕ 0 puntos" }),
+              el("span", { className: "vvb-pick-res", text: registro.userOk ? "Acierto (+1)" : "Sin puntos" }),
             ]),
             el("div", { className: "vvb-pick-card " + (registro.botOk ? "ok" : "err") }, [
               el("span", { className: "vvb-pick-who", text: "El bot eligió" }),
               el("span", { className: "vvb-pick-val", text: etiquetaPickCorta(registro.botPick) }),
-              el("span", { className: "vvb-pick-res", text: registro.botOk ? "✓ +1 punto" : "✕ 0 puntos" }),
+              el("span", { className: "vvb-pick-res", text: registro.botOk ? "Acierto (+1)" : "Sin puntos" }),
             ]),
           ]),
           el("div", { className: "vvb-prob-wrap" }, [
@@ -736,8 +736,8 @@
               " · Bot: " + etiquetaPickCorta(h.botPick),
           }),
         ]),
-        el("span", { className: "vvb-chip " + (h.userOk ? "ok" : "err"), text: "Vos " + (h.userOk ? "✓" : "✕") }),
-        el("span", { className: "vvb-chip " + (h.botOk ? "ok" : "err"), text: "Bot " + (h.botOk ? "✓" : "✕") }),
+        el("span", { className: "vvb-chip " + (h.userOk ? "ok" : "err"), text: "Vos: " + (h.userOk ? "OK" : "NO") }),
+        el("span", { className: "vvb-chip " + (h.botOk ? "ok" : "err"), text: "Bot: " + (h.botOk ? "OK" : "NO") }),
       ])
     ));
 

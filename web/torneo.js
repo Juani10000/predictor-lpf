@@ -831,22 +831,22 @@
       const y = padT + plotH - h;
       svg.append(svgEl("rect", {
         x, y, width: Math.max(2, bw - 3), height: Math.max(1, h), rx: 2,
-        fill: b.contieneMed ? "#10b981" : "#38bdf8",
+        fill: b.contieneMed ? "var(--v2-accent)" : "var(--v2-accent)",
         opacity: b.contieneMed ? 0.95 : 0.72,
       }));
       if (bins.length <= 12 || i === 0 || i === bins.length - 1 || i === Math.floor(bins.length / 2)) {
         const lbl = svgEl("text", {
           x: x + Math.max(2, bw - 3) / 2, y: H - 8,
-          fill: "#94a3b8", "font-size": 8.5, "text-anchor": "middle",
+          fill: "var(--v2-muted)", "font-size": 8.5, "text-anchor": "middle",
         });
         lbl.textContent = b.label;
         svg.append(lbl);
       }
     });
 
-    const maxLbl = svgEl("text", { x: padL - 5, y: padT + 7, fill: "#94a3b8", "font-size": 8.5, "text-anchor": "end" });
+    const maxLbl = svgEl("text", { x: padL - 5, y: padT + 7, fill: "var(--v2-muted)", "font-size": 8.5, "text-anchor": "end" });
     maxLbl.textContent = `${maxPct.toFixed(0)}%`;
-    const zeroLbl = svgEl("text", { x: padL - 5, y: padT + plotH + 2, fill: "#94a3b8", "font-size": 8.5, "text-anchor": "end" });
+    const zeroLbl = svgEl("text", { x: padL - 5, y: padT + plotH + 2, fill: "var(--v2-muted)", "font-size": 8.5, "text-anchor": "end" });
     zeroLbl.textContent = "0%";
     svg.append(maxLbl, zeroLbl);
 

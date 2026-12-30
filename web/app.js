@@ -513,23 +513,16 @@
     const todos = state.pred.partidos || [];
     if (todos.length === 0) {
       filtro.classList.add("hidden");
-      meta.textContent = `Sin partidos programados · Datos hasta ${state.pred.datos_hasta}`;
-      const empty = el("div", "card empty-state");
-      empty.append(
-        el("h3", "", "No hay partidos programados"),
-        el(
-          "p",
-          "",
-          "Por el momento no hay encuentros futuros cargados en data/proximos_partidos.csv. Cuando se actualice el fixture, las proyecciones aparecerán acá automáticamente."
-        )
-      );
-      const btnSim = el("button", "btn btn-primary", "Ir al Simulador");
-      btnSim.type = "button";
-      btnSim.addEventListener("click", () => activarTab("simulador"));
-      empty.append(btnSim);
+      meta.textContent = "";
+      const pf = document.getElementById("panel-fecha");
+      if (pf) pf.classList.add("v2-fecha-empty");
+      const empty = el("div", "card empty-state v2-empty-only");
+      empty.append(el("p", "v2-empty-text", "No hay partidos próximamente"));
       cont.append(empty);
       return;
     }
+    const pfOk = document.getElementById("panel-fecha");
+    if (pfOk) pfOk.classList.remove("v2-fecha-empty");
 
     filtro.classList.remove("hidden");
     meta.textContent = `Generado el ${state.pred.generado_en} · Modelo: ${state.pred.modelo}`;
@@ -1022,7 +1015,7 @@
     wrap.replaceChildren();
     const validos = hist.filter((h) => h.logloss_test != null && h.logloss_baseline != null);
     if (!validos.length) {
-      wrap.append(el("p", "muted", "Todavía no hay corridas registradas en models/historial_entrenamiento.json."));
+      wrap.append(el("p", "muted", "Sin historial cargado."));
       return;
     }
 

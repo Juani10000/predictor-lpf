@@ -185,7 +185,7 @@
     document.documentElement.setAttribute("data-theme", modo);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", modo === "claro" ? "#f1f5f9" : "#0b1221");
+      metaTheme.setAttribute("content", modo === "claro" ? "#efe9dc" : "#071a13");
     }
     return modo;
   }
@@ -199,7 +199,7 @@
       try { fn({ ...cState.prefs }); } catch {}
     });
     if (!silencioso) {
-      avisar(modo === "claro" ? "Tema claro activado" : "Tema oscuro activado");
+      avisar(modo === "claro" ? "Modo claro activado" : "Modo oscuro activado");
     }
   }
 

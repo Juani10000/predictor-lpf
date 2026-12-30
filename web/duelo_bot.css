@@ -9,9 +9,9 @@
   font-size: 0.92rem !important;
   font-weight: 900;
   letter-spacing: 0.6px;
-  color: #7dd3fc !important;
-  background: rgba(2, 132, 199, 0.2) !important;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--v2-accent) !important;
+  background: var(--v2-accent-soft) !important;
+  border: 1px solid var(--v2-accent);
 }
 
 .vvb-scoreboard {
@@ -21,7 +21,7 @@
   gap: 8px;
   padding: 12px;
   border-radius: 14px;
-  background: #111c32;
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.22);
 }
 
@@ -38,22 +38,22 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #94a3b8;
+  color: var(--v2-muted);
 }
 
 .vvb-side.user .vvb-side-lbl {
-  color: #86efac;
+  color: var(--v2-accent);
 }
 
 .vvb-side.bot .vvb-side-lbl {
-  color: #7dd3fc;
+  color: var(--v2-accent);
 }
 
 .vvb-side-score {
   font-size: 1.75rem;
   font-weight: 900;
   line-height: 1.05;
-  color: #f8fafc;
+  color: var(--v2-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -69,18 +69,18 @@
 .vvb-round-pill {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.24);
   font-size: 0.74rem;
   font-weight: 800;
-  color: #e2e8f0;
+  color: var(--v2-text-soft);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .vvb-global-lbl {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   white-space: nowrap;
 }
 
@@ -88,14 +88,14 @@
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--v2-card);
   overflow: hidden;
 }
 
 .vvb-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  background: linear-gradient(90deg, var(--v2-accent) 0%, var(--v2-accent) 100%);
   transition: width 0.25s ease;
 }
 
@@ -105,7 +105,7 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 0.74rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   margin-bottom: 12px;
 }
 
@@ -117,16 +117,16 @@
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: #7dd3fc;
+  background: var(--v2-accent-soft);
+  border: 1px solid var(--v2-accent);
+  color: var(--v2-accent);
   white-space: nowrap;
 }
 
 .vvb-lock-pill.revealed {
   background: rgba(34, 197, 94, 0.14);
   border-color: rgba(34, 197, 94, 0.32);
-  color: #86efac;
+  color: var(--v2-accent);
 }
 
 .vvb-matchup {
@@ -153,7 +153,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.18);
   padding: 7px;
 }
@@ -180,7 +180,7 @@
   font-size: 0.9rem;
   font-weight: 800;
   line-height: 1.2;
-  color: #f1f5f9;
+  color: var(--v2-text);
   word-break: break-word;
 }
 
@@ -189,7 +189,7 @@
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--v2-muted);
 }
 
 .vvb-vs-box {
@@ -204,13 +204,13 @@
   font-size: 0.9rem;
   font-weight: 900;
   letter-spacing: 1px;
-  color: #64748b;
+  color: var(--v2-muted);
 }
 
 .vvb-final-score {
   font-size: 1.55rem;
   font-weight: 900;
-  color: #f8fafc;
+  color: var(--v2-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -220,14 +220,14 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #94a3b8;
+  color: var(--v2-muted);
 }
 
 .vvb-bot-hint {
   text-align: center;
   font-size: 0.78rem;
-  color: #cbd5e1;
-  background: rgba(15, 23, 42, 0.55);
+  color: var(--v2-text-soft);
+  background: var(--v2-card);
   border: 1px dashed rgba(148, 163, 184, 0.28);
   border-radius: 10px;
   padding: 8px 10px;
@@ -258,8 +258,8 @@
   padding: 8px 6px;
   border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(15, 23, 42, 0.8);
-  color: #f1f5f9;
+  background: var(--v2-card);
+  color: var(--v2-text);
   font-family: inherit;
   cursor: pointer;
   text-align: center;
@@ -267,16 +267,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.vvb-vote-btn:hover:not(:disabled) {
-  border-color: rgba(56, 189, 248, 0.65);
-  background: rgba(2, 132, 199, 0.22);
+.vvb-vote-btn: hover:not(:disabled) {
+  border-color: var(--v2-accent);
+  background: var(--v2-accent-soft);
 }
 
-.vvb-vote-btn:active:not(:disabled) {
+.vvb-vote-btn: active:not(:disabled) {
   transform: scale(0.98);
 }
 
-.vvb-vote-btn:disabled {
+.vvb-vote-btn: disabled {
   cursor: default;
 }
 
@@ -288,7 +288,7 @@
 
 .vvb-vote-sub {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -314,7 +314,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.72);
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.22);
   display: flex;
   flex-direction: column;
@@ -331,22 +331,22 @@
 
 .vvb-verdict-banner.user {
   background: rgba(34, 197, 94, 0.18);
-  color: #86efac;
+  color: var(--v2-accent);
 }
 
 .vvb-verdict-banner.bot {
   background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
+  color: var(--v2-rival);
 }
 
 .vvb-verdict-banner.tie-ok {
-  background: rgba(56, 189, 248, 0.16);
-  color: #7dd3fc;
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent);
 }
 
 .vvb-verdict-banner.tie-miss {
   background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
+  color: var(--v2-text-soft);
 }
 
 .vvb-compare {
@@ -359,7 +359,7 @@
   padding: 9px 10px;
   border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(17, 28, 50, 0.9);
+  background: var(--v2-card);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -380,27 +380,27 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #94a3b8;
+  color: var(--v2-muted);
 }
 
 .vvb-pick-val {
   font-size: 0.86rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: var(--v2-text);
 }
 
 .vvb-pick-res {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--v2-text-soft);
 }
 
 .vvb-pick-card.ok .vvb-pick-res {
-  color: #86efac;
+  color: var(--v2-accent);
 }
 
 .vvb-pick-card.err .vvb-pick-res {
-  color: #fca5a5;
+  color: var(--v2-rival);
 }
 
 .vvb-prob-wrap {
@@ -413,7 +413,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -425,13 +425,13 @@
   background: rgba(148, 163, 184, 0.16);
 }
 
-.vvb-prob-l { background: #22c55e; }
+.vvb-prob-l { background: var(--v2-accent); }
 .vvb-prob-e { background: #94a3b8; }
-.vvb-prob-v { background: #38bdf8; }
+.vvb-prob-v { background: var(--v2-accent); }
 
 .vvb-note {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   text-align: center;
   line-height: 1.4;
   margin: 2px 0 0;
@@ -443,42 +443,42 @@
   padding: 16px 12px;
   border-radius: 14px;
   border: 1px solid rgba(148, 163, 184, 0.24);
-  background: #111c32;
+  background: var(--v2-card);
 }
 
 .vvb-summary-hero.win {
   border-color: rgba(34, 197, 94, 0.45);
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(17, 28, 50, 0.96) 100%);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, var(--v2-card) 100%);
 }
 
 .vvb-summary-hero.lose {
   border-color: rgba(239, 68, 68, 0.42);
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(17, 28, 50, 0.96) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, var(--v2-card) 100%);
 }
 
 .vvb-summary-hero.draw {
-  border-color: rgba(56, 189, 248, 0.42);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(17, 28, 50, 0.96) 100%);
+  border-color: var(--v2-accent);
+  background: linear-gradient(135deg, var(--v2-accent-soft) 0%, var(--v2-card) 100%);
 }
 
 .vvb-summary-title {
   font-size: 1.25rem;
   font-weight: 900;
-  color: #f8fafc;
+  color: var(--v2-text);
   margin: 0 0 6px;
 }
 
 .vvb-summary-score {
   font-size: 2rem;
   font-weight: 900;
-  color: #f8fafc;
+  color: var(--v2-text);
   font-variant-numeric: tabular-nums;
   margin: 0;
 }
 
 .vvb-summary-sub {
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: var(--v2-text-soft);
   margin: 6px 0 0;
 }
 
@@ -489,7 +489,7 @@
 }
 
 .vvb-hist-box {
-  background: #111c32;
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 12px;
   padding: 10px 6px;
@@ -499,13 +499,13 @@
 .vvb-hist-val {
   font-size: 1.15rem;
   font-weight: 900;
-  color: #f8fafc;
+  color: var(--v2-text);
   font-variant-numeric: tabular-nums;
 }
 
 .vvb-hist-lbl {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   margin-top: 2px;
 }
 
@@ -525,14 +525,14 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--v2-card);
   border: 1px solid rgba(148, 163, 184, 0.16);
   font-size: 0.76rem;
 }
 
 .vvb-recap-match {
   min-width: 0;
-  color: #e2e8f0;
+  color: var(--v2-text-soft);
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -541,7 +541,7 @@
 
 .vvb-recap-sub {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--v2-muted);
   font-weight: 500;
 }
 
@@ -555,12 +555,12 @@
 
 .vvb-chip.ok {
   background: rgba(34, 197, 94, 0.18);
-  color: #86efac;
+  color: var(--v2-accent);
 }
 
 .vvb-chip.err {
   background: rgba(239, 68, 68, 0.18);
-  color: #fca5a5;
+  color: var(--v2-rival);
 }
 
 .vvb-sub-actions {
@@ -573,7 +573,7 @@
 .vvb-reset-link {
   border: 0;
   background: transparent;
-  color: #94a3b8;
+  color: var(--v2-muted);
   font-family: inherit;
   font-size: 0.74rem;
   text-decoration: underline;
@@ -582,6 +582,6 @@
 }
 
 .vvb-reset-link.armed {
-  color: #fca5a5;
+  color: var(--v2-rival);
   font-weight: 700;
 }

@@ -205,7 +205,7 @@
         cy: py,
         r: r + 5,
         fill: "rgba(56, 189, 248, 0.16)",
-        stroke: "#38bdf8",
+        stroke: "var(--v2-accent)",
         "stroke-width": 1.6,
       }));
     }
@@ -214,8 +214,8 @@
       cx: px,
       cy: py,
       r,
-      fill: isSelected ? "#0b172c" : "rgba(15, 23, 42, 0.9)",
-      stroke: isSelected ? "#7dd3fc" : "rgba(226, 232, 240, 0.25)",
+      fill: isSelected ? "var(--v2-card-2)" : "rgba(15, 23, 42, 0.9)",
+      stroke: isSelected ? "var(--v2-accent)" : "rgba(226, 232, 240, 0.25)",
       "stroke-width": isSelected ? 2 : 1,
     }));
 
@@ -225,7 +225,7 @@
         cx: px,
         cy: py,
         r: r - 1.5,
-        fill: "#1e293b",
+        fill: "var(--v2-border)",
         stroke: "rgba(56, 189, 248, 0.55)",
         "stroke-width": 1,
       });
@@ -264,7 +264,7 @@
       const tag = svgEl("text", {
         x: px,
         y: py + r + (isSelected ? 14 : 10),
-        fill: isSelected ? "#f8fafc" : "#cbd5e1",
+        fill: isSelected ? "#f8fafc" : "var(--v2-text-soft)",
         "font-size": isSelected ? 10.5 : 8,
         "font-weight": isSelected ? 800 : 700,
         "text-anchor": "middle",
@@ -364,7 +364,7 @@
       }));
       const lx = svgEl("text", {
         x: px, y: padT + plotH + 16,
-        fill: "#94a3b8", "font-size": 9.5, "text-anchor": "middle",
+        fill: "var(--v2-muted)", "font-size": 9.5, "text-anchor": "middle",
       });
       lx.textContent = mapState.modo === "historico" ? xv.toFixed(2) : `${xv.toFixed(2)}x`;
       svg.append(lx);
@@ -377,7 +377,7 @@
       }));
       const ly = svgEl("text", {
         x: padL - 7, y: py + 3.5,
-        fill: "#94a3b8", "font-size": 9.5, "text-anchor": "end",
+        fill: "var(--v2-muted)", "font-size": 9.5, "text-anchor": "end",
       });
       ly.textContent = mapState.modo === "historico" ? yv.toFixed(2) : `${yv.toFixed(2)}x`;
       svg.append(ly);
@@ -392,19 +392,19 @@
     // Lineas de promedio
     svg.append(svgEl("line", {
       x1: cxAvg, y1: padT, x2: cxAvg, y2: padT + plotH,
-      stroke: "#38bdf8", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.75,
+      stroke: "var(--v2-accent)", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.75,
     }));
     svg.append(svgEl("line", {
       x1: padL, y1: cyAvg, x2: padL + plotW, y2: cyAvg,
-      stroke: "#38bdf8", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.75,
+      stroke: "var(--v2-accent)", "stroke-width": 1.3, "stroke-dasharray": "4 4", opacity: 0.75,
     }));
 
     // Etiquetas de cuadrantes
     const qLabels = [
-      { x: padL + plotW - 6, y: padT + 14, anchor: "end", color: "#6ee7b7", txt: "DOMINANTES" },
-      { x: padL + 6, y: padT + 14, anchor: "start", color: "#93c5fd", txt: "SÓLIDOS ATRÁS" },
-      { x: padL + plotW - 6, y: padT + plotH - 7, anchor: "end", color: "#fcd34d", txt: "OFENSIVOS" },
-      { x: padL + 6, y: padT + plotH - 7, anchor: "start", color: "#fda4af", txt: "BAJO LA MEDIA" },
+      { x: padL + plotW - 6, y: padT + 14, anchor: "end", color: "var(--v2-accent)", txt: "DOMINANTES" },
+      { x: padL + 6, y: padT + 14, anchor: "start", color: "var(--v2-data-2)", txt: "SÓLIDOS ATRÁS" },
+      { x: padL + plotW - 6, y: padT + plotH - 7, anchor: "end", color: "var(--v2-gold)", txt: "OFENSIVOS" },
+      { x: padL + 6, y: padT + plotH - 7, anchor: "start", color: "var(--v2-rival)", txt: "BAJO LA MEDIA" },
     ];
     qLabels.forEach((ql) => {
       const t = svgEl("text", {
@@ -419,7 +419,7 @@
     // Titulos de ejes
     const xTitle = svgEl("text", {
       x: padL + plotW / 2, y: H - 8,
-      fill: "#cbd5e1", "font-size": 10.5, "font-weight": 700, "text-anchor": "middle",
+      fill: "var(--v2-text-soft)", "font-size": 10.5, "font-weight": 700, "text-anchor": "middle",
     });
     xTitle.textContent = mapState.modo === "historico"
       ? "Goles a favor por partido (derecha = mejor ataque)"
@@ -428,7 +428,7 @@
 
     const yTitle = svgEl("text", {
       x: 13, y: padT + plotH / 2,
-      fill: "#cbd5e1", "font-size": 10.5, "font-weight": 700, "text-anchor": "middle",
+      fill: "var(--v2-text-soft)", "font-size": 10.5, "font-weight": 700, "text-anchor": "middle",
       transform: `rotate(-90 13 ${padT + plotH / 2})`,
     });
     yTitle.textContent = mapState.modo === "historico"
@@ -438,7 +438,7 @@
 
     const notaProm = svgEl("text", {
       x: padL + plotW, y: padT - 9,
-      fill: "#94a3b8", "font-size": 9, "text-anchor": "end",
+      fill: "var(--v2-muted)", "font-size": 9, "text-anchor": "end",
     });
     notaProm.textContent = mapState.modo === "historico"
       ? `Promedio: ${avgX.toFixed(2)} GF / ${avgY.toFixed(2)} GC`

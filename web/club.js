@@ -610,7 +610,7 @@
         el(
           "p",
           "cf-empty-note",
-          "Todav\u00eda no se carg\u00f3 la rese\u00f1a hist\u00f3rica de este club. Ejecut\u00e1 src/generar_info_clubes.py para generar web/clubes_info.json."
+          "Sin datos cargados todavía."
         )
       );
     }

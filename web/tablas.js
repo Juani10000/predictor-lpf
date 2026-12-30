@@ -433,16 +433,8 @@
     }
 
     if (!rawG.length && !rawA.length) {
-      const box = el("div", "card tb-empty");
-      box.append(
-        el("h3", "", "Todavía no hay goleadores cargados"),
-        el(
-          "p",
-          "",
-          "La fuente actual solo trae resultados por partido (sin nombres de jugadores). " +
-          "Cuando se cargue la lista en web/goleadores.json, acá van a aparecer los goleadores y asistencias automáticamente."
-        )
-      );
+      const box = el("div", "card tb-empty v2-empty-only");
+      box.append(el("p", "v2-empty-text", "No hay goleadores cargados"));
       wrap.append(box);
       return;
     }

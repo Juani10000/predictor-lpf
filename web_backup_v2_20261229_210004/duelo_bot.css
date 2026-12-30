@@ -1,0 +1,587 @@
+/* === Minijuego: Vos vs el Bot === */
+.vvb-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vvb-card-icon {
+  font-size: 0.92rem !important;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #7dd3fc !important;
+  background: rgba(2, 132, 199, 0.2) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.vvb-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #111c32;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.vvb-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vvb-side-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.vvb-side.user .vvb-side-lbl {
+  color: #86efac;
+}
+
+.vvb-side.bot .vvb-side-lbl {
+  color: #7dd3fc;
+}
+
+.vvb-side-score {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.vvb-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.vvb-round-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vvb-global-lbl {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.vvb-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  overflow: hidden;
+}
+
+.vvb-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  transition: width 0.25s ease;
+}
+
+.vvb-match-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.vvb-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.vvb-lock-pill.revealed {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.32);
+  color: #86efac;
+}
+
+.vvb-matchup {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px 14px;
+}
+
+.vvb-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  min-width: 0;
+}
+
+.vvb-crest-box {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 7px;
+}
+
+.vvb-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vvb-crest-mono {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.vvb-team-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f1f5f9;
+  word-break: break-word;
+}
+
+.vvb-team-role {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.vvb-vs-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+}
+
+.vvb-vs-txt {
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.vvb-final-score {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vvb-final-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.vvb-bot-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.vvb-vote-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.vvb-vote-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.vvb-vote-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.vvb-vote-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f1f5f9;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vvb-vote-btn:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(2, 132, 199, 0.22);
+}
+
+.vvb-vote-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.vvb-vote-btn:disabled {
+  cursor: default;
+}
+
+.vvb-vote-main {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.vvb-vote-sub {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vvb-vote-btn.is-real {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.18);
+}
+
+.vvb-vote-btn.is-wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.vvb-vote-btn.is-dim {
+  opacity: 0.45;
+}
+
+/* Reveal Vos vs Bot */
+.vvb-reveal {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vvb-verdict-banner {
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.vvb-verdict-banner.user {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.vvb-verdict-banner.bot {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.vvb-verdict-banner.tie-ok {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.vvb-verdict-banner.tie-miss {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.vvb-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.vvb-pick-card {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(17, 28, 50, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vvb-pick-card.ok {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.vvb-pick-card.err {
+  border-color: rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.vvb-pick-who {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.vvb-pick-val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.vvb-pick-res {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.vvb-pick-card.ok .vvb-pick-res {
+  color: #86efac;
+}
+
+.vvb-pick-card.err .vvb-pick-res {
+  color: #fca5a5;
+}
+
+.vvb-prob-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vvb-prob-lbls {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.vvb-prob-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.vvb-prob-l { background: #22c55e; }
+.vvb-prob-e { background: #94a3b8; }
+.vvb-prob-v { background: #38bdf8; }
+
+.vvb-note {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.4;
+  margin: 2px 0 0;
+}
+
+/* Resumen final */
+.vvb-summary-hero {
+  text-align: center;
+  padding: 16px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: #111c32;
+}
+
+.vvb-summary-hero.win {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(17, 28, 50, 0.96) 100%);
+}
+
+.vvb-summary-hero.lose {
+  border-color: rgba(239, 68, 68, 0.42);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(17, 28, 50, 0.96) 100%);
+}
+
+.vvb-summary-hero.draw {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(17, 28, 50, 0.96) 100%);
+}
+
+.vvb-summary-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #f8fafc;
+  margin: 0 0 6px;
+}
+
+.vvb-summary-score {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.vvb-summary-sub {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin: 6px 0 0;
+}
+
+.vvb-hist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vvb-hist-box {
+  background: #111c32;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.vvb-hist-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.vvb-hist-lbl {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.vvb-recap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.vvb-recap-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.76rem;
+}
+
+.vvb-recap-match {
+  min-width: 0;
+  color: #e2e8f0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vvb-recap-sub {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.vvb-chip {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vvb-chip.ok {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.vvb-chip.err {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+.vvb-sub-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vvb-reset-link {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.74rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.vvb-reset-link.armed {
+  color: #fca5a5;
+  font-weight: 700;
+}
