@@ -1,8 +1,8 @@
-/* === LA POSTA: MINI-IA MODO TRIBUNA (Estadio 86) === */
+/* === LA POSTA V3: COPILOTO GLOBAL MODO TRIBUNA (Estadio 86) === */
 .dtt-fab {
   position: fixed;
   right: 14px;
-  bottom: calc(var(--v5-dock-h, 66px) + 22px + env(safe-area-inset-bottom));
+  bottom: calc(var(--v5-dock-h, 66px) + 18px + env(safe-area-inset-bottom));
   z-index: 75;
   appearance: none;
   -webkit-appearance: none;
@@ -21,7 +21,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
   transition: transform 0.14s ease, filter 0.14s ease;
 }
 
@@ -51,6 +51,17 @@
   flex-shrink: 0;
 }
 
+.dtt-fab-ctx {
+  display: none;
+  padding: 1px 5px;
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.56rem;
+  font-weight: 800;
+  background: rgba(7, 26, 19, 0.16);
+  color: #071a13;
+  border-radius: 2px;
+}
+
 @keyframes dtt-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.32); opacity: 0.72; }
@@ -61,13 +72,17 @@
     right: 26px;
     bottom: 24px;
     height: 44px;
-    padding: 0 16px 0 12px;
-    font-size: 1.1rem;
+    padding: 0 15px 0 12px;
+    font-size: 1.08rem;
+  }
+  .dtt-fab-ctx {
+    display: inline-block;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dtt-fab-dot { animation: none; }
+  .dtt-fab-dot,
+  .dtt-typing span { animation: none !important; }
 }
 
 /* === MODAL / DRAWER === */
@@ -79,7 +94,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: 0;
-  background: rgba(3, 12, 8, 0.76);
+  background: rgba(3, 12, 8, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -90,8 +105,8 @@
 
 .dtt-panel {
   width: 100%;
-  max-width: 560px;
-  height: min(88dvh, 690px);
+  max-width: 590px;
+  height: min(90dvh, 720px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -100,7 +115,7 @@
   border: 1.5px solid var(--v5-celeste, #75b2e6);
   border-bottom: none;
   border-radius: 10px 10px 0 0;
-  box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.56);
 }
 
 html[data-theme="claro"] .dtt-panel {
@@ -113,7 +128,7 @@ html[data-theme="claro"] .dtt-panel {
     padding: 18px;
   }
   .dtt-panel {
-    height: min(82dvh, 660px);
+    height: min(84dvh, 690px);
     border-bottom: 1.5px solid var(--v5-celeste, #75b2e6);
     border-radius: 6px;
   }
@@ -165,7 +180,7 @@ html[data-theme="claro"] .dtt-head {
 .dtt-title {
   margin: 2px 0 0;
   font-family: var(--v2-font-display, system-ui, sans-serif);
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   line-height: 0.96;
   font-weight: 900;
   text-transform: uppercase;
@@ -182,25 +197,25 @@ html[data-theme="claro"] .dtt-head {
   flex-shrink: 0;
 }
 
-.dtt-reset-btn,
+.dtt-head-btn,
 .dtt-close-btn {
   appearance: none;
   -webkit-appearance: none;
-  height: 34px;
-  padding: 0 11px;
+  height: 33px;
+  padding: 0 10px;
   border: none;
   font-family: var(--v2-font-display, system-ui, sans-serif);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   cursor: pointer;
 }
 
-.dtt-reset-btn {
+.dtt-head-btn {
   background: rgba(117, 178, 230, 0.18);
   color: #9ec8ed;
-  border: 1px solid rgba(117, 178, 230, 0.45);
+  border: 1px solid rgba(117, 178, 230, 0.42);
 }
 
 .dtt-close-btn {
@@ -269,11 +284,31 @@ html[data-theme="claro"] .dtt-mod-tag {
   gap: 10px;
 }
 
+.dtt-divider {
+  align-self: center;
+  padding: 2px 10px;
+  border: 1px solid rgba(117, 178, 230, 0.35);
+  background: rgba(117, 178, 230, 0.08);
+  color: var(--v5-celeste, #75b2e6);
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+html[data-theme="claro"] .dtt-divider {
+  color: #10243e;
+  border-color: rgba(16, 36, 62, 0.25);
+  background: rgba(16, 36, 62, 0.06);
+}
+
 .dtt-msg {
-  max-width: 90%;
+  max-width: 92%;
   padding: 10px 12px;
   font-size: 0.87rem;
-  line-height: 1.42;
+  line-height: 1.44;
   border-radius: 4px;
   word-wrap: break-word;
 }
@@ -294,6 +329,10 @@ html[data-theme="claro"] .dtt-mod-tag {
   border-left-color: var(--v5-terra, #ef5d48);
 }
 
+.dtt-msg.is-bot.is-win {
+  border-left-color: #1ec87d;
+}
+
 .dtt-msg.is-user {
   align-self: flex-end;
   background: var(--v5-sol, #f4b942);
@@ -309,6 +348,14 @@ html[data-theme="claro"] .dtt-mod-tag {
 
 .dtt-msg p + p {
   margin-top: 6px;
+}
+
+.dtt-msg code {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(117, 178, 230, 0.14);
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.78em;
 }
 
 .dtt-msg-tag {
@@ -338,7 +385,16 @@ html[data-theme="claro"] .dtt-msg.is-hot .dtt-msg-tag {
   color: var(--v5-terra, #ef5d48);
 }
 
-/* === TARJETA DE NUMEROS Y DELTA ANTES -> DESPUES === */
+.dtt-msg.is-win .dtt-msg-tag {
+  background: rgba(30, 200, 125, 0.18);
+  color: #1ec87d;
+}
+
+html[data-theme="claro"] .dtt-msg.is-win .dtt-msg-tag {
+  color: #0e7a4b;
+}
+
+/* === TARJETA DE NUMEROS Y DELTA === */
 .dtt-stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -401,8 +457,212 @@ html[data-theme="claro"] .dtt-delta.is-down { color: #c63826; }
 .dtt-xg-line {
   margin-top: 6px;
   font-family: var(--v2-font-mono, ui-monospace, monospace);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   color: var(--v2-muted, #98b3a6);
+}
+
+/* === TABLA COMPACTA (TORNEO / TABLAS / ACIERTOS) === */
+.dtt-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dtt-rank-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  background: var(--v2-ink-box, #04100b);
+  border: 1px solid var(--v2-border, rgba(245, 247, 242, 0.14));
+  font-size: 0.78rem;
+}
+
+html[data-theme="claro"] .dtt-rank-row {
+  background: #f1ebdd;
+}
+
+.dtt-rank-pos {
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--v5-sol, #f4b942);
+}
+
+html[data-theme="claro"] .dtt-rank-pos {
+  color: #8a5600;
+}
+
+.dtt-rank-name {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dtt-rank-val {
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--v5-celeste, #75b2e6);
+}
+
+html[data-theme="claro"] .dtt-rank-val {
+  color: #104a78;
+}
+
+/* === MINI-TRIVIA INTERACTIVA === */
+.dtt-quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.dtt-quiz-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid rgba(117, 178, 230, 0.45);
+  background: rgba(117, 178, 230, 0.08);
+  color: var(--v2-text, #f5f7f2);
+  font-family: var(--v2-font-body, system-ui, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dtt-quiz-btn:hover:not(:disabled) {
+  border-color: var(--v5-sol, #f4b942);
+  background: rgba(244, 185, 66, 0.14);
+}
+
+.dtt-quiz-btn:disabled { cursor: default; opacity: 0.76; }
+.dtt-quiz-btn.is-ok { border-color: #1ec87d; background: rgba(30, 200, 125, 0.22); opacity: 1; }
+.dtt-quiz-btn.is-bad { border-color: #ef5d48; background: rgba(239, 93, 72, 0.22); opacity: 1; }
+
+/* === TABLERO DE PENALES === */
+.dtt-pen-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--v2-ink-box, #04100b);
+  border: 1px solid var(--v2-border, rgba(245, 247, 242, 0.16));
+}
+
+html[data-theme="claro"] .dtt-pen-board {
+  background: #f1ebdd;
+}
+
+.dtt-pen-row {
+  display: grid;
+  grid-template-columns: 1fr auto 28px;
+  align-items: center;
+  gap: 8px;
+}
+
+.dtt-pen-team {
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dtt-pen-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dtt-pen-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 247, 242, 0.35);
+}
+
+.dtt-pen-dot.is-goal { background: #1ec87d; border-color: #1ec87d; }
+.dtt-pen-dot.is-miss { background: #ef5d48; border-color: #ef5d48; }
+
+.dtt-pen-score {
+  text-align: right;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--v5-sol, #f4b942);
+}
+
+html[data-theme="claro"] .dtt-pen-score {
+  color: #10243e;
+}
+
+/* === BOTONES DE ACCION ADENTRO DEL MENSAJE === */
+.dtt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dtt-action-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--v5-sol, #f4b942);
+  background: rgba(244, 185, 66, 0.14);
+  color: var(--v5-sol, #f4b942);
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+html[data-theme="claro"] .dtt-action-btn {
+  color: #7c4f00;
+  background: rgba(230, 161, 23, 0.18);
+}
+
+.dtt-action-btn:hover {
+  background: var(--v5-sol, #f4b942);
+  color: #071a13;
+}
+
+/* === TYPING DOTS === */
+.dtt-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--v2-card, #0c221a);
+  border: 1.5px solid var(--v2-border, rgba(245, 247, 242, 0.18));
+  border-radius: 4px;
+}
+
+.dtt-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--v5-celeste, #75b2e6);
+  animation: dtt-bounce 0.9s infinite ease-in-out both;
+}
+
+.dtt-typing span:nth-child(2) { animation-delay: 0.15s; }
+.dtt-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dtt-bounce {
+  0%, 80%, 100% { transform: scale(0.55); opacity: 0.45; }
+  40% { transform: scale(1); opacity: 1; }
 }
 
 /* === CHIPS RAPIDOS === */
@@ -423,13 +683,13 @@ html[data-theme="claro"] .dtt-delta.is-down { color: #c63826; }
   appearance: none;
   -webkit-appearance: none;
   flex: 0 0 auto;
-  height: 32px;
+  height: 31px;
   padding: 0 11px;
   border: 1px solid var(--v5-celeste, #75b2e6);
   background: transparent;
   color: var(--v2-text, #f5f7f2);
   font-family: var(--v2-font-display, system-ui, sans-serif);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -485,7 +745,7 @@ html[data-theme="claro"] .dtt-form {
   background: #f4b942;
   color: #071a13;
   font-family: var(--v2-font-display, system-ui, sans-serif);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
