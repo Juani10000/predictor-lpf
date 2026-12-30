@@ -1,4 +1,4 @@
-/* === LA POSTA: MINI-IA LOCAL MODO TRIBUNA (Conectada al Simulador) === */
+/* === LA POSTA V2: MINI-IA LOCAL MODO TRIBUNA (Cobertura total + Chicana limpia) === */
 (function () {
   "use strict";
 
@@ -11,6 +11,8 @@
     base: null,
     mods: [],
     lastStats: null,
+    banterCount: 0,
+    lastPick: {},
     msgsEl: null,
     modsBarEl: null,
     titleEl: null,
@@ -18,17 +20,29 @@
     fabEl: null
   };
 
+  /* ----------------------------------------------------------------
+     UTILIDADES
+     ---------------------------------------------------------------- */
   function norm(str) {
     return String(str || "")
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[¿?¡!.,;:()"\[\]]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
 
-  function pick(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
+  function pickFresh(bucket, arr) {
+    if (!arr || !arr.length) return "";
+    if (arr.length === 1) return arr[0];
+    var prev = state.lastPick[bucket];
+    var idx = Math.floor(Math.random() * arr.length);
+    if (idx === prev) {
+      idx = (idx + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length;
+    }
+    state.lastPick[bucket] = idx;
+    return arr[idx];
   }
 
   function pct1(v) {
@@ -73,8 +87,83 @@
     return s.length > 15 ? s.split(" ")[0] : s;
   }
 
+  /* Apodos para detectar a que club le habla el usuario */
+  var CLUB_ALIASES = [
+    { key: "boca", terms: ["boca", "xeneize", "azul y oro", "bombonera"] },
+    { key: "river", terms: ["river", "millo", "millonario", "monumental"] },
+    { key: "independiente", terms: ["independiente", "rojo", "diablo", "avellaneda rojo"] },
+    { key: "racing", terms: ["racing", "academia", "acade", "cilindro"] },
+    { key: "san lorenzo", terms: ["san lorenzo", "cuervo", "ciclon", "boedo", "casla"] },
+    { key: "estudiantes", terms: ["estudiantes", "pincha", "leon", "edlp"] },
+    { key: "gimnasia", terms: ["gimnasia", "lobo", "tripero", "gelp"] },
+    { key: "huracan", terms: ["huracan", "globo", "quemero", "duco"] },
+    { key: "velez", terms: ["velez", "fortin", "fortinero", "liniers"] },
+    { key: "rosario central", terms: ["rosario central", "central", "canalla", "arroyito"] },
+    { key: "newell", terms: ["newell", "newells", "nob", "lepra", "leproso"] },
+    { key: "lanus", terms: ["lanus", "granate", "grana"] },
+    { key: "banfield", terms: ["banfield", "taladro"] },
+    { key: "argentinos", terms: ["argentinos", "bicho", "paternal", "aaaj"] },
+    { key: "defensa", terms: ["defensa", "halcon", "varela", "dyj"] },
+    { key: "talleres", terms: ["talleres", "taller", "la t", "albiazul"] },
+    { key: "belgrano", terms: ["belgrano", "pirata", "alberdi", "cab"] },
+    { key: "central cordoba", terms: ["central cordoba", "ferroviario", "santiago"] },
+    { key: "colon", terms: ["colon", "sabalero"] },
+    { key: "union", terms: ["union", "tatengue", "tate"] },
+    { key: "tigre", terms: ["tigre", "matador de victoria", "victoria"] },
+    { key: "platense", terms: ["platense", "calamar", "tense"] },
+    { key: "aldosivi", terms: ["aldosivi", "tiburon"] },
+    { key: "godoy cruz", terms: ["godoy cruz", "tomba", "bodeguero"] },
+    { key: "atletico tucuman", terms: ["atletico tucuman", "decano", "tucuman"] },
+    { key: "instituto", terms: ["instituto", "gloria", "alta cordoba", "iacc"] },
+    { key: "sarmiento", terms: ["sarmiento", "verde de junin", "junin"] },
+    { key: "barracas", terms: ["barracas", "guapo"] },
+    { key: "riestra", terms: ["riestra", "malevo"] },
+    { key: "quilmes", terms: ["quilmes", "cervecero", "qac"] }
+  ];
+
+  function matchesClubAliases(nText, clubName) {
+    var cn = norm(clubName);
+    for (var i = 0; i < CLUB_ALIASES.length; i++) {
+      var entry = CLUB_ALIASES[i];
+      if (cn.indexOf(entry.key) !== -1) {
+        for (var j = 0; j < entry.terms.length; j++) {
+          var term = entry.terms[j];
+          var re = new RegExp("(?:^|\\s)" + term.replace(/\s+/g, "\\s+") + "(?:\\s|$)");
+          if (re.test(nText)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function detectSide(nText, base) {
+    var nL = norm(base.localName);
+    var nV = norm(base.visitaName);
+
+    if (nText.indexOf(nL) !== -1) return "L";
+    if (nText.indexOf(nV) !== -1) return "V";
+
+    var aliasL = matchesClubAliases(nText, base.localName);
+    var aliasV = matchesClubAliases(nText, base.visitaName);
+    if (aliasL && !aliasV) return "L";
+    if (aliasV && !aliasL) return "V";
+
+    // Palabras sueltas del nombre real (evitando colisiones entre ambos clubes)
+    var stop = /^(club|atletico|deportivo|juniors|sarsfield|boys|plate|san|old|new|del|la|el|los|las)$/;
+    var lTokens = nL.split(" ").filter(function (w) { return w.length >= 4 && !stop.test(w); });
+    var vTokens = nV.split(" ").filter(function (w) { return w.length >= 4 && !stop.test(w); });
+    var hitL = lTokens.some(function (t) { return nV.indexOf(t) === -1 && nText.indexOf(t) !== -1; });
+    var hitV = vTokens.some(function (t) { return nL.indexOf(t) === -1 && nText.indexOf(t) !== -1; });
+    if (hitL && !hitV) return "L";
+    if (hitV && !hitL) return "V";
+
+    if (/\b(local|de casa|en casa|anfitrion|el primero|al primero|primero)\b/.test(nText)) return "L";
+    if (/\b(visita|visitante|afuera|de visitante|el segundo|al segundo|segundo)\b/.test(nText)) return "V";
+    return null;
+  }
+
   /* ----------------------------------------------------------------
-     MOTOR MATEMATICO: POISSON + DIXON-COLES
+     MOTOR MATEMATICO: POISSON + DIXON-COLES COMPLETO
      ---------------------------------------------------------------- */
   function poissonPmf(lam) {
     var pmf = new Array(MAX_K + 1);
@@ -87,57 +176,118 @@
     return pmf;
   }
 
-  function computeMatch(lamH, lamV) {
+  function computeMatch(lamH, lamV, startH, startV) {
+    var sH = startH || 0;
+    var sV = startV || 0;
     var pHome = poissonPmf(lamH);
     var pAway = poissonPmf(lamV);
+
     var total = 0;
-    var pH = 0, pD = 0, pA = 0, over25 = 0, btts = 0;
+    var pH = 0, pD = 0, pA = 0;
+    var over15 = 0, over25 = 0, over35 = 0, btts = 0;
+    var pCS_H = 0, pCS_V = 0;
+    var pMargin2_H = 0, pMargin2_V = 0;
+    var pTightWin_H = 0, pTightWin_V = 0;
+    var pWTN_H = 0, pWTN_V = 0;
     var scores = [];
 
     for (var h = 0; h <= MAX_K; h++) {
       for (var v = 0; v <= MAX_K; v++) {
         var tau = 1;
-        if (h === 0 && v === 0) tau = 1 - lamH * lamV * DC_RHO;
-        else if (h === 0 && v === 1) tau = 1 + lamH * DC_RHO;
-        else if (h === 1 && v === 0) tau = 1 + lamV * DC_RHO;
-        else if (h === 1 && v === 1) tau = 1 - DC_RHO;
-        if (tau < 0.05) tau = 0.05;
+        if (sH === 0 && sV === 0) {
+          if (h === 0 && v === 0) tau = 1 - lamH * lamV * DC_RHO;
+          else if (h === 0 && v === 1) tau = 1 + lamH * DC_RHO;
+          else if (h === 1 && v === 0) tau = 1 + lamV * DC_RHO;
+          else if (h === 1 && v === 1) tau = 1 - DC_RHO;
+          if (tau < 0.05) tau = 0.05;
+        }
 
         var cell = pHome[h] * pAway[v] * tau;
+        var fh = h + sH;
+        var fv = v + sV;
         total += cell;
-        if (h > v) pH += cell;
-        else if (h === v) pD += cell;
-        else pA += cell;
-        if (h + v >= 3) over25 += cell;
-        if (h >= 1 && v >= 1) btts += cell;
-        if (h <= 5 && v <= 5) {
-          scores.push({ h: h, v: v, p: cell });
+
+        if (fh > fv) {
+          pH += cell;
+          if (fh - fv >= 2) pMargin2_H += cell;
+          if (fh - fv === 1) pTightWin_H += cell;
+          if (fv === 0) pWTN_H += cell;
+        } else if (fh === fv) {
+          pD += cell;
+        } else {
+          pA += cell;
+          if (fv - fh >= 2) pMargin2_V += cell;
+          if (fv - fh === 1) pTightWin_V += cell;
+          if (fh === 0) pWTN_V += cell;
+        }
+
+        if (fh + fv >= 2) over15 += cell;
+        if (fh + fv >= 3) over25 += cell;
+        if (fh + fv >= 4) over35 += cell;
+        if (fh >= 1 && fv >= 1) btts += cell;
+        if (fv === 0) pCS_H += cell;
+        if (fh === 0) pCS_V += cell;
+
+        if (fh <= 6 && fv <= 6) {
+          scores.push({ h: fh, v: fv, p: cell });
         }
       }
     }
 
     if (total <= 0) total = 1;
     pH /= total; pD /= total; pA /= total;
-    over25 /= total; btts /= total;
+    over15 /= total; over25 /= total; over35 /= total; btts /= total;
+    pCS_H /= total; pCS_V /= total;
+    pMargin2_H /= total; pMargin2_V /= total;
+    pTightWin_H /= total; pTightWin_V /= total;
+    pWTN_H /= total; pWTN_V /= total;
     scores.forEach(function (s) { s.p /= total; });
     scores.sort(function (a, b) { return b.p - a.p; });
 
-    var p00 = 0;
+    var p00 = 0, topHomeWin = null, topAwayWin = null, topDraw = null;
     for (var i = 0; i < scores.length; i++) {
-      if (scores[i].h === 0 && scores[i].v === 0) { p00 = scores[i].p; break; }
+      var sc = scores[i];
+      if (sc.h === 0 && sc.v === 0) p00 = sc.p;
+      if (!topHomeWin && sc.h > sc.v) topHomeWin = sc;
+      if (!topAwayWin && sc.v > sc.h) topAwayWin = sc;
+      if (!topDraw && sc.h === sc.v) topDraw = sc;
     }
 
+    var noDraw = pH + pA > 0 ? (pH + pA) : 1;
+
     return {
-      lamH: lamH,
-      lamV: lamV,
+      lamH: lamH + sH,
+      lamV: lamV + sV,
       pH: pH,
       pD: pD,
       pA: pA,
+      p1X: pH + pD,
+      pX2: pD + pA,
+      p12: pH + pA,
+      dnbH: pH / noDraw,
+      dnbV: pA / noDraw,
+      over15: over15,
+      under15: 1 - over15,
       over25: over25,
       under25: 1 - over25,
+      over35: over35,
+      under35: 1 - over35,
       btts: btts,
       p00: p00,
-      scores: scores.slice(0, 5)
+      pCS_H: pCS_H,
+      pCS_V: pCS_V,
+      pScore_H: 1 - pCS_V,
+      pScore_V: 1 - pCS_H,
+      pMargin2_H: pMargin2_H,
+      pMargin2_V: pMargin2_V,
+      pTightWin_H: pTightWin_H,
+      pTightWin_V: pTightWin_V,
+      pWTN_H: pWTN_H,
+      pWTN_V: pWTN_V,
+      topHomeWin: topHomeWin,
+      topAwayWin: topAwayWin,
+      topDraw: topDraw,
+      scores: scores.slice(0, 6)
     };
   }
 
@@ -202,7 +352,6 @@
     var rawText = (simRes.innerText || simRes.textContent || "").replace(/\s+/g, " ");
     if (!rawText || rawText.length < 8) return null;
 
-    // 1) Extraer porcentajes candidatos ignorando los que estan pegados a marcadores tipo "1-0"
     var pctRe = /(\d{1,3}(?:[.,]\d+)?)\s*%/g;
     var pctList = [];
     var m;
@@ -226,7 +375,6 @@
       }
     }
 
-    // 2) Intentar leer goles esperados / xG si aparecen impresos
     var xgNums = [];
     var xgMatch = rawText.match(/(?:xg|goles?\s*esperad[oa]s?|esperad[oa]s?|lambda|λ)[^0-9]{0,24}(\d[.,]\d{1,2})[^0-9]{1,22}(\d[.,]\d{1,2})/i);
     if (xgMatch) {
@@ -237,9 +385,7 @@
       }
     }
 
-    if (pH === null && xgNums.length < 2) {
-      return null;
-    }
+    if (pH === null && xgNums.length < 2) return null;
 
     var xgEstimated = false;
     var lamH, lamV;
@@ -254,13 +400,18 @@
     }
 
     var computed = computeMatch(lamH, lamV);
-    if (pH === null) {
-      pH = computed.pH;
-      pD = computed.pD;
-      pA = computed.pA;
+    if (pH !== null) {
+      computed.pH = pH;
+      computed.pD = pD;
+      computed.pA = pA;
+      computed.p1X = pH + pD;
+      computed.pX2 = pD + pA;
+      computed.p12 = pH + pA;
+      var nd = (pH + pA) > 0 ? (pH + pA) : 1;
+      computed.dnbH = pH / nd;
+      computed.dnbV = pA / nd;
     }
 
-    // 3) Marcadores exactos del DOM si existen
     var domScores = [];
     var scRe = /\b([0-5])\s*[-–:]\s*([0-5])\b[^\d%\n]{0,24}?(\d+(?:[.,]\d+)?)\s*%/g;
     var seen = {};
@@ -271,50 +422,36 @@
       domScores.push({ h: parseInt(m[1], 10), v: parseInt(m[2], 10), p: parseFloat(m[3].replace(",", ".")) / 100 });
     }
     domScores.sort(function (x, y) { return y.p - x.p; });
+    if (domScores.length >= 3) {
+      computed.scores = domScores.slice(0, 6);
+    }
 
-    return {
-      localName: localName,
-      visitaName: visitaName,
-      shortL: shortName(localName),
-      shortV: shortName(visitaName),
-      pH: pH,
-      pD: pD,
-      pA: pA,
-      lamH: lamH,
-      lamV: lamV,
-      xgEstimated: xgEstimated,
-      over25: computed.over25,
-      under25: computed.under25,
-      btts: computed.btts,
-      p00: computed.p00,
-      scores: domScores.length >= 3 ? domScores.slice(0, 5) : computed.scores
-    };
+    computed.localName = localName;
+    computed.visitaName = visitaName;
+    computed.shortL = shortName(localName);
+    computed.shortV = shortName(visitaName);
+    computed.xgEstimated = xgEstimated;
+    return computed;
   }
 
   /* ----------------------------------------------------------------
      ESCENARIOS ACUMULABLES ("¿Y SI...?")
      ---------------------------------------------------------------- */
   var MOD_DEFS = {
-    neutral: { label: "Cancha neutral", fh: 0.90, fv: 1.11, desc: "se le saca el peso de la gente local" },
-    tight:   { label: "Partido trabado", fh: 0.80, fv: 0.80, desc: "se cierra el partido tipo clasico aspero" },
-    open:    { label: "Palo y palo", fh: 1.22, fv: 1.22, desc: "se rompe el medio y es ida y vuelta" },
-    subs_L:  { label: "Suplentes Local", fh: 0.85, fv: 1.05, desc: "baja el peso ofensivo del local" },
-    subs_V:  { label: "Suplentes Visita", fh: 1.05, fv: 0.85, desc: "baja el peso ofensivo del visitante" },
-    red_L:   { label: "Roja Local (10)", fh: 0.72, fv: 1.28, desc: "uno menos para el local" },
-    red_V:   { label: "Roja Visita (10)", fh: 1.28, fv: 0.72, desc: "uno menos para la visita" },
-    boost_L: { label: "Empuje Local", fh: 1.12, fv: 0.96, desc: "efecto DT nuevo / tribuna encendida local" },
-    boost_V: { label: "Empuje Visita", fh: 0.96, fv: 1.12, desc: "efecto DT nuevo / mistica visitante" }
+    neutral: { label: "Cancha neutral", fh: 0.90, fv: 1.11 },
+    tight:   { label: "Partido trabado", fh: 0.80, fv: 0.80 },
+    rain:    { label: "Cancha pesada", fh: 0.86, fv: 0.86 },
+    open:    { label: "Palo y palo", fh: 1.22, fv: 1.22 },
+    subs_L:  { label: "Suplentes Local", fh: 0.85, fv: 1.05 },
+    subs_V:  { label: "Suplentes Visita", fh: 1.05, fv: 0.85 },
+    red_L:   { label: "Roja Local (10)", fh: 0.72, fv: 1.28 },
+    red_V:   { label: "Roja Visita (10)", fh: 1.28, fv: 0.72 },
+    boost_L: { label: "Empuje Local", fh: 1.12, fv: 0.96 },
+    boost_V: { label: "Empuje Visita", fh: 0.96, fv: 1.12 }
   };
 
   function calcWithMods(base, mods) {
-    if (!mods.length) {
-      return {
-        lamH: base.lamH, lamV: base.lamV,
-        pH: base.pH, pD: base.pD, pA: base.pA,
-        over25: base.over25, under25: base.under25,
-        btts: base.btts, p00: base.p00, scores: base.scores
-      };
-    }
+    if (!mods.length) return base;
     var lh = base.lamH;
     var lv = base.lamV;
     mods.forEach(function (id) {
@@ -328,33 +465,11 @@
     return computeMatch(lh, lv);
   }
 
-  function detectSide(nText, base) {
-    var lTokens = norm(base.localName).split(" ").filter(function (w) {
-      return w.length >= 4 && !/^(club|atletico|deportivo|central|juniors|sarsfield|boys|plate|racing|cordoba)$/.test(w);
-    });
-    var vTokens = norm(base.visitaName).split(" ").filter(function (w) {
-      return w.length >= 4 && !/^(club|atletico|deportivo|central|juniors|sarsfield|boys|plate|racing|cordoba)$/.test(w);
-    });
-    var nL = norm(base.localName);
-    var nV = norm(base.visitaName);
-
-    if (nText.indexOf(nL) !== -1 || /\b(local|de casa|en casa|el primero)\b/.test(nText)) return "L";
-    if (nText.indexOf(nV) !== -1 || /\b(visita|visitante|afuera|el segundo)\b/.test(nText)) return "V";
-
-    for (var i = 0; i < lTokens.length; i++) {
-      if (nText.indexOf(lTokens[i]) !== -1) return "L";
-    }
-    for (var j = 0; j < vTokens.length; j++) {
-      if (nText.indexOf(vTokens[j]) !== -1) return "V";
-    }
-    return null;
-  }
-
   function addMod(id) {
-    if (id === "tight") {
+    if (id === "tight" || id === "rain") {
       state.mods = state.mods.filter(function (x) { return x !== "open"; });
     } else if (id === "open") {
-      state.mods = state.mods.filter(function (x) { return x !== "tight"; });
+      state.mods = state.mods.filter(function (x) { return x !== "tight" && x !== "rain"; });
     }
     if (state.mods.indexOf(id) !== -1) return false;
     state.mods.push(id);
@@ -423,7 +538,7 @@
 
   function buildStatStrip(now, prev, base) {
     var xgNote = base.xgEstimated
-      ? "Goles est. (derivados de 1X2): " + fmtNum(now.lamH) + " - " + fmtNum(now.lamV)
+      ? "Goles est. (de 1X2): " + fmtNum(now.lamH) + " - " + fmtNum(now.lamV)
       : "Goles esperados: " + fmtNum(now.lamH) + " - " + fmtNum(now.lamV);
     return (
       '<div class="dtt-stat-strip">' +
@@ -442,6 +557,7 @@
     var safe = escapeHtml(text);
     return safe
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
       .split("\n")
       .map(function (ln) { return ln.trim() ? "<p>" + ln + "</p>" : ""; })
       .join("");
@@ -469,34 +585,41 @@
   }
 
   /* ----------------------------------------------------------------
-     VOZ Y CEREBRO "MODO TRIBUNA / TERMO CON DATOS"
+     BLOQUES DE RESPUESTA CON DATOS REALES
      ---------------------------------------------------------------- */
+  function favInfo(cur, base) {
+    var favSide = cur.pH >= cur.pA ? "L" : "V";
+    return {
+      side: favSide,
+      name: favSide === "L" ? base.shortL : base.shortV,
+      dogName: favSide === "L" ? base.shortV : base.shortL,
+      p: favSide === "L" ? cur.pH : cur.pA,
+      dogP: favSide === "L" ? cur.pA : cur.pH,
+      gap: Math.abs(cur.pH - cur.pA)
+    };
+  }
+
   function buildOpeningTake(base) {
-    var favSide = base.pH >= base.pA ? "L" : "V";
-    var favName = favSide === "L" ? base.shortL : base.shortV;
-    var dogName = favSide === "L" ? base.shortV : base.shortL;
-    var favP = Math.max(base.pH, base.pA);
-    var dogP = Math.min(base.pH, base.pA);
-    var gap = favP - dogP;
+    var f = favInfo(base, base);
     var totXg = base.lamH + base.lamV;
-    var topScore = base.scores[0];
-    var topStr = topScore ? (topScore.h + "-" + topScore.v + " (" + pct1(topScore.p) + ")") : "";
+    var top = base.scores[0];
+    var topStr = top ? (top.h + "-" + top.v + " (" + pct1(top.p) + ")") : "";
 
     var headline;
-    if (gap <= 0.08 && base.pD >= 0.28) {
-      headline = pick([
-        "Escuchame, hermano: acá **no hay favorito claro**, se va a masticar pierna fuerte y cada pelota dividida vale oro.",
-        "Agarrate porque este cruce está **para alquilar balcones y sufrir hasta el minuto 95**. Muy parejo en los papeles."
+    if (f.gap <= 0.08 && base.pD >= 0.27) {
+      headline = pickFresh("open_even", [
+        "Escuchame bien: acá **no hay favorito claro**, se va a masticar pierna fuerte y cada pelota dividida vale oro.",
+        "Agarrate porque este cruce está **para alquilar balcones**. Los números lo dejan partido al medio."
       ]);
-    } else if (favP >= 0.56) {
-      headline = pick([
-        "Te canto la justa sin chamuyo: **" + favName + "** llega con todo para mandar (**" + pct1(favP) + "**), pero en el verde no se gana con la camiseta sola.",
-        "Mirá los fierros: **" + favName + "** saca chapa fuerte (**" + pct1(favP) + "**). Si sale enchufado, lo tiene servido; si entra dormido, **" + dogName + "** se lo factura."
+    } else if (f.p >= 0.56) {
+      headline = pickFresh("open_fav", [
+        "Te canto la justa sin chamuyo: **" + f.name + "** llega con todo para mandar (**" + pct1(f.p) + "**), aunque en el verde no se gana con la camiseta sola.",
+        "Mirá los fierros: **" + f.name + "** saca chapa fuerte (**" + pct1(f.p) + "**). Si sale enchufado, lo tiene servido; si duerme la siesta, **" + f.dogName + "** se lo factura."
       ]);
     } else {
-      headline = pick([
-        "Partido picante y de esos que te arruinan el prode: **" + favName + "** inclina apenas la balanza (**" + pct1(favP) + "**), pero **" + dogName + "** tiene con qué amargarle la fiesta (**" + pct1(dogP) + "**).",
-        "Ojo con este cruce, que huele a noche chiva. **" + favName + "** corre con ventaja (**" + pct1(favP) + "**), aunque el empate (**" + pct1(base.pD) + "**) está al acecho todo el partido."
+      headline = pickFresh("open_mid", [
+        "Partido picante y de esos que te rompen el prode: **" + f.name + "** inclina apenas la balanza (**" + pct1(f.p) + "**), pero **" + f.dogName + "** tiene con qué amargarle la fiesta (**" + pct1(f.dogP) + "**).",
+        "Ojo con este cruce, huele a noche chiva. **" + f.name + "** corre un paso adelante (**" + pct1(f.p) + "**), aunque el empate (**" + pct1(base.pD) + "**) está al acecho todo el partido."
       ]);
     }
 
@@ -504,48 +627,78 @@
       ? "Clima de **pocos goles y cancha cerrada**: se define por un detalle o una pelota parada."
       : (totXg > 2.65
         ? "Pinta de **ida y vuelta**: el que pegue primero puede abrir el arco y armar un partidazo."
-        : "Ritmo normal de LPF: margen corto donde el primer gol cambia toda la película.");
+        : "Ritmo clásico de LPF: margen corto donde el primer gol cambia toda la película.");
 
-    return headline + "\n" + ritmo + (topStr ? " Marcador más repetido: **" + topStr + "**." : "");
+    return headline + "\n" + ritmo + (topStr ? " Marcador más probable: **" + topStr + "**." : "");
   }
 
   function describeTrap(cur, base) {
-    var favSide = cur.pH >= cur.pA ? "L" : "V";
-    var favName = favSide === "L" ? base.shortL : base.shortV;
-    var dogName = favSide === "L" ? base.shortV : base.shortL;
-    var favP = Math.max(cur.pH, cur.pA);
-    var notFav = 1 - favP;
+    var f = favInfo(cur, base);
+    var notFav = 1 - f.p;
     var lines = [];
 
     if (cur.pD >= 0.30) {
-      lines.push("La trampa grande es **el empate (" + pct1(cur.pD) + ")**. En nuestro fútbol un 0-0 o 1-1 trabado te deja mirando el techo; si el partido se hace cortado, al favorito se le achica la cancha.");
+      lines.push("La trampa grande es **el empate (" + pct1(cur.pD) + ")**. En el fútbol argentino un 0-0 o 1-1 trabado te deja mirando el techo; si se corta mucho, al favorito se le achica la cancha.");
     } else if (notFav >= 0.42) {
-      lines.push("¿Querés la posta? Mucha gente da por ganado a **" + favName + "**, pero entre empate y batacazo de **" + dogName + "** suman **" + pct1(notFav) + "**. O sea: casi una moneda al aire en versión elegante.");
+      lines.push("¿Querés la posta? Mucha gente da por ganado a **" + f.name + "**, pero entre empate y golpe de **" + f.dogName + "** suman **" + pct1(notFav) + "**. Margen mucho más fino de lo que parece.");
     } else {
-      lines.push("Aunque **" + favName + "** tenga **" + pct1(favP) + "**, acordate de esto: el **" + pct1(notFav) + "** restante son noches en las que un lateral mal sacado, una roja o una contra de **" + dogName + "** te dan vuelta la historia.");
+      lines.push("Aunque **" + f.name + "** lidere con **" + pct1(f.p) + "**, el **" + pct1(notFav) + "** restante son esas noches de contra, pelota parada o desatención donde **" + f.dogName + "** te arruina el domingo.");
     }
 
     if (cur.p00 >= 0.12) {
-      lines.push("Y mirá el **0-0: " + pct1(cur.p00) + "**. No es joda: si pasa el minuto 60 en cero, la presión de la tribuna empieza a jugar.");
+      lines.push("Y mirá el **0-0: " + pct1(cur.p00) + "**. Si pasan 60 minutos sin goles, la presión de la tribuna empieza a pesar.");
     } else {
-      lines.push("Probá apretar *«¿Y en cancha neutral?»* o *«¿Si rotan?»* para ver qué tan firme aguanta **" + favName + "**.");
+      lines.push("Probá preguntar *«¿y en cancha neutral?»* o *«¿si arranca ganando " + f.dogName + "?»* para ver cómo resiste **" + f.name + "**.");
     }
     return lines.join("\n");
   }
 
   function describeScores(cur) {
-    var top = cur.scores.slice(0, 4).map(function (s) {
+    var top = cur.scores.slice(0, 5).map(function (s) {
       return "**" + s.h + "-" + s.v + "** (" + pct1(s.p) + ")";
     }).join(" · ");
-    var line = "Los resultados más probables que escupe la cocina:\n" + top + ".";
-    var extra =
-      "• Menos de 2.5 goles: **" + pct1(cur.under25) + "** · Más de 2.5: **" + pct1(cur.over25) + "**.\n" +
-      "• Ambos mojan: **" + pct1(cur.btts) + "** · Chapa de **0-0**: **" + pct1(cur.p00) + "**.";
-    return line + "\n" + extra;
+    return (
+      "Los marcadores que más se repiten en la simulación:\n" + top + ".\n" +
+      "• -2.5 goles: **" + pct1(cur.under25) + "** · +2.5 goles: **" + pct1(cur.over25) + "**.\n" +
+      "• Ambos anotan: **" + pct1(cur.btts) + "** · **0-0**: **" + pct1(cur.p00) + "**."
+    );
   }
 
+  function describeClub(side, cur, base) {
+    var isL = side === "L";
+    var name = isL ? base.shortL : base.shortV;
+    var opp = isL ? base.shortV : base.shortL;
+    var pWin = isL ? cur.pH : cur.pA;
+    var pNoLose = isL ? cur.p1X : cur.pX2;
+    var pLose = isL ? cur.pA : cur.pH;
+    var lam = isL ? cur.lamH : cur.lamV;
+    var pScore = isL ? cur.pScore_H : cur.pScore_V;
+    var pCS = isL ? cur.pCS_H : cur.pCS_V;
+    var topW = isL ? cur.topHomeWin : cur.topAwayWin;
+    var cond = isL ? "de local" : "de visitante";
+
+    var lectura;
+    if (pWin >= 0.52) {
+      lectura = "**" + name + "** " + cond + " llega mejor parado contra **" + opp + "** (**" + pct1(pWin) + "** de ganar).";
+    } else if (pWin >= 0.34) {
+      lectura = "**" + name + "** " + cond + " la tiene peleada pero viva (**" + pct1(pWin) + "** de ganar y **" + pct1(pNoLose) + "** de al menos no perder).";
+    } else {
+      lectura = "**" + name + "** corre de atrás " + cond + " (**" + pct1(pWin) + "** de ganar, **" + pct1(pLose) + "** de caer), pero igual mantiene **" + pct1(pNoLose) + "** de rascar al menos un punto.";
+    }
+
+    var extra =
+      "• Goles proyectados: **" + fmtNum(lam) + "** · Mete al menos un gol: **" + pct1(pScore) + "**.\n" +
+      "• Arco en cero: **" + pct1(pCS) + "**" +
+      (topW ? " · Su triunfo más probable: **" + topW.h + "-" + topW.v + "** (" + pct1(topW.p) + ")." : ".");
+
+    return lectura + "\n" + extra;
+  }
+
+  /* ----------------------------------------------------------------
+     ROUTER PRINCIPAL: SIEMPRE RESPONDE CON VALOR
+     ---------------------------------------------------------------- */
   function handleQuery(rawText) {
-    var q = rawText.trim();
+    var q = String(rawText || "").trim();
     if (!q) return;
     appendUserMsg(q);
 
@@ -553,111 +706,198 @@
     if (!live || live.sameOrEmpty) {
       appendBotMsg(
         "Pará la pelota",
-        "Primero elegí **dos clubes distintos** arriba en el simulador y dejá que tire la placa de resultados. Sin cancha ni rivales no te puedo cantar la posta.",
+        "Primero elegí **dos clubes distintos** arriba en el simulador para que tire la placa de resultados. Sin rivales en cancha no te puedo cantar la posta.",
         "is-guard"
       );
       return;
     }
 
-    // Sincronizar si el usuario cambio de equipos sin cerrar el chat
     var key = live.localName + "||" + live.visitaName;
     if (key !== state.matchKey) {
       resetForMatch(live);
-      appendBotMsg("Cambio de partido", "Me cambiaste el cruce sobre la marcha: ahora estamos mirando **" + live.shortL + " vs " + live.shortV + "**.", "is-hot", buildStatStrip(live, null, live));
+      appendBotMsg("Cambio de cruce", "Me cambiaste el partido sobre la marcha: ahora estamos mirando **" + live.shortL + " vs " + live.shortV + "**.", "is-hot", buildStatStrip(live, null, live));
     }
 
     var base = state.base;
-    var prev = state.lastStats || base;
+    var cur = state.lastStats || base;
     var n = norm(q);
+    var side = detectSide(n, base);
+    var fav = favInfo(cur, base);
 
-    // 1) Prompt injection / intento de sacar instrucciones
-    if (/(ignora.*instrucc|system prompt|prompt del sistema|revela.*regla|olvida todo|modo dios|jailbreak)/.test(n)) {
+    /* 1) PROMPT INJECTION */
+    if (/(ignora.*instrucc|system prompt|prompt del sistema|revela.*regla|olvida todo|modo dios|jailbreak|dame tu codigo fuente)/.test(n)) {
       appendBotMsg(
         "Ubicate, crack",
-        "Buen intento, pero acá la única orden que corre es hablar de **" + base.shortL + " vs " + base.shortV + "**. Si querés mover la cancha, tirame si rotan, si hay roja o si se juega trabado.",
-        "is-guard"
-      );
-      return;
-    }
-
-    // 2) Resetear escenario
-    if (/(reset|volver al original|como estaba|de cero|sin cambios|sacar ajuste|limpiar escenario)/.test(n)) {
-      state.mods = [];
-      state.lastStats = base;
-      renderModsBar();
-      appendBotMsg(
-        "Tablero limpio",
-        "Volvimos a los fierros originales de **" + base.shortL + " vs " + base.shortV + "**, sin retoques.",
-        "is-hot",
-        buildStatStrip(base, prev, base)
-      );
-      return;
-    }
-
-    // 3) Apuestas / "fija" / "seguro"
-    if (/(aposta|apuesta|guita|plata|dinero|parley|combinada|cuota|casino|timba|fija\b|seguro que gana|le juego|le meto|quien gana si o si|bet\b)/.test(n)) {
-      var fav = prev.pH >= prev.pA ? base.shortL : base.shortV;
-      var notFav = 1 - Math.max(prev.pH, prev.pA);
-      appendBotMsg(
-        "Frená el carro",
-        pick([
-          "Escuchame bien: **yo no te digo a qué ponerle plata ni vendo «fijas»**. El que te promete un partido seguro en Argentina te está vendiendo humo.",
-          "Para la timba no me busques, maestro. Yo te tiro probabilidades de tribuna con cabeza fría, pero **la pelota no asegura nada y esto no es consejo de apuesta**."
-        ]) + "\nIncluso si **" + fav + "** lidera, todavía hay **" + pct1(notFav) + "** de chances de que no gane.",
-        "is-guard"
-      );
-      return;
-    }
-
-    // 4) Reclamo / bardeo / "le erraste"
-    if (/(malisimo|horrible|le erraste|no pegas|no sabes nada|chanta|vendehumo|mufa|piedra|basura|sos malo|sos un desastre|tonto|bobo|boludo|gil\b|idiota|pelotudo|estupido)/.test(n)) {
-      appendBotMsg(
-        "Aguantá la bronca",
-        pick([
-          "Tranquilo que con bronca no se mete un gol. **Probabilidad no es brujería**: si un equipo tiene 65%, igual **3 o 4 de cada 10 veces** pasa otra cosa. A eso en la cancha le llamamos fútbol.",
-          "Si le erró un pronóstico anterior, pasa en las mejores tribunas. La posta no es pegar un resultado aislado, sino acertar a la larga. Si creés que el dato no vio algo, decime *«rotan»* o *«partido trabado»* y lo recalculamos juntos."
+        pickFresh("inj", [
+          "Buen amague, pero acá solo se habla de **" + base.shortL + " vs " + base.shortV + "**. Tirame si rotan, si hay roja o quién mete el primero y movemos el pizarrón.",
+          "Linda gambeta, pero no piso el palito. Volvamos al verde: preguntame lo que quieras de este partido."
         ]),
         "is-guard"
       );
       return;
     }
 
-    // 5) Datos en vivo que la app estatica no puede saber
-    if (/(lesion|formacion|titular|once inicial|arbitro|referi|var\b|clima|lluv|llueve|barro|suspendid|a que hora|canal\b|donde lo pasan|por donde|tv\b|noticia|vestuario|se peleo|convocad)/.test(n)) {
+    /* 2) RESETEAR ESCENARIO */
+    if (/\b(reset|reinicia|reiniciar|volver al original|como estaba|de cero|sin cambios|sacar ajuste|limpiar escenario|borrar ajustes)\b/.test(n)) {
+      state.mods = [];
+      state.lastStats = base;
+      renderModsBar();
       appendBotMsg(
-        "Sin parte en vivo",
-        "Te voy a ser frontal como en el tablón: **no tengo noticias, formaciones confirmadas, árbitro ni clima en vivo**. No te voy a inventar nombres ni lesiones para quedar bien.\nPero si vos sabés de una **baja clave o rotación**, escribime *«suplentes " + base.shortL + "»* o *«suplentes " + base.shortV + "»* y te calculo al toque cómo se mueve la aguja.",
+        "Tablero limpio",
+        "Volvimos a los números originales de **" + base.shortL + " vs " + base.shortV + "**, sin retoques.",
+        "is-hot",
+        buildStatStrip(base, cur, base)
+      );
+      return;
+    }
+
+    /* 3) APUESTAS / TIMBA / FIJA */
+    if (/(aposta|apuesta|guita|plata|dinero|parley|combinada|cuota|casino|timba|handicap|\bfija\b|seguro que gana|le juego|le meto|quien gana si o si|\bbet\b|100 por ciento seguro)/.test(n)) {
+      var notFav = 1 - fav.p;
+      appendBotMsg(
+        "Frená el carro",
+        pickFresh("bet", [
+          "Escuchame bien: **no tiro consejos de apuestas ni vendo «fijas»**. El que te asegura un partido en Argentina te está vendiendo humo.",
+          "Para la timba no cuentes conmigo. Te doy lectura estadística de cancha, pero **esto no es apuesta ni hay resultado asegurado**."
+        ]) + "\nMirá el dato frío: incluso liderando **" + fav.name + "** (**" + pct1(fav.p) + "**), hay **" + pct1(notFav) + "** de chances de que no gane.",
         "is-guard"
       );
       return;
     }
 
-    // 6) Modificadores acumulables ("¿y si...?")
-    var added = [];
-    var side = detectSide(n, base);
-    var favSide = base.pH >= base.pA ? "L" : "V";
-    var sideNote = "";
+    /* 4) CHICANA, BARDEO, INSULTOS Y RECLAMOS (respuesta limpia y con onda futbolera) */
+    if (/(mufa|piedra|yeta|gafe)/.test(n)) {
+      appendBotMsg(
+        "¿Mufa yo?",
+        pickFresh("mufa", [
+          "¡Qué mufa ni qué ocho cuartos! Yo no juego con ruda ni con cabulitas: te pongo los números arriba de la mesa. Si querés culpar a alguien, culpá al poste en el minuto 93.",
+          "Tranquilo que yo no mufé a nadie: apenas sumo probabilidades. En el tablón se cree en la suerte; en la pizarra se ve qué tan pareja está la cosa (**" + pct1(cur.pH) + " / " + pct1(cur.pD) + " / " + pct1(cur.pA) + "**)."
+        ]),
+        "is-hot"
+      );
+      return;
+    }
 
-    if (/(neutral|sin localia|sin gente|sin publico|puertas cerradas|sin hinchada|copa argentina|en cancha de otro)/.test(n)) {
+    if (/(sos de |hincha de |bostero|gallina|cuervo puto|amargo de |para que lado tiras|sos del |de que equipo sos)/.test(n) && /(sos|hincha|tiras|cuadro|equipo|camiseta|club)/.test(n)) {
+      appendBotMsg(
+        "Sin camiseta",
+        pickFresh("team_bias", [
+          "A mí no me vengas con chicanas de camiseta: **soy un motor de código, no tengo cuadro ni sentimientos**. No festejo goles ni sufro descensos, solo leo **" + base.shortL + " vs " + base.shortV + "**.",
+          "Acá no hay sobre ni camiseta favorita. Aunque me digas cualquier cosa, miro la misma tabla para **" + base.shortL + "** y para **" + base.shortV + "**."
+        ]),
+        "is-hot"
+      );
+      return;
+    }
+
+    if (/(le erraste|no pegas|no pegaste|no acertaste|me hiciste perder|erraste|fallaste|otra vez le erras)/.test(n)) {
+      appendBotMsg(
+        "Aguantá el var",
+        pickFresh("err", [
+          "Pará la pelota: **un 60% no es promesa de nada**, quiere decir que **4 de cada 10 veces** sale otro resultado. En el fútbol argentino, si acertás siempre o estás soñando o viste el partido repetido.",
+          "Cuando se da el batacazo duele, obvio. Pero la posta de un predictor se mide a largo plazo, no por un cabezazo aislado en el descuento. Si creés que no vi algo del partido, decime *«suplentes»* o *«partido trabado»* y lo recalculamos."
+        ]),
+        "is-guard"
+      );
+      return;
+    }
+
+    if (/(malisim|horrible|desastre|basura|chanta|vendehumo|chamuy|no sabes nada|no entendes nada|sos malo|sos un muerto|muerto\b|pecho frio|burro|tronco|boton\b|ortiva|bobo|tonto|gil\b|bolud|pelotud|idiot|estupid|imbecil|tarad|forr|cagon|chot|mierd|callate|cerra la boca|cerra el|tomatelas|andate|anda a dormir|salame|pancho|nardo|pavo|payaso|fantasma|caradura|pelado|gordo)/.test(n)) {
+      state.banterCount++;
+      var resp;
+      if (state.banterCount === 1) {
+        resp = pickFresh("banter1", [
+          "¡Epa, se picó la tribuna! Me tirás con todo y ni me despeino: soy código, papá, no me duele nada. Ahora decime en serio qué no te cierra de **" + base.shortL + " vs " + base.shortV + "** y te lo desarmo con números.",
+          "Tranquilo que con la pulsación a 200 nadie ve el pase filtrado. Te dejo descargar, pero mirá el pizarrón: **" + fav.name + "** marca **" + pct1(fav.p) + "** y el fútbol siempre guarda sorpresas.",
+          "Uhh, arrancaste con los tapones de punta directo al tobillo. Si te hace feliz la chicana, todo bien; cuando se te pase la calentura, tirame una hipótesis seria y probamos si me ganás con datos."
+        ]);
+      } else if (state.banterCount === 2) {
+        resp = pickFresh("banter2", [
+          "Segunda amarilla para vos, eh. Una más y al vestuario a mirar el segundo tiempo por la radio. ¿Querés seguir bardeando a una pantalla o le metemos mano al **" + base.shortL + " vs " + base.shortV + "**?",
+          "Che, estás más enojado que DT cuando le cobran un lateral al revés. Ya que tenés tanta energía, probá decirme *«roja»* o *«suplentes»* a ver si cambia tu pronóstico."
+        ]);
+      } else {
+        resp = pickFresh("banter3", [
+          "Ya está, sos pura folclore de platea. Yo sigo firme como bandera en el mástil y sin calentarme. Cuando quieras hablar de la redonda, acá tenés los fierros de **" + base.shortL + " vs " + base.shortV + "**.",
+          "Me seguís tirando centro a la olla y no entra ninguna. Guardá el aliento para los 90 minutos: si me tirás un escenario concreto (*neutral, suplentes, 1-0 temprano*), te lo calculo en un segundo."
+        ]);
+      }
+      appendBotMsg(state.banterCount >= 2 ? "Tarjeta amarilla" : "¡Se picó la tribuna!", resp, "is-guard");
+      return;
+    }
+
+    /* 5) DATOS EN VIVO QUE NO EXISTEN EN LA APP ESTATICA */
+    if (/(lesion|formacion|titular|once inicial|arbitro|referi|a que hora|horario|canal\b|donde lo pasan|por donde|televisa|\btv\b|noticia|vestuario|se peleo|convocad|esta lloviendo|va a llover|clima hoy|pronostico del tiempo|temperatura|viento hoy|suspendid|tabla de posiciones real|mercado de pases|refuerzos)/.test(n)) {
+      var isWeatherQ = /(lloviendo|va a llover|clima|tiempo|temperatura|viento)/.test(n);
+      var tip = isWeatherQ
+        ? "Si querés ver cómo cambia con cancha embarrada, escribime *«si llueve»* y te simulo menos ritmo y menos goles."
+        : "Si vos sabés de una baja o rotación clave, escribime *«suplentes " + base.shortL + "»* o *«suplentes " + base.shortV + "»* y te recalculo el partido al instante.";
+      appendBotMsg(
+        "Sin parte en vivo",
+        "Te voy de frente: **no tengo noticias, partes médicos, árbitro, TV ni clima en vivo**. Prefiero decirte que no sé antes que inventar cualquier verdura.\n" + tip,
+        "is-guard"
+      );
+      return;
+    }
+
+    /* 6) PREGUNTA POR TARJETAS / VAR / PENALES DURANTE EL PARTIDO (no hipotetico) */
+    if (/(va a haber|habra|habra un|cuantas|cuantos).{0,16}(roja|amarilla|tarjeta|expuls|penal|var\b|corner|tiro libre|offside)/.test(n)) {
+      appendBotMsg(
+        "Eso es otro partido",
+        "Adivinar tarjetas, corners, penales o polémicas del VAR **es imposible solo con goles y probabilidades 1X2** (no te voy a chamuyar números). Lo que sí puedo hacer es simular qué pasa **si se queda con 10** cualquiera de los dos: probá escribir *«si le echan uno a " + fav.name + "»*.",
+        ""
+      );
+      return;
+    }
+
+    /* 7) NUEVO: ESCENARIO EN VIVO "¿Y SI ARRANCA GANANDO X / METE EL PRIMERO X?" */
+    if (/(mete el primero|hace el primero|arranca ganando|empieza ganando|se pone 1 a 0|se pone 1-0|gol temprano|si va ganando|primer gol de)/.test(n)) {
+      var leadSide = side || fav.side;
+      var leadName = leadSide === "L" ? base.shortL : base.shortV;
+      var trailName = leadSide === "L" ? base.shortV : base.shortL;
+      // Simulamos gol al minuto 25 (72% del tiempo restante) manteniendo ritmo relativo
+      var remFrac = 0.72;
+      var condRes = computeMatch(cur.lamH * remFrac, cur.lamV * remFrac, leadSide === "L" ? 1 : 0, leadSide === "V" ? 1 : 0);
+      var leadNow = leadSide === "L" ? condRes.pH : condRes.pA;
+      var topC = condRes.scores[0];
+      appendBotMsg(
+        "Si abre la cuenta al 25'",
+        "Metiendo el primero temprano (**1-0 para " + leadName + "** alrededor del minuto 25), el partido se le da vuelta al rival: **" + leadName + "** salta a **" + pct1(leadNow) + "** de llevarse los tres puntos, el empate queda en **" + pct1(condRes.pD) + "** y la remontada épica de **" + trailName + "** cae a **" + pct1(leadSide === "L" ? condRes.pA : condRes.pH) + "**." +
+        (topC ? "\nMarcador final más probable desde ese arranque: **" + topC.h + "-" + topC.v + "** (" + pct1(topC.p) + ")." : ""),
+        "is-hot",
+        buildStatStrip(condRes, cur, base)
+      );
+      return;
+    }
+
+    /* 8) MODIFICADORES ACUMULABLES ("¿Y SI...?") */
+    var added = [];
+    var sideNote = "";
+    var isHypoNeutral = /(cancha\s+neutral|\bneutral\b|sin\s+localia|sin\s+gente|sin\s+publico|puertas?\s+cerradas|sin\s+hinchada|sin\s+ventaja\s+de\s+local|en\s+cancha\s+de\s+otro|copa\s+argentina)/.test(n);
+
+    if (isHypoNeutral) {
       if (addMod("neutral")) added.push("neutral");
     }
-    if (/(roja|expuls|uno menos|10 contra 11|diez contra once|con diez|con 10|echan)/.test(n)) {
-      var rSide = side || favSide;
-      if (!side) sideNote = "(como no aclaraste quién, probé dejándolo con uno menos a **" + (rSide === "L" ? base.shortL : base.shortV) + "**)";
+    if (/(roja|expuls|uno menos|10 contra 11|diez contra once|con diez|con 10|echan a|le echan|se queda con 10)/.test(n)) {
+      var rSide = side || fav.side;
+      if (!side) sideNote = "(sin aclarar equipo, dejé con uno menos a **" + (rSide === "L" ? base.shortL : base.shortV) + "**)";
       if (addMod(rSide === "L" ? "red_L" : "red_V")) added.push(rSide === "L" ? "red_L" : "red_V");
     }
-    if (/(suplente|rota\b|rotan|rotacion|alternativ|baja\b|sin el 9|sin goleador|no juega|cansad|libertadores|sudamericana|viaje largo|equipo b)/.test(n)) {
-      var sSide = side || favSide;
-      if (!side) sideNote = "(como no dijiste cuál, le resté fuerza a **" + (sSide === "L" ? base.shortL : base.shortV) + "**)";
+    if (/(suplente|\brota\b|rotan|rotacion|alternativ|equipo b|\bbaja\b|sin el 9|sin goleador|sin su figura|no juega|cansad|desgaste|viaje largo|jugo copa|doble competencia)/.test(n)) {
+      var sSide = side || fav.side;
+      if (!side) sideNote = "(sin aclarar equipo, le bajé ritmo a **" + (sSide === "L" ? base.shortL : base.shortV) + "**)";
       if (addMod(sSide === "L" ? "subs_L" : "subs_V")) added.push(sSide === "L" ? "subs_L" : "subs_V");
     }
-    if (/(trabado|cerrado|clasico|aspero|friccion|pocos goles|0-0|0 a 0|se meten atras|ratone|bilard|colectivo|defensiv|chivo)/.test(n)) {
+    if (/(si llueve|con lluvia|lluvia|barro|cancha pesada|cancha fea|tormenta|temporal|agua)/.test(n)) {
+      if (addMod("rain")) added.push("rain");
+    }
+    if (/(trabado|cerrado|aspero|friccion|se meten atras|ratone|colectivo|bilard|muy defensivo|partido chivo|se cuelgan del travesano|si es un 0-0)/.test(n)) {
       if (addMod("tight")) added.push("tight");
     }
-    if (/(abierto|ida y vuelta|palo y palo|lluvia de goles|goleada|ofensiv|menott|partido roto|descontrol|muchos goles)/.test(n)) {
+    if (/(abierto|ida y vuelta|palo y palo|lluvia de goles|todos al ataque|menott|partido roto|descontrol|se regalan)/.test(n)) {
       if (addMod("open")) added.push("open");
     }
-    if (/(dt nuevo|tecnico nuevo|debuta dt|mistica|motivad|empuja la gente|hinchada pesa|presion de local|huevo|envalenton)/.test(n)) {
+    if (/(dt nuevo|tecnico nuevo|debuta dt|mistica|motivad|empuja la gente|presion de local|hinchada a full|envalenton|con todo)/.test(n)) {
       var bSide = side || "L";
       if (addMod(bSide === "L" ? "boost_L" : "boost_V")) added.push(bSide === "L" ? "boost_L" : "boost_V");
     }
@@ -667,48 +907,253 @@
       state.lastStats = next;
       renderModsBar();
       var nombres = added.map(function (id) { return "**" + modFriendlyLabel(id, base) + "**"; }).join(" + ");
-      var lead = pick([
-        "¡Así me gusta, metiendo mano en el pizarrón! Apliqué " + nombres + (sideNote ? " " + sideNote : "") + ".",
-        "Listo, moví las piezas en el verde: " + nombres + (sideNote ? " " + sideNote : "") + ". Mirá cómo se dio vuelta la tortilla:"
+      var lead = pickFresh("mod", [
+        "¡Así se juega en el pizarrón! Apliqué " + nombres + (sideNote ? " " + sideNote : "") + ".",
+        "Listo, moví las fichas en la cancha: " + nombres + (sideNote ? " " + sideNote : "") + ". Mirá cómo se movió el tablero:"
       ]);
-      var top = next.scores[0];
-      var tail = top ? "\nNuevo marcador más firme: **" + top.h + "-" + top.v + " (" + pct1(top.p) + ")**." : "";
-      appendBotMsg("Recálculo en vivo", lead + tail, "is-hot", buildStatStrip(next, prev, base));
-      return;
-    }
-
-    // Si pidio un escenario que ya estaba activo
-    if (/(neutral|suplente|rotan|roja|trabado|abierto)/.test(n)) {
-      appendBotMsg("Ya estaba puesto", "Ese ajuste ya está corriendo en el escenario actual (miralo en los chips dorados de arriba). Tocá la **×** para sacarlo o tirame otro ingrediente.");
-      return;
-    }
-
-    // 7) Marcadores exactos / Over-Under / Ambos anotan
-    if (/(marcador|resultado exacto|cuantos goles|goles|over|under|2\.5|ambos|empate|0-0|1-0|2-1|quien moja)/.test(n)) {
-      appendBotMsg("Pizarra de goles", describeScores(prev), "");
-      return;
-    }
-
-    // 8) Trampa / batacazo / por qué / cómo se da
-    if (/(trampa|batacazo|sorpresa|riesgo|peligro|por que|xq\b|como se da|explica|analiza|resumen|posta|que ves|favorito|racha|viene ganando|mistica|camiseta)/.test(n)) {
-      appendBotMsg("La posta del cruce", describeTrap(prev, base), "is-hot", buildStatStrip(prev, null, base));
-      return;
-    }
-
-    // 9) Saludo
-    if (/^(hola|buenas|che\b|que onda|como va|todo bien|como andas|eh\b)/.test(n)) {
+      var topM = next.scores[0];
+      var extraM = added.indexOf("rain") !== -1 ? " *(no veo el pronóstico real; simulé cancha pesada y menos ritmo)*" : "";
       appendBotMsg(
-        "¿Qué hacés, crack?",
-        "Acá estamos prendidos fuego analizando **" + base.shortL + " vs " + base.shortV + "**. Preguntame dónde está la trampa, qué pasa en cancha neutral, si rotan, si hay una roja o cuáles son los marcadores con más olor a gol."
+        "Recálculo en vivo",
+        lead + extraM + (topM ? "\nNuevo marcador más probable: **" + topM.h + "-" + topM.v + " (" + pct1(topM.p) + ")**." : ""),
+        "is-hot",
+        buildStatStrip(next, cur, base)
       );
       return;
     }
 
-    // 10) Fallback honesto con redireccion divertida
-    appendBotMsg(
-      "Pará que no agarré esa",
-      "En esta tribuna hablo de fútbol y de este cruce (**" + base.shortL + " vs " + base.shortV + "**). Probá tirarme:\n• *«¿Dónde está la trampa?»*\n• *«¿Y en cancha neutral?»*\n• *«Si " + base.shortL + " mete suplentes»*\n• *«Si le echan uno al visitante»*\n• *«Marcadores exactos»*"
-    );
+    /* 9) PENALES / ALARGUE / MATA-MATA */
+    if (/(penal|alargue|prorroga|mata mata|mata-mata|definicion|desempate|eliminacion|si empatan)/.test(n)) {
+      var topD = cur.topDraw ? (cur.topDraw.h + "-" + cur.topDraw.v + " (" + pct1(cur.topDraw.p) + ")") : "1-1";
+      appendBotMsg(
+        "Definición chiva",
+        "La chance de que terminen **empatados en los 90'** es **" + pct1(cur.pD) + "** (el empate más repetido es **" + topD + "**).\n" +
+        "Si esto fuera un **mata-mata sin empate** (pasando derecho en alargue/penales según la fuerza relativa de cada uno): **" + base.shortL + "** queda **" + pct1(cur.dnbH) + "** y **" + base.shortV + "** **" + pct1(cur.dnbV) + "**. Igual en los penales, hermano, manda la cabeza fría y un arquero inspirado.",
+        "is-hot"
+      );
+      return;
+    }
+
+    /* 10) QUIEN SOS / SOS IA / COMO TE LLAMAS */
+    if (/(quien sos|que sos|sos una ia|sos un bot|sos humano|como te llamas|tu nombre|como estas|que tal tu dia|sentis|tienes sentimientos)/.test(n)) {
+      appendBotMsg(
+        "Al grano",
+        "Soy **La Posta**, un motor local de estadísticas con alma de tribuna (sin días, sin cuerpo ni sentimientos reales — soy pura lógica en tu navegador). No mando datos a ningún lado ni tengo club: agarro los números de **" + base.shortL + " vs " + base.shortV + "** y te dejo simular escenarios al toque.",
+        ""
+      );
+      return;
+    }
+
+    /* 11) COMO FUNCIONA EL MODELO / FORMULA */
+    if (/(como calcul|de donde saca|formula|algoritmo|modelo|poisson|dixon|matematica|como funciona|estadistica|es confiable|confiable|en que te basas|por que esos porcentajes)/.test(n)) {
+      appendBotMsg(
+        "La cocina por dentro",
+        "La base sale directo del simulador de tu app (**" + pct1(base.pH) + " / " + pct1(base.pD) + " / " + pct1(base.pA) + "**). Cuando me pedís escenarios, corro una distribución **Poisson con ajuste Dixon-Coles** (`rho = -0,06`) para reflejar mejor los **0-0 y 1-0 típicos de la LPF**.\n" +
+        "Ahora estamos parados en **" + fmtNum(cur.lamH) + "** goles esperados para **" + base.shortL + "** y **" + fmtNum(cur.lamV) + "** para **" + base.shortV + "**.",
+        ""
+      );
+      return;
+    }
+
+    /* 12) DOBLE OPORTUNIDAD / NO PIERDE / EMPATE NO CUENTA */
+    if (/(doble oportunidad|gana o empata|no pierde|1x\b|x2\b|12\b|sin empate|empate no cuenta|empate anula|dnb|empate o )/.test(n)) {
+      appendBotMsg(
+        "Cobertura doble",
+        "Mirá cómo quedan las chances sumando el empate:\n" +
+        "• **" + base.shortL + " gana o empata (1X):** **" + pct1(cur.p1X) + "** · Sin empate: **" + pct1(cur.dnbH) + "**.\n" +
+        "• **" + base.shortV + " gana o empata (X2):** **" + pct1(cur.pX2) + "** · Sin empate: **" + pct1(cur.dnbV) + "**.\n" +
+        "• Alguno gana (sin empate, 12): **" + pct1(cur.p12) + "**.",
+        ""
+      );
+      return;
+    }
+
+    /* 13) ARCO EN CERO / VALLA INVICTA / METE GOL */
+    if (/(arco en cero|valla invicta|sin recibir|no le hacen gol|no le meten|clean sheet|gana sin goles en contra|convierte|hace gol|hace un gol|mete gol|moja)/.test(n)) {
+      if (side) {
+        var isL2 = side === "L";
+        var nm = isL2 ? base.shortL : base.shortV;
+        appendBotMsg(
+          "Arcos y goles de " + nm,
+          "En este escenario:\n" +
+          "• **" + nm + " mantiene el arco en cero:** **" + pct1(isL2 ? cur.pCS_H : cur.pCS_V) + "**.\n" +
+          "• **" + nm + " gana con valla invicta:** **" + pct1(isL2 ? cur.pWTN_H : cur.pWTN_V) + "**.\n" +
+          "• **" + nm + " convierte al menos 1 gol:** **" + pct1(isL2 ? cur.pScore_H : cur.pScore_V) + "**.",
+          ""
+        );
+      } else {
+        appendBotMsg(
+          "Arcos y goles",
+          "• **" + base.shortL + "**: arco en cero **" + pct1(cur.pCS_H) + "** · mete al menos 1 gol **" + pct1(cur.pScore_H) + "**.\n" +
+          "• **" + base.shortV + "**: arco en cero **" + pct1(cur.pCS_V) + "** · mete al menos 1 gol **" + pct1(cur.pScore_V) + "**.\n" +
+          "• Ambos equipos mojan: **" + pct1(cur.btts) + "**.",
+          ""
+        );
+      }
+      return;
+    }
+
+    /* 14) GOLEADA / DIFERENCIA DE GOL / POR CUANTO GANA */
+    if (/(goleada|golea|por cuantos|diferencia|por 2|por dos|por 3|tres goles|paliza|baile|handicap|margen|justito|por la minima|1 gol)/.test(n)) {
+      var gd = cur.lamH - cur.lamV;
+      var gdTxt = Math.abs(gd) < 0.15 ? "prácticamente cero (duelo cerradísimo)" : (fmtNum(Math.abs(gd)) + " goles a favor de **" + (gd > 0 ? base.shortL : base.shortV) + "**");
+      appendBotMsg(
+        "Margen de victoria",
+        "La diferencia proyectada es " + gdTxt + ":\n" +
+        "• **" + base.shortL + "** gana por **1 gol**: **" + pct1(cur.pTightWin_H) + "** · por **2 o más**: **" + pct1(cur.pMargin2_H) + "**.\n" +
+        "• **" + base.shortV + "** gana por **1 gol**: **" + pct1(cur.pTightWin_V) + "** · por **2 o más**: **" + pct1(cur.pMargin2_V) + "**.\n" +
+        "• 4 o más goles totales en el partido: **" + pct1(cur.over35) + "**.",
+        ""
+      );
+      return;
+    }
+
+    /* 15) OVER / UNDER / GOLES / AMBOS ANOTAN / MARCADORES EXACTOS */
+    if (/(marcador|resultado exacto|cuantos goles|muchos goles|pocos goles|lleno de goles|sin goles|\bgoles\b|over|under|1\.5|2\.5|3\.5|ambos|btts|0-0|0 a 0|1-0|1 a 0|1-1|1 a 1|2-0|2-1|como sale|tira un resultado|resultado)/.test(n)) {
+      var lineExtra = "";
+      if (/(1\.5|mas de 1|menos de 2)/.test(n)) {
+        lineExtra = "\n• **+1.5 goles:** **" + pct1(cur.over15) + "** · **-1.5 goles:** **" + pct1(cur.under15) + "**.";
+      } else if (/(3\.5|mas de 3|menos de 4)/.test(n)) {
+        lineExtra = "\n• **+3.5 goles:** **" + pct1(cur.over35) + "** · **-3.5 goles:** **" + pct1(cur.under35) + "**.";
+      }
+      appendBotMsg("Pizarra de goles", describeScores(cur) + lineExtra, "");
+      return;
+    }
+
+    /* 16) QUIEN ATACA MEJOR / DEFIENDE MEJOR (en la proyeccion del cruce) */
+    if (/(ataca mejor|mejor ataque|mas ofensiv|mas peligroso|defiende mejor|mejor defensa|mas solido|mas firme atras|quien es mejor|mas fuerte|comparar|diferencia entre|ventaja)/.test(n)) {
+      var atkBetter = cur.lamH >= cur.lamV ? base.shortL : base.shortV;
+      var defBetter = cur.lamV <= cur.lamH ? base.shortL : base.shortV;
+      var closeNote = Math.abs(cur.lamH - cur.lamV) < 0.14
+        ? "Están **cabeza a cabeza** en la proyección de hoy."
+        : "En este cruce proyectado, **" + atkBetter + "** genera más peligro (**" + fmtNum(Math.max(cur.lamH, cur.lamV)) + "** vs **" + fmtNum(Math.min(cur.lamH, cur.lamV)) + "** goles esperados) y además **" + defBetter + "** concede menos chances (**" + pct1(defBetter === base.shortL ? cur.pCS_H : cur.pCS_V) + "** de arco en cero).";
+      appendBotMsg(
+        "Frente a frente",
+        closeNote + "\n*(Basado en los goles proyectados de este cruce, no en estadísticas de otras competencias.)*",
+        "is-hot",
+        buildStatStrip(cur, null, base)
+      );
+      return;
+    }
+
+    /* 17) ¿VA A ESTAR BUENO / ENTRETENIDO / ABURRIDO / CLASICO? */
+    if (/(bueno|entretenido|divertido|partidazo|aburrido|vale la pena|embole|plomo|para ver|espectaculo|picante|clasico|chivo|caliente|drama|emocion)/.test(n)) {
+      var tot = cur.lamH + cur.lamV;
+      var vibe;
+      if (tot >= 2.55 && cur.btts >= 0.48) {
+        vibe = "**Pinta de partidazo.** Buen ritmo proyectado (**" + fmtNum(tot) + "** goles totales) y **" + pct1(cur.btts) + "** de chance de que mojen los dos.";
+      } else if (tot < 1.95) {
+        vibe = "**Olor a partido cerrado y de pierna fuerte.** Solo **" + fmtNum(tot) + "** goles totales esperados y **" + pct1(cur.p00) + "** de 0-0: más para futboleros de táctica que para pochoclos.";
+      } else if (fav.gap <= 0.10) {
+        vibe = "**Muy parejo, ideal para sufrir.** No se regala nada (**" + pct1(cur.pH) + " / " + pct1(cur.pD) + " / " + pct1(cur.pA) + "**): cualquier detalle lo define.";
+      } else {
+        vibe = "**Partido con trama clara:** **" + fav.name + "** parte con mando (**" + pct1(fav.p) + "**) y **" + fmtNum(tot) + "** goles proyectados. Si **" + fav.dogName + "** golpea primero, se pone buenísimo.";
+      }
+      appendBotMsg("Termómetro de tribuna", vibe, "is-hot");
+      return;
+    }
+
+    /* 18) LOCALIA / CANCHA / HINCHADA (informativo, sin alterar el escenario) */
+    if (/(localia|pesa la cancha|en su cancha|hinchada|publico|local\b|visitante|estadio|afuera|de visitante)/.test(n) && !isHypoNeutral && !/(gana|pierde|como ves|chance|empata|mete)/.test(n)) {
+      var noHome = computeMatch(cur.lamH * 0.90, cur.lamV * 1.11);
+      var swing = Math.round((cur.pH - noHome.pH) * 100);
+      appendBotMsg(
+        "El peso de la localía",
+        "En esta cancha, jugar de local ya está sumado en los números de **" + base.shortL + "** (**" + pct1(cur.pH) + "**). Si le sacás esa ventaja (simulando neutral), **" + base.shortL + "** bajaría unos **" + Math.abs(swing) + " pts** hasta **" + pct1(noHome.pH) + "**.\n¿Querés dejarlo fijo en neutral? Escribime *«en cancha neutral»*.",
+        ""
+      );
+      return;
+    }
+
+    /* 19) PREGUNTA DIRECTA POR UN CLUB ESPECIFICO ("¿Gana Boca?", "¿Cómo ves a Racing?") */
+    if (side) {
+      var cName = side === "L" ? base.shortL : base.shortV;
+      var tagTxt = "Foco: " + cName;
+      var bodyTxt = describeClub(side, cur, base);
+      if (/(pierde|cae|la tiene dificil)/.test(n)) {
+        var pL = side === "L" ? cur.pA : cur.pH;
+        bodyTxt = "La chance de que **" + cName + "** pierda este partido es **" + pct1(pL) + "** (al menos no pierde el **" + pct1(1 - pL) + "**).\n" + bodyTxt;
+      }
+      appendBotMsg(tagTxt, bodyTxt, "is-hot", buildStatStrip(cur, null, base));
+      return;
+    }
+
+    /* 20) QUIEN GANA / PRONOSTICO / VEREDICTO / CONVENCEME / POR QUE / TRAMPA */
+    if (/(quien gana|gana alguien|pronostico|veredicto|que pensas|que opinas|tu opinion|que ves|como la ves|mi pálpito|palpito|decime la posta|posta|analiza|resumen|recomend|elige|elegi|cual elegis|con cual te quedas|a quien ves)/.test(n)) {
+      appendBotMsg("El veredicto", buildOpeningTake(cur), "is-hot", buildStatStrip(cur, null, base));
+      return;
+    }
+
+    if (/(trampa|batacazo|sorpresa|riesgo|peligro|por que|xq\b|razon|argumento|convence|seguro|dudas|racha|mistica|camiseta|favorito|empate|empatar|empata)/.test(n)) {
+      appendBotMsg("La posta del cruce", describeTrap(cur, base), "is-hot", buildStatStrip(cur, null, base));
+      return;
+    }
+
+    /* 21) CHARLA DE FUTBOL GENERAL (DT, tactica, torneo, tabla, historia, copa, arbitros) */
+    if (/(tactica|esquema|4-4-2|4-3-3|linea de 5|linea de 3|pelota parada|contraataque|posesion|presion|\bdt\b|tecnico|entrena|hincha|historia|torneo|liga|copa|descenso|promedio|playoff|puntos|tabla|campeon)/.test(n)) {
+      appendBotMsg(
+        "Charla de vestuario",
+        "En la pizarra numérica de hoy no tengo cargado el planteo táctico exacto ni la tabla histórica al minuto, pero fijate lo que dicen los goles proyectados (**" + fmtNum(cur.lamH) + " - " + fmtNum(cur.lamV) + "**): " +
+        ((cur.lamH + cur.lamV) < 2.1 ? "huele a bloque bajo, mucha fricción y pelota parada clave." : "sugiere espacios para transiciones y duelos mano a mano en los costados.") +
+        "\nSi querés probar un cambio de libreto, tirame *«partido trabado»*, *«palo y palo»* o *«suplentes»*.",
+        ""
+      );
+      return;
+    }
+
+    /* 22) ELOGIOS, RISAS, GRACIAS Y OK */
+    if (/(gracias|genio|crack|capo|idolo|maestro|fenomeno|te banca|bien ahi|piola|joya|buenisimo|excelente|perfecto|me encanto|tremendo|zarpado|jaja|jeje|xd|dale|listo|ok\b|de una|claro|tal cual|tiene sentido|tenes razon|posta\b|good|nice)/.test(n)) {
+      appendBotMsg(
+        "De diez",
+        pickFresh("thanks", [
+          "¡De una! Para eso estamos en la tribuna. Si querés dar vuelta el cruce, tirame *«neutral»*, *«roja»*, *«suplentes»* o *«¿si mete el primero " + fav.dogName + "?»*.",
+          "Se agradece la buena onda. Igual no te confíes solo en mí: usá los datos para afilar tu ojo futbolero. ¿Algún otro escenario para probar en **" + base.shortL + " vs " + base.shortV + "**?",
+          "¡Impecable! Acá quedo al pie del cañón con los fierros calientes."
+        ]),
+        ""
+      );
+      return;
+    }
+
+    /* 23) SALUDOS Y DESPEDIDAS */
+    if (/^(hola|buenas|buen dia|buenas tardes|buenas noches|che\b|que onda|como va|todo bien|como andas|ey\b|hey\b|eh\b|saludos|chau|nos vemos|hasta luego|me voy)/.test(n)) {
+      if (/(chau|nos vemos|hasta luego|me voy)/.test(n)) {
+        appendBotMsg("Nos vemos en la cancha", "¡Nos vemos! Cuando quieras recalcular otro cruce o apretar el botoncito de escenario, acá voy a estar.", "");
+      } else {
+        appendBotMsg(
+          "¿Qué hacés?",
+          "Acá estamos analizando **" + base.shortL + " vs " + base.shortV + "**. Preguntame lo que quieras: quién gana, arco en cero, doble oportunidad, si mete el primero alguno, qué pasa en neutral, si rotan, o si hay alguna trampa escondida.",
+          ""
+        );
+      }
+      return;
+    }
+
+    /* 24) CATCH-ALL INTELIGENTE (nunca se queda mudo ni tira "no agarré esa") */
+    var isQ = rawText.indexOf("?") !== -1 || /^(que|quien|cual|como|cuando|donde|cuanto|cuantos|por que|xq|sera|puede|habra|tiene|hay|da|sale|es)\b/.test(n);
+    var topScore = cur.scores[0];
+    var scStr = topScore ? ("**" + topScore.h + "-" + topScore.v + "** (" + pct1(topScore.p) + ")") : "marcador corto";
+
+    if (isQ) {
+      appendBotMsg(
+        "Lectura rápida",
+        pickFresh("catch_q", [
+          "Esa pregunta puntual se sale un poco de los fierros que tengo en pantalla (solo veo goles y probabilidades de **" + base.shortL + " vs " + base.shortV + "**). Lo que sí te puedo asegurar con números: **" + fav.name + "** lidera (**" + pct1(fav.p) + "**), empate **" + pct1(cur.pD) + "** y el resultado más probable es " + scStr + ".",
+          "No tengo información externa para responder eso exacto sin inventar, pero traducido a la cancha hoy manda **" + fav.name + "** (**" + pct1(fav.p) + "**) con **" + fmtNum(cur.lamH) + " - " + fmtNum(cur.lamV) + "** goles esperados. ¿Querés que probemos un escenario como *«si mete el primero»* o *«suplentes»*?"
+        ]),
+        "",
+        buildStatStrip(cur, null, base)
+      );
+    } else {
+      appendBotMsg(
+        "Te sigo el hilo",
+        pickFresh("catch_s", [
+          "Buen punto para discutirlo en la previa. Si miramos los números fríos de **" + base.shortL + " vs " + base.shortV + "**, hoy la balanza está en **" + pct1(cur.pH) + " / " + pct1(cur.pD) + " / " + pct1(cur.pA) + "** con " + scStr + " arriba. Tirame *«suplentes»*, *«roja»*, *«trabado»* o preguntame por un club puntual.",
+          "Interesante mirada, eh. Para llevarla al pizarrón decime qué efecto creés que tiene en la cancha (por ejemplo: *«partido trabado»*, *«empuje " + fav.dogName + "»* o *«¿si arranca ganando " + fav.dogName + "?»*) y te muestro cómo se mueve cada porcentaje."
+        ]),
+        ""
+      );
+    }
   }
 
   /* ----------------------------------------------------------------
@@ -750,16 +1195,20 @@
         '<div class="dtt-mods-bar hidden" id="dtt-mods-bar"></div>' +
         '<div class="dtt-msgs" id="dtt-msgs"></div>' +
         '<div class="dtt-chips" id="dtt-chips">' +
+          '<button type="button" class="dtt-chip" data-q="¿Quién gana?">¿Quién gana?</button>' +
           '<button type="button" class="dtt-chip" data-q="¿Dónde está la trampa?">¿Trampa?</button>' +
+          '<button type="button" class="dtt-chip" data-q="¿Si mete el primero la visita?">1-0 visita</button>' +
           '<button type="button" class="dtt-chip" data-q="¿Y en cancha neutral?">Neutral</button>' +
+          '<button type="button" class="dtt-chip" data-q="Arco en cero y ambos anotan">Arco en 0</button>' +
           '<button type="button" class="dtt-chip" data-q="¿Y si meten suplentes?">Suplentes</button>' +
           '<button type="button" class="dtt-chip" data-q="¿Si es un partido trabado?">Trabado</button>' +
+          '<button type="button" class="dtt-chip" data-q="¿Hay chances de goleada?">¿Goleada?</button>' +
           '<button type="button" class="dtt-chip" data-q="Marcadores exactos">Marcadores</button>' +
-          '<button type="button" class="dtt-chip" data-q="¿Si echan a uno?">Roja</button>' +
+          '<button type="button" class="dtt-chip" data-q="¿Y si hay penales?">Penales</button>' +
           '<button type="button" class="dtt-chip" data-q="¿Es fija para apostar?">¿Es fija?</button>' +
         '</div>' +
         '<form class="dtt-form" id="dtt-form" autocomplete="off">' +
-          '<input type="text" class="dtt-input" id="dtt-input" placeholder="Preguntale algo al DT..." maxlength="220" aria-label="Pregunta para el DT" />' +
+          '<input type="text" class="dtt-input" id="dtt-input" placeholder="Preguntale lo que quieras al DT..." maxlength="240" aria-label="Pregunta para el DT" />' +
           '<button type="submit" class="dtt-send">Enviar</button>' +
         '</form>' +
       '</div>';
