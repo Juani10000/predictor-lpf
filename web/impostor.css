@@ -1,0 +1,373 @@
+/* === MINIJUEGO: EL IMPOSTOR (Estadio 86) === */
+.imp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(4, 14, 10, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.imp-overlay.hidden {
+  display: none !important;
+}
+
+.imp-shell {
+  width: 100%;
+  max-width: 560px;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--v2-bg, #071a13);
+  color: var(--v2-text, #f5f7f2);
+  border: 1.5px solid var(--v5-celeste, #75b2e6);
+  border-radius: 6px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+.imp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--v2-ink-box, #04100b);
+  border-bottom: 3px solid var(--v5-sol, #f4b942);
+}
+
+.imp-head-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.imp-kicker {
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #75b2e6;
+}
+
+.imp-title {
+  margin: 1px 0 0;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.65rem;
+  line-height: 0.95;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #f5f7f2;
+}
+
+.imp-close {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  background: #f4b942;
+  color: #071a13;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.imp-body {
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.imp-stats {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.imp-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--v2-card-2, #122e24);
+  border: 1px solid var(--v2-border, rgba(245, 247, 242, 0.18));
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--v2-muted, #98b3a6);
+}
+
+.imp-stat strong {
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--v5-sol, #f4b942);
+}
+
+.imp-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--v2-ink-box, #04100b);
+  border: 1px solid var(--v2-border, rgba(245, 247, 242, 0.2));
+}
+
+.imp-mode-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(245, 247, 242, 0.72);
+  padding: 5px 10px;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.imp-mode-btn.active {
+  background: #75b2e6;
+  color: #071a13;
+}
+
+.imp-prompt-card {
+  padding: 14px;
+  background: var(--v2-card, #0c221a);
+  border: 1.5px solid var(--v2-border-strong, rgba(245, 247, 242, 0.35));
+  border-left: 4px solid var(--v5-celeste, #75b2e6);
+}
+
+.imp-prompt-card.is-reverse {
+  border-color: #ef5d48;
+  border-left-width: 5px;
+  background: linear-gradient(120deg, rgba(239, 93, 72, 0.16), var(--v2-card, #0c221a) 60%);
+}
+
+.imp-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.imp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(117, 178, 230, 0.18);
+  color: var(--v5-celeste, #75b2e6);
+}
+
+.imp-badge.is-rev {
+  background: #ef5d48;
+  color: #ffffff;
+}
+
+.imp-consigna {
+  margin: 0;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.48rem;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--v2-text, #f5f7f2);
+}
+
+.imp-detalle {
+  margin: 5px 0 0;
+  font-size: 0.78rem;
+  color: var(--v2-muted, #98b3a6);
+}
+
+.imp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.imp-grid.is-5 .imp-club-btn:last-child {
+  grid-column: 1 / -1;
+}
+
+.imp-club-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 112px;
+  padding: 12px 8px;
+  background: var(--v2-card, #0c221a);
+  color: var(--v2-text, #f5f7f2);
+  border: 1.5px solid var(--v2-border-strong, rgba(245, 247, 242, 0.3));
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.imp-club-btn:hover:not(:disabled),
+.imp-club-btn:active:not(:disabled) {
+  border-color: var(--v5-sol, #f4b942);
+  transform: translateY(-2px);
+}
+
+.imp-club-btn:disabled {
+  cursor: default;
+}
+
+.imp-club-btn.is-correct {
+  background: rgba(30, 200, 125, 0.22);
+  border-color: #1ec87d;
+  border-width: 2px;
+}
+
+.imp-club-btn.is-wrong {
+  background: rgba(239, 93, 72, 0.22);
+  border-color: #ef5d48;
+  border-width: 2px;
+  animation: imp-shake 0.32s ease;
+}
+
+.imp-club-btn.is-reveal-ok {
+  background: rgba(244, 185, 66, 0.18);
+  border-color: #f4b942;
+  border-width: 2px;
+}
+
+.imp-club-btn.is-dim {
+  opacity: 0.62;
+}
+
+@keyframes imp-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imp-club-btn.is-wrong { animation: none; }
+}
+
+.imp-crest {
+  width: 44px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.imp-club-name {
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.12rem;
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.imp-club-note {
+  font-family: var(--v2-font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--v5-sol, #f4b942);
+  text-align: center;
+}
+
+.imp-feedback {
+  padding: 12px 14px;
+  background: var(--v2-ink-box, #04100b);
+  border: 1.5px solid var(--v2-border-strong, rgba(245, 247, 242, 0.3));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imp-feedback.is-win {
+  border-color: #1ec87d;
+}
+
+.imp-feedback.is-lose {
+  border-color: #ef5d48;
+}
+
+.imp-fb-title {
+  margin: 0;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #f5f7f2;
+}
+
+.imp-feedback.is-win .imp-fb-title { color: #1ec87d; }
+.imp-feedback.is-lose .imp-fb-title { color: #ef5d48; }
+
+.imp-fb-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #d6e2dc;
+}
+
+.imp-next-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  background: #f4b942;
+  color: #071a13;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.imp-footnote {
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  color: var(--v2-muted, #98b3a6);
+  text-align: center;
+}
+
+.imp-hub-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 24px);
+  margin: 10px 12px;
+  min-height: 48px;
+  border: 1.5px solid #f4b942;
+  background: linear-gradient(110deg, rgba(117, 178, 230, 0.2), rgba(12, 34, 26, 0.96));
+  color: #f5f7f2;
+  font-family: var(--v2-font-display, system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}

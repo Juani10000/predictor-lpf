@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "nota_base": "Datos historicos base hasta diciembre 2024. Actualiza web/impostor_data.json si hubo nuevos campeones, finales o debuts recientes.",
+  "clubes": [
+    {
+      "id": "Boca Juniors",
+      "abbr": "BOC",
+      "c1": "#0b2c6b",
+      "c2": "#f3b229",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Oscar Ruggeri, Leandro Paredes, Nahuel Molina"
+      }
+    },
+    {
+      "id": "River Plate",
+      "abbr": "RIV",
+      "c1": "#ffffff",
+      "c2": "#d91f26",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Julian Alvarez, Enzo Fernandez, Gonzalo Montiel"
+      }
+    },
+    {
+      "id": "Independiente",
+      "abbr": "IND",
+      "c1": "#c8102e",
+      "c2": "#8d0a1f",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Emiliano Dibu Martinez, Nestor Clausen"
+      }
+    },
+    {
+      "id": "Racing Club",
+      "abbr": "RAC",
+      "c1": "#6cace4",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Lautaro Martinez, Rodrigo De Paul, Julio Olarticoechea"
+      }
+    },
+    {
+      "id": "San Lorenzo",
+      "abbr": "SLO",
+      "c1": "#142f63",
+      "c2": "#c8102e",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_animal": "El Cuervo",
+        "inferiores_campeon_mundo": "Angel Correa, Jorge Olguin"
+      }
+    },
+    {
+      "id": "Estudiantes LP",
+      "abbr": "EDLP",
+      "c1": "#c8102e",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Pincha",
+        "inferiores_campeon_mundo": "Jose Luis Brown, Juan Foyth, Geronimo Rulli"
+      }
+    },
+    {
+      "id": "Velez Sarsfield",
+      "abbr": "VEL",
+      "c1": "#00529b",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Nicolas Otamendi, Thiago Almada"
+      }
+    },
+    {
+      "id": "Huracan",
+      "abbr": "HUR",
+      "c1": "#ffffff",
+      "c2": "#d91f26",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": null
+      },
+      "notas": {}
+    },
+    {
+      "id": "Rosario Central",
+      "abbr": "CARC",
+      "c1": "#0a2f73",
+      "c2": "#f4c430",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Angel Di Maria, Giovani Lo Celso"
+      }
+    },
+    {
+      "id": "Newell's Old Boys",
+      "abbr": "NOB",
+      "c1": "#c8102e",
+      "c2": "#141414",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Lionel Messi, Jorge Valdano, Lisandro Martinez"
+      }
+    },
+    {
+      "id": "Lanus",
+      "abbr": "LAN",
+      "c1": "#7a1e2e",
+      "c2": "#4f111c",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Hector Enrique"
+      }
+    },
+    {
+      "id": "Banfield",
+      "abbr": "BAN",
+      "c1": "#146b3a",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": false,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Nicolas Tagliafico"
+      }
+    },
+    {
+      "id": "Argentinos Juniors",
+      "abbr": "AAAJ",
+      "c1": "#c8102e",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_animal": "El Bicho",
+        "inferiores_campeon_mundo": "Diego Maradona, Sergio Batista, Alexis Mac Allister"
+      }
+    },
+    {
+      "id": "Defensa y Justicia",
+      "abbr": "DYJ",
+      "c1": "#f2c200",
+      "c2": "#187a3b",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_animal": "El Halcon"
+      }
+    },
+    {
+      "id": "Gimnasia LP",
+      "abbr": "GELP",
+      "c1": "#0c2c66",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_animal": "El Lobo"
+      }
+    },
+    {
+      "id": "Talleres",
+      "abbr": "CAT",
+      "c1": "#0d2654",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": null,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": null
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Matador"
+      }
+    },
+    {
+      "id": "Belgrano",
+      "abbr": "CAB",
+      "c1": "#5eb6e4",
+      "c2": "#111827",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Pirata",
+        "inferiores_campeon_mundo": "Cristian Cuti Romero"
+      }
+    },
+    {
+      "id": "Central Cordoba",
+      "abbr": "CC",
+      "c1": "#171717",
+      "c2": "#e5e7eb",
+      "tags": {
+        "copa_argentina": true,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": null,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Ferroviario"
+      }
+    },
+    {
+      "id": "Colon",
+      "abbr": "COL",
+      "c1": "#c8102e",
+      "c2": "#141414",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Sabalero",
+        "inferiores_campeon_mundo": "Pedro Pasculli"
+      }
+    },
+    {
+      "id": "Union",
+      "abbr": "UNI",
+      "c1": "#d91f26",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Nery Pumpido"
+      }
+    },
+    {
+      "id": "Tigre",
+      "abbr": "TIG",
+      "c1": "#0c3c8c",
+      "c2": "#c8102e",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": true,
+        "apodo_animal": null,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Matador"
+      }
+    },
+    {
+      "id": "Platense",
+      "abbr": "PLA",
+      "c1": "#6b4423",
+      "c2": "#f5f5f5",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_animal": "El Calamar"
+      }
+    },
+    {
+      "id": "Aldosivi",
+      "abbr": "ALD",
+      "c1": "#187a3b",
+      "c2": "#f2c200",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": true,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_animal": "El Tiburon"
+      }
+    },
+    {
+      "id": "Godoy Cruz",
+      "abbr": "GC",
+      "c1": "#0c47a1",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {}
+    },
+    {
+      "id": "Atletico Tucuman",
+      "abbr": "ATU",
+      "c1": "#6cb4ee",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": true,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {}
+    },
+    {
+      "id": "Instituto",
+      "abbr": "IACC",
+      "c1": "#c8102e",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Paulo Dybala, Mario Kempes, Osvaldo Ardiles"
+      }
+    },
+    {
+      "id": "Sarmiento",
+      "abbr": "SAR",
+      "c1": "#187a3b",
+      "c2": "#f5f5f5",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": false,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "inferiores_campeon_mundo": "Daniel Passarella"
+      }
+    },
+    {
+      "id": "Barracas Central",
+      "abbr": "BAR",
+      "c1": "#c8102e",
+      "c2": "#ffffff",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Guapo"
+      }
+    },
+    {
+      "id": "Deportivo Riestra",
+      "abbr": "RIE",
+      "c1": "#171717",
+      "c2": "#f5f5f5",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": false,
+        "final_int_o_ca": false,
+        "jugo_libertadores": false,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": false
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Malevo"
+      }
+    },
+    {
+      "id": "Quilmes",
+      "abbr": "QAC",
+      "c1": "#ffffff",
+      "c2": "#0c2c66",
+      "tags": {
+        "copa_argentina": false,
+        "liga_prof": true,
+        "final_int_o_ca": false,
+        "jugo_libertadores": true,
+        "campeon_siglo_xxi": false,
+        "apodo_animal": false,
+        "apodo_humano_oficio": true,
+        "inferiores_campeon_mundo": true
+      },
+      "notas": {
+        "apodo_humano_oficio": "El Cervecero",
+        "inferiores_campeon_mundo": "Ubaldo Fillol, Daniel Bertoni"
+      }
+    }
+  ],
+  "leyendas": [
+    {
+      "nombre": "Miguel Angel Russo",
+      "rol": "DT",
+      "clubes": [
+        "Boca Juniors",
+        "Rosario Central",
+        "Velez Sarsfield",
+        "San Lorenzo",
+        "Racing Club",
+        "Lanus",
+        "Estudiantes LP",
+        "Colon"
+      ]
+    },
+    {
+      "nombre": "Ricardo Zielinski",
+      "rol": "DT",
+      "clubes": [
+        "Belgrano",
+        "Racing Club",
+        "Atletico Tucuman",
+        "Estudiantes LP",
+        "Independiente",
+        "Lanus"
+      ]
+    },
+    {
+      "nombre": "Diego Cocca",
+      "rol": "DT",
+      "clubes": [
+        "Godoy Cruz",
+        "Gimnasia LP",
+        "Huracan",
+        "Defensa y Justicia",
+        "Racing Club",
+        "Rosario Central"
+      ]
+    },
+    {
+      "nombre": "Frank Kudelka",
+      "rol": "DT",
+      "clubes": [
+        "Union",
+        "Instituto",
+        "Huracan",
+        "Talleres",
+        "Newell's Old Boys",
+        "Lanus"
+      ]
+    },
+    {
+      "nombre": "Nestor Gorosito",
+      "rol": "DT",
+      "clubes": [
+        "San Lorenzo",
+        "Lanus",
+        "Rosario Central",
+        "River Plate",
+        "Argentinos Juniors",
+        "Tigre",
+        "Gimnasia LP",
+        "Colon"
+      ]
+    },
+    {
+      "nombre": "Gustavo Alfaro",
+      "rol": "DT",
+      "clubes": [
+        "Quilmes",
+        "San Lorenzo",
+        "Rosario Central",
+        "Tigre",
+        "Gimnasia LP",
+        "Huracan",
+        "Boca Juniors",
+        "Belgrano"
+      ]
+    },
+    {
+      "nombre": "Jorge Almiron",
+      "rol": "DT",
+      "clubes": [
+        "Defensa y Justicia",
+        "Godoy Cruz",
+        "Independiente",
+        "Lanus",
+        "San Lorenzo",
+        "Boca Juniors"
+      ]
+    },
+    {
+      "nombre": "Eduardo Dominguez",
+      "rol": "DT",
+      "clubes": [
+        "Huracan",
+        "Colon",
+        "Independiente",
+        "Estudiantes LP"
+      ]
+    },
+    {
+      "nombre": "Julio Cesar Falcioni",
+      "rol": "DT",
+      "clubes": [
+        "Banfield",
+        "Independiente",
+        "Boca Juniors",
+        "Colon"
+      ]
+    },
+    {
+      "nombre": "Lucas Pratto",
+      "rol": "Jugador",
+      "clubes": [
+        "Tigre",
+        "Boca Juniors",
+        "Velez Sarsfield",
+        "River Plate",
+        "Defensa y Justicia"
+      ]
+    }
+  ]
+}
