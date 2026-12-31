@@ -1430,6 +1430,7 @@
   }
 
   function answerAciertos(qNorm) {
+    if (window.LaPostaData && window.LaPostaData.answerAciertos(qNorm, lpHelpers)) return;
     var ac = readAciertosFromDom();
     if (!ac) {
       appendBotMsg(
@@ -1548,6 +1549,7 @@
   }
 
   function answerTablas(qNorm) {
+    if (window.LaPostaData && window.LaPostaData.answerTablas(qNorm, lpHelpers)) return;
     var rk = readRankingFromDom();
     var actions = [{ label: "Ir a Tablas", jump: "tablas" }, { label: "Ver Cancha 2D", jump: "mapa" }];
     if (!rk) {
@@ -1611,6 +1613,7 @@
   }
 
   function answerFecha(qNorm) {
+    if (window.LaPostaData && window.LaPostaData.answerFecha(qNorm, lpHelpers)) return;
     var list = readFechaFromDom();
     var actions = [{ label: "Ir a Fecha", jump: "fecha" }, { label: "Ir a Simulador", jump: "partido" }];
     if (!list) {
@@ -1728,6 +1731,9 @@
       );
       return;
     }
+
+    /* 1b) DATOS REALES DESDE JSON (cruces, rankings, aciertos, modelo, ultimos/proximos) */
+    if (window.LaPostaData && window.LaPostaData.tryDirectQuery(rawText, n, ctx, lpHelpers)) return;
 
     /* 2) ACCIONES DIRECTAS: NAVEGACION, COPIAR, RESET, TRIVIA, PENALES */
     if (/\b(ir a|llevame a|abri|abrir)\b/.test(n)) {
@@ -2039,7 +2045,8 @@
     /* 10) ENCICLOPEDIA FUTBOLERA, TACTICA, ESTADISTICA Y GUIA DE LA APP */
     if (answerKB(n)) return;
 
-    /* 11) CONSULTA POR UN CLUB SUELTO (busca en Tablas / Torneo aunque no este en Partido) */
+    /* 11) CONSULTA POR UN CLUB SUELTO (JSON real primero, luego Tablas / Torneo) */
+    if (window.LaPostaData && window.LaPostaData.answerClubProfile(n, lpHelpers)) return;
     var anyClub = findMentionedClubEntry(n);
     if (anyClub) {
       var rk = readRankingFromDom();
@@ -2354,7 +2361,26 @@
 
   window.abrirLaPosta = openChat;
 
+  var lpHelpers = {
+    norm: norm,
+    pct1: pct1,
+    fmtNum: fmtNum,
+    shortName: shortName,
+    escapeHtml: escapeHtml,
+    appendBotMsg: appendBotMsg,
+    buildRankListHtml: buildRankListHtml,
+    readTorneoFromDom: readTorneoFromDom,
+    computeMatch: computeMatch
+  };
+
   function boot() {
+    if (window.LaPostaData && typeof window.LaPostaData.ensureLoaded === 'function') {
+      window.LaPostaData.ensureLoaded(function (dw) {
+        if (dw && dw.modelo && typeof dw.modelo.rho_dc === 'number') {
+          DC_RHO = dw.modelo.rho_dc;
+        }
+      });
+    }
     buildFab();
     syncFabVisibility();
 
