@@ -2,7 +2,7 @@ name: Auto-actualizar y reentrenar LPF
 
 on:
   schedule:
-    - cron: "0 9,21 * * *"
+    - cron: "17 9,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Buscar datos nuevos y reentrenar
+        env:
+          PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
+          LEAGUE_ID: ${{ vars.LEAGUE_ID }}
         run: python src/auto_actualizar.py
 
       - name: Guardar cambios si hubo partidos nuevos

@@ -12,6 +12,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVO_RAW = RAIZ / "data" / "raw_arg.csv"
 ARCHIVO_LIMPIO = RAIZ / "data" / "partidos_arg.csv"
+ARCHIVO_STATS = RAIZ / "data" / "stats_arg.csv"
 ARCHIVO_PROXIMOS = RAIZ / "data" / "proximos_partidos.csv"
 ARCHIVO_MODELO = RAIZ / "models" / "modelo_lpf.joblib"
 ARCHIVO_ESTADO = RAIZ / "models" / "estado_equipos.json"
@@ -23,6 +24,7 @@ ARCHIVO_HISTORIAL = RAIZ / "models" / "historial_entrenamiento.json"
 RUTAS_PROTEGIDAS = [
     ARCHIVO_RAW,
     ARCHIVO_LIMPIO,
+    ARCHIVO_STATS,
     ARCHIVO_PROXIMOS,
     ARCHIVO_MODELO,
     ARCHIVO_ESTADO,
@@ -120,12 +122,33 @@ def ejecutar(forzar: bool = False):
         correr_script("src/limpiar_datos.py")
         filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
 
+        # 2b. Sincronizar proximos partidos y stats xG incrementales desde PitchAPI
+        proximos_cambiaron = False
+        stats_nuevos = 0
+        try:
+            salida_api = correr_script("src/sync_pitchapi.py")
+            print(salida_api.strip())
+            m_prox = re.search(r"PROXIMOS_CAMBIARON=(\d+)", salida_api)
+            m_stats = re.search(r"STATS_NUEVOS=(\d+)", salida_api)
+            proximos_cambiaron = bool(m_prox and int(m_prox.group(1)) == 1)
+            stats_nuevos = int(m_stats.group(1)) if m_stats else 0
+        except Exception as api_err:
+            print(f"Aviso: fallo sync_pitchapi.py ({api_err}). Continuo sin actualizar stats/proximos de API.")
+
         partidos_nuevos = filas_nuevas - filas_previas
         hay_novedad = partidos_nuevos > 0 or (
             pd.notna(fecha_nueva) and (pd.isna(fecha_previa) or fecha_nueva > fecha_previa)
         )
 
         if not hay_novedad and not forzar and ARCHIVO_MODELO.exists():
+            if proximos_cambiaron:
+                print("Proximos partidos actualizados desde PitchAPI. Regenero predicciones sin reentrenar.")
+                salida_pred = correr_script("src/predecir.py")
+                print(salida_pred.strip())
+                return
+            if stats_nuevos > 0:
+                print(f"Stats actualizadas (+{stats_nuevos} partidos en stats_arg.csv). No hace falta reentrenar hoy.")
+                return
             print(
                 f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos). "
                 "No hace falta reentrenar."
