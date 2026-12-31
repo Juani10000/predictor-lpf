@@ -1,8 +1,8784 @@
 {
-  "generado_en": "2026-12-26 15:13",
+  "generado_en": "2026-12-31 21:37",
   "datos_hasta": "2026-12-12",
   "modelo": "V5 Mezcla RL + Dixon-Coles xG (xi=0.5, l2=10.0)",
   "es_ejemplo": false,
-  "sin_partidos": true,
-  "partidos": []
+  "sin_partidos": false,
+  "partidos": [
+    {
+      "fecha": "2027-07-03",
+      "local": "Atl. Tucuman",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 38.2,
+      "prob_empate": 30.3,
+      "prob_visitante": 31.5,
+      "xg_local": 1.16,
+      "xg_visitante": 0.99,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.3,
+      "btts": 44.3,
+      "elo_local": 1371.8,
+      "elo_visitante": 1435.6,
+      "h2h_gd": -0.827,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Banfield",
+      "visitante": "San Lorenzo",
+      "prob_local": 36.3,
+      "prob_empate": 34.4,
+      "prob_visitante": 29.3,
+      "xg_local": 1.0,
+      "xg_visitante": 0.89,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.4,
+      "over25": 29.2,
+      "btts": 38.3,
+      "elo_local": 1371.6,
+      "elo_visitante": 1421.7,
+      "h2h_gd": -0.41,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-1",
+          "p": 12.3
+        },
+        {
+          "m": "2-0",
+          "p": 7.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Boca Juniors",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 53.8,
+      "prob_empate": 28.2,
+      "prob_visitante": 18.0,
+      "xg_local": 1.58,
+      "xg_visitante": 0.76,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.1,
+      "over25": 41.7,
+      "btts": 43.5,
+      "elo_local": 1563.9,
+      "elo_visitante": 1494.5,
+      "h2h_gd": 0.395,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-1",
+          "p": 12.6
+        },
+        {
+          "m": "2-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-0",
+          "p": 10.6
+        },
+        {
+          "m": "2-1",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Dep. Riestra",
+      "visitante": "Newells Old Boys",
+      "prob_local": 38.1,
+      "prob_empate": 32.7,
+      "prob_visitante": 29.2,
+      "xg_local": 1.03,
+      "xg_visitante": 0.77,
+      "marcador_probable": "0-0",
+      "prob_marcador": 17.7,
+      "over25": 26.9,
+      "btts": 35.7,
+      "elo_local": 1354.9,
+      "elo_visitante": 1426.1,
+      "h2h_gd": -0.56,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 17.7
+        },
+        {
+          "m": "1-0",
+          "p": 15.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Deportivo Madryn",
+      "visitante": "Racing Club",
+      "prob_local": 32.5,
+      "prob_empate": 27.6,
+      "prob_visitante": 39.9,
+      "xg_local": 1.07,
+      "xg_visitante": 1.19,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 39.3,
+      "btts": 46.9,
+      "elo_local": 1108.2,
+      "elo_visitante": 1418.4,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 11.7
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "1-0",
+          "p": 10.0
+        },
+        {
+          "m": "1-2",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Estudiantes L.P.",
+      "visitante": "River Plate",
+      "prob_local": 30.6,
+      "prob_empate": 31.5,
+      "prob_visitante": 37.9,
+      "xg_local": 1.09,
+      "xg_visitante": 1.18,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 39.7,
+      "btts": 47.3,
+      "elo_local": 1423.5,
+      "elo_visitante": 1525.9,
+      "h2h_gd": -0.3,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 11.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.0
+        },
+        {
+          "m": "1-0",
+          "p": 10.0
+        },
+        {
+          "m": "1-2",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Huracan",
+      "visitante": "Lanus",
+      "prob_local": 38.8,
+      "prob_empate": 33.3,
+      "prob_visitante": 27.9,
+      "xg_local": 1.14,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.2,
+      "btts": 42.3,
+      "elo_local": 1432.1,
+      "elo_visitante": 1463.1,
+      "h2h_gd": 0.713,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Ind. Rivadavia",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 38.1,
+      "prob_empate": 32.3,
+      "prob_visitante": 29.6,
+      "xg_local": 1.09,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.9,
+      "btts": 43.3,
+      "elo_local": 1449.7,
+      "elo_visitante": 1501.7,
+      "h2h_gd": 0.224,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "1-0",
+          "p": 12.2
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-1",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Independiente",
+      "visitante": "Godoy Cruz",
+      "prob_local": 51.1,
+      "prob_empate": 27.3,
+      "prob_visitante": 21.6,
+      "xg_local": 1.25,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.3,
+      "over25": 33.2,
+      "btts": 39.8,
+      "elo_local": 1461.6,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.416,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.3
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-1",
+          "p": 13.9
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Instituto",
+      "visitante": "Belgrano",
+      "prob_local": 42.2,
+      "prob_empate": 33.3,
+      "prob_visitante": 24.5,
+      "xg_local": 1.27,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 36.8,
+      "btts": 43.7,
+      "elo_local": 1476.4,
+      "elo_visitante": 1446.9,
+      "h2h_gd": -0.429,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-0",
+          "p": 12.6
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Platense",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 46.6,
+      "prob_empate": 30.6,
+      "prob_visitante": 22.8,
+      "xg_local": 1.24,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 34.2,
+      "btts": 41.2,
+      "elo_local": 1408.2,
+      "elo_visitante": 1364.5,
+      "h2h_gd": 0.317,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "2-0",
+          "p": 9.7
+        },
+        {
+          "m": "0-1",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Rosario Central",
+      "visitante": "Barracas Central",
+      "prob_local": 50.1,
+      "prob_empate": 29.4,
+      "prob_visitante": 20.5,
+      "xg_local": 1.28,
+      "xg_visitante": 0.76,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.4,
+      "over25": 33.6,
+      "btts": 39.8,
+      "elo_local": 1555.2,
+      "elo_visitante": 1470.4,
+      "h2h_gd": 0.259,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.4
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "2-0",
+          "p": 10.6
+        },
+        {
+          "m": "0-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Sarmiento Junin",
+      "visitante": "Central Cordoba",
+      "prob_local": 44.6,
+      "prob_empate": 30.4,
+      "prob_visitante": 25.0,
+      "xg_local": 1.26,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 37.4,
+      "btts": 44.5,
+      "elo_local": 1391.3,
+      "elo_visitante": 1352.0,
+      "h2h_gd": -1.018,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-0",
+          "p": 12.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        },
+        {
+          "m": "2-0",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Talleres Cordoba",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 42.7,
+      "prob_empate": 31.1,
+      "prob_visitante": 26.2,
+      "xg_local": 1.21,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 35.4,
+      "btts": 42.9,
+      "elo_local": 1394.7,
+      "elo_visitante": 1420.9,
+      "h2h_gd": 0.353,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-03",
+      "local": "Velez Sarsfield",
+      "visitante": "Tigre",
+      "prob_local": 45.0,
+      "prob_empate": 31.0,
+      "prob_visitante": 24.0,
+      "xg_local": 1.19,
+      "xg_visitante": 0.85,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.3,
+      "over25": 33.3,
+      "btts": 40.9,
+      "elo_local": 1494.3,
+      "elo_visitante": 1412.4,
+      "h2h_gd": 0.193,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Argentinos Jrs",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 59.3,
+      "prob_empate": 24.2,
+      "prob_visitante": 16.5,
+      "xg_local": 1.41,
+      "xg_visitante": 0.72,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.7,
+      "over25": 35.8,
+      "btts": 39.7,
+      "elo_local": 1501.7,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.7
+        },
+        {
+          "m": "1-1",
+          "p": 13.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "2-0",
+          "p": 11.9
+        },
+        {
+          "m": "2-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Barracas Central",
+      "visitante": "Banfield",
+      "prob_local": 45.1,
+      "prob_empate": 32.0,
+      "prob_visitante": 22.9,
+      "xg_local": 1.16,
+      "xg_visitante": 0.82,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.0,
+      "over25": 31.8,
+      "btts": 39.6,
+      "elo_local": 1470.4,
+      "elo_visitante": 1371.6,
+      "h2h_gd": 0.072,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.0
+        },
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Belgrano",
+      "visitante": "Boca Juniors",
+      "prob_local": 31.5,
+      "prob_empate": 31.1,
+      "prob_visitante": 37.4,
+      "xg_local": 1.0,
+      "xg_visitante": 1.15,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.3,
+      "btts": 44.3,
+      "elo_local": 1446.9,
+      "elo_visitante": 1563.9,
+      "h2h_gd": 0.112,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 12.2
+        },
+        {
+          "m": "1-0",
+          "p": 10.5
+        },
+        {
+          "m": "0-2",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Central Cordoba",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 37.1,
+      "prob_empate": 30.9,
+      "prob_visitante": 32.0,
+      "xg_local": 1.15,
+      "xg_visitante": 1.01,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.6,
+      "btts": 44.6,
+      "elo_local": 1352.0,
+      "elo_visitante": 1371.8,
+      "h2h_gd": -0.449,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.7
+        },
+        {
+          "m": "1-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-1",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Defensa y Justicia",
+      "visitante": "Rosario Central",
+      "prob_local": 37.1,
+      "prob_empate": 30.3,
+      "prob_visitante": 32.6,
+      "xg_local": 1.18,
+      "xg_visitante": 1.03,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 38.1,
+      "btts": 45.8,
+      "elo_local": 1435.6,
+      "elo_visitante": 1555.2,
+      "h2h_gd": 0.159,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.1
+        },
+        {
+          "m": "1-0",
+          "p": 11.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-1",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Gimnasia L.P.",
+      "visitante": "Independiente",
+      "prob_local": 40.0,
+      "prob_empate": 33.0,
+      "prob_visitante": 27.0,
+      "xg_local": 1.11,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.7,
+      "btts": 43.0,
+      "elo_local": 1494.5,
+      "elo_visitante": 1461.6,
+      "h2h_gd": -0.156,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 10.9
+        },
+        {
+          "m": "2-0",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 34.2,
+      "prob_empate": 30.7,
+      "prob_visitante": 35.1,
+      "xg_local": 1.04,
+      "xg_visitante": 1.09,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 35.8,
+      "btts": 44.1,
+      "elo_local": 1364.5,
+      "elo_visitante": 1494.3,
+      "h2h_gd": -0.111,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "1-0",
+          "p": 11.2
+        },
+        {
+          "m": "1-2",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Godoy Cruz",
+      "visitante": "Platense",
+      "prob_local": 39.4,
+      "prob_empate": 30.7,
+      "prob_visitante": 29.9,
+      "xg_local": 1.08,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.3,
+      "btts": 39.9,
+      "elo_local": 1265.8,
+      "elo_visitante": 1408.2,
+      "h2h_gd": 0.46,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Lanus",
+      "visitante": "Dep. Riestra",
+      "prob_local": 47.3,
+      "prob_empate": 31.9,
+      "prob_visitante": 20.8,
+      "xg_local": 1.15,
+      "xg_visitante": 0.76,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.0,
+      "over25": 29.9,
+      "btts": 37.5,
+      "elo_local": 1463.1,
+      "elo_visitante": 1354.9,
+      "h2h_gd": 0.415,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.0
+        },
+        {
+          "m": "1-0",
+          "p": 15.9
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Newells Old Boys",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 45.8,
+      "prob_empate": 31.5,
+      "prob_visitante": 22.7,
+      "xg_local": 1.22,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 33.6,
+      "btts": 40.9,
+      "elo_local": 1426.1,
+      "elo_visitante": 1391.3,
+      "h2h_gd": 0.012,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 9.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Racing Club",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 41.0,
+      "prob_empate": 31.3,
+      "prob_visitante": 27.7,
+      "xg_local": 1.31,
+      "xg_visitante": 1.07,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.1,
+      "over25": 42.5,
+      "btts": 49.1,
+      "elo_local": 1418.4,
+      "elo_visitante": 1423.5,
+      "h2h_gd": -0.037,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 11.0
+        },
+        {
+          "m": "0-0",
+          "p": 10.4
+        },
+        {
+          "m": "0-1",
+          "p": 8.7
+        },
+        {
+          "m": "2-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "River Plate",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 57.6,
+      "prob_empate": 25.8,
+      "prob_visitante": 16.6,
+      "xg_local": 1.56,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 13.7,
+      "over25": 41.9,
+      "btts": 44.5,
+      "elo_local": 1525.9,
+      "elo_visitante": 1394.7,
+      "h2h_gd": 0.436,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "1-1",
+          "p": 12.9
+        },
+        {
+          "m": "2-0",
+          "p": 11.5
+        },
+        {
+          "m": "0-0",
+          "p": 10.5
+        },
+        {
+          "m": "2-1",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "San Lorenzo",
+      "visitante": "Instituto",
+      "prob_local": 37.4,
+      "prob_empate": 31.3,
+      "prob_visitante": 31.3,
+      "xg_local": 1.01,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.4,
+      "over25": 29.2,
+      "btts": 38.3,
+      "elo_local": 1421.7,
+      "elo_visitante": 1476.4,
+      "h2h_gd": -0.164,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 12.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Tigre",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 43.6,
+      "prob_empate": 31.5,
+      "prob_visitante": 24.9,
+      "xg_local": 1.23,
+      "xg_visitante": 0.87,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 35.0,
+      "btts": 42.3,
+      "elo_local": 1412.4,
+      "elo_visitante": 1449.7,
+      "h2h_gd": -0.207,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-10",
+      "local": "Union de Santa Fe",
+      "visitante": "Huracan",
+      "prob_local": 42.4,
+      "prob_empate": 32.7,
+      "prob_visitante": 24.9,
+      "xg_local": 1.16,
+      "xg_visitante": 0.86,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.5,
+      "over25": 32.8,
+      "btts": 40.7,
+      "elo_local": 1420.9,
+      "elo_visitante": 1432.1,
+      "h2h_gd": -0.198,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.2
+        },
+        {
+          "m": "2-0",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Atl. Tucuman",
+      "visitante": "Newells Old Boys",
+      "prob_local": 38.5,
+      "prob_empate": 30.5,
+      "prob_visitante": 31.0,
+      "xg_local": 1.08,
+      "xg_visitante": 0.92,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.7,
+      "over25": 32.4,
+      "btts": 41.0,
+      "elo_local": 1259.6,
+      "elo_visitante": 1426.1,
+      "h2h_gd": -0.57,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Banfield",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 33.9,
+      "prob_empate": 32.0,
+      "prob_visitante": 34.1,
+      "xg_local": 1.08,
+      "xg_visitante": 1.07,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 36.5,
+      "btts": 44.7,
+      "elo_local": 1259.5,
+      "elo_visitante": 1435.6,
+      "h2h_gd": -0.192,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "1-0",
+          "p": 11.4
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Central Cordoba",
+      "visitante": "Rosario Central",
+      "prob_local": 28.4,
+      "prob_empate": 27.5,
+      "prob_visitante": 44.1,
+      "xg_local": 1.01,
+      "xg_visitante": 1.17,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 37.1,
+      "btts": 45.0,
+      "elo_local": 1246.8,
+      "elo_visitante": 1555.2,
+      "h2h_gd": -0.413,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.5
+        },
+        {
+          "m": "0-1",
+          "p": 12.1
+        },
+        {
+          "m": "1-0",
+          "p": 10.2
+        },
+        {
+          "m": "1-2",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Dep. Riestra",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 37.6,
+      "prob_empate": 32.6,
+      "prob_visitante": 29.8,
+      "xg_local": 1.03,
+      "xg_visitante": 0.86,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.4,
+      "over25": 29.2,
+      "btts": 38.1,
+      "elo_local": 1248.6,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.364,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 11.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Deportivo Madryn",
+      "visitante": "Tigre",
+      "prob_local": 36.7,
+      "prob_empate": 28.7,
+      "prob_visitante": 34.6,
+      "xg_local": 1.04,
+      "xg_visitante": 0.95,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.8,
+      "over25": 32.2,
+      "btts": 41.0,
+      "elo_local": 1108.2,
+      "elo_visitante": 1286.1,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Estudiantes L.P.",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 35.9,
+      "prob_empate": 32.0,
+      "prob_visitante": 32.1,
+      "xg_local": 1.09,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.4,
+      "btts": 42.8,
+      "elo_local": 1293.4,
+      "elo_visitante": 1501.7,
+      "h2h_gd": -0.709,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 12.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Huracan",
+      "visitante": "Boca Juniors",
+      "prob_local": 29.0,
+      "prob_empate": 33.9,
+      "prob_visitante": 37.1,
+      "xg_local": 0.96,
+      "xg_visitante": 1.07,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.3,
+      "btts": 41.9,
+      "elo_local": 1432.1,
+      "elo_visitante": 1563.9,
+      "h2h_gd": 0.012,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 12.8
+        },
+        {
+          "m": "1-0",
+          "p": 11.4
+        },
+        {
+          "m": "0-2",
+          "p": 7.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Ind. Rivadavia",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 44.7,
+      "prob_empate": 33.3,
+      "prob_visitante": 22.0,
+      "xg_local": 1.36,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 13.9,
+      "over25": 38.9,
+      "btts": 44.8,
+      "elo_local": 1449.7,
+      "elo_visitante": 1364.5,
+      "h2h_gd": 0.619,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "2-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Independiente",
+      "visitante": "Belgrano",
+      "prob_local": 44.6,
+      "prob_empate": 30.3,
+      "prob_visitante": 25.1,
+      "xg_local": 1.21,
+      "xg_visitante": 0.85,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 33.9,
+      "btts": 41.4,
+      "elo_local": 1461.6,
+      "elo_visitante": 1446.9,
+      "h2h_gd": 0.472,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "0-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Instituto",
+      "visitante": "Barracas Central",
+      "prob_local": 45.4,
+      "prob_empate": 30.5,
+      "prob_visitante": 24.1,
+      "xg_local": 1.23,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.4,
+      "over25": 32.5,
+      "btts": 39.3,
+      "elo_local": 1476.4,
+      "elo_visitante": 1470.4,
+      "h2h_gd": -0.643,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.4
+        },
+        {
+          "m": "0-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "2-0",
+          "p": 10.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Platense",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 36.7,
+      "prob_empate": 30.5,
+      "prob_visitante": 32.8,
+      "xg_local": 1.13,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.8,
+      "btts": 43.0,
+      "elo_local": 1283.4,
+      "elo_visitante": 1494.5,
+      "h2h_gd": -0.802,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "River Plate",
+      "visitante": "San Lorenzo",
+      "prob_local": 59.6,
+      "prob_empate": 26.3,
+      "prob_visitante": 14.1,
+      "xg_local": 1.61,
+      "xg_visitante": 0.64,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.9,
+      "over25": 39.2,
+      "btts": 39.0,
+      "elo_local": 1525.9,
+      "elo_visitante": 1292.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.9
+        },
+        {
+          "m": "2-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-1",
+          "p": 11.9
+        },
+        {
+          "m": "0-0",
+          "p": 11.5
+        },
+        {
+          "m": "2-1",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Sarmiento Junin",
+      "visitante": "Lanus",
+      "prob_local": 32.9,
+      "prob_empate": 30.9,
+      "prob_visitante": 36.2,
+      "xg_local": 1.01,
+      "xg_visitante": 1.09,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 35.1,
+      "btts": 43.5,
+      "elo_local": 1272.4,
+      "elo_visitante": 1463.1,
+      "h2h_gd": -0.888,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 12.1
+        },
+        {
+          "m": "1-0",
+          "p": 11.2
+        },
+        {
+          "m": "1-2",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Talleres Cordoba",
+      "visitante": "Racing Club",
+      "prob_local": 43.2,
+      "prob_empate": 31.0,
+      "prob_visitante": 25.8,
+      "xg_local": 1.26,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 38.4,
+      "btts": 45.5,
+      "elo_local": 1274.6,
+      "elo_visitante": 1290.1,
+      "h2h_gd": 0.796,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-17",
+      "local": "Velez Sarsfield",
+      "visitante": "Godoy Cruz",
+      "prob_local": 53.9,
+      "prob_empate": 26.4,
+      "prob_visitante": 19.7,
+      "xg_local": 1.32,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.7,
+      "over25": 35.4,
+      "btts": 41.4,
+      "elo_local": 1494.3,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.242,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "2-0",
+          "p": 10.5
+        },
+        {
+          "m": "0-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Argentinos Jrs",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 51.3,
+      "prob_empate": 26.7,
+      "prob_visitante": 22.0,
+      "xg_local": 1.29,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.6,
+      "over25": 35.1,
+      "btts": 41.5,
+      "elo_local": 1501.7,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.637,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "2-0",
+          "p": 10.1
+        },
+        {
+          "m": "0-1",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Barracas Central",
+      "visitante": "River Plate",
+      "prob_local": 25.2,
+      "prob_empate": 34.0,
+      "prob_visitante": 40.8,
+      "xg_local": 0.86,
+      "xg_visitante": 1.22,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 34.6,
+      "btts": 41.9,
+      "elo_local": 1470.4,
+      "elo_visitante": 1525.9,
+      "h2h_gd": -0.521,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 9.5
+        },
+        {
+          "m": "0-2",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Belgrano",
+      "visitante": "Platense",
+      "prob_local": 47.4,
+      "prob_empate": 27.8,
+      "prob_visitante": 24.8,
+      "xg_local": 1.26,
+      "xg_visitante": 0.82,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.6,
+      "over25": 34.3,
+      "btts": 41.1,
+      "elo_local": 1446.9,
+      "elo_visitante": 1283.4,
+      "h2h_gd": -0.002,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.9
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Boca Juniors",
+      "visitante": "Dep. Riestra",
+      "prob_local": 58.4,
+      "prob_empate": 26.3,
+      "prob_visitante": 15.3,
+      "xg_local": 1.46,
+      "xg_visitante": 0.63,
+      "marcador_probable": "1-0",
+      "prob_marcador": 17.0,
+      "over25": 34.8,
+      "btts": 37.0,
+      "elo_local": 1563.9,
+      "elo_visitante": 1248.6,
+      "h2h_gd": -0.658,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 17.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "2-0",
+          "p": 13.1
+        },
+        {
+          "m": "1-1",
+          "p": 12.4
+        },
+        {
+          "m": "2-1",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Central Cordoba",
+      "visitante": "Banfield",
+      "prob_local": 40.5,
+      "prob_empate": 30.7,
+      "prob_visitante": 28.8,
+      "xg_local": 1.19,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 36.0,
+      "btts": 43.7,
+      "elo_local": 1246.8,
+      "elo_visitante": 1259.5,
+      "h2h_gd": -0.435,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Defensa y Justicia",
+      "visitante": "Instituto",
+      "prob_local": 40.0,
+      "prob_empate": 30.0,
+      "prob_visitante": 30.0,
+      "xg_local": 1.2,
+      "xg_visitante": 0.99,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 37.4,
+      "btts": 45.0,
+      "elo_local": 1435.6,
+      "elo_visitante": 1476.4,
+      "h2h_gd": -0.856,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.4
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Gimnasia L.P.",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 38.3,
+      "prob_empate": 32.9,
+      "prob_visitante": 28.8,
+      "xg_local": 1.14,
+      "xg_visitante": 1.02,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.8,
+      "btts": 44.8,
+      "elo_local": 1494.5,
+      "elo_visitante": 1494.3,
+      "h2h_gd": 0.514,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.7
+        },
+        {
+          "m": "1-0",
+          "p": 11.9
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-1",
+          "p": 7.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 49.6,
+      "prob_empate": 28.1,
+      "prob_visitante": 22.3,
+      "xg_local": 1.25,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 36.1,
+      "btts": 43.2,
+      "elo_local": 1364.5,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.3
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Godoy Cruz",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 35.9,
+      "prob_empate": 33.9,
+      "prob_visitante": 30.2,
+      "xg_local": 1.16,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.6,
+      "btts": 43.7,
+      "elo_local": 1265.8,
+      "elo_visitante": 1449.7,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Lanus",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 52.9,
+      "prob_empate": 26.1,
+      "prob_visitante": 21.0,
+      "xg_local": 1.38,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 37.1,
+      "btts": 42.2,
+      "elo_local": 1463.1,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.254,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.5
+        },
+        {
+          "m": "2-0",
+          "p": 10.8
+        },
+        {
+          "m": "2-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Racing Club",
+      "visitante": "Huracan",
+      "prob_local": 38.1,
+      "prob_empate": 32.3,
+      "prob_visitante": 29.6,
+      "xg_local": 1.16,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.0,
+      "btts": 44.0,
+      "elo_local": 1290.1,
+      "elo_visitante": 1432.1,
+      "h2h_gd": -0.107,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Rosario Central",
+      "visitante": "Newells Old Boys",
+      "prob_local": 48.4,
+      "prob_empate": 31.7,
+      "prob_visitante": 19.9,
+      "xg_local": 1.32,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 35.8,
+      "btts": 41.8,
+      "elo_local": 1555.2,
+      "elo_visitante": 1426.1,
+      "h2h_gd": 0.54,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "0-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "San Lorenzo",
+      "visitante": "Independiente",
+      "prob_local": 34.2,
+      "prob_empate": 34.0,
+      "prob_visitante": 31.8,
+      "xg_local": 0.94,
+      "xg_visitante": 0.91,
+      "marcador_probable": "0-0",
+      "prob_marcador": 17.0,
+      "over25": 28.1,
+      "btts": 37.5,
+      "elo_local": 1292.2,
+      "elo_visitante": 1461.6,
+      "h2h_gd": -0.23,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 17.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.6
+        },
+        {
+          "m": "0-1",
+          "p": 13.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Tigre",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 39.6,
+      "prob_empate": 33.3,
+      "prob_visitante": 27.1,
+      "xg_local": 1.13,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.0,
+      "btts": 42.3,
+      "elo_local": 1286.1,
+      "elo_visitante": 1293.4,
+      "h2h_gd": 0.007,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-24",
+      "local": "Union de Santa Fe",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 47.1,
+      "prob_empate": 31.9,
+      "prob_visitante": 21.0,
+      "xg_local": 1.27,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.7,
+      "over25": 34.5,
+      "btts": 41.1,
+      "elo_local": 1291.7,
+      "elo_visitante": 1272.4,
+      "h2h_gd": 1.076,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "2-0",
+          "p": 10.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Atl. Tucuman",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 39.2,
+      "prob_empate": 31.6,
+      "prob_visitante": 29.2,
+      "xg_local": 1.09,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.2,
+      "btts": 41.7,
+      "elo_local": 1259.6,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.288,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Boca Juniors",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 58.7,
+      "prob_empate": 25.1,
+      "prob_visitante": 16.2,
+      "xg_local": 1.59,
+      "xg_visitante": 0.72,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.8,
+      "over25": 40.6,
+      "btts": 41.8,
+      "elo_local": 1563.9,
+      "elo_visitante": 1301.3,
+      "h2h_gd": 0.833,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "2-0",
+          "p": 12.6
+        },
+        {
+          "m": "1-1",
+          "p": 12.4
+        },
+        {
+          "m": "0-0",
+          "p": 11.0
+        },
+        {
+          "m": "2-1",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Dep. Riestra",
+      "visitante": "Racing Club",
+      "prob_local": 35.9,
+      "prob_empate": 34.0,
+      "prob_visitante": 30.1,
+      "xg_local": 1.09,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 32.8,
+      "btts": 41.3,
+      "elo_local": 1248.6,
+      "elo_visitante": 1290.1,
+      "h2h_gd": -0.4,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Deportivo Madryn",
+      "visitante": "Godoy Cruz",
+      "prob_local": 38.8,
+      "prob_empate": 29.5,
+      "prob_visitante": 31.7,
+      "xg_local": 1.08,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.2,
+      "btts": 41.8,
+      "elo_local": 1108.2,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 7.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Estudiantes L.P.",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 49.9,
+      "prob_empate": 30.6,
+      "prob_visitante": 19.5,
+      "xg_local": 1.37,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.0,
+      "over25": 37.7,
+      "btts": 43.2,
+      "elo_local": 1293.4,
+      "elo_visitante": 1254.9,
+      "h2h_gd": 1.159,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "1-1",
+          "p": 13.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.2
+        },
+        {
+          "m": "2-0",
+          "p": 10.4
+        },
+        {
+          "m": "2-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Huracan",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 41.0,
+      "prob_empate": 33.0,
+      "prob_visitante": 26.0,
+      "xg_local": 1.17,
+      "xg_visitante": 0.83,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.7,
+      "over25": 32.4,
+      "btts": 40.2,
+      "elo_local": 1432.1,
+      "elo_visitante": 1344.4,
+      "h2h_gd": 0.46,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Ind. Rivadavia",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 42.1,
+      "prob_empate": 30.9,
+      "prob_visitante": 27.0,
+      "xg_local": 1.28,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 39.1,
+      "btts": 46.0,
+      "elo_local": 1449.7,
+      "elo_visitante": 1494.5,
+      "h2h_gd": 0.35,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-0",
+          "p": 11.7
+        },
+        {
+          "m": "0-1",
+          "p": 9.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Independiente",
+      "visitante": "Barracas Central",
+      "prob_local": 42.0,
+      "prob_empate": 32.7,
+      "prob_visitante": 25.3,
+      "xg_local": 1.17,
+      "xg_visitante": 0.74,
+      "marcador_probable": "1-0",
+      "prob_marcador": 16.2,
+      "over25": 29.8,
+      "btts": 37.1,
+      "elo_local": 1461.6,
+      "elo_visitante": 1470.4,
+      "h2h_gd": 0.315,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 16.2
+        },
+        {
+          "m": "0-0",
+          "p": 16.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "2-0",
+          "p": 10.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Instituto",
+      "visitante": "Central Cordoba",
+      "prob_local": 56.3,
+      "prob_empate": 25.9,
+      "prob_visitante": 17.8,
+      "xg_local": 1.46,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.4,
+      "over25": 39.0,
+      "btts": 42.8,
+      "elo_local": 1476.4,
+      "elo_visitante": 1246.8,
+      "h2h_gd": 0.345,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.4
+        },
+        {
+          "m": "1-1",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 11.3
+        },
+        {
+          "m": "2-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Lanus",
+      "visitante": "Rosario Central",
+      "prob_local": 34.4,
+      "prob_empate": 30.1,
+      "prob_visitante": 35.5,
+      "xg_local": 1.11,
+      "xg_visitante": 1.03,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 36.1,
+      "btts": 44.3,
+      "elo_local": 1319.2,
+      "elo_visitante": 1555.2,
+      "h2h_gd": -0.205,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "1-0",
+          "p": 11.8
+        },
+        {
+          "m": "0-1",
+          "p": 11.0
+        },
+        {
+          "m": "2-1",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Newells Old Boys",
+      "visitante": "Banfield",
+      "prob_local": 48.0,
+      "prob_empate": 28.7,
+      "prob_visitante": 23.3,
+      "xg_local": 1.25,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.7,
+      "over25": 34.1,
+      "btts": 40.9,
+      "elo_local": 1426.1,
+      "elo_visitante": 1259.5,
+      "h2h_gd": -0.634,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "2-0",
+          "p": 10.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Platense",
+      "visitante": "San Lorenzo",
+      "prob_local": 39.8,
+      "prob_empate": 34.8,
+      "prob_visitante": 25.4,
+      "xg_local": 1.05,
+      "xg_visitante": 0.81,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.8,
+      "over25": 28.5,
+      "btts": 37.2,
+      "elo_local": 1283.4,
+      "elo_visitante": 1292.2,
+      "h2h_gd": 0.464,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.8
+        },
+        {
+          "m": "1-0",
+          "p": 15.1
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 11.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Sarmiento Junin",
+      "visitante": "River Plate",
+      "prob_local": 22.9,
+      "prob_empate": 28.6,
+      "prob_visitante": 48.5,
+      "xg_local": 0.85,
+      "xg_visitante": 1.39,
+      "marcador_probable": "1-1",
+      "prob_marcador": 13.7,
+      "over25": 38.8,
+      "btts": 44.2,
+      "elo_local": 1272.4,
+      "elo_visitante": 1525.9,
+      "h2h_gd": -0.262,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 11.8
+        },
+        {
+          "m": "0-2",
+          "p": 10.2
+        },
+        {
+          "m": "1-2",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Talleres Cordoba",
+      "visitante": "Tigre",
+      "prob_local": 42.9,
+      "prob_empate": 30.6,
+      "prob_visitante": 26.5,
+      "xg_local": 1.19,
+      "xg_visitante": 0.87,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 33.8,
+      "btts": 41.5,
+      "elo_local": 1274.6,
+      "elo_visitante": 1286.1,
+      "h2h_gd": -0.025,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-07-31",
+      "local": "Velez Sarsfield",
+      "visitante": "Belgrano",
+      "prob_local": 51.9,
+      "prob_empate": 26.8,
+      "prob_visitante": 21.3,
+      "xg_local": 1.32,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 36.0,
+      "btts": 41.9,
+      "elo_local": 1494.3,
+      "elo_visitante": 1308.6,
+      "h2h_gd": 0.107,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "2-0",
+          "p": 10.4
+        },
+        {
+          "m": "0-1",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Argentinos Jrs",
+      "visitante": "Dep. Riestra",
+      "prob_local": 44.0,
+      "prob_empate": 33.7,
+      "prob_visitante": 22.3,
+      "xg_local": 1.14,
+      "xg_visitante": 0.77,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.1,
+      "over25": 29.7,
+      "btts": 37.5,
+      "elo_local": 1344.4,
+      "elo_visitante": 1248.6,
+      "h2h_gd": -0.222,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.1
+        },
+        {
+          "m": "1-0",
+          "p": 15.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.3
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Banfield",
+      "visitante": "Lanus",
+      "prob_local": 34.6,
+      "prob_empate": 34.3,
+      "prob_visitante": 31.1,
+      "xg_local": 1.09,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.7,
+      "btts": 43.2,
+      "elo_local": 1259.5,
+      "elo_visitante": 1319.2,
+      "h2h_gd": -0.101,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 12.2
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Barracas Central",
+      "visitante": "Platense",
+      "prob_local": 40.0,
+      "prob_empate": 33.4,
+      "prob_visitante": 26.6,
+      "xg_local": 1.06,
+      "xg_visitante": 0.84,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.1,
+      "over25": 29.7,
+      "btts": 38.4,
+      "elo_local": 1324.0,
+      "elo_visitante": 1283.4,
+      "h2h_gd": -0.342,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.1
+        },
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Belgrano",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 43.2,
+      "prob_empate": 32.0,
+      "prob_visitante": 24.8,
+      "xg_local": 1.22,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 35.8,
+      "btts": 43.3,
+      "elo_local": 1308.6,
+      "elo_visitante": 1310.5,
+      "h2h_gd": 0.365,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 9.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Central Cordoba",
+      "visitante": "Boca Juniors",
+      "prob_local": 23.9,
+      "prob_empate": 27.0,
+      "prob_visitante": 49.1,
+      "xg_local": 0.87,
+      "xg_visitante": 1.33,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.0,
+      "over25": 37.6,
+      "btts": 43.8,
+      "elo_local": 1246.8,
+      "elo_visitante": 1563.9,
+      "h2h_gd": -0.952,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-2",
+          "p": 9.8
+        },
+        {
+          "m": "1-0",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Defensa y Justicia",
+      "visitante": "Independiente",
+      "prob_local": 40.0,
+      "prob_empate": 33.6,
+      "prob_visitante": 26.4,
+      "xg_local": 1.14,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 33.8,
+      "btts": 42.0,
+      "elo_local": 1301.3,
+      "elo_visitante": 1318.2,
+      "h2h_gd": -0.142,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.0
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Gimnasia L.P.",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 51.2,
+      "prob_empate": 28.4,
+      "prob_visitante": 20.4,
+      "xg_local": 1.27,
+      "xg_visitante": 0.86,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 35.8,
+      "btts": 42.7,
+      "elo_local": 1339.6,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.5
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 37.4,
+      "prob_empate": 32.0,
+      "prob_visitante": 30.6,
+      "xg_local": 1.09,
+      "xg_visitante": 1.02,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 35.3,
+      "btts": 43.7,
+      "elo_local": 1254.9,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.429,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-1",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Godoy Cruz",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 39.3,
+      "prob_empate": 31.6,
+      "prob_visitante": 29.1,
+      "xg_local": 1.13,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.0,
+      "btts": 43.2,
+      "elo_local": 1265.8,
+      "elo_visitante": 1293.4,
+      "h2h_gd": -0.213,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Newells Old Boys",
+      "visitante": "Instituto",
+      "prob_local": 38.9,
+      "prob_empate": 31.7,
+      "prob_visitante": 29.4,
+      "xg_local": 1.1,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.1,
+      "btts": 41.6,
+      "elo_local": 1295.1,
+      "elo_visitante": 1327.8,
+      "h2h_gd": -0.362,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 11.0
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Racing Club",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 47.2,
+      "prob_empate": 30.2,
+      "prob_visitante": 22.6,
+      "xg_local": 1.36,
+      "xg_visitante": 0.87,
+      "marcador_probable": "1-1",
+      "prob_marcador": 13.8,
+      "over25": 38.5,
+      "btts": 44.3,
+      "elo_local": 1290.1,
+      "elo_visitante": 1272.4,
+      "h2h_gd": 0.324,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 11.9
+        },
+        {
+          "m": "2-0",
+          "p": 10.0
+        },
+        {
+          "m": "2-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "River Plate",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 65.7,
+      "prob_empate": 21.2,
+      "prob_visitante": 13.1,
+      "xg_local": 1.75,
+      "xg_visitante": 0.67,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.6,
+      "over25": 43.7,
+      "btts": 41.4,
+      "elo_local": 1525.9,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.078,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "2-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-1",
+          "p": 11.4
+        },
+        {
+          "m": "0-0",
+          "p": 9.8
+        },
+        {
+          "m": "2-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "San Lorenzo",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 35.3,
+      "prob_empate": 34.7,
+      "prob_visitante": 30.0,
+      "xg_local": 1.04,
+      "xg_visitante": 0.87,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.0,
+      "over25": 29.9,
+      "btts": 38.8,
+      "elo_local": 1292.2,
+      "elo_visitante": 1339.5,
+      "h2h_gd": 0.061,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Tigre",
+      "visitante": "Huracan",
+      "prob_local": 40.3,
+      "prob_empate": 34.0,
+      "prob_visitante": 25.7,
+      "xg_local": 1.12,
+      "xg_visitante": 0.86,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.9,
+      "over25": 31.9,
+      "btts": 40.2,
+      "elo_local": 1286.1,
+      "elo_visitante": 1299.0,
+      "h2h_gd": 0.344,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.9
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-14",
+      "local": "Union de Santa Fe",
+      "visitante": "Rosario Central",
+      "prob_local": 33.9,
+      "prob_empate": 31.0,
+      "prob_visitante": 35.1,
+      "xg_local": 1.08,
+      "xg_visitante": 1.02,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 35.0,
+      "btts": 43.4,
+      "elo_local": 1291.7,
+      "elo_visitante": 1555.2,
+      "h2h_gd": 0.385,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "1-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Atl. Tucuman",
+      "visitante": "Racing Club",
+      "prob_local": 39.7,
+      "prob_empate": 31.2,
+      "prob_visitante": 29.1,
+      "xg_local": 1.16,
+      "xg_visitante": 1.01,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 37.1,
+      "btts": 45.0,
+      "elo_local": 1259.6,
+      "elo_visitante": 1290.1,
+      "h2h_gd": -0.083,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.6
+        },
+        {
+          "m": "1-0",
+          "p": 12.0
+        },
+        {
+          "m": "0-1",
+          "p": 10.3
+        },
+        {
+          "m": "2-1",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Banfield",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 37.9,
+      "prob_empate": 31.9,
+      "prob_visitante": 30.2,
+      "xg_local": 1.07,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.7,
+      "btts": 42.2,
+      "elo_local": 1259.5,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.472,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 11.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Dep. Riestra",
+      "visitante": "Tigre",
+      "prob_local": 36.6,
+      "prob_empate": 33.5,
+      "prob_visitante": 29.9,
+      "xg_local": 1.03,
+      "xg_visitante": 0.83,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.7,
+      "over25": 28.6,
+      "btts": 37.5,
+      "elo_local": 1248.6,
+      "elo_visitante": 1286.1,
+      "h2h_gd": -0.4,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.7
+        },
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Deportivo Madryn",
+      "visitante": "Belgrano",
+      "prob_local": 37.4,
+      "prob_empate": 28.3,
+      "prob_visitante": 34.3,
+      "xg_local": 1.09,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.9,
+      "btts": 42.4,
+      "elo_local": 1108.2,
+      "elo_visitante": 1308.6,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-0",
+          "p": 7.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Estudiantes L.P.",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 41.2,
+      "prob_empate": 34.3,
+      "prob_visitante": 24.5,
+      "xg_local": 1.32,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.0,
+      "over25": 37.7,
+      "btts": 44.0,
+      "elo_local": 1293.4,
+      "elo_visitante": 1339.6,
+      "h2h_gd": 0.987,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.3
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Huracan",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 47.3,
+      "prob_empate": 30.4,
+      "prob_visitante": 22.3,
+      "xg_local": 1.26,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.4,
+      "over25": 34.8,
+      "btts": 41.6,
+      "elo_local": 1299.0,
+      "elo_visitante": 1254.9,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.9
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Ind. Rivadavia",
+      "visitante": "San Lorenzo",
+      "prob_local": 42.8,
+      "prob_empate": 32.5,
+      "prob_visitante": 24.7,
+      "xg_local": 1.11,
+      "xg_visitante": 0.85,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.2,
+      "btts": 39.5,
+      "elo_local": 1310.5,
+      "elo_visitante": 1292.2,
+      "h2h_gd": 0.4,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Independiente",
+      "visitante": "Central Cordoba",
+      "prob_local": 49.6,
+      "prob_empate": 29.3,
+      "prob_visitante": 21.1,
+      "xg_local": 1.3,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.6,
+      "over25": 35.3,
+      "btts": 41.5,
+      "elo_local": 1318.2,
+      "elo_visitante": 1246.8,
+      "h2h_gd": 0.805,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "0-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Instituto",
+      "visitante": "Lanus",
+      "prob_local": 43.0,
+      "prob_empate": 31.3,
+      "prob_visitante": 25.7,
+      "xg_local": 1.19,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.2,
+      "btts": 42.9,
+      "elo_local": 1327.8,
+      "elo_visitante": 1319.2,
+      "h2h_gd": -0.045,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Platense",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 39.3,
+      "prob_empate": 32.8,
+      "prob_visitante": 27.9,
+      "xg_local": 1.13,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 33.3,
+      "btts": 41.6,
+      "elo_local": 1283.4,
+      "elo_visitante": 1301.3,
+      "h2h_gd": -0.123,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "River Plate",
+      "visitante": "Newells Old Boys",
+      "prob_local": 53.2,
+      "prob_empate": 29.1,
+      "prob_visitante": 17.7,
+      "xg_local": 1.44,
+      "xg_visitante": 0.76,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.9,
+      "over25": 37.6,
+      "btts": 41.6,
+      "elo_local": 1360.2,
+      "elo_visitante": 1295.1,
+      "h2h_gd": 0.746,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.9
+        },
+        {
+          "m": "1-1",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 12.2
+        },
+        {
+          "m": "2-0",
+          "p": 11.5
+        },
+        {
+          "m": "2-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Rosario Central",
+      "visitante": "Boca Juniors",
+      "prob_local": 39.2,
+      "prob_empate": 33.1,
+      "prob_visitante": 27.7,
+      "xg_local": 1.09,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.9,
+      "btts": 43.2,
+      "elo_local": 1379.3,
+      "elo_visitante": 1384.9,
+      "h2h_gd": 0.324,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Sarmiento Junin",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 36.0,
+      "prob_empate": 32.5,
+      "prob_visitante": 31.5,
+      "xg_local": 1.03,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 32.8,
+      "btts": 41.6,
+      "elo_local": 1272.4,
+      "elo_visitante": 1344.4,
+      "h2h_gd": -0.229,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 12.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.9
+        },
+        {
+          "m": "2-0",
+          "p": 7.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Talleres Cordoba",
+      "visitante": "Godoy Cruz",
+      "prob_local": 45.0,
+      "prob_empate": 31.0,
+      "prob_visitante": 24.0,
+      "xg_local": 1.23,
+      "xg_visitante": 0.87,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 35.0,
+      "btts": 42.3,
+      "elo_local": 1274.6,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.194,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-21",
+      "local": "Velez Sarsfield",
+      "visitante": "Barracas Central",
+      "prob_local": 42.0,
+      "prob_empate": 34.2,
+      "prob_visitante": 23.8,
+      "xg_local": 1.19,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.2,
+      "over25": 32.0,
+      "btts": 39.4,
+      "elo_local": 1339.5,
+      "elo_visitante": 1324.0,
+      "h2h_gd": 0.895,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.2
+        },
+        {
+          "m": "0-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "0-1",
+          "p": 9.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Argentinos Jrs",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 48.0,
+      "prob_empate": 29.2,
+      "prob_visitante": 22.8,
+      "xg_local": 1.24,
+      "xg_visitante": 0.82,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.7,
+      "over25": 33.9,
+      "btts": 40.9,
+      "elo_local": 1344.4,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.41,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.9
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Barracas Central",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 42.8,
+      "prob_empate": 32.1,
+      "prob_visitante": 25.1,
+      "xg_local": 1.11,
+      "xg_visitante": 0.89,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.7,
+      "over25": 32.4,
+      "btts": 40.7,
+      "elo_local": 1324.0,
+      "elo_visitante": 1310.5,
+      "h2h_gd": -0.402,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Belgrano",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 40.8,
+      "prob_empate": 31.6,
+      "prob_visitante": 27.6,
+      "xg_local": 1.15,
+      "xg_visitante": 0.97,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.7,
+      "btts": 43.7,
+      "elo_local": 1308.6,
+      "elo_visitante": 1293.4,
+      "h2h_gd": 0.138,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Boca Juniors",
+      "visitante": "Banfield",
+      "prob_local": 52.6,
+      "prob_empate": 29.6,
+      "prob_visitante": 17.8,
+      "xg_local": 1.44,
+      "xg_visitante": 0.75,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.1,
+      "over25": 37.3,
+      "btts": 41.2,
+      "elo_local": 1384.9,
+      "elo_visitante": 1259.5,
+      "h2h_gd": 0.772,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.1
+        },
+        {
+          "m": "1-1",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 12.3
+        },
+        {
+          "m": "2-0",
+          "p": 11.7
+        },
+        {
+          "m": "2-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Central Cordoba",
+      "visitante": "Platense",
+      "prob_local": 37.6,
+      "prob_empate": 30.3,
+      "prob_visitante": 32.1,
+      "xg_local": 1.1,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.4,
+      "btts": 41.9,
+      "elo_local": 1246.8,
+      "elo_visitante": 1283.4,
+      "h2h_gd": -0.569,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Defensa y Justicia",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 38.8,
+      "prob_empate": 32.4,
+      "prob_visitante": 28.8,
+      "xg_local": 1.16,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.1,
+      "btts": 43.1,
+      "elo_local": 1301.3,
+      "elo_visitante": 1339.5,
+      "h2h_gd": -0.315,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 10.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Gimnasia L.P.",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 42.2,
+      "prob_empate": 30.1,
+      "prob_visitante": 27.7,
+      "xg_local": 1.16,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.0,
+      "btts": 44.0,
+      "elo_local": 1339.6,
+      "elo_visitante": 1274.6,
+      "h2h_gd": -0.741,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Dep. Riestra",
+      "prob_local": 40.9,
+      "prob_empate": 32.5,
+      "prob_visitante": 26.6,
+      "xg_local": 1.05,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.7,
+      "over25": 30.5,
+      "btts": 39.3,
+      "elo_local": 1254.9,
+      "elo_visitante": 1248.6,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Godoy Cruz",
+      "visitante": "Huracan",
+      "prob_local": 40.8,
+      "prob_empate": 31.6,
+      "prob_visitante": 27.6,
+      "xg_local": 1.13,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 32.9,
+      "btts": 41.1,
+      "elo_local": 1265.8,
+      "elo_visitante": 1299.0,
+      "h2h_gd": 0.136,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 13.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Instituto",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 43.1,
+      "prob_empate": 31.3,
+      "prob_visitante": 25.6,
+      "xg_local": 1.17,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 34.1,
+      "btts": 42.0,
+      "elo_local": 1327.8,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.725,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Lanus",
+      "visitante": "River Plate",
+      "prob_local": 32.8,
+      "prob_empate": 32.6,
+      "prob_visitante": 34.6,
+      "xg_local": 1.08,
+      "xg_visitante": 1.08,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 36.5,
+      "btts": 44.7,
+      "elo_local": 1319.2,
+      "elo_visitante": 1360.2,
+      "h2h_gd": -0.69,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "1-0",
+          "p": 11.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Newells Old Boys",
+      "visitante": "Independiente",
+      "prob_local": 39.9,
+      "prob_empate": 33.2,
+      "prob_visitante": 26.9,
+      "xg_local": 1.06,
+      "xg_visitante": 0.9,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.3,
+      "btts": 40.1,
+      "elo_local": 1295.1,
+      "elo_visitante": 1318.2,
+      "h2h_gd": -0.051,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 11.5
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Racing Club",
+      "visitante": "Rosario Central",
+      "prob_local": 39.3,
+      "prob_empate": 29.9,
+      "prob_visitante": 30.8,
+      "xg_local": 1.25,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 38.5,
+      "btts": 45.8,
+      "elo_local": 1290.1,
+      "elo_visitante": 1379.3,
+      "h2h_gd": 0.031,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 12.2
+        },
+        {
+          "m": "0-0",
+          "p": 11.9
+        },
+        {
+          "m": "0-1",
+          "p": 9.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "San Lorenzo",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 48.5,
+      "prob_empate": 29.8,
+      "prob_visitante": 21.7,
+      "xg_local": 1.15,
+      "xg_visitante": 0.78,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.7,
+      "over25": 30.4,
+      "btts": 38.2,
+      "elo_local": 1292.2,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.7
+        },
+        {
+          "m": "1-0",
+          "p": 15.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-08-28",
+      "local": "Tigre",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 45.3,
+      "prob_empate": 31.7,
+      "prob_visitante": 23.0,
+      "xg_local": 1.23,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.8,
+      "over25": 33.6,
+      "btts": 40.6,
+      "elo_local": 1286.1,
+      "elo_visitante": 1272.4,
+      "h2h_gd": -0.002,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "0-1",
+          "p": 9.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Atl. Tucuman",
+      "visitante": "Tigre",
+      "prob_local": 40.3,
+      "prob_empate": 31.1,
+      "prob_visitante": 28.6,
+      "xg_local": 1.09,
+      "xg_visitante": 0.91,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.6,
+      "over25": 32.5,
+      "btts": 41.0,
+      "elo_local": 1259.6,
+      "elo_visitante": 1286.1,
+      "h2h_gd": 0.143,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Banfield",
+      "visitante": "Racing Club",
+      "prob_local": 36.0,
+      "prob_empate": 33.5,
+      "prob_visitante": 30.5,
+      "xg_local": 1.14,
+      "xg_visitante": 1.05,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 37.6,
+      "btts": 45.5,
+      "elo_local": 1259.5,
+      "elo_visitante": 1290.1,
+      "h2h_gd": -0.445,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.3
+        },
+        {
+          "m": "1-0",
+          "p": 11.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-1",
+          "p": 7.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Dep. Riestra",
+      "visitante": "Godoy Cruz",
+      "prob_local": 40.7,
+      "prob_empate": 32.8,
+      "prob_visitante": 26.5,
+      "xg_local": 1.06,
+      "xg_visitante": 0.84,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.2,
+      "over25": 29.6,
+      "btts": 38.3,
+      "elo_local": 1248.6,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.191,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.2
+        },
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Deportivo Madryn",
+      "visitante": "Barracas Central",
+      "prob_local": 36.9,
+      "prob_empate": 28.3,
+      "prob_visitante": 34.8,
+      "xg_local": 1.07,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.5,
+      "over25": 30.9,
+      "btts": 39.6,
+      "elo_local": 1108.2,
+      "elo_visitante": 1324.0,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Estudiantes L.P.",
+      "visitante": "San Lorenzo",
+      "prob_local": 43.1,
+      "prob_empate": 33.2,
+      "prob_visitante": 23.7,
+      "xg_local": 1.19,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.1,
+      "over25": 32.0,
+      "btts": 39.5,
+      "elo_local": 1293.4,
+      "elo_visitante": 1292.2,
+      "h2h_gd": -0.41,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.1
+        },
+        {
+          "m": "0-0",
+          "p": 14.9
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.8
+        },
+        {
+          "m": "2-0",
+          "p": 9.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Huracan",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 40.7,
+      "prob_empate": 32.0,
+      "prob_visitante": 27.3,
+      "xg_local": 1.22,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 34.9,
+      "btts": 42.3,
+      "elo_local": 1299.0,
+      "elo_visitante": 1339.6,
+      "h2h_gd": 0.188,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 9.6
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Ind. Rivadavia",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 42.0,
+      "prob_empate": 31.9,
+      "prob_visitante": 26.1,
+      "xg_local": 1.2,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 36.3,
+      "btts": 44.0,
+      "elo_local": 1310.5,
+      "elo_visitante": 1301.3,
+      "h2h_gd": 0.86,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "1-0",
+          "p": 12.8
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Independiente",
+      "visitante": "Lanus",
+      "prob_local": 39.8,
+      "prob_empate": 33.4,
+      "prob_visitante": 26.8,
+      "xg_local": 1.15,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 33.3,
+      "btts": 41.4,
+      "elo_local": 1318.2,
+      "elo_visitante": 1319.2,
+      "h2h_gd": 0.699,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Platense",
+      "visitante": "Newells Old Boys",
+      "prob_local": 41.2,
+      "prob_empate": 32.1,
+      "prob_visitante": 26.7,
+      "xg_local": 1.11,
+      "xg_visitante": 0.84,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.2,
+      "btts": 39.5,
+      "elo_local": 1283.4,
+      "elo_visitante": 1295.1,
+      "h2h_gd": -0.458,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "River Plate",
+      "visitante": "Instituto",
+      "prob_local": 51.0,
+      "prob_empate": 29.3,
+      "prob_visitante": 19.7,
+      "xg_local": 1.4,
+      "xg_visitante": 0.82,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.2,
+      "over25": 38.1,
+      "btts": 43.1,
+      "elo_local": 1360.2,
+      "elo_visitante": 1327.8,
+      "h2h_gd": 0.995,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-1",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.1
+        },
+        {
+          "m": "2-0",
+          "p": 10.7
+        },
+        {
+          "m": "2-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Rosario Central",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 44.1,
+      "prob_empate": 31.8,
+      "prob_visitante": 24.1,
+      "xg_local": 1.17,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 34.3,
+      "btts": 42.2,
+      "elo_local": 1379.3,
+      "elo_visitante": 1344.4,
+      "h2h_gd": 0.027,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 13.6
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Sarmiento Junin",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 43.4,
+      "prob_empate": 32.1,
+      "prob_visitante": 24.5,
+      "xg_local": 1.19,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.0,
+      "btts": 42.8,
+      "elo_local": 1272.4,
+      "elo_visitante": 1254.9,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Talleres Cordoba",
+      "visitante": "Belgrano",
+      "prob_local": 40.1,
+      "prob_empate": 33.1,
+      "prob_visitante": 26.8,
+      "xg_local": 1.24,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 35.6,
+      "btts": 42.9,
+      "elo_local": 1274.6,
+      "elo_visitante": 1308.6,
+      "h2h_gd": -0.41,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.4
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Union de Santa Fe",
+      "visitante": "Boca Juniors",
+      "prob_local": 35.5,
+      "prob_empate": 31.9,
+      "prob_visitante": 32.6,
+      "xg_local": 1.05,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.7,
+      "btts": 42.4,
+      "elo_local": 1291.7,
+      "elo_visitante": 1384.9,
+      "h2h_gd": -0.79,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.6
+        },
+        {
+          "m": "2-1",
+          "p": 7.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-04",
+      "local": "Velez Sarsfield",
+      "visitante": "Central Cordoba",
+      "prob_local": 52.0,
+      "prob_empate": 28.9,
+      "prob_visitante": 19.1,
+      "xg_local": 1.34,
+      "xg_visitante": 0.82,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.3,
+      "over25": 36.7,
+      "btts": 42.5,
+      "elo_local": 1339.5,
+      "elo_visitante": 1246.8,
+      "h2h_gd": 1.41,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 12.6
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "2-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Argentinos Jrs",
+      "visitante": "Banfield",
+      "prob_local": 47.1,
+      "prob_empate": 31.5,
+      "prob_visitante": 21.4,
+      "xg_local": 1.3,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.8,
+      "over25": 34.9,
+      "btts": 41.1,
+      "elo_local": 1344.4,
+      "elo_visitante": 1259.5,
+      "h2h_gd": 0.837,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "0-1",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Barracas Central",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 39.1,
+      "prob_empate": 33.4,
+      "prob_visitante": 27.5,
+      "xg_local": 1.05,
+      "xg_visitante": 0.95,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.7,
+      "over25": 32.4,
+      "btts": 41.1,
+      "elo_local": 1324.0,
+      "elo_visitante": 1293.4,
+      "h2h_gd": -0.176,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Belgrano",
+      "visitante": "Huracan",
+      "prob_local": 41.9,
+      "prob_empate": 31.5,
+      "prob_visitante": 26.6,
+      "xg_local": 1.15,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 33.5,
+      "btts": 41.6,
+      "elo_local": 1308.6,
+      "elo_visitante": 1299.0,
+      "h2h_gd": -0.052,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.6
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Central Cordoba",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 38.7,
+      "prob_empate": 31.2,
+      "prob_visitante": 30.1,
+      "xg_local": 1.15,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 36.3,
+      "btts": 44.3,
+      "elo_local": 1246.8,
+      "elo_visitante": 1310.5,
+      "h2h_gd": 0.055,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "1-0",
+          "p": 12.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-1",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Defensa y Justicia",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 51.0,
+      "prob_empate": 28.6,
+      "prob_visitante": 20.4,
+      "xg_local": 1.29,
+      "xg_visitante": 0.84,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.2,
+      "over25": 35.8,
+      "btts": 42.3,
+      "elo_local": 1301.3,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "0-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Gimnasia L.P.",
+      "visitante": "Dep. Riestra",
+      "prob_local": 44.7,
+      "prob_empate": 31.9,
+      "prob_visitante": 23.4,
+      "xg_local": 1.11,
+      "xg_visitante": 0.85,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.3,
+      "btts": 39.6,
+      "elo_local": 1339.6,
+      "elo_visitante": 1248.6,
+      "h2h_gd": -0.189,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 40.2,
+      "prob_empate": 31.3,
+      "prob_visitante": 28.5,
+      "xg_local": 1.15,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.7,
+      "btts": 42.8,
+      "elo_local": 1254.9,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Godoy Cruz",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 44.3,
+      "prob_empate": 31.3,
+      "prob_visitante": 24.4,
+      "xg_local": 1.24,
+      "xg_visitante": 0.84,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.3,
+      "over25": 34.5,
+      "btts": 41.6,
+      "elo_local": 1265.8,
+      "elo_visitante": 1272.4,
+      "h2h_gd": 0.068,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 9.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Lanus",
+      "visitante": "Platense",
+      "prob_local": 43.1,
+      "prob_empate": 32.2,
+      "prob_visitante": 24.7,
+      "xg_local": 1.2,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.5,
+      "over25": 33.3,
+      "btts": 40.8,
+      "elo_local": 1319.2,
+      "elo_visitante": 1283.4,
+      "h2h_gd": 0.353,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Newells Old Boys",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 38.5,
+      "prob_empate": 32.3,
+      "prob_visitante": 29.2,
+      "xg_local": 1.08,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 32.6,
+      "btts": 41.2,
+      "elo_local": 1295.1,
+      "elo_visitante": 1339.5,
+      "h2h_gd": 0.008,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Racing Club",
+      "visitante": "Instituto",
+      "prob_local": 42.3,
+      "prob_empate": 30.0,
+      "prob_visitante": 27.7,
+      "xg_local": 1.26,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 38.1,
+      "btts": 45.2,
+      "elo_local": 1290.1,
+      "elo_visitante": 1327.8,
+      "h2h_gd": 0.635,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.1
+        },
+        {
+          "m": "0-1",
+          "p": 9.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "River Plate",
+      "visitante": "Boca Juniors",
+      "prob_local": 40.7,
+      "prob_empate": 34.5,
+      "prob_visitante": 24.8,
+      "xg_local": 1.26,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 36.9,
+      "btts": 43.9,
+      "elo_local": 1360.2,
+      "elo_visitante": 1384.9,
+      "h2h_gd": -0.507,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "San Lorenzo",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 40.4,
+      "prob_empate": 31.7,
+      "prob_visitante": 27.9,
+      "xg_local": 1.05,
+      "xg_visitante": 0.89,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.6,
+      "over25": 30.6,
+      "btts": 39.4,
+      "elo_local": 1292.2,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.51,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.6
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Tigre",
+      "visitante": "Rosario Central",
+      "prob_local": 37.7,
+      "prob_empate": 31.2,
+      "prob_visitante": 31.1,
+      "xg_local": 1.13,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 33.7,
+      "btts": 41.9,
+      "elo_local": 1286.1,
+      "elo_visitante": 1379.3,
+      "h2h_gd": -0.16,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-11",
+      "local": "Union de Santa Fe",
+      "visitante": "Independiente",
+      "prob_local": 41.5,
+      "prob_empate": 32.8,
+      "prob_visitante": 25.7,
+      "xg_local": 1.13,
+      "xg_visitante": 0.87,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.8,
+      "over25": 32.3,
+      "btts": 40.5,
+      "elo_local": 1291.7,
+      "elo_visitante": 1318.2,
+      "h2h_gd": -0.403,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Atl. Tucuman",
+      "visitante": "Godoy Cruz",
+      "prob_local": 42.0,
+      "prob_empate": 31.9,
+      "prob_visitante": 26.1,
+      "xg_local": 1.13,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 33.6,
+      "btts": 41.9,
+      "elo_local": 1259.6,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.155,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Banfield",
+      "visitante": "Tigre",
+      "prob_local": 37.7,
+      "prob_empate": 33.1,
+      "prob_visitante": 29.2,
+      "xg_local": 1.07,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.0,
+      "btts": 41.6,
+      "elo_local": 1259.5,
+      "elo_visitante": 1286.1,
+      "h2h_gd": 0.402,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Boca Juniors",
+      "visitante": "Racing Club",
+      "prob_local": 47.6,
+      "prob_empate": 31.0,
+      "prob_visitante": 21.4,
+      "xg_local": 1.39,
+      "xg_visitante": 0.87,
+      "marcador_probable": "1-1",
+      "prob_marcador": 13.7,
+      "over25": 39.3,
+      "btts": 44.7,
+      "elo_local": 1384.9,
+      "elo_visitante": 1290.1,
+      "h2h_gd": -0.194,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 13.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-0",
+          "p": 11.6
+        },
+        {
+          "m": "2-0",
+          "p": 10.1
+        },
+        {
+          "m": "2-1",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Dep. Riestra",
+      "visitante": "Belgrano",
+      "prob_local": 39.0,
+      "prob_empate": 31.6,
+      "prob_visitante": 29.4,
+      "xg_local": 1.07,
+      "xg_visitante": 0.85,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.8,
+      "over25": 30.2,
+      "btts": 38.9,
+      "elo_local": 1248.6,
+      "elo_visitante": 1308.6,
+      "h2h_gd": -0.4,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Deportivo Madryn",
+      "visitante": "Central Cordoba",
+      "prob_local": 42.4,
+      "prob_empate": 28.9,
+      "prob_visitante": 28.7,
+      "xg_local": 1.2,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 35.3,
+      "btts": 43.0,
+      "elo_local": 1108.2,
+      "elo_visitante": 1246.8,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Estudiantes L.P.",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 42.7,
+      "prob_empate": 33.1,
+      "prob_visitante": 24.2,
+      "xg_local": 1.28,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 37.2,
+      "btts": 43.9,
+      "elo_local": 1293.4,
+      "elo_visitante": 1301.3,
+      "h2h_gd": 0.826,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-0",
+          "p": 12.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        },
+        {
+          "m": "0-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Huracan",
+      "visitante": "San Lorenzo",
+      "prob_local": 39.8,
+      "prob_empate": 35.6,
+      "prob_visitante": 24.6,
+      "xg_local": 1.1,
+      "xg_visitante": 0.8,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.2,
+      "over25": 29.5,
+      "btts": 37.8,
+      "elo_local": 1299.0,
+      "elo_visitante": 1292.2,
+      "h2h_gd": 0.795,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.2
+        },
+        {
+          "m": "1-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.8
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Ind. Rivadavia",
+      "visitante": "Newells Old Boys",
+      "prob_local": 42.5,
+      "prob_empate": 31.8,
+      "prob_visitante": 25.7,
+      "xg_local": 1.18,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 34.1,
+      "btts": 41.9,
+      "elo_local": 1310.5,
+      "elo_visitante": 1295.1,
+      "h2h_gd": -0.098,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 13.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Independiente",
+      "visitante": "River Plate",
+      "prob_local": 31.6,
+      "prob_empate": 32.1,
+      "prob_visitante": 36.3,
+      "xg_local": 1.03,
+      "xg_visitante": 1.04,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.1,
+      "btts": 42.7,
+      "elo_local": 1318.2,
+      "elo_visitante": 1360.2,
+      "h2h_gd": -0.955,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-1",
+          "p": 11.9
+        },
+        {
+          "m": "1-0",
+          "p": 11.8
+        },
+        {
+          "m": "1-2",
+          "p": 7.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Instituto",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 41.8,
+      "prob_empate": 32.0,
+      "prob_visitante": 26.2,
+      "xg_local": 1.14,
+      "xg_visitante": 0.91,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 33.7,
+      "btts": 41.8,
+      "elo_local": 1327.8,
+      "elo_visitante": 1344.4,
+      "h2h_gd": -0.012,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Platense",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 40.4,
+      "prob_empate": 32.3,
+      "prob_visitante": 27.3,
+      "xg_local": 1.07,
+      "xg_visitante": 0.9,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.1,
+      "over25": 31.6,
+      "btts": 40.2,
+      "elo_local": 1283.4,
+      "elo_visitante": 1291.7,
+      "h2h_gd": 0.149,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.1
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Rosario Central",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 52.8,
+      "prob_empate": 29.0,
+      "prob_visitante": 18.2,
+      "xg_local": 1.35,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.1,
+      "over25": 37.2,
+      "btts": 43.0,
+      "elo_local": 1379.3,
+      "elo_visitante": 1254.9,
+      "h2h_gd": 0.8,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 12.4
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "2-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Sarmiento Junin",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 37.7,
+      "prob_empate": 31.4,
+      "prob_visitante": 30.9,
+      "xg_local": 1.15,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.3,
+      "btts": 43.4,
+      "elo_local": 1272.4,
+      "elo_visitante": 1339.6,
+      "h2h_gd": -0.763,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Talleres Cordoba",
+      "visitante": "Barracas Central",
+      "prob_local": 43.6,
+      "prob_empate": 30.2,
+      "prob_visitante": 26.2,
+      "xg_local": 1.21,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.9,
+      "over25": 32.8,
+      "btts": 40.0,
+      "elo_local": 1274.6,
+      "elo_visitante": 1324.0,
+      "h2h_gd": 0.269,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.9
+        },
+        {
+          "m": "0-0",
+          "p": 14.5
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "0-1",
+          "p": 9.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-09-18",
+      "local": "Velez Sarsfield",
+      "visitante": "Lanus",
+      "prob_local": 41.4,
+      "prob_empate": 32.5,
+      "prob_visitante": 26.1,
+      "xg_local": 1.19,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 34.7,
+      "btts": 42.5,
+      "elo_local": 1339.5,
+      "elo_visitante": 1319.2,
+      "h2h_gd": -0.343,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Argentinos Jrs",
+      "visitante": "Boca Juniors",
+      "prob_local": 34.1,
+      "prob_empate": 34.9,
+      "prob_visitante": 31.0,
+      "xg_local": 1.07,
+      "xg_visitante": 0.98,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.5,
+      "btts": 42.1,
+      "elo_local": 1344.4,
+      "elo_visitante": 1384.9,
+      "h2h_gd": -0.361,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-1",
+          "p": 11.4
+        },
+        {
+          "m": "2-0",
+          "p": 7.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Barracas Central",
+      "visitante": "Huracan",
+      "prob_local": 38.5,
+      "prob_empate": 35.7,
+      "prob_visitante": 25.8,
+      "xg_local": 1.04,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.8,
+      "over25": 30.3,
+      "btts": 39.1,
+      "elo_local": 1324.0,
+      "elo_visitante": 1299.0,
+      "h2h_gd": 0.476,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Belgrano",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 46.2,
+      "prob_empate": 30.9,
+      "prob_visitante": 22.9,
+      "xg_local": 1.26,
+      "xg_visitante": 0.85,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 35.2,
+      "btts": 42.1,
+      "elo_local": 1308.6,
+      "elo_visitante": 1272.4,
+      "h2h_gd": 0.689,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Central Cordoba",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 35.9,
+      "prob_empate": 30.8,
+      "prob_visitante": 33.3,
+      "xg_local": 1.08,
+      "xg_visitante": 1.07,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 36.5,
+      "btts": 44.7,
+      "elo_local": 1246.8,
+      "elo_visitante": 1293.4,
+      "h2h_gd": -0.497,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "1-0",
+          "p": 11.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.2
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Defensa y Justicia",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 42.4,
+      "prob_empate": 30.7,
+      "prob_visitante": 26.9,
+      "xg_local": 1.17,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.9,
+      "btts": 43.8,
+      "elo_local": 1301.3,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.043,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.1
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.2
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Gimnasia L.P.",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 46.1,
+      "prob_empate": 29.4,
+      "prob_visitante": 24.5,
+      "xg_local": 1.22,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 35.6,
+      "btts": 43.1,
+      "elo_local": 1339.6,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.056,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Banfield",
+      "prob_local": 41.6,
+      "prob_empate": 31.5,
+      "prob_visitante": 26.9,
+      "xg_local": 1.2,
+      "xg_visitante": 0.92,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.5,
+      "btts": 43.2,
+      "elo_local": 1254.9,
+      "elo_visitante": 1259.5,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Godoy Cruz",
+      "visitante": "Rosario Central",
+      "prob_local": 36.4,
+      "prob_empate": 29.9,
+      "prob_visitante": 33.7,
+      "xg_local": 1.13,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.6,
+      "btts": 42.9,
+      "elo_local": 1265.8,
+      "elo_visitante": 1379.3,
+      "h2h_gd": -0.597,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "1-0",
+          "p": 12.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Independiente",
+      "visitante": "Racing Club",
+      "prob_local": 39.3,
+      "prob_empate": 33.9,
+      "prob_visitante": 26.8,
+      "xg_local": 1.21,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 36.1,
+      "btts": 43.7,
+      "elo_local": 1318.2,
+      "elo_visitante": 1290.1,
+      "h2h_gd": 0.161,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 9.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Lanus",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 45.3,
+      "prob_empate": 31.3,
+      "prob_visitante": 23.4,
+      "xg_local": 1.26,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 36.2,
+      "btts": 43.2,
+      "elo_local": 1319.2,
+      "elo_visitante": 1310.5,
+      "h2h_gd": 0.043,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Newells Old Boys",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 49.2,
+      "prob_empate": 29.7,
+      "prob_visitante": 21.1,
+      "xg_local": 1.2,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.6,
+      "over25": 33.1,
+      "btts": 40.5,
+      "elo_local": 1295.1,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "River Plate",
+      "visitante": "Platense",
+      "prob_local": 50.9,
+      "prob_empate": 30.4,
+      "prob_visitante": 18.7,
+      "xg_local": 1.41,
+      "xg_visitante": 0.75,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.2,
+      "over25": 36.5,
+      "btts": 40.8,
+      "elo_local": 1360.2,
+      "elo_visitante": 1283.4,
+      "h2h_gd": 0.541,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.2
+        },
+        {
+          "m": "1-1",
+          "p": 13.3
+        },
+        {
+          "m": "0-0",
+          "p": 12.7
+        },
+        {
+          "m": "2-0",
+          "p": 11.5
+        },
+        {
+          "m": "2-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "San Lorenzo",
+      "visitante": "Dep. Riestra",
+      "prob_local": 40.1,
+      "prob_empate": 35.5,
+      "prob_visitante": 24.4,
+      "xg_local": 1.01,
+      "xg_visitante": 0.77,
+      "marcador_probable": "0-0",
+      "prob_marcador": 18.1,
+      "over25": 26.3,
+      "btts": 35.2,
+      "elo_local": 1292.2,
+      "elo_visitante": 1248.6,
+      "h2h_gd": 0.309,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 18.1
+        },
+        {
+          "m": "1-0",
+          "p": 15.9
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.8
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Tigre",
+      "visitante": "Instituto",
+      "prob_local": 40.5,
+      "prob_empate": 31.2,
+      "prob_visitante": 28.3,
+      "xg_local": 1.14,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 33.3,
+      "btts": 41.4,
+      "elo_local": 1286.1,
+      "elo_visitante": 1327.8,
+      "h2h_gd": 0.206,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-09",
+      "local": "Union de Santa Fe",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 40.8,
+      "prob_empate": 32.4,
+      "prob_visitante": 26.8,
+      "xg_local": 1.15,
+      "xg_visitante": 0.9,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 33.5,
+      "btts": 41.6,
+      "elo_local": 1291.7,
+      "elo_visitante": 1339.5,
+      "h2h_gd": 0.646,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Argentinos Jrs",
+      "visitante": "Independiente",
+      "prob_local": 41.3,
+      "prob_empate": 33.5,
+      "prob_visitante": 25.2,
+      "xg_local": 1.15,
+      "xg_visitante": 0.85,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.8,
+      "over25": 32.1,
+      "btts": 40.2,
+      "elo_local": 1344.4,
+      "elo_visitante": 1318.2,
+      "h2h_gd": -0.353,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-0",
+          "p": 14.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Atl. Tucuman",
+      "visitante": "Belgrano",
+      "prob_local": 40.1,
+      "prob_empate": 30.9,
+      "prob_visitante": 29.0,
+      "xg_local": 1.14,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.3,
+      "btts": 42.4,
+      "elo_local": 1259.6,
+      "elo_visitante": 1308.6,
+      "h2h_gd": -0.512,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Banfield",
+      "visitante": "Godoy Cruz",
+      "prob_local": 40.6,
+      "prob_empate": 31.8,
+      "prob_visitante": 27.6,
+      "xg_local": 1.11,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.1,
+      "btts": 42.4,
+      "elo_local": 1259.5,
+      "elo_visitante": 1265.8,
+      "h2h_gd": -0.58,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 10.9
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Boca Juniors",
+      "visitante": "Tigre",
+      "prob_local": 48.6,
+      "prob_empate": 30.5,
+      "prob_visitante": 20.9,
+      "xg_local": 1.31,
+      "xg_visitante": 0.78,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.0,
+      "over25": 34.8,
+      "btts": 40.8,
+      "elo_local": 1384.9,
+      "elo_visitante": 1286.1,
+      "h2h_gd": 0.274,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.0
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 13.5
+        },
+        {
+          "m": "2-0",
+          "p": 10.6
+        },
+        {
+          "m": "0-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Dep. Riestra",
+      "visitante": "Barracas Central",
+      "prob_local": 35.6,
+      "prob_empate": 34.4,
+      "prob_visitante": 30.0,
+      "xg_local": 1.05,
+      "xg_visitante": 0.78,
+      "marcador_probable": "0-0",
+      "prob_marcador": 17.3,
+      "over25": 27.6,
+      "btts": 36.2,
+      "elo_local": 1248.6,
+      "elo_visitante": 1324.0,
+      "h2h_gd": -0.293,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 17.3
+        },
+        {
+          "m": "1-0",
+          "p": 15.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Deportivo Madryn",
+      "visitante": "Lanus",
+      "prob_local": 35.6,
+      "prob_empate": 28.4,
+      "prob_visitante": 36.0,
+      "xg_local": 1.06,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.9,
+      "btts": 42.5,
+      "elo_local": 1108.2,
+      "elo_visitante": 1319.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.6
+        },
+        {
+          "m": "2-1",
+          "p": 7.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Estudiantes L.P.",
+      "visitante": "Newells Old Boys",
+      "prob_local": 44.8,
+      "prob_empate": 31.9,
+      "prob_visitante": 23.3,
+      "xg_local": 1.27,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.3,
+      "over25": 35.0,
+      "btts": 41.8,
+      "elo_local": 1293.4,
+      "elo_visitante": 1295.1,
+      "h2h_gd": 0.456,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "2-0",
+          "p": 9.8
+        },
+        {
+          "m": "0-1",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Huracan",
+      "visitante": "Defensa y Justicia",
+      "prob_local": 40.7,
+      "prob_empate": 33.1,
+      "prob_visitante": 26.2,
+      "xg_local": 1.19,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 34.4,
+      "btts": 42.2,
+      "elo_local": 1299.0,
+      "elo_visitante": 1301.3,
+      "h2h_gd": 0.843,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Ind. Rivadavia",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 41.0,
+      "prob_empate": 31.9,
+      "prob_visitante": 27.1,
+      "xg_local": 1.14,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.5,
+      "btts": 42.6,
+      "elo_local": 1310.5,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.24,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.0
+        },
+        {
+          "m": "0-1",
+          "p": 10.6
+        },
+        {
+          "m": "2-0",
+          "p": 8.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Instituto",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 49.4,
+      "prob_empate": 30.2,
+      "prob_visitante": 20.4,
+      "xg_local": 1.31,
+      "xg_visitante": 0.84,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.1,
+      "over25": 36.5,
+      "btts": 42.7,
+      "elo_local": 1327.8,
+      "elo_visitante": 1254.9,
+      "h2h_gd": 0.111,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "2-0",
+          "p": 10.0
+        },
+        {
+          "m": "0-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Racing Club",
+      "visitante": "Platense",
+      "prob_local": 42.1,
+      "prob_empate": 31.3,
+      "prob_visitante": 26.6,
+      "xg_local": 1.27,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 36.1,
+      "btts": 43.0,
+      "elo_local": 1290.1,
+      "elo_visitante": 1283.4,
+      "h2h_gd": -0.45,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Rosario Central",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 46.7,
+      "prob_empate": 30.7,
+      "prob_visitante": 22.6,
+      "xg_local": 1.3,
+      "xg_visitante": 0.88,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.1,
+      "over25": 37.2,
+      "btts": 43.8,
+      "elo_local": 1379.3,
+      "elo_visitante": 1339.6,
+      "h2h_gd": 0.34,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 8.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Sarmiento Junin",
+      "visitante": "San Lorenzo",
+      "prob_local": 38.8,
+      "prob_empate": 33.7,
+      "prob_visitante": 27.5,
+      "xg_local": 1.03,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 16.0,
+      "over25": 29.9,
+      "btts": 38.8,
+      "elo_local": 1272.4,
+      "elo_visitante": 1292.2,
+      "h2h_gd": 0.037,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 16.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.8
+        },
+        {
+          "m": "2-0",
+          "p": 7.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Talleres Cordoba",
+      "visitante": "Central Cordoba",
+      "prob_local": 48.6,
+      "prob_empate": 29.6,
+      "prob_visitante": 21.8,
+      "xg_local": 1.36,
+      "xg_visitante": 0.83,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.0,
+      "over25": 37.5,
+      "btts": 43.2,
+      "elo_local": 1274.6,
+      "elo_visitante": 1246.8,
+      "h2h_gd": -0.065,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.0
+        },
+        {
+          "m": "1-1",
+          "p": 13.8
+        },
+        {
+          "m": "0-0",
+          "p": 12.3
+        },
+        {
+          "m": "2-0",
+          "p": 10.3
+        },
+        {
+          "m": "2-1",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-16",
+      "local": "Velez Sarsfield",
+      "visitante": "River Plate",
+      "prob_local": 32.6,
+      "prob_empate": 34.5,
+      "prob_visitante": 32.9,
+      "xg_local": 1.06,
+      "xg_visitante": 1.05,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 35.5,
+      "btts": 43.8,
+      "elo_local": 1339.5,
+      "elo_visitante": 1360.2,
+      "h2h_gd": -0.043,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "1-0",
+          "p": 11.6
+        },
+        {
+          "m": "0-1",
+          "p": 11.5
+        },
+        {
+          "m": "2-1",
+          "p": 7.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Barracas Central",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 44.9,
+      "prob_empate": 31.7,
+      "prob_visitante": 23.4,
+      "xg_local": 1.14,
+      "xg_visitante": 0.83,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.1,
+      "over25": 31.7,
+      "btts": 39.7,
+      "elo_local": 1324.0,
+      "elo_visitante": 1272.4,
+      "h2h_gd": -0.266,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.1
+        },
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.3
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Belgrano",
+      "visitante": "Rosario Central",
+      "prob_local": 37.9,
+      "prob_empate": 31.1,
+      "prob_visitante": 31.0,
+      "xg_local": 1.15,
+      "xg_visitante": 0.96,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.3,
+      "btts": 43.4,
+      "elo_local": 1308.6,
+      "elo_visitante": 1379.3,
+      "h2h_gd": 0.305,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.4
+        },
+        {
+          "m": "2-0",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Central Cordoba",
+      "visitante": "Huracan",
+      "prob_local": 37.6,
+      "prob_empate": 31.1,
+      "prob_visitante": 31.3,
+      "xg_local": 1.08,
+      "xg_visitante": 0.99,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.1,
+      "btts": 42.7,
+      "elo_local": 1246.8,
+      "elo_visitante": 1299.0,
+      "h2h_gd": 0.135,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.9
+        },
+        {
+          "m": "1-0",
+          "p": 12.4
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Defensa y Justicia",
+      "visitante": "Dep. Riestra",
+      "prob_local": 44.5,
+      "prob_empate": 32.7,
+      "prob_visitante": 22.8,
+      "xg_local": 1.13,
+      "xg_visitante": 0.83,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.2,
+      "btts": 39.3,
+      "elo_local": 1301.3,
+      "elo_visitante": 1248.6,
+      "h2h_gd": 0.515,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Gimnasia L.P.",
+      "visitante": "Banfield",
+      "prob_local": 45.7,
+      "prob_empate": 31.2,
+      "prob_visitante": 23.1,
+      "xg_local": 1.27,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 36.5,
+      "btts": 43.4,
+      "elo_local": 1339.6,
+      "elo_visitante": 1259.5,
+      "h2h_gd": 0.319,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Gimnasia Mendoza",
+      "visitante": "Boca Juniors",
+      "prob_local": 31.8,
+      "prob_empate": 30.6,
+      "prob_visitante": 37.6,
+      "xg_local": 0.99,
+      "xg_visitante": 1.12,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 35.3,
+      "btts": 43.5,
+      "elo_local": 1254.9,
+      "elo_visitante": 1384.9,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.4
+        },
+        {
+          "m": "0-1",
+          "p": 12.4
+        },
+        {
+          "m": "1-0",
+          "p": 10.8
+        },
+        {
+          "m": "0-2",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Godoy Cruz",
+      "visitante": "Instituto",
+      "prob_local": 38.9,
+      "prob_empate": 30.9,
+      "prob_visitante": 30.2,
+      "xg_local": 1.14,
+      "xg_visitante": 0.93,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.6,
+      "over25": 34.2,
+      "btts": 42.4,
+      "elo_local": 1265.8,
+      "elo_visitante": 1327.8,
+      "h2h_gd": 0.346,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "0-0",
+          "p": 13.8
+        },
+        {
+          "m": "1-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Lanus",
+      "visitante": "Estudiantes L.P.",
+      "prob_local": 41.4,
+      "prob_empate": 33.0,
+      "prob_visitante": 25.6,
+      "xg_local": 1.19,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 36.0,
+      "btts": 43.8,
+      "elo_local": 1319.2,
+      "elo_visitante": 1293.4,
+      "h2h_gd": 0.447,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "1-0",
+          "p": 12.8
+        },
+        {
+          "m": "0-1",
+          "p": 10.0
+        },
+        {
+          "m": "2-0",
+          "p": 8.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Newells Old Boys",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 40.6,
+      "prob_empate": 32.0,
+      "prob_visitante": 27.4,
+      "xg_local": 1.09,
+      "xg_visitante": 0.94,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 33.3,
+      "btts": 41.8,
+      "elo_local": 1295.1,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.341,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.1
+        },
+        {
+          "m": "2-0",
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Platense",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 36.8,
+      "prob_empate": 33.6,
+      "prob_visitante": 29.6,
+      "xg_local": 1.05,
+      "xg_visitante": 0.91,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.3,
+      "over25": 31.2,
+      "btts": 40.0,
+      "elo_local": 1283.4,
+      "elo_visitante": 1344.4,
+      "h2h_gd": -0.185,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.3
+        },
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-1",
+          "p": 11.7
+        },
+        {
+          "m": "2-0",
+          "p": 7.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Racing Club",
+      "visitante": "Velez Sarsfield",
+      "prob_local": 39.2,
+      "prob_empate": 32.1,
+      "prob_visitante": 28.7,
+      "xg_local": 1.24,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.4,
+      "over25": 37.5,
+      "btts": 44.8,
+      "elo_local": 1290.1,
+      "elo_visitante": 1339.5,
+      "h2h_gd": 0.123,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "1-0",
+          "p": 12.6
+        },
+        {
+          "m": "0-0",
+          "p": 12.4
+        },
+        {
+          "m": "0-1",
+          "p": 9.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "River Plate",
+      "visitante": "Ind. Rivadavia",
+      "prob_local": 54.0,
+      "prob_empate": 28.8,
+      "prob_visitante": 17.2,
+      "xg_local": 1.47,
+      "xg_visitante": 0.79,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.2,
+      "over25": 39.4,
+      "btts": 43.2,
+      "elo_local": 1360.2,
+      "elo_visitante": 1310.5,
+      "h2h_gd": 0.553,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.2
+        },
+        {
+          "m": "1-1",
+          "p": 13.2
+        },
+        {
+          "m": "0-0",
+          "p": 11.5
+        },
+        {
+          "m": "2-0",
+          "p": 11.3
+        },
+        {
+          "m": "2-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "San Lorenzo",
+      "visitante": "Atl. Tucuman",
+      "prob_local": 43.6,
+      "prob_empate": 30.8,
+      "prob_visitante": 25.6,
+      "xg_local": 1.11,
+      "xg_visitante": 0.82,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.8,
+      "over25": 30.2,
+      "btts": 38.5,
+      "elo_local": 1292.2,
+      "elo_visitante": 1259.6,
+      "h2h_gd": 0.441,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.8
+        },
+        {
+          "m": "1-0",
+          "p": 15.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Tigre",
+      "visitante": "Independiente",
+      "prob_local": 39.6,
+      "prob_empate": 33.8,
+      "prob_visitante": 26.6,
+      "xg_local": 1.1,
+      "xg_visitante": 0.87,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.2,
+      "over25": 31.5,
+      "btts": 39.9,
+      "elo_local": 1286.1,
+      "elo_visitante": 1318.2,
+      "h2h_gd": -0.057,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.2
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 10.9
+        },
+        {
+          "m": "2-0",
+          "p": 8.4
+        }
+      ]
+    },
+    {
+      "fecha": "2027-10-30",
+      "local": "Union de Santa Fe",
+      "visitante": "Deportivo Madryn",
+      "prob_local": 51.0,
+      "prob_empate": 29.4,
+      "prob_visitante": 19.6,
+      "xg_local": 1.27,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.9,
+      "over25": 34.3,
+      "btts": 40.8,
+      "elo_local": 1291.7,
+      "elo_visitante": 1108.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.9
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "2-0",
+          "p": 10.2
+        },
+        {
+          "m": "0-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Atl. Tucuman",
+      "visitante": "Barracas Central",
+      "prob_local": 40.4,
+      "prob_empate": 30.5,
+      "prob_visitante": 29.1,
+      "xg_local": 1.12,
+      "xg_visitante": 0.85,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.2,
+      "over25": 31.4,
+      "btts": 39.7,
+      "elo_local": 1259.6,
+      "elo_visitante": 1324.0,
+      "h2h_gd": -0.292,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.2
+        },
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "1-0",
+          "p": 14.4
+        },
+        {
+          "m": "0-1",
+          "p": 10.7
+        },
+        {
+          "m": "2-0",
+          "p": 8.7
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Banfield",
+      "visitante": "Talleres Cordoba",
+      "prob_local": 38.2,
+      "prob_empate": 31.7,
+      "prob_visitante": 30.1,
+      "xg_local": 1.08,
+      "xg_visitante": 1.0,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.7,
+      "over25": 34.5,
+      "btts": 42.9,
+      "elo_local": 1259.5,
+      "elo_visitante": 1274.6,
+      "h2h_gd": 0.024,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.7
+        },
+        {
+          "m": "1-0",
+          "p": 12.3
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-1",
+          "p": 7.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Belgrano",
+      "visitante": "Lanus",
+      "prob_local": 40.2,
+      "prob_empate": 31.1,
+      "prob_visitante": 28.7,
+      "xg_local": 1.17,
+      "xg_visitante": 0.95,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.4,
+      "btts": 43.4,
+      "elo_local": 1308.6,
+      "elo_visitante": 1319.2,
+      "h2h_gd": -0.708,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "1-0",
+          "p": 12.9
+        },
+        {
+          "m": "0-1",
+          "p": 10.2
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Boca Juniors",
+      "visitante": "Godoy Cruz",
+      "prob_local": 53.2,
+      "prob_empate": 28.6,
+      "prob_visitante": 18.2,
+      "xg_local": 1.35,
+      "xg_visitante": 0.79,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.8,
+      "over25": 36.1,
+      "btts": 41.5,
+      "elo_local": 1384.9,
+      "elo_visitante": 1265.8,
+      "h2h_gd": 0.851,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.8
+        },
+        {
+          "m": "1-1",
+          "p": 13.7
+        },
+        {
+          "m": "0-0",
+          "p": 12.9
+        },
+        {
+          "m": "2-0",
+          "p": 10.8
+        },
+        {
+          "m": "2-1",
+          "p": 8.5
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Defensa y Justicia",
+      "visitante": "Sarmiento Junin",
+      "prob_local": 46.5,
+      "prob_empate": 30.9,
+      "prob_visitante": 22.6,
+      "xg_local": 1.28,
+      "xg_visitante": 0.86,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.1,
+      "over25": 35.9,
+      "btts": 42.7,
+      "elo_local": 1301.3,
+      "elo_visitante": 1272.4,
+      "h2h_gd": 0.277,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.1
+        },
+        {
+          "m": "1-0",
+          "p": 13.9
+        },
+        {
+          "m": "0-0",
+          "p": 13.0
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        },
+        {
+          "m": "0-1",
+          "p": 9.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Dep. Riestra",
+      "visitante": "Central Cordoba",
+      "prob_local": 44.2,
+      "prob_empate": 31.7,
+      "prob_visitante": 24.1,
+      "xg_local": 1.18,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.1,
+      "over25": 31.7,
+      "btts": 39.3,
+      "elo_local": 1248.6,
+      "elo_visitante": 1246.8,
+      "h2h_gd": 0.093,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.1
+        },
+        {
+          "m": "0-0",
+          "p": 15.0
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Deportivo Madryn",
+      "visitante": "River Plate",
+      "prob_local": 28.2,
+      "prob_empate": 27.0,
+      "prob_visitante": 44.8,
+      "xg_local": 0.95,
+      "xg_visitante": 1.17,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 35.5,
+      "btts": 43.4,
+      "elo_local": 1108.2,
+      "elo_visitante": 1360.2,
+      "h2h_gd": 0.0,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 13.2
+        },
+        {
+          "m": "0-1",
+          "p": 12.9
+        },
+        {
+          "m": "1-0",
+          "p": 10.2
+        },
+        {
+          "m": "0-2",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Estudiantes L.P.",
+      "visitante": "Union de Santa Fe",
+      "prob_local": 43.0,
+      "prob_empate": 31.8,
+      "prob_visitante": 25.2,
+      "xg_local": 1.22,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.3,
+      "over25": 35.2,
+      "btts": 42.6,
+      "elo_local": 1293.4,
+      "elo_visitante": 1291.7,
+      "h2h_gd": -0.304,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-0",
+          "p": 13.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.6
+        },
+        {
+          "m": "2-0",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Huracan",
+      "visitante": "Newells Old Boys",
+      "prob_local": 42.1,
+      "prob_empate": 31.6,
+      "prob_visitante": 26.3,
+      "xg_local": 1.17,
+      "xg_visitante": 0.83,
+      "marcador_probable": "0-0",
+      "prob_marcador": 14.7,
+      "over25": 32.3,
+      "btts": 40.1,
+      "elo_local": 1299.0,
+      "elo_visitante": 1295.1,
+      "h2h_gd": -0.565,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.3
+        },
+        {
+          "m": "0-1",
+          "p": 10.1
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Ind. Rivadavia",
+      "visitante": "Racing Club",
+      "prob_local": 41.6,
+      "prob_empate": 31.8,
+      "prob_visitante": 26.6,
+      "xg_local": 1.21,
+      "xg_visitante": 1.01,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 38.4,
+      "btts": 45.9,
+      "elo_local": 1310.5,
+      "elo_visitante": 1290.1,
+      "h2h_gd": 0.521,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.0
+        },
+        {
+          "m": "1-0",
+          "p": 11.9
+        },
+        {
+          "m": "0-1",
+          "p": 9.8
+        },
+        {
+          "m": "2-1",
+          "p": 8.0
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Independiente",
+      "visitante": "Gimnasia Mendoza",
+      "prob_local": 47.7,
+      "prob_empate": 29.5,
+      "prob_visitante": 22.8,
+      "xg_local": 1.27,
+      "xg_visitante": 0.81,
+      "marcador_probable": "1-0",
+      "prob_marcador": 14.7,
+      "over25": 34.6,
+      "btts": 41.1,
+      "elo_local": 1318.2,
+      "elo_visitante": 1254.9,
+      "h2h_gd": -0.952,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 14.7
+        },
+        {
+          "m": "1-1",
+          "p": 14.0
+        },
+        {
+          "m": "0-0",
+          "p": 13.6
+        },
+        {
+          "m": "2-0",
+          "p": 10.1
+        },
+        {
+          "m": "0-1",
+          "p": 8.9
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Instituto",
+      "visitante": "Gimnasia L.P.",
+      "prob_local": 44.6,
+      "prob_empate": 31.4,
+      "prob_visitante": 24.0,
+      "xg_local": 1.27,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.2,
+      "over25": 36.5,
+      "btts": 43.4,
+      "elo_local": 1327.8,
+      "elo_visitante": 1339.6,
+      "h2h_gd": 0.974,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "1-0",
+          "p": 13.5
+        },
+        {
+          "m": "0-0",
+          "p": 12.8
+        },
+        {
+          "m": "2-0",
+          "p": 9.3
+        },
+        {
+          "m": "0-1",
+          "p": 9.1
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Platense",
+      "visitante": "Tigre",
+      "prob_local": 39.2,
+      "prob_empate": 33.5,
+      "prob_visitante": 27.3,
+      "xg_local": 1.07,
+      "xg_visitante": 0.88,
+      "marcador_probable": "0-0",
+      "prob_marcador": 15.4,
+      "over25": 30.9,
+      "btts": 39.6,
+      "elo_local": 1283.4,
+      "elo_visitante": 1286.1,
+      "h2h_gd": 0.258,
+      "top_marcadores": [
+        {
+          "m": "0-0",
+          "p": 15.4
+        },
+        {
+          "m": "1-1",
+          "p": 14.6
+        },
+        {
+          "m": "1-0",
+          "p": 14.1
+        },
+        {
+          "m": "0-1",
+          "p": 11.3
+        },
+        {
+          "m": "2-0",
+          "p": 8.2
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Rosario Central",
+      "visitante": "San Lorenzo",
+      "prob_local": 47.5,
+      "prob_empate": 31.1,
+      "prob_visitante": 21.4,
+      "xg_local": 1.17,
+      "xg_visitante": 0.8,
+      "marcador_probable": "1-0",
+      "prob_marcador": 15.1,
+      "over25": 31.6,
+      "btts": 39.2,
+      "elo_local": 1379.3,
+      "elo_visitante": 1292.2,
+      "h2h_gd": -0.012,
+      "top_marcadores": [
+        {
+          "m": "1-0",
+          "p": 15.1
+        },
+        {
+          "m": "0-0",
+          "p": 15.1
+        },
+        {
+          "m": "1-1",
+          "p": 14.2
+        },
+        {
+          "m": "0-1",
+          "p": 9.9
+        },
+        {
+          "m": "2-0",
+          "p": 9.6
+        }
+      ]
+    },
+    {
+      "fecha": "2027-11-06",
+      "local": "Velez Sarsfield",
+      "visitante": "Argentinos Jrs",
+      "prob_local": 38.5,
+      "prob_empate": 34.8,
+      "prob_visitante": 26.7,
+      "xg_local": 1.14,
+      "xg_visitante": 0.89,
+      "marcador_probable": "1-1",
+      "prob_marcador": 14.5,
+      "over25": 33.2,
+      "btts": 41.4,
+      "elo_local": 1339.5,
+      "elo_visitante": 1344.4,
+      "h2h_gd": -0.497,
+      "top_marcadores": [
+        {
+          "m": "1-1",
+          "p": 14.5
+        },
+        {
+          "m": "0-0",
+          "p": 14.3
+        },
+        {
+          "m": "1-0",
+          "p": 13.7
+        },
+        {
+          "m": "0-1",
+          "p": 10.5
+        },
+        {
+          "m": "2-0",
+          "p": 8.5
+        }
+      ]
+    }
+  ]
 }

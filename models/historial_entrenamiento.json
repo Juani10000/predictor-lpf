@@ -8,5 +8,16 @@
     "rps_test": 0.2128,
     "logloss_baseline": 1.0819,
     "acepto_modelo": true
+  },
+  {
+    "fecha_corrida": "2026-12-31 21:37",
+    "datos_hasta": "2026-12-12",
+    "partidos_totales": 6491,
+    "partidos_nuevos": 1,
+    "fuente": "pitchapi",
+    "logloss_test": 1.0607,
+    "rps_test": 0.2119,
+    "logloss_baseline": 1.0819,
+    "acepto_modelo": true
   }
 ]
