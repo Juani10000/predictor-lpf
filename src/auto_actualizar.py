@@ -1,5 +1,5 @@
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,11 @@ import sys
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
+if str(RAIZ / "src") not in sys.path:
+    sys.path.insert(0, str(RAIZ / "src"))
+
+from parsear_pitchapi import norm_eq  # noqa: E402
+
 ARCHIVO_RAW = RAIZ / "data" / "raw_arg.csv"
 ARCHIVO_LIMPIO = RAIZ / "data" / "partidos_arg.csv"
 ARCHIVO_STATS = RAIZ / "data" / "stats_arg.csv"
@@ -75,6 +80,37 @@ def leer_resumen_dataset():
     return len(df), df["fecha"].max()
 
 
+def merge_sin_perder(prev_df: pd.DataFrame, nuevo_df: pd.DataFrame) -> pd.DataFrame:
+    """Conserva partidos previos que football-data aun no tenga (ej. ya bajados desde PitchAPI)."""
+    if prev_df.empty:
+        return nuevo_df
+    claves_nuevo = set()
+    for r in nuevo_df.itertuples(index=False):
+        claves_nuevo.add((r.fecha.strftime("%Y-%m-%d"), norm_eq(r.equipo_local), norm_eq(r.equipo_visitante)))
+
+    extras = []
+    for r in prev_df.itertuples(index=False):
+        nl, nv = norm_eq(r.equipo_local), norm_eq(r.equipo_visitante)
+        existe = any(
+            ((r.fecha + timedelta(days=off)).strftime("%Y-%m-%d"), nl, nv) in claves_nuevo
+            for off in (0, -1, 1)
+        )
+        if not existe:
+            extras.append({
+                "fecha": r.fecha,
+                "equipo_local": r.equipo_local,
+                "equipo_visitante": r.equipo_visitante,
+                "goles_local": r.goles_local,
+                "goles_visitante": r.goles_visitante,
+            })
+
+    if not extras:
+        return nuevo_df
+    comb = pd.concat([nuevo_df, pd.DataFrame(extras)], ignore_index=True)
+    comb = comb.sort_values(["fecha", "equipo_local", "equipo_visitante"]).reset_index(drop=True)
+    return comb
+
+
 def validar_dataset(filas_previas: int):
     req = {"fecha", "equipo_local", "equipo_visitante", "goles_local", "goles_visitante"}
     df = pd.read_csv(ARCHIVO_LIMPIO, parse_dates=["fecha"], encoding="utf-8")
@@ -108,33 +144,53 @@ def registrar_historial(entrada: dict):
 def ejecutar(forzar: bool = False):
     backup = hacer_backup()
     filas_previas, fecha_previa = leer_resumen_dataset()
+    prev_df = (
+        pd.read_csv(ARCHIVO_LIMPIO, parse_dates=["fecha"], encoding="utf-8")
+        if ARCHIVO_LIMPIO.exists()
+        else pd.DataFrame()
+    )
     print(f"Estado previo: {filas_previas} partidos (hasta {fecha_previa.date() if pd.notna(fecha_previa) else 'N/A'})")
 
     try:
-        # 1. Descargar datos frescos
-        salida_dl = correr_script("src/obtener_datos.py")
-        if "No se pudo descargar" in salida_dl:
-            print("Aviso: no se pudo descargar la fuente remota. Conservo datos actuales.")
-            restaurar_backup(backup)
-            return
-
-        # 2. Limpiar y validar integridad
-        correr_script("src/limpiar_datos.py")
-        filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
-
-        # 2b. Sincronizar proximos partidos y stats xG incrementales desde PitchAPI
+        # 1. FUENTE PRINCIPAL: PitchAPI (resultados nuevos + proximos + stats xG)
+        pitchapi_ok = False
         proximos_cambiaron = False
         stats_nuevos = 0
+        fuente_usada = "pitchapi"
+
         try:
             salida_api = correr_script("src/sync_pitchapi.py")
             print(salida_api.strip())
+            m_ok = re.search(r"PITCHAPI_OK=(\d+)", salida_api)
             m_prox = re.search(r"PROXIMOS_CAMBIARON=(\d+)", salida_api)
             m_stats = re.search(r"STATS_NUEVOS=(\d+)", salida_api)
+            pitchapi_ok = bool(m_ok and int(m_ok.group(1)) == 1)
             proximos_cambiaron = bool(m_prox and int(m_prox.group(1)) == 1)
             stats_nuevos = int(m_stats.group(1)) if m_stats else 0
         except Exception as api_err:
-            print(f"Aviso: fallo sync_pitchapi.py ({api_err}). Continuo sin actualizar stats/proximos de API.")
+            print(f"Aviso: fallo PitchAPI ({api_err}).")
+            pitchapi_ok = False
 
+        # 2. RESPALDO (solo si PitchAPI no respondio / sin clave / vacio): football-data.co.uk
+        if not pitchapi_ok:
+            fuente_usada = "football-data (respaldo)"
+            print("Activando respaldo: football-data.co.uk...")
+            salida_dl = correr_script("src/obtener_datos.py")
+            if "No se pudo descargar" in salida_dl:
+                print("Aviso: tampoco respondio el respaldo football-data. Conservo datos actuales.")
+                restaurar_backup(backup)
+                return
+            correr_script("src/limpiar_datos.py")
+            if not prev_df.empty and ARCHIVO_LIMPIO.exists():
+                nuevo_df = pd.read_csv(ARCHIVO_LIMPIO, parse_dates=["fecha"], encoding="utf-8")
+                combinado = merge_sin_perder(prev_df, nuevo_df)
+                if len(combinado) > len(nuevo_df):
+                    combinado_out = combinado.copy()
+                    combinado_out["fecha"] = combinado_out["fecha"].dt.strftime("%Y-%m-%d")
+                    combinado_out.to_csv(ARCHIVO_LIMPIO, index=False, encoding="utf-8")
+
+        # 3. Validar integridad del dataset final
+        filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
         partidos_nuevos = filas_nuevas - filas_previas
         hay_novedad = partidos_nuevos > 0 or (
             pd.notna(fecha_nueva) and (pd.isna(fecha_previa) or fecha_nueva > fecha_previa)
@@ -150,16 +206,16 @@ def ejecutar(forzar: bool = False):
                 print(f"Stats actualizadas (+{stats_nuevos} partidos en stats_arg.csv). No hace falta reentrenar hoy.")
                 return
             print(
-                f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos). "
+                f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos) [{fuente_usada}]. "
                 "No hace falta reentrenar."
             )
             restaurar_backup(backup)
             return
 
-        motivo = "ejecucion forzada" if (forzar and not hay_novedad) else f"+{partidos_nuevos} partidos nuevos"
+        motivo = "ejecucion forzada" if (forzar and not hay_novedad) else f"+{partidos_nuevos} partidos nuevos ({fuente_usada})"
         print(f"Reentrenando modelo ({motivo})...")
 
-        # 3. Reentrenar
+        # 4. Reentrenar
         salida_ent = correr_script("src/entrenar_modelo.py")
         print(salida_ent.strip())
 
@@ -187,6 +243,7 @@ def ejecutar(forzar: bool = False):
                 "datos_hasta": fecha_nueva.strftime("%Y-%m-%d"),
                 "partidos_totales": filas_nuevas,
                 "partidos_nuevos": partidos_nuevos,
+                "fuente": fuente_usada,
                 "logloss_test": ll_v3,
                 "rps_test": rps_v3,
                 "logloss_baseline": ll_base,
@@ -194,11 +251,11 @@ def ejecutar(forzar: bool = False):
             })
             return
 
-        # 4. Regenerar predicciones y dashboard web
+        # 5. Regenerar predicciones y dashboard web
         salida_pred = correr_script("src/predecir.py")
         print(salida_pred.strip())
 
-        # 4b. Descargar escudos faltantes (activos, descendidos e historicos) sin frenar el pipeline
+        # 5b. Descargar escudos faltantes sin frenar el pipeline
         try:
             salida_esc = correr_script("src/gestionar_escudos.py", ["--auto"])
             print(salida_esc.strip())
@@ -208,7 +265,7 @@ def ejecutar(forzar: bool = False):
         except Exception as esc_err:
             print(f"Aviso: no se pudieron actualizar escudos ({esc_err}). Continuo igual.")
 
-        # 5. Actualizar efectividad historica sin fuga de datos
+        # 6. Actualizar efectividad historica sin fuga de datos
         salida_eff = correr_script("src/evaluar_efectividad.py")
         print(salida_eff.strip())
 
@@ -217,12 +274,13 @@ def ejecutar(forzar: bool = False):
             "datos_hasta": fecha_nueva.strftime("%Y-%m-%d"),
             "partidos_totales": filas_nuevas,
             "partidos_nuevos": partidos_nuevos,
+            "fuente": fuente_usada,
             "logloss_test": ll_v3,
             "rps_test": rps_v3,
             "logloss_baseline": ll_base,
             "acepto_modelo": True,
         })
-        print("OK: pipeline automatico completado.")
+        print(f"OK: pipeline automatico completado ({fuente_usada}).")
 
     except Exception as err:
         print(f"ERROR en auto-actualizacion: {err}")
