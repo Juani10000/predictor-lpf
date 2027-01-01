@@ -275,3 +275,31 @@
   .mt-fab { left: 10px; bottom: 14px; padding: 8px 12px; font-size: 12px; }
   .mt-body { padding: 12px; }
 }
+
+/* MT_CLEAR_V3 */
+.mt-fab {
+  z-index: 9999 !important;
+  left: 18px !important;
+  bottom: 20px !important;
+  padding: 13px 20px !important;
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  color: #0b1612 !important;
+  background: linear-gradient(135deg, #fcd34d, #f59e0b) !important;
+  border: 2px solid #fef3c7 !important;
+  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.42), 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+}
+.mt-fab:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background: linear-gradient(135deg, #fde68a, #fbbf24) !important;
+}
+.mt-fab-dot {
+  width: 10px !important;
+  height: 10px !important;
+  background: #0b1612 !important;
+  box-shadow: 0 0 0 3px rgba(11, 22, 18, 0.22) !important;
+}
+.mt-overlay { z-index: 10000 !important; background: rgba(4, 10, 8, 0.88) !important; }
+.mt-modal { background: #10201a !important; border-color: rgba(251, 191, 36, 0.45) !important; }
+.mt-card { background: #142821 !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+.mt-shot-dot { stroke-opacity: 1 !important; }

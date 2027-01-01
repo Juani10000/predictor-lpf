@@ -108,7 +108,7 @@
   }
 
   function radiusForXg(xg) {
-    return Math.max(4.8, Math.min(18, 4.2 + Math.sqrt(Math.max(0, xg)) * 14));
+    return Math.max(6.4, Math.min(19, 5.2 + Math.sqrt(Math.max(0, xg)) * 14));
   }
 
   function shotVisualProps(ev, teamColor) {
@@ -122,9 +122,9 @@
       return { fill: "#fb923c", stroke: "#ffffff", sw: 1.6, op: 0.9, dash: "3,2" };
     }
     if (ev === "blocked") {
-      return { fill: teamColor, stroke: "#0f172a", sw: 1.2, op: 0.42, dash: "" };
+      return { fill: teamColor, stroke: "#ffffff", sw: 1.4, op: 0.78, dash: "" };
     }
-    return { fill: teamColor, stroke: teamColor, sw: 1.3, op: 0.36, dash: "" };
+    return { fill: teamColor, stroke: "#ffffff", sw: 1.5, op: 0.72, dash: "" };
   }
 
   function buildFullPitchSvg(shots, meta) {
@@ -142,7 +142,7 @@
     var stripes = "";
     for (var i = 0; i < 12; i++) {
       if (i % 2 === 0) {
-        stripes += '<rect x="' + (i * W / 12) + '" y="0" width="' + (W / 12 + 0.5) + '" height="' + H + '" fill="#1b432d" opacity="0.55"/>';
+        stripes += '<rect x="' + (i * W / 12) + '" y="0" width="' + (W / 12 + 0.5) + '" height="' + H + '" fill="#246e45" opacity="0.72"/>';
       }
     }
 
@@ -164,9 +164,9 @@
 
     return '' +
       '<svg class="mt-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa de tiros en cancha completa">' +
-      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#153524"/>' +
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#1d5b39"/>' +
       stripes +
-      '<g fill="none" stroke="rgba(226,244,234,0.45)" stroke-width="2.4">' +
+      '<g fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.4">' +
         '<rect x="2" y="2" width="' + (W - 4) + '" height="' + (H - 4) + '"/>' +
         '<line x1="' + (W / 2) + '" y1="0" x2="' + (W / 2) + '" y2="' + H + '"/>' +
         '<circle cx="' + (W / 2) + '" cy="' + (H / 2) + '" r="' + rMid.toFixed(1) + '"/>' +
@@ -200,7 +200,7 @@
     var stripes = "";
     for (var i = 0; i < 8; i++) {
       if (i % 2 === 0) {
-        stripes += '<rect x="0" y="' + (topPad + i * (H - topPad) / 8) + '" width="' + W + '" height="' + ((H - topPad) / 8 + 0.5) + '" fill="#1b432d" opacity="0.5"/>';
+        stripes += '<rect x="0" y="' + (topPad + i * (H - topPad) / 8) + '" width="' + W + '" height="' + ((H - topPad) / 8 + 0.5) + '" fill="#246e45" opacity="0.72"/>';
       }
     }
 
@@ -223,9 +223,9 @@
 
     return '' +
       '<svg class="mt-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa de tiros en media cancha">' +
-      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#153524"/>' +
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#1d5b39"/>' +
       stripes +
-      '<g fill="none" stroke="rgba(226,244,234,0.48)" stroke-width="2.2">' +
+      '<g fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2">' +
         '<rect x="2" y="' + topPad + '" width="' + (W - 4) + '" height="' + (H - topPad - 2) + '"/>' +
         '<rect x="' + ((W - goalW) / 2).toFixed(1) + '" y="' + (topPad - 14) + '" width="' + goalW.toFixed(1) + '" height="14"/>' +
         '<rect x="' + ((W - penW) / 2).toFixed(1) + '" y="' + topPad + '" width="' + penW.toFixed(1) + '" height="' + penH.toFixed(1) + '"/>' +
