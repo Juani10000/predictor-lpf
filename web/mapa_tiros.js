@@ -471,7 +471,8 @@
         st.search = srch.value;
         var curPos = srch.selectionStart || st.search.length;
         render();
-        var reSrch = st.overlayEl.querySelector("#mt-search");
+        var rootEl = getRootEl();
+        var reSrch = rootEl ? rootEl.querySelector("#mt-search") : null;
         if (reSrch) { reSrch.focus(); reSrch.setSelectionRange(curPos, curPos); }
       });
     }
@@ -614,11 +615,17 @@
     });
   }
 
+  function getRootEl() {
+    return st.inlineEl || st.overlayEl;
+  }
+
   function render() {
-    if (!st.overlayEl) return;
-    var body = st.overlayEl.querySelector("#mt-body");
-    var sub = st.overlayEl.querySelector("#mt-sub");
-    st.overlayEl.querySelectorAll(".mt-tab").forEach(function (b) {
+    var root = getRootEl();
+    if (!root) return;
+    var body = root.querySelector("#mt-body");
+    var sub = root.querySelector("#mt-sub");
+    if (!body) return;
+    root.querySelectorAll(".mt-tab").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-tab") === st.tab);
     });
 
@@ -702,7 +709,71 @@
       });
   }
 
+  function ensureInline() {
+    if (st.inlineEl) return st.inlineEl;
+    var host = document.getElementById("mapapanel-tiros");
+    if (!host) return null;
+    var box = document.createElement("div");
+    box.id = "mt-inline";
+    box.className = "mt-inline";
+    box.innerHTML = '' +
+      '<div class="mt-head">' +
+        '<div class="mt-title-wrap"><h2 class="mt-title">Mapa de Tiros</h2><div class="mt-sub" id="mt-sub">Datos de PitchAPI</div></div>' +
+      '</div>' +
+      '<div class="mt-tabs">' +
+        '<button type="button" class="mt-tab active" data-tab="match">Por partido</button>' +
+        '<button type="button" class="mt-tab" data-tab="team">Por equipo</button>' +
+      '</div>' +
+      '<div class="mt-body" id="mt-body"></div>';
+    host.innerHTML = "";
+    host.appendChild(box);
+    box.querySelectorAll(".mt-tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        st.tab = b.getAttribute("data-tab");
+        st.selectedShot = null;
+        render();
+      });
+    });
+    st.inlineEl = box;
+    return box;
+  }
+
+  function activarSubtabMapa(id) {
+    document.querySelectorAll(".mapa-subtab-btn").forEach(function (btn) {
+      var act = btn.getAttribute("data-mapatab") === id;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", act ? "true" : "false");
+    });
+    document.querySelectorAll(".mapa-subtab-panel").forEach(function (panel) {
+      panel.classList.toggle("active", panel.id === "mapapanel-" + id);
+    });
+    if (id === "tiros") {
+      ensureInline();
+      if (!st.data && !st.loading) loadData();
+      else render();
+    }
+  }
+
+  function initMapaSubtabs() {
+    document.querySelectorAll(".mapa-subtab-btn").forEach(function (btn) {
+      if (btn.dataset.mtBound === "1") return;
+      btn.dataset.mtBound = "1";
+      btn.addEventListener("click", function () {
+        activarSubtabMapa(btn.getAttribute("data-mapatab"));
+      });
+    });
+  }
+
   function open() {
+    var inlineHost = document.getElementById("mapapanel-tiros");
+    if (inlineHost) {
+      var tabBtn = document.querySelector('.tab-btn[data-tab="mapa"]');
+      if (tabBtn && !tabBtn.classList.contains("active")) tabBtn.click();
+      activarSubtabMapa("tiros");
+      var sec = document.getElementById("panel-mapa");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var ov = ensureOverlay();
     ov.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -728,6 +799,15 @@
   }
 
   function boot() {
+    var inlineHost = document.getElementById("mapapanel-tiros");
+    if (inlineHost) {
+      initMapaSubtabs();
+      if (inlineHost.classList.contains("active")) {
+        ensureInline();
+        if (!st.data) loadData();
+      }
+      return;
+    }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.id = "mt-fab";

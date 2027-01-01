@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./v2.css?v=v51_213613" />
   <link rel="stylesheet" href="./impostor.css?v=imp_132108" />
   <link rel="stylesheet" href="./dt_tribuna.css?v=dtt3_144219" />
-  <link rel="stylesheet" href="./mapa_tiros.css?v=mt3_20270101" />
+  <link rel="stylesheet" href="./mapa_tiros.css?v=mt4_20270101" />
 </head>
 <body>
   <div class="app-shell">
@@ -325,40 +325,51 @@
 
     <!-- TAB 3: Mapa Ataque vs Defensa -->
     <section id="panel-mapa" class="tab-panel" role="tabpanel">
-      <div class="panel-head">
-        <div>
-          <h2>¿Quién ataca y quién defiende mejor?</h2>
-          <p>Tocá cualquier escudo para resaltarlo. Arriba a la derecha están los equipos que más atacan y menos reciben.</p>
-        </div>
-        <button id="btn-mapa-zoom" class="btn" type="button">Acercar</button>
+      <div class="mapa-subtabs" role="tablist" aria-label="Tipos de mapa">
+        <button type="button" class="mapa-subtab-btn active" role="tab" aria-selected="true" data-mapatab="ataque">Ataque y defensa</button>
+        <button type="button" class="mapa-subtab-btn" role="tab" aria-selected="false" data-mapatab="tiros">Mapa de tiros</button>
       </div>
 
-      <div class="card map-controls-card">
-        <div class="map-controls">
-          <div class="field">
-            <label for="mapa-modo">Métrica</label>
-            <select id="mapa-modo" class="select">
-              <option value="modelo">Actual (ataque vs defensa)</option>
-              <option value="historico">Goles por partido (a favor y en contra)</option>
-            </select>
+      <div id="mapapanel-ataque" class="mapa-subtab-panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>¿Quién ataca y quién defiende mejor?</h2>
+            <p>Tocá cualquier escudo para resaltarlo. Arriba a la derecha están los equipos que más atacan y menos reciben.</p>
           </div>
-          <div class="field">
-            <label for="mapa-club-sel">Destacar club</label>
-            <select id="mapa-club-sel" class="select"></select>
+          <button id="btn-mapa-zoom" class="btn" type="button">Acercar</button>
+        </div>
+
+        <div class="card map-controls-card">
+          <div class="map-controls">
+            <div class="field">
+              <label for="mapa-modo">Métrica</label>
+              <select id="mapa-modo" class="select">
+                <option value="modelo">Actual (ataque vs defensa)</option>
+                <option value="historico">Goles por partido (a favor y en contra)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mapa-club-sel">Destacar club</label>
+              <select id="mapa-club-sel" class="select"></select>
+            </div>
           </div>
+        </div>
+
+        <div id="mapa-resumen" class="map-kpi-grid"></div>
+
+        <div class="map-layout">
+          <div class="card map-chart-card">
+            <div id="mapa-scroll-wrap" class="map-scroll-wrap">
+              <div id="mapa-svg-wrap" class="map-svg-wrap"></div>
+            </div>
+          </div>
+
+          <div id="mapa-detalle" class="card map-detail-card"></div>
         </div>
       </div>
 
-      <div id="mapa-resumen" class="map-kpi-grid"></div>
-
-      <div class="map-layout">
-        <div class="card map-chart-card">
-          <div id="mapa-scroll-wrap" class="map-scroll-wrap">
-            <div id="mapa-svg-wrap" class="map-svg-wrap"></div>
-          </div>
-        </div>
-
-        <div id="mapa-detalle" class="card map-detail-card"></div>
+      <div id="mapapanel-tiros" class="mapa-subtab-panel" role="tabpanel">
+        <div class="mt-empty">Tocá "Mapa de tiros" para cargar los remates.</div>
       </div>
     </section>
 
@@ -596,6 +607,6 @@
   <script src="./impostor.js?v=imp_132108" defer></script>
   <script src="./la_posta_data.js?v=lpd1_20261231" defer></script>
   <script src="./dt_tribuna.js?v=dtt3_json1" defer></script>
-  <script src="./mapa_tiros.js?v=mt3_20270101" defer></script>
+  <script src="./mapa_tiros.js?v=mt4_20270101" defer></script>
 </body>
 </html>
