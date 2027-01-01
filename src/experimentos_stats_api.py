@@ -63,8 +63,7 @@ def cargar_alineado() -> pd.DataFrame:
                 if col not in ("fecha", "equipo_local", "equipo_visitante"):
                     fila[col] = val(v)
             filas.append(fila)
-    df = pd.DataFrame(filas).sort_values("fecha").reset_index(drop=True)
-    return df
+    return pd.DataFrame(filas).sort_values("fecha").reset_index(drop=True)
 
 
 def poisson_1x2(lam_l: float, lam_v: float, rho: float = -0.09, max_k: int = 8) -> tuple[float, float, float]:
@@ -99,29 +98,28 @@ def poisson_1x2(lam_l: float, lam_v: float, rho: float = -0.09, max_k: int = 8) 
 
 
 def evaluar_senal(df: pd.DataFrame, nombre: str, fn_obs, ajuste_roja: bool = False, alpha: float = 0.14, warmup: int = 250) -> dict:
-    # Ratings EMA multiplicativos en espacio de goles (0 fuga de datos)
     atk = defaultdict(lambda: 1.0)
     dfn = defaultdict(lambda: 1.0)
     prom_l_ema = 1.20
     prom_v_ema = 0.92
-    media_global = 1.06
 
-    # Escalar senal proxy a la misma media que goles para comparar justo
+    # Escala calculada SOLO sobre warmup (sin fuga de datos)
+    warm_df = df.iloc[:warmup]
     raw_vals = []
-    for r in df.itertuples(index=False):
+    for r in warm_df.itertuples(index=False):
         s_l, s_v = fn_obs(r._asdict())
         if math.isfinite(s_l) and math.isfinite(s_v):
             raw_vals.append(s_l)
             raw_vals.append(s_v)
-    mean_sig = float(np.mean(raw_vals)) if raw_vals else media_global
-    escala = (float(df[["gl", "gv"]].values.mean()) / mean_sig) if mean_sig > 0 else 1.0
+    mean_sig = float(np.mean(raw_vals)) if raw_vals else 1.06
+    mean_goles_warm = float(warm_df[["gl", "gv"]].values.mean())
+    escala = (mean_goles_warm / mean_sig) if mean_sig > 0 else 1.0
 
     lls, rpss, accs = [], [], []
     for idx, r in enumerate(df.itertuples(index=False)):
         el, ev = r.local, r.visita
         gl, gv = r.gl, r.gv
 
-        # 1) Predecir ANTES de actualizar
         if idx >= warmup:
             lam_l = prom_l_ema * atk[el] * dfn[ev]
             lam_v = prom_v_ema * atk[ev] * dfn[el]
@@ -132,14 +130,12 @@ def evaluar_senal(df: pd.DataFrame, nombre: str, fn_obs, ajuste_roja: bool = Fal
 
             y = 0 if gl > gv else (1 if gl == gv else 2)
             lls.append(-math.log(probs[y]))
-            # RPS ordenado: [L, E, V]
             o = [1.0 if y == 0 else 0.0, 1.0 if y == 1 else 0.0, 1.0 if y == 2 else 0.0]
             c_p0, c_p1 = probs[0], probs[0] + probs[1]
             c_o0, c_o1 = o[0], o[0] + o[1]
             rpss.append(0.5 * ((c_p0 - c_o0) ** 2 + (c_p1 - c_o1) ** 2))
             accs.append(1.0 if int(np.argmax(probs)) == y else 0.0)
 
-        # 2) Actualizar DESPUES del partido
         d = r._asdict()
         obs_l, obs_v = fn_obs(d)
         if not (math.isfinite(obs_l) and math.isfinite(obs_v)):
@@ -153,7 +149,6 @@ def evaluar_senal(df: pd.DataFrame, nombre: str, fn_obs, ajuste_roja: bool = Fal
             rl, rv = val(d.get("rojas_l"), 0.0), val(d.get("rojas_v"), 0.0)
             ml, mv = val(d.get("min_roja_l"), 90.0), val(d.get("min_roja_v"), 90.0)
             if (rl > 0 and ml < 70) or (rv > 0 and mv < 70):
-                # Roja temprana distorsiona el partido: reducir peso de actualizacion
                 a_eff = alpha * 0.45
 
         prom_l_ema = (1 - 0.015) * prom_l_ema + 0.015 * max(0.2, min(4.0, float(gl)))
@@ -225,7 +220,7 @@ def main() -> None:
     base_xg = next(r for r in res if r["senal"].startswith("2."))
 
     print(f"\nEvaluados fuera de muestra: {base_gol['evaluados']} partidos (warmup={warmup})\n")
-    print(f"{'Señal':<34} {'LogLoss':>9} {'Δ vs xG':>9} {'RPS':>8} {'1X2 %':>7}")
+    print(f"{'Señal':<34} {'LogLoss':>9} {'Delta xG':>9} {'RPS':>8} {'1X2 %':>7}")
     print("-" * 72)
     for r in res_ord:
         d_xg = r["logloss"] - base_xg["logloss"]
