@@ -131,6 +131,47 @@ def mapear_equipo(nombre_raw: str, norm_to_canon: dict[str, str]) -> str:
     return norm_to_canon.get(norm_eq(limpio), limpio)
 
 
+
+MAX_DIAS_PROXIMO = 35
+DIAS_VENTANA_FECHA = 4
+
+
+def filtrar_proximos_ventana(
+    filas: list[tuple[str, str, str]],
+    hoy_limite: str,
+    max_dias_proximo: int = MAX_DIAS_PROXIMO,
+    dias_ventana_fecha: int = DIAS_VENTANA_FECHA,
+) -> list[tuple[str, str, str]]:
+    """Descarta pasados, fixtures lejanos (>35 dias) y recorta a la proxima fecha."""
+    validas = []
+    for f, l, v in filas:
+        fs = str(f or "").strip()[:10]
+        try:
+            datetime.strptime(fs, "%Y-%m-%d")
+        except ValueError:
+            continue
+        if fs >= hoy_limite:
+            validas.append((fs, l, v))
+    unicos = sorted(set(validas))
+    if not unicos:
+        return []
+    hoy_ar = datetime.now(TZ_AR).date()
+    f_min = datetime.strptime(unicos[0][0], "%Y-%m-%d").date()
+    dias_hasta = (f_min - hoy_ar).days
+    if dias_hasta > max_dias_proximo:
+        print(
+            f"[AVISO] Proximo partido mas cercano es {f_min.isoformat()} "
+            f"({dias_hasta} dias adelante > {max_dias_proximo}); "
+            f"se descartan {len(unicos)} partidos lejanos/provisorios."
+        )
+        return []
+    f_fin = (f_min + timedelta(days=dias_ventana_fecha)).isoformat()
+    en_ventana = [t for t in unicos if t[0] <= f_fin]
+    if len(unicos) > len(en_ventana):
+        print(f"[INFO] Ventana proximos: {f_min.isoformat()}..{f_fin} ({len(en_ventana)} de {len(unicos)}).")
+    return en_ventana
+
+
 def escribir_proximos(filas: list[tuple[str, str, str]]) -> bool:
     P_PROXIMOS.parent.mkdir(parents=True, exist_ok=True)
     filas_unicas = sorted(set(filas), key=lambda x: (x[0], x[1], x[2]))
@@ -349,6 +390,7 @@ def main() -> None:
         tmp_p.replace(P_PARTIDOS)
 
     # Guardar proximos_partidos.csv
+    proximos = filtrar_proximos_ventana(proximos, hoy_limite)
     proximos_cambiaron = escribir_proximos(proximos)
 
     # Descargar stats incrementales (incluyendo partidos recien agregados)
