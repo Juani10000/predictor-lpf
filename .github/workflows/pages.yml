@@ -7,7 +7,7 @@ on:
       - "web/**"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Auto-actualizar y reentrenar LPF"]
+    workflows: ["Auto-actualizar y reentrenar LPF", "Actualizar Copa Argentina"]
     types: [completed]
   workflow_dispatch:
 

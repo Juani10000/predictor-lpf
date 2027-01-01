@@ -189,6 +189,17 @@ def ejecutar(forzar: bool = False):
                     combinado_out["fecha"] = combinado_out["fecha"].dt.strftime("%Y-%m-%d")
                     combinado_out.to_csv(ARCHIVO_LIMPIO, index=False, encoding="utf-8")
 
+        # 2b. Mapa de tiros incremental (PitchAPI -> web/mapa_tiros.json)
+        tiros_nuevos = 0
+        if pitchapi_ok and (RAIZ / "src" / "actualizar_mapa_tiros.py").exists():
+            try:
+                salida_tiros = correr_script("src/actualizar_mapa_tiros.py")
+                print(salida_tiros.strip())
+                m_tiros = re.search(r"TIROS_PARTIDOS_NUEVOS=(\d+)", salida_tiros)
+                tiros_nuevos = int(m_tiros.group(1)) if m_tiros else 0
+            except Exception as tiros_err:
+                print(f"Aviso: fallo actualizacion de mapa de tiros ({tiros_err}). Continuo igual.")
+
         # 3. Validar integridad del dataset final
         filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
         partidos_nuevos = filas_nuevas - filas_previas
@@ -202,8 +213,8 @@ def ejecutar(forzar: bool = False):
                 salida_pred = correr_script("src/predecir.py")
                 print(salida_pred.strip())
                 return
-            if stats_nuevos > 0:
-                print(f"Stats actualizadas (+{stats_nuevos} partidos en stats_arg.csv). No hace falta reentrenar hoy.")
+            if stats_nuevos > 0 or tiros_nuevos > 0:
+                print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}). No hace falta reentrenar hoy.")
                 return
             print(
                 f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos) [{fuente_usada}]. "
@@ -220,7 +231,10 @@ def ejecutar(forzar: bool = False):
         print(salida_ent.strip())
 
         m_base = re.search(r"Baseline historico\s*->\s*LogLoss:\s*([0-9.]+)", salida_ent)
-        m_v3 = re.search(r"V[34] Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
+        m_v3 = (
+            re.search(r"V6 Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
+            or re.search(r"V[345] Mezcla.*?LogLoss:\s*([0-9.]+)\s*\|\s*RPS:\s*([0-9.]+)", salida_ent)
+        )
 
         ll_base = float(m_base.group(1)) if m_base else None
         ll_v3 = float(m_v3.group(1)) if m_v3 else None

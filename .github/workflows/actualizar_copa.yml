@@ -42,5 +42,5 @@ jobs:
           ED=$(python -c 'import json; print(json.load(open("web/copa_argentina.json", encoding="utf-8")).get("edicion", ""))')
           git add web/copa_argentina.json
           git commit -m "Auto: actualizar Copa Argentina ${ED}"
-          git pull --rebase --autostash
-          git push
+          git pull --rebase --autostash origin main
+          git push origin main

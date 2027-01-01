@@ -2,11 +2,16 @@ name: Auto-actualizar y reentrenar LPF
 
 on:
   schedule:
+    # 09:17 y 21:17 UTC (06:17 y 18:17 hora Argentina)
     - cron: "17 9,21 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: auto-entrenar-lpf
+  cancel-in-progress: false
 
 jobs:
   actualizar:
@@ -28,17 +33,22 @@ jobs:
       - name: Buscar datos nuevos y reentrenar
         env:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCH_API_KEY }}
           LEAGUE_ID: ${{ vars.LEAGUE_ID }}
         run: python src/auto_actualizar.py
 
-      - name: Guardar cambios si hubo partidos nuevos
+      - name: Guardar cambios si hubo novedades
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ models/ web/predicciones.json web/datos_web.json web/efectividad.json
+          git add data/ models/ web/predicciones.json web/datos_web.json web/efectividad.json web/mapa_tiros.json
+          if [ -d web/escudos ]; then
+            git add web/escudos/
+          fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: auto-update datos y modelo"
-            git push
+            git commit -m "chore: auto-update datos, mapa de tiros y modelo"
+            git pull --rebase --autostash origin main
+            git push origin main
           else
             echo "Sin cambios para guardar."
           fi
