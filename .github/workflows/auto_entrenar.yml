@@ -45,6 +45,9 @@ jobs:
           if [ -f web/mapa_tiros.json ]; then
             git add web/mapa_tiros.json
           fi
+          if [ -f web/planteles_xi.json ]; then
+            git add web/planteles_xi.json
+          fi
           if [ -d web/escudos ]; then
             git add web/escudos/
           fi

@@ -200,6 +200,17 @@ def ejecutar(forzar: bool = False):
             except Exception as tiros_err:
                 print(f"Aviso: fallo actualizacion de mapa de tiros ({tiros_err}). Continuo igual.")
 
+        # 2c. Planteles y once inicial probable (PitchAPI -> web/planteles_xi.json)
+        planteles_nuevos = 0
+        if pitchapi_ok and (RAIZ / "src" / "actualizar_planteles_xi.py").exists():
+            try:
+                salida_xi = correr_script("src/actualizar_planteles_xi.py")
+                print(salida_xi.strip())
+                m_xi = re.search(r"PLANTELES_NUEVOS=(\d+)", salida_xi)
+                planteles_nuevos = int(m_xi.group(1)) if m_xi else 0
+            except Exception as xi_err:
+                print(f"Aviso: fallo actualizacion de planteles XI ({xi_err}). Continuo igual.")
+
         # 3. Validar integridad del dataset final
         filas_nuevas, fecha_nueva = validar_dataset(filas_previas)
         partidos_nuevos = filas_nuevas - filas_previas
@@ -213,8 +224,8 @@ def ejecutar(forzar: bool = False):
                 salida_pred = correr_script("src/predecir.py")
                 print(salida_pred.strip())
                 return
-            if stats_nuevos > 0 or tiros_nuevos > 0:
-                print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}). No hace falta reentrenar hoy.")
+            if stats_nuevos > 0 or tiros_nuevos > 0 or planteles_nuevos > 0:
+                print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}, planteles=+{planteles_nuevos}). No hace falta reentrenar hoy.")
                 return
             print(
                 f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos) [{fuente_usada}]. "
