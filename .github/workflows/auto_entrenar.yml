@@ -30,7 +30,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Buscar datos nuevos y reentrenar
+      - name: Buscar datos nuevos en PitchAPI y reentrenar
         env:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
           PITCHAPI_API_KEY: ${{ secrets.PITCH_API_KEY }}
@@ -41,7 +41,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ models/ web/predicciones.json web/datos_web.json web/efectividad.json web/mapa_tiros.json
+          git add data/ models/ web/predicciones.json web/datos_web.json web/efectividad.json
+          if [ -f web/mapa_tiros.json ]; then
+            git add web/mapa_tiros.json
+          fi
           if [ -d web/escudos ]; then
             git add web/escudos/
           fi
