@@ -28,15 +28,16 @@ K_ELO = 24.0
 # Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
 XI_MLE = 0.25
 L2_MLE = 22.0
-XI_MLE_XG = 0.50
-L2_MLE_XG = 10.0
+XI_MLE_XG = 1.20
+L2_MLE_XG = 5.0
 MIN_STATS_DC_XG = 30
+RED_FLOOR_XG = 0.25
 ALPHA_EMA_BASE = 0.06
 ALPHA_EMA_S = min(0.45, ALPHA_EMA_BASE * 2.0)
 ALPHA_EMA_L = max(0.03, ALPHA_EMA_BASE * 0.5)
 C_RL = 0.006
-PESO_RL = 0.55
-PESO_DC = 0.45
+PESO_RL = 0.35
+PESO_DC = 0.65
 
 # Fallback incremental para primeros partidos (<250) antes del primer bloque MLE
 ETA_FALLBACK = 0.04
@@ -420,12 +421,68 @@ def cargar_xg_alineado(df: pd.DataFrame):
     return xg_l, xg_v, cruzados
 
 
+
+def cargar_stats_roja_alineado(df: pd.DataFrame) -> np.ndarray:
+    """Devuelve minuto de la primera roja por partido (90.0 si no hubo)."""
+    n = len(df)
+    min_roja = np.full(n, 90.0, dtype=np.float64)
+    if not ARCHIVO_STATS.exists():
+        return min_roja
+    try:
+        st = pd.read_csv(ARCHIVO_STATS, encoding="utf-8-sig")
+    except Exception:
+        return min_roja
+    req = {"fecha", "equipo_local", "equipo_visitante"}
+    if st.empty or not req.issubset(st.columns):
+        return min_roja
+
+    st["fecha_iso"] = pd.to_datetime(st["fecha"], errors="coerce").dt.strftime("%Y-%m-%d")
+    st_map = {}
+    for rec in st.to_dict("records"):
+        f_iso = rec.get("fecha_iso")
+        if not isinstance(f_iso, str) or not f_iso:
+            continue
+        st_map[(f_iso, str(rec["equipo_local"]), str(rec["equipo_visitante"]))] = rec
+
+    fechas_iso = df["fecha"].dt.strftime("%Y-%m-%d").tolist()
+    locales = df["equipo_local"].astype(str).tolist()
+    visitas = df["equipo_visitante"].astype(str).tolist()
+    for i in range(n):
+        rec = st_map.get((fechas_iso[i], locales[i], visitas[i]))
+        if rec is None:
+            continue
+        try:
+            rl = float(rec.get("rojas_l", 0.0))
+        except (TypeError, ValueError):
+            rl = 0.0
+        try:
+            rv = float(rec.get("rojas_v", 0.0))
+        except (TypeError, ValueError):
+            rv = 0.0
+        if not math.isfinite(rl):
+            rl = 0.0
+        if not math.isfinite(rv):
+            rv = 0.0
+        if rl > 0.0 or rv > 0.0:
+            cands = []
+            for k in ("min_roja_l", "min_roja_v"):
+                try:
+                    mv = float(rec.get(k))
+                except (TypeError, ValueError):
+                    continue
+                if math.isfinite(mv) and mv > 0.0:
+                    cands.append(min(90.0, mv))
+            min_roja[i] = min(cands) if cands else 60.0
+    return min_roja
+
+
 def calcular_dixon_coles_xg_mle(
     df: pd.DataFrame,
     xg_l: np.ndarray,
     xg_v: np.ndarray,
     xi: float = XI_MLE_XG,
     l2: float = L2_MLE_XG,
+    min_roja=None,
 ):
     """
     Quasi-Poisson causal mensual entrenado sobre xG escalado al promedio real de goles.
@@ -440,6 +497,11 @@ def calcular_dixon_coles_xg_mle(
     ok_all = np.isfinite(xg_l) & np.isfinite(xg_v)
     if int(ok_all.sum()) < MIN_STATS_DC_XG:
         return lam_l_wf, lam_v_wf, valido_wf, None
+
+    w_red = np.ones(n, dtype=np.float64)
+    if min_roja is not None and len(min_roja) == n:
+        mr = np.asarray(min_roja, dtype=np.float64)
+        w_red = np.where(np.isfinite(mr), np.clip(mr / 90.0, RED_FLOOR_XG, 1.0), 1.0)
 
     fechas_d = (df["fecha"] - df["fecha"].iloc[0]).dt.days.to_numpy(dtype=np.float64)
     gl_raw = df["goles_local"].to_numpy(dtype=np.float64)
@@ -484,7 +546,7 @@ def calcular_dixon_coles_xg_mle(
         gh[ok_s] = xg_l[sl][ok_s] * rat
         ga[ok_s] = xg_v[sl][ok_s] * rat
 
-        w = np.exp(-xi * (t_ref - fechas_d[sl]) / 365.25)
+        w = np.exp(-xi * (t_ref - fechas_d[sl]) / 365.25) * w_red[sl]
         n_t = int(max(ih.max(), ia.max())) + 1
 
         x0 = np.zeros(2 * n_t + 2, dtype=np.float64)
@@ -536,7 +598,7 @@ def calcular_dixon_coles_xg_mle(
 
     n_t_all = len(team_to_id)
     t_end = float(fechas_d[-1])
-    w_all = np.exp(-xi * (t_end - fechas_d) / 365.25)
+    w_all = np.exp(-xi * (t_end - fechas_d) / 365.25) * w_red
     x0_all = np.zeros(2 * n_t_all + 2, dtype=np.float64)
     if prev_x is not None:
         x0_all[0], x0_all[1] = prev_x[0], prev_x[1]
@@ -564,7 +626,8 @@ def calcular_dixon_coles_xg_mle(
 def construir_variables_y_estado(df: pd.DataFrame):
     lam_l_wf, lam_v_wf, valido_wf, estado_mle = calcular_dixon_coles_mle(df)
     xg_l_arr, xg_v_arr, cobertura_xg = cargar_xg_alineado(df)
-    lam_l_xg_wf, lam_v_xg_wf, valido_xg_wf, estado_mle_xg = calcular_dixon_coles_xg_mle(df, xg_l_arr, xg_v_arr)
+    min_roja_arr = cargar_stats_roja_alineado(df)
+    lam_l_xg_wf, lam_v_xg_wf, valido_xg_wf, estado_mle_xg = calcular_dixon_coles_xg_mle(df, xg_l_arr, xg_v_arr, min_roja=min_roja_arr)
 
     elo = {}
     log_atk_inc = {}
@@ -823,7 +886,7 @@ def construir_variables_y_estado(df: pd.DataFrame):
 
     dc_usa_xg = estado_mle_xg is not None
     estado_final = {
-        "modelo_version": "V5" if dc_usa_xg else "V4",
+        "modelo_version": "V6" if dc_usa_xg else "V4",
         "dc_usa_xg": dc_usa_xg,
         "prom_l_dc": estado_mle_xg["prom_l"] if dc_usa_xg else estado_mle["prom_l"],
         "prom_v_dc": estado_mle_xg["prom_v"] if dc_usa_xg else estado_mle["prom_v"],
@@ -941,11 +1004,11 @@ def entrenar():
     evaluar("Baseline historico", y_test, np.tile(dist, (len(y_test), 1)))
     evaluar("DC goles (V4)", y_test, p_dc_v4_test)
     if dc_usa_xg:
-        evaluar("DC xG (V5)", y_test, p_dc_test)
+        evaluar("DC xG Roja (V6)", y_test, p_dc_test)
     evaluar(f"RL (C={C_RL})", y_test, p_rl_test)
     evaluar(f"V4 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_v4_test)
     if dc_usa_xg:
-        evaluar(f"V5 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
+        evaluar(f"V6 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
         m_xg = df_modelo["dc_xg_row"].iloc[corte:].to_numpy(dtype=bool)
         if int(m_xg.sum()) >= 30:
             p4s = np.clip(p_mix_v4_test[m_xg], 1e-6, 1.0)
@@ -959,7 +1022,7 @@ def entrenar():
             a5c = f"{accuracy_score(ys[c5], np.argmax(p5s[c5], axis=1))*100:.1f}%({int(c5.sum())})" if c5.sum() else "n/a"
             print(f"\nSubconjunto test con xG activo (n={int(m_xg.sum())}):")
             print(f"  V4 -> LL: {log_loss(ys, p4s, labels=[0,1,2]):.5f} | Acc: {accuracy_score(ys, np.argmax(p4s, axis=1))*100:.2f}% | C50: {a4c}")
-            print(f"  V5 -> LL: {log_loss(ys, p5s, labels=[0,1,2]):.5f} | Acc: {accuracy_score(ys, np.argmax(p5s, axis=1))*100:.2f}% | C50: {a5c}")
+            print(f"  V6 -> LL: {log_loss(ys, p5s, labels=[0,1,2]):.5f} | Acc: {accuracy_score(ys, np.argmax(p5s, axis=1))*100:.2f}% | C50: {a5c}")
 
     top5 = sorted(estado_final["elo"].items(), key=lambda x: x[1], reverse=True)[:5]
     print("\nTop 5 Elo actual:")
@@ -978,7 +1041,7 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     nombre_bundle = (
-        f"V5 Mezcla RL + Dixon-Coles xG (xi={XI_MLE_XG}, l2={L2_MLE_XG})"
+        f"V6 Mezcla RL + Dixon-Coles xG Roja (xi={XI_MLE_XG}, l2={L2_MLE_XG}, rf={RED_FLOOR_XG})"
         if dc_usa_xg
         else "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt + 5f"
     )
@@ -999,7 +1062,7 @@ def entrenar():
     ARCHIVO_ESTADO.write_text(
         json.dumps(estado_final, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    tag_v = "V5" if dc_usa_xg else "V4"
+    tag_v = "V6" if dc_usa_xg else "V4"
     print(f"\nGuardado {tag_v} (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
 
 

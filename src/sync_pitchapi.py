@@ -172,6 +172,28 @@ def filtrar_proximos_ventana(
     return en_ventana
 
 
+
+def cargar_fixture_manual(hoy_limite: str) -> list[tuple[str, str, str]]:
+    """Usa data/fixture_manual.csv mientras PitchAPI no publique fechas cercanas."""
+    import csv
+    p_man = RAIZ / "data" / "fixture_manual.csv"
+    if not p_man.exists():
+        return []
+    filas: list[tuple[str, str, str]] = []
+    with p_man.open("r", encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            f = str(r.get("fecha") or "").strip()[:10]
+            el = str(r.get("equipo_local") or "").strip()
+            ev = str(r.get("equipo_visitante") or "").strip()
+            if f >= hoy_limite and el and ev:
+                filas.append((f, el, ev))
+    if filas:
+        filas = filtrar_proximos_ventana(filas, hoy_limite)
+        if filas:
+            print(f"[MANUAL] Usando {len(filas)} partidos de data/fixture_manual.csv.")
+    return filas
+
+
 def escribir_proximos(filas: list[tuple[str, str, str]]) -> bool:
     P_PROXIMOS.parent.mkdir(parents=True, exist_ok=True)
     filas_unicas = sorted(set(filas), key=lambda x: (x[0], x[1], x[2]))
@@ -391,6 +413,8 @@ def main() -> None:
 
     # Guardar proximos_partidos.csv
     proximos = filtrar_proximos_ventana(proximos, hoy_limite)
+    if not proximos:
+        proximos = cargar_fixture_manual(hoy_limite)
     proximos_cambiaron = escribir_proximos(proximos)
 
     # Descargar stats incrementales (incluyendo partidos recien agregados)
