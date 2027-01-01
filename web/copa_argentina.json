@@ -1,7 +1,7 @@
 {
   "edicion": 2027,
   "fuente": "Copa Argentina 2027",
-  "generado_en": "2026-12-28",
+  "generado_en": "2027-01-01",
   "campeon": null,
   "equipos": {
     "d7d7ab5e2a": {
@@ -13,7 +13,7 @@
       "nivel": 1,
       "equipo_modelo_id": 16,
       "equipo_modelo_nombre": "San Lorenzo",
-      "elo_modelo": 1415.0
+      "elo_modelo": 1414.9
     },
     "6d3ff39c60": {
       "id": "6d3ff39c60",
@@ -35,7 +35,7 @@
       "nivel": 1,
       "equipo_modelo_id": 6,
       "equipo_modelo_nombre": "Instituto",
-      "elo_modelo": 1474.5
+      "elo_modelo": 1474.3
     },
     "2da1ab427d": {
       "id": "2da1ab427d",
@@ -57,7 +57,7 @@
       "nivel": 1,
       "equipo_modelo_id": 5,
       "equipo_modelo_nombre": "Velez Sarsfield",
-      "elo_modelo": 1493.7
+      "elo_modelo": 1493.8
     },
     "248430c35e": {
       "id": "248430c35e",
@@ -99,9 +99,9 @@
       "img": "escudos/lanus.svg",
       "division": "Primera División",
       "nivel": 1,
-      "equipo_modelo_id": 9,
+      "equipo_modelo_id": 8,
       "equipo_modelo_nombre": "Lanus",
-      "elo_modelo": 1455.1
+      "elo_modelo": 1459.9
     },
     "247be2fed4": {
       "id": "247be2fed4",
@@ -145,7 +145,7 @@
       "nivel": 1,
       "equipo_modelo_id": 31,
       "equipo_modelo_nombre": "Dep. Riestra",
-      "elo_modelo": 1342.1
+      "elo_modelo": 1342.2
     },
     "8a24036d5c": {
       "id": "8a24036d5c",
@@ -167,7 +167,7 @@
       "nivel": 1,
       "equipo_modelo_id": 21,
       "equipo_modelo_nombre": "Platense",
-      "elo_modelo": 1400.3
+      "elo_modelo": 1400.2
     },
     "aa0a182581": {
       "id": "aa0a182581",
@@ -189,7 +189,7 @@
       "nivel": 1,
       "equipo_modelo_id": 18,
       "equipo_modelo_nombre": "Racing Club",
-      "elo_modelo": 1411.5
+      "elo_modelo": 1411.3
     },
     "2119cb8dbe": {
       "id": "2119cb8dbe",
@@ -233,7 +233,7 @@
       "nivel": 1,
       "equipo_modelo_id": 24,
       "equipo_modelo_nombre": "Sarmiento Junin",
-      "elo_modelo": 1382.0
+      "elo_modelo": 1381.9
     },
     "9c15164175": {
       "id": "9c15164175",
@@ -255,7 +255,7 @@
       "nivel": 1,
       "equipo_modelo_id": 4,
       "equipo_modelo_nombre": "Gimnasia L.P.",
-      "elo_modelo": 1494.1
+      "elo_modelo": 1494.0
     },
     "e6b8481c46": {
       "id": "e6b8481c46",
@@ -299,7 +299,7 @@
       "nivel": 1,
       "equipo_modelo_id": 17,
       "equipo_modelo_nombre": "Union de Santa Fe",
-      "elo_modelo": 1414.2
+      "elo_modelo": 1414.1
     },
     "f69b7f3540": {
       "id": "f69b7f3540",
@@ -343,7 +343,7 @@
       "nivel": 1,
       "equipo_modelo_id": 2,
       "equipo_modelo_nombre": "River Plate",
-      "elo_modelo": 1528.0
+      "elo_modelo": 1528.2
     },
     "76c7eb50c9": {
       "id": "76c7eb50c9",
@@ -431,7 +431,7 @@
       "nivel": 1,
       "equipo_modelo_id": 23,
       "equipo_modelo_nombre": "Talleres Cordoba",
-      "elo_modelo": 1385.7
+      "elo_modelo": 1385.6
     },
     "881fd640fb": {
       "id": "881fd640fb",
@@ -451,9 +451,9 @@
       "img": "escudos/estudiantes-l-p.svg",
       "division": "Primera División",
       "nivel": 1,
-      "equipo_modelo_id": 14,
+      "equipo_modelo_id": 15,
       "equipo_modelo_nombre": "Estudiantes L.P.",
-      "elo_modelo": 1421.9
+      "elo_modelo": 1416.8
     },
     "08fdc84d30": {
       "id": "08fdc84d30",
@@ -517,7 +517,7 @@
       "img": "escudos/independiente.svg",
       "division": "Primera División",
       "nivel": 1,
-      "equipo_modelo_id": 8,
+      "equipo_modelo_id": 9,
       "equipo_modelo_nombre": "Independiente",
       "elo_modelo": 1458.2
     },
@@ -541,7 +541,7 @@
       "nivel": 1,
       "equipo_modelo_id": 3,
       "equipo_modelo_nombre": "Argentinos Jrs",
-      "elo_modelo": 1501.3
+      "elo_modelo": 1501.8
     },
     "ccb14d6f32": {
       "id": "ccb14d6f32",
@@ -607,7 +607,7 @@
       "nivel": 1,
       "equipo_modelo_id": 28,
       "equipo_modelo_nombre": "Banfield",
-      "elo_modelo": 1360.1
+      "elo_modelo": 1360.5
     },
     "e420c2d4b6": {
       "id": "e420c2d4b6",
@@ -627,9 +627,9 @@
       "img": "escudos/newells-old-boys.svg",
       "division": "Primera División",
       "nivel": 1,
-      "equipo_modelo_id": 15,
+      "equipo_modelo_id": 14,
       "equipo_modelo_nombre": "Newells Old Boys",
-      "elo_modelo": 1419.6
+      "elo_modelo": 1419.7
     },
     "0c5ab2e437": {
       "id": "0c5ab2e437",
@@ -695,7 +695,7 @@
       "nivel": 1,
       "equipo_modelo_id": 13,
       "equipo_modelo_nombre": "Huracan",
-      "elo_modelo": 1426.1
+      "elo_modelo": 1426.2
     },
     "dc4b1d8a0a": {
       "id": "dc4b1d8a0a",
