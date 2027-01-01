@@ -721,7 +721,7 @@
       `Local: ${pctL.toFixed(1)}% | Empate: ${pctE.toFixed(1)}% | Visitante: ${pctV.toFixed(1)}%\n` +
       `xG esperado: ${sim.lamL.toFixed(2)} - ${sim.lamV.toFixed(2)} | Más probable: ${sim.dc.top5[0].m} (${sim.dc.top5[0].p.toFixed(1)}%)\n` +
       `+2.5 goles: ${sim.dc.over25.toFixed(1)}% | Ambos anotan: ${sim.dc.btts.toFixed(1)}%\n` +
-      `Predictor LPF ${sim.dcUsaXg ? "V5" : "V4"}: ${window.location.href}`;
+      `Predictor LPF ${sim.dcUsaXg ? "V6" : "V4"}: ${window.location.href}`;
 
     cont.replaceChildren();
 
@@ -777,7 +777,7 @@
     const mainBar = crearBarraProb(pctL, pctE, pctV);
 
     const bd = el("div", "breakdown-list");
-    bd.append(el("div", "muted", `Desglose del ensamble híbrido ${sim.dcUsaXg ? "V5" : "V4"}:`));
+    bd.append(el("div", "muted", `Desglose del ensamble híbrido ${sim.dcUsaXg ? "V6" : "V4"}:`));
     const addBd = (label, a, b, c) => {
       const row = el("div", "breakdown-row");
       row.append(el("span", "", label), crearBarraProb(a, b, c, true));
@@ -1060,7 +1060,7 @@
 
       if (validos.length === 1) {
         const t1 = crearSvgEl("text", { x: cx + 10, y: cy + 4, fill: "#38bdf8", "font-size": 11, "font-weight": 700 });
-        t1.textContent = `${state.datos.modelo?.dc_usa_xg ? "V5" : "V4"}: ${h.logloss_test.toFixed(4)}`;
+        t1.textContent = `${state.datos.modelo?.dc_usa_xg ? "V6" : "V4"}: ${h.logloss_test.toFixed(4)}`;
         const t2 = crearSvgEl("text", { x: cx + 10, y: cb + 4, fill: "#f59e0b", "font-size": 11, "font-weight": 700 });
         t2.textContent = `Baseline: ${h.logloss_baseline.toFixed(4)}`;
         svg.append(t1, t2);

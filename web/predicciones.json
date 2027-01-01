@@ -1,7 +1,7 @@
 {
-  "generado_en": "2027-01-01T14:23:12.511160+00:00",
+  "generado_en": "2027-01-01 12:15",
   "datos_hasta": "2026-12-12",
-  "modelo": "V5 Mezcla RL + Dixon-Coles xG (xi=0.5, l2=10.0)",
+  "modelo": "V6 Mezcla RL + Dixon-Coles xG Roja (xi=2.5, l2=0.4, rf=0.25)",
   "es_ejemplo": false,
   "sin_partidos": true,
   "partidos": []

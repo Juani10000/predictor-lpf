@@ -28,8 +28,8 @@ K_ELO = 24.0
 # Ganadores confirmados en auto_optimizar.py + grilla conjunta (CV LogLoss 1.07107 -> 1.06198)
 XI_MLE = 0.25
 L2_MLE = 22.0
-XI_MLE_XG = 1.20
-L2_MLE_XG = 5.0
+XI_MLE_XG = 2.50
+L2_MLE_XG = 0.4
 MIN_STATS_DC_XG = 30
 RED_FLOOR_XG = 0.25
 ALPHA_EMA_BASE = 0.06
