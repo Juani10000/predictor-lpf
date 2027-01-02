@@ -1,0 +1,11 @@
+{
+  "_nota": "Archivo opcional para sumar tandas de penales REALES (LPF playoffs, Copa Argentina, copas). Mientras 'tandas' este vacio, el modelo usa los penales reales de PitchAPI.",
+  "_ejemplo_formato": {
+    "fecha": "2026-05-10",
+    "torneo": "LPF Apertura",
+    "ganador": "Boca Juniors",
+    "perdedor": "River Plate",
+    "marcador": "4-2"
+  },
+  "tandas": []
+}

@@ -54,6 +54,9 @@ jobs:
           if [ -f web/prob_goleadores.json ]; then
             git add web/prob_goleadores.json
           fi
+          if [ -f web/penales.json ]; then
+            git add web/penales.json
+          fi
           if [ -d web/escudos ]; then
             git add web/escudos/
           fi

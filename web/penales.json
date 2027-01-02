@@ -1,0 +1,1832 @@
+{
+  "meta": {
+    "generado_en": "2027-01-02 11:38 ART",
+    "datos_hasta": "2026-12-06",
+    "modelo": "Tanda exacta (mejor de 5 + muerte subita) con odds-ratio + shrinkage bayesiano",
+    "penales_analizados": 241,
+    "goles_liga": 180,
+    "atajados_liga": 47,
+    "errados_liga": 14,
+    "p_gol_liga": 0.74689,
+    "p_miss_liga": 0.05809,
+    "p_save_sot_liga": 0.20705,
+    "tandas_cargadas": 0,
+    "half_life_pen_dias": 365.0,
+    "half_life_tanda_dias": 730.0,
+    "equipos_count": 45,
+    "nota_fuente": "PitchAPI aporta penales en juego (2025-2026); tandas historicas opcionales via data/tandas_penales.json."
+  },
+  "escudos": {
+    "Boca Juniors": "./escudos/boca-juniors.svg",
+    "Rosario Central": "./escudos/rosario-central.png",
+    "River Plate": "./escudos/river-plate.svg",
+    "Argentinos Jrs": "./escudos/argentinos-jrs.svg",
+    "Gimnasia L.P.": "./escudos/gimnasia-l-p.svg",
+    "Velez Sarsfield": "./escudos/velez-sarsfield.svg",
+    "Instituto": "./escudos/instituto.svg",
+    "Barracas Central": "./escudos/barracas-central.svg",
+    "Lanus": "./escudos/lanus.svg",
+    "Independiente": "./escudos/independiente.svg",
+    "Ind. Rivadavia": "./escudos/ind-rivadavia.svg",
+    "Belgrano": "./escudos/belgrano.svg",
+    "Defensa y Justicia": "./escudos/defensa-y-justicia.svg",
+    "Huracan": "./escudos/huracan.svg",
+    "Newells Old Boys": "./escudos/newells-old-boys.svg",
+    "Estudiantes L.P.": "./escudos/estudiantes-l-p.svg",
+    "San Lorenzo": "./escudos/san-lorenzo.svg",
+    "Union de Santa Fe": "./escudos/union-de-santa-fe.svg",
+    "Racing Club": "./escudos/racing-club.svg",
+    "Patronato": "./escudos/patronato.svg",
+    "Tigre": "./escudos/tigre.svg",
+    "Platense": "./escudos/platense.svg",
+    "All Boys": "./escudos/all-boys.svg",
+    "Talleres Cordoba": "./escudos/talleres-cordoba.svg",
+    "Sarmiento Junin": "./escudos/sarmiento-junin.svg",
+    "Godoy Cruz": "./escudos/godoy-cruz.svg",
+    "Colon Santa Fe": "./escudos/colon-santa-fe.svg",
+    "Atl. Tucuman": "./escudos/atl-tucuman.svg",
+    "Banfield": "./escudos/banfield.png",
+    "Gimnasia Mendoza": "./escudos/gimnasia-mendoza.svg",
+    "Temperley": "./escudos/temperley.png",
+    "Dep. Riestra": "./escudos/dep-riestra.svg",
+    "Central Cordoba": "./escudos/central-cordoba.svg",
+    "Atl. Rafaela": "./escudos/atl-rafaela.svg",
+    "San Martin S.J.": "./escudos/san-martin-s-j.svg",
+    "Arsenal Sarandi": "./escudos/arsenal-sarandi.png",
+    "Quilmes": "./escudos/quilmes.png",
+    "Nueva Chicago": "./escudos/nueva-chicago.png",
+    "Olimpo Bahia Blanca": "./escudos/olimpo-bahia-blanca.png",
+    "Aldosivi": "./escudos/aldosivi.svg",
+    "Deportivo Madryn": "./escudos/deportivo-madryn.svg",
+    "San Martin T.": "./escudos/san-martin-t.svg",
+    "Estudiantes Rio Cuarto": "./escudos/estudiantes-rio-cuarto.svg",
+    "Chacarita Juniors": "./escudos/chacarita-juniors.svg",
+    "Crucero del Norte": "./escudos/crucero-del-norte.svg"
+  },
+  "equipos": {
+    "Aldosivi": {
+      "nombre": "Aldosivi",
+      "escudo": "./escudos/aldosivi.svg",
+      "arq": {
+        "nombre": "Lucas Acosta",
+        "prob_xi": 79
+      },
+      "conv_sot_est": 0.80903,
+      "miss_est": 0.05518,
+      "save_sot_est": 0.18151,
+      "kick_vs_avg": 76.4,
+      "save_vs_avg": 17.1,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 5,
+        "gol": 5,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 12,
+        "gol": 11,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Federico Gino",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 76.7,
+          "rol": ""
+        },
+        {
+          "nombre": "Elías Torres",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 75.9,
+          "rol": ""
+        },
+        {
+          "nombre": "Ayrton Preciado",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.7,
+          "rol": ""
+        }
+      ],
+      "prob_vs_liga": 48.8
+    },
+    "All Boys": {
+      "nombre": "All Boys",
+      "escudo": "./escudos/all-boys.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Argentinos Jrs": {
+      "nombre": "Argentinos Jrs",
+      "escudo": "./escudos/argentinos-jrs.svg",
+      "arq": {
+        "nombre": "Brayan Cortés",
+        "prob_xi": 95
+      },
+      "conv_sot_est": 0.78855,
+      "miss_est": 0.06725,
+      "save_sot_est": 0.20949,
+      "kick_vs_avg": 73.6,
+      "save_vs_avg": 19.7,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 6,
+        "gol": 3,
+        "ataj": 2,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 6,
+        "ataj": 2,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Tomás Molina",
+          "gol": 1,
+          "n": 3,
+          "pct_est": 70.7,
+          "rol": "SUP"
+        },
+        {
+          "nombre": "Nicolás Oroz",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.9,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 48.4
+    },
+    "Arsenal Sarandi": {
+      "nombre": "Arsenal Sarandi",
+      "escudo": "./escudos/arsenal-sarandi.png",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Atl. Rafaela": {
+      "nombre": "Atl. Rafaela",
+      "escudo": "./escudos/atl-rafaela.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Atl. Tucuman": {
+      "nombre": "Atl. Tucuman",
+      "escudo": "./escudos/atl-tucuman.svg",
+      "arq": {
+        "nombre": "Luis Ingolotti",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.76481,
+      "miss_est": 0.05118,
+      "save_sot_est": 0.21352,
+      "kick_vs_avg": 72.6,
+      "save_vs_avg": 20.1,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 9,
+        "gol": 6,
+        "ataj": 3,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 12,
+        "gol": 8,
+        "ataj": 3,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Leandro Díaz",
+          "gol": 4,
+          "n": 7,
+          "pct_est": 69.7,
+          "rol": "SUP"
+        },
+        {
+          "nombre": "Pedro Canelo",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.5,
+          "rol": "SUP"
+        }
+      ],
+      "prob_vs_liga": 47.4
+    },
+    "Banfield": {
+      "nombre": "Banfield",
+      "escudo": "./escudos/banfield.png",
+      "arq": {
+        "nombre": "Diego Rodríguez",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.81505,
+      "miss_est": 0.05399,
+      "save_sot_est": 0.21243,
+      "kick_vs_avg": 77.1,
+      "save_vs_avg": 20.0,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 5,
+        "gol": 5,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 12,
+        "gol": 9,
+        "ataj": 3,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Bruno Sepúlveda",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 77.7,
+          "rol": ""
+        },
+        {
+          "nombre": "Matías Hernández",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.3,
+          "rol": ""
+        },
+        {
+          "nombre": "Gabriel Vega",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.4,
+          "rol": ""
+        }
+      ],
+      "prob_vs_liga": 55.3
+    },
+    "Barracas Central": {
+      "nombre": "Barracas Central",
+      "escudo": "./escudos/barracas-central.svg",
+      "arq": {
+        "nombre": "Marcelo Miño",
+        "prob_xi": 73
+      },
+      "conv_sot_est": 0.81059,
+      "miss_est": 0.05005,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 77.0,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 12,
+        "gol": 10,
+        "ataj": 2,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Rodrigo Insúa",
+          "gol": 7,
+          "n": 7,
+          "pct_est": 80.4,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Iván Tapia",
+          "gol": 3,
+          "n": 5,
+          "pct_est": 74.2,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 54.2
+    },
+    "Belgrano": {
+      "nombre": "Belgrano",
+      "escudo": "./escudos/belgrano.svg",
+      "arq": {
+        "nombre": "Thiago Cardozo",
+        "prob_xi": 88
+      },
+      "conv_sot_est": 0.78427,
+      "miss_est": 0.06961,
+      "save_sot_est": 0.25315,
+      "kick_vs_avg": 73.0,
+      "save_vs_avg": 23.8,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 10,
+        "gol": 7,
+        "ataj": 2,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 9,
+        "gol": 4,
+        "ataj": 4,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Lucas Passerini",
+          "gol": 3,
+          "n": 5,
+          "pct_est": 70.5,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 54.4
+    },
+    "Boca Juniors": {
+      "nombre": "Boca Juniors",
+      "escudo": "./escudos/boca-juniors.svg",
+      "arq": {
+        "nombre": "Álvaro Montero",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.81675,
+      "miss_est": 0.06849,
+      "save_sot_est": 0.19846,
+      "kick_vs_avg": 76.1,
+      "save_vs_avg": 18.7,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 10,
+        "gol": 7,
+        "ataj": 1,
+        "err": 2
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Leandro Paredes",
+          "gol": 4,
+          "n": 4,
+          "pct_est": 79.2,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Miguel Merentiel",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.6,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 51.1
+    },
+    "Central Cordoba": {
+      "nombre": "Central Cordoba",
+      "escudo": "./escudos/central-cordoba.svg",
+      "arq": {
+        "nombre": "Alan Aguerre",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.8114,
+      "miss_est": 0.05276,
+      "save_sot_est": 0.20376,
+      "kick_vs_avg": 76.9,
+      "save_vs_avg": 19.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 8,
+        "gol": 7,
+        "ataj": 1,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Michael Santos",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 77.4,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Leonardo Sequeira",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.4,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 53.4
+    },
+    "Chacarita Juniors": {
+      "nombre": "Chacarita Juniors",
+      "escudo": "./escudos/chacarita-juniors.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Colon Santa Fe": {
+      "nombre": "Colon Santa Fe",
+      "escudo": "./escudos/colon-santa-fe.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Crucero del Norte": {
+      "nombre": "Crucero del Norte",
+      "escudo": "./escudos/crucero-del-norte.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Defensa y Justicia": {
+      "nombre": "Defensa y Justicia",
+      "escudo": "./escudos/defensa-y-justicia.svg",
+      "arq": {
+        "nombre": "Matías Borgogno",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.75398,
+      "miss_est": 0.05194,
+      "save_sot_est": 0.19526,
+      "kick_vs_avg": 71.5,
+      "save_vs_avg": 18.4,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 9,
+        "gol": 5,
+        "ataj": 4,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 7,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "David Barbona",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 70.1,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 42.5
+    },
+    "Dep. Riestra": {
+      "nombre": "Dep. Riestra",
+      "escudo": "./escudos/dep-riestra.svg",
+      "arq": {
+        "nombre": "Ignacio Arce",
+        "prob_xi": 64
+      },
+      "conv_sot_est": 0.78635,
+      "miss_est": 0.05504,
+      "save_sot_est": 0.18094,
+      "kick_vs_avg": 74.3,
+      "save_vs_avg": 17.0,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 5,
+        "gol": 3,
+        "ataj": 2,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 8,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Milton Céliz",
+          "gol": 1,
+          "n": 2,
+          "pct_est": 74.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 44.9
+    },
+    "Deportivo Madryn": {
+      "nombre": "Deportivo Madryn",
+      "escudo": "./escudos/deportivo-madryn.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Estudiantes L.P.": {
+      "nombre": "Estudiantes L.P.",
+      "escudo": "./escudos/estudiantes-l-p.svg",
+      "arq": {
+        "nombre": "Fernando Muslera",
+        "prob_xi": 79
+      },
+      "conv_sot_est": 0.80348,
+      "miss_est": 0.06977,
+      "save_sot_est": 0.22979,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 21.6,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 7,
+        "gol": 5,
+        "ataj": 1,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 9,
+        "gol": 5,
+        "ataj": 3,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Edwuin Cetré",
+          "gol": 4,
+          "n": 4,
+          "pct_est": 80.0,
+          "rol": "SUP"
+        },
+        {
+          "nombre": "Joaquín Correa",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.9,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 53.8
+    },
+    "Estudiantes Rio Cuarto": {
+      "nombre": "Estudiantes Rio Cuarto",
+      "escudo": "./escudos/estudiantes-rio-cuarto.svg",
+      "arq": {
+        "nombre": "Lautaro Herrera",
+        "prob_xi": 64
+      },
+      "conv_sot_est": 0.80042,
+      "miss_est": 0.05691,
+      "save_sot_est": 0.17633,
+      "kick_vs_avg": 75.5,
+      "save_vs_avg": 16.6,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 1,
+        "gol": 1,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 7,
+        "ataj": 0,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Ibrahim Hesar",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 46.2
+    },
+    "Gimnasia L.P.": {
+      "nombre": "Gimnasia L.P.",
+      "escudo": "./escudos/gimnasia-l-p.svg",
+      "arq": {
+        "nombre": "Harlen Castillo",
+        "prob_xi": 64
+      },
+      "conv_sot_est": 0.76916,
+      "miss_est": 0.04914,
+      "save_sot_est": 0.21407,
+      "kick_vs_avg": 73.1,
+      "save_vs_avg": 20.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 11,
+        "gol": 8,
+        "ataj": 3,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 12,
+        "gol": 8,
+        "ataj": 4,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Marcelo Torres",
+          "gol": 6,
+          "n": 7,
+          "pct_est": 76.8,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Lucas Janson",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.7,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Agustín Auzmendi",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 48.5
+    },
+    "Gimnasia Mendoza": {
+      "nombre": "Gimnasia Mendoza",
+      "escudo": "./escudos/gimnasia-mendoza.svg",
+      "arq": {
+        "nombre": "César Rigamonti",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.78311,
+      "miss_est": 0.0548,
+      "save_sot_est": 0.23235,
+      "kick_vs_avg": 74.0,
+      "save_vs_avg": 21.9,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 3,
+        "gol": 2,
+        "ataj": 1,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 4,
+        "gol": 2,
+        "ataj": 2,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Agustín Módica",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 77.7,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Facundo Lencioni",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 70.0,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 53.0
+    },
+    "Godoy Cruz": {
+      "nombre": "Godoy Cruz",
+      "escudo": "./escudos/godoy-cruz.svg",
+      "arq": null,
+      "conv_sot_est": 0.79655,
+      "miss_est": 0.05751,
+      "save_sot_est": 0.2071,
+      "kick_vs_avg": 75.1,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 1,
+        "gol": 1,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 4,
+        "gol": 3,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Agustín Auzmendi",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.5,
+          "rol": ""
+        }
+      ],
+      "prob_vs_liga": 50.7
+    },
+    "Huracan": {
+      "nombre": "Huracan",
+      "escudo": "./escudos/huracan.svg",
+      "arq": {
+        "nombre": "Hernán Galíndez",
+        "prob_xi": 95
+      },
+      "conv_sot_est": 0.82772,
+      "miss_est": 0.05992,
+      "save_sot_est": 0.23298,
+      "kick_vs_avg": 77.8,
+      "save_vs_avg": 21.9,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 10,
+        "gol": 9,
+        "ataj": 0,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 12,
+        "gol": 7,
+        "ataj": 4,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Jordy Caicedo",
+          "gol": 4,
+          "n": 4,
+          "pct_est": 79.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 59.8
+    },
+    "Ind. Rivadavia": {
+      "nombre": "Ind. Rivadavia",
+      "escudo": "./escudos/ind-rivadavia.svg",
+      "arq": {
+        "nombre": "Nicolás Bolcato",
+        "prob_xi": 73
+      },
+      "conv_sot_est": 0.78789,
+      "miss_est": 0.05923,
+      "save_sot_est": 0.18228,
+      "kick_vs_avg": 74.1,
+      "save_vs_avg": 17.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 8,
+        "gol": 6,
+        "ataj": 1,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 10,
+        "gol": 9,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Álex Arce",
+          "gol": 2,
+          "n": 3,
+          "pct_est": 73.3,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Luis Sequeira",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 44.8
+    },
+    "Independiente": {
+      "nombre": "Independiente",
+      "escudo": "./escudos/independiente.svg",
+      "arq": {
+        "nombre": "Santiago Mele",
+        "prob_xi": 91
+      },
+      "conv_sot_est": 0.81209,
+      "miss_est": 0.04978,
+      "save_sot_est": 0.20323,
+      "kick_vs_avg": 77.2,
+      "save_vs_avg": 19.1,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 12,
+        "gol": 10,
+        "ataj": 2,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 10,
+        "gol": 8,
+        "ataj": 1,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Maximiliano Meza",
+          "gol": 3,
+          "n": 3,
+          "pct_est": 79.5,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Santiago Gabriel Montiel",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.6,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 53.8
+    },
+    "Instituto": {
+      "nombre": "Instituto",
+      "escudo": "./escudos/instituto.svg",
+      "arq": {
+        "nombre": "Marcos Ledesma",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.78512,
+      "miss_est": 0.05114,
+      "save_sot_est": 0.22586,
+      "kick_vs_avg": 74.5,
+      "save_vs_avg": 21.3,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 10,
+        "gol": 8,
+        "ataj": 2,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 5,
+        "gol": 3,
+        "ataj": 1,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Alex Luna",
+          "gol": 4,
+          "n": 5,
+          "pct_est": 73.9,
+          "rol": "SUP"
+        },
+        {
+          "nombre": "Jeremías Lázaro",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.5,
+          "rol": "SUP"
+        },
+        {
+          "nombre": "Facundo Suárez",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.3,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 52.7
+    },
+    "Lanus": {
+      "nombre": "Lanus",
+      "escudo": "./escudos/lanus.svg",
+      "arq": {
+        "nombre": "Nahuel Losada",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.793,
+      "miss_est": 0.05397,
+      "save_sot_est": 0.1934,
+      "kick_vs_avg": 75.0,
+      "save_vs_avg": 18.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 1,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 6,
+        "ataj": 1,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Eduardo Salvio",
+          "gol": 3,
+          "n": 3,
+          "pct_est": 77.5,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Carlos Izquierdoz",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 70.8,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 48.3
+    },
+    "Newells Old Boys": {
+      "nombre": "Newells Old Boys",
+      "escudo": "./escudos/newells-old-boys.svg",
+      "arq": {
+        "nombre": "Josué Reinatti",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.7732,
+      "miss_est": 0.05146,
+      "save_sot_est": 0.18902,
+      "kick_vs_avg": 73.3,
+      "save_vs_avg": 17.8,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 8,
+        "gol": 4,
+        "ataj": 4,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 0,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Walter Mazzantti",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 78.2,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Santiago Solari",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.8,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Matías Cóccaro",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.2,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 44.6
+    },
+    "Nueva Chicago": {
+      "nombre": "Nueva Chicago",
+      "escudo": "./escudos/nueva-chicago.png",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Olimpo Bahia Blanca": {
+      "nombre": "Olimpo Bahia Blanca",
+      "escudo": "./escudos/olimpo-bahia-blanca.png",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Patronato": {
+      "nombre": "Patronato",
+      "escudo": "./escudos/patronato.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Platense": {
+      "nombre": "Platense",
+      "escudo": "./escudos/platense.svg",
+      "arq": {
+        "nombre": "Juan Cozzani",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.8041,
+      "miss_est": 0.08186,
+      "save_sot_est": 0.18631,
+      "kick_vs_avg": 73.8,
+      "save_vs_avg": 17.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 4,
+        "gol": 2,
+        "ataj": 0,
+        "err": 2
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 6,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Franco Zapiola",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.5,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Agustín Lagos",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.5,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 45.0
+    },
+    "Quilmes": {
+      "nombre": "Quilmes",
+      "escudo": "./escudos/quilmes.png",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Racing Club": {
+      "nombre": "Racing Club",
+      "escudo": "./escudos/racing-club.svg",
+      "arq": {
+        "nombre": "Facundo Cambeses",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.81497,
+      "miss_est": 0.06748,
+      "save_sot_est": 0.27744,
+      "kick_vs_avg": 76.0,
+      "save_vs_avg": 26.1,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 0,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 8,
+        "gol": 3,
+        "ataj": 5,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Adrián Martínez",
+          "gol": 2,
+          "n": 3,
+          "pct_est": 72.9,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Ignacio Rodríguez",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.5,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 63.3
+    },
+    "River Plate": {
+      "nombre": "River Plate",
+      "escudo": "./escudos/river-plate.svg",
+      "arq": {
+        "nombre": "Santiago Beltrán",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.77514,
+      "miss_est": 0.07054,
+      "save_sot_est": 0.18558,
+      "kick_vs_avg": 72.0,
+      "save_vs_avg": 17.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 16,
+        "gol": 10,
+        "ataj": 4,
+        "err": 2
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 6,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Thiago Almada",
+          "gol": 2,
+          "n": 3,
+          "pct_est": 72.8,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Gonzalo Montiel",
+          "gol": 3,
+          "n": 4,
+          "pct_est": 74.8,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Sebastián Driussi",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.0,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 41.8
+    },
+    "Rosario Central": {
+      "nombre": "Rosario Central",
+      "escudo": "./escudos/rosario-central.png",
+      "arq": {
+        "nombre": "Axel Werner",
+        "prob_xi": 63
+      },
+      "conv_sot_est": 0.83343,
+      "miss_est": 0.04867,
+      "save_sot_est": 0.20744,
+      "kick_vs_avg": 79.3,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 14,
+        "gol": 13,
+        "ataj": 1,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 5,
+        "gol": 4,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Ángel Di María",
+          "gol": 9,
+          "n": 9,
+          "pct_est": 82.9,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 58.5
+    },
+    "San Lorenzo": {
+      "nombre": "San Lorenzo",
+      "escudo": "./escudos/san-lorenzo.svg",
+      "arq": {
+        "nombre": "José Devecchi",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.79267,
+      "miss_est": 0.05379,
+      "save_sot_est": 0.19323,
+      "kick_vs_avg": 75.0,
+      "save_vs_avg": 18.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 8,
+        "gol": 7,
+        "ataj": 1,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 3,
+        "gol": 3,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Alexis Cuello",
+          "gol": 3,
+          "n": 4,
+          "pct_est": 74.1,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 48.2
+    },
+    "San Martin S.J.": {
+      "nombre": "San Martin S.J.",
+      "escudo": "./escudos/san-martin-s-j.svg",
+      "arq": null,
+      "conv_sot_est": 0.803,
+      "miss_est": 0.0563,
+      "save_sot_est": 0.21399,
+      "kick_vs_avg": 75.8,
+      "save_vs_avg": 20.2,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 3,
+        "gol": 3,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 3,
+        "gol": 2,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Tomás Fernández",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.7,
+          "rol": ""
+        },
+        {
+          "nombre": "Marco Iacobellis",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.5,
+          "rol": ""
+        },
+        {
+          "nombre": "Horacio Tijanovich",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 75.5,
+          "rol": ""
+        }
+      ],
+      "prob_vs_liga": 53.1
+    },
+    "San Martin T.": {
+      "nombre": "San Martin T.",
+      "escudo": "./escudos/san-martin-t.svg",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Sarmiento Junin": {
+      "nombre": "Sarmiento Junin",
+      "escudo": "./escudos/sarmiento-junin.svg",
+      "arq": {
+        "nombre": "Thyago Ayala",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.75838,
+      "miss_est": 0.05578,
+      "save_sot_est": 0.17922,
+      "kick_vs_avg": 71.6,
+      "save_vs_avg": 16.9,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 12,
+        "gol": 8,
+        "ataj": 3,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 9,
+        "gol": 7,
+        "ataj": 0,
+        "err": 2
+      },
+      "ejecutores": [
+        {
+          "nombre": "Junior Marabel",
+          "gol": 4,
+          "n": 6,
+          "pct_est": 70.9,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 40.0
+    },
+    "Talleres Cordoba": {
+      "nombre": "Talleres Cordoba",
+      "escudo": "./escudos/talleres-cordoba.svg",
+      "arq": {
+        "nombre": "Ezequiel Unsain",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.77659,
+      "miss_est": 0.05583,
+      "save_sot_est": 0.20595,
+      "kick_vs_avg": 73.3,
+      "save_vs_avg": 19.4,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 3,
+        "gol": 1,
+        "ataj": 2,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 1,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Agustín Álvarez",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.3,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Mateo Cáceres",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 71.8,
+          "rol": "SUP"
+        }
+      ],
+      "prob_vs_liga": 47.4
+    },
+    "Temperley": {
+      "nombre": "Temperley",
+      "escudo": "./escudos/temperley.png",
+      "arq": null,
+      "conv_sot_est": 0.79295,
+      "miss_est": 0.05809,
+      "save_sot_est": 0.20705,
+      "kick_vs_avg": 74.7,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 0,
+        "gol": 0,
+        "ataj": 0,
+        "err": 0
+      },
+      "ejecutores": [],
+      "prob_vs_liga": 50.0
+    },
+    "Tigre": {
+      "nombre": "Tigre",
+      "escudo": "./escudos/tigre.svg",
+      "arq": {
+        "nombre": "Felipe Zenobio",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.73489,
+      "miss_est": 0.05332,
+      "save_sot_est": 0.22325,
+      "kick_vs_avg": 69.6,
+      "save_vs_avg": 21.0,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 7,
+        "gol": 3,
+        "ataj": 4,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 10,
+        "gol": 7,
+        "ataj": 2,
+        "err": 1
+      },
+      "ejecutores": [
+        {
+          "nombre": "Jabes Saralegui",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 69.5,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Ignacio Russo",
+          "gol": 0,
+          "n": 1,
+          "pct_est": 72.7,
+          "rol": "SUP"
+        }
+      ],
+      "prob_vs_liga": 44.0
+    },
+    "Union de Santa Fe": {
+      "nombre": "Union de Santa Fe",
+      "escudo": "./escudos/union-de-santa-fe.svg",
+      "arq": {
+        "nombre": "Matías Mansilla",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.82287,
+      "miss_est": 0.05289,
+      "save_sot_est": 0.20844,
+      "kick_vs_avg": 77.9,
+      "save_vs_avg": 19.6,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 6,
+        "gol": 6,
+        "ataj": 0,
+        "err": 0
+      },
+      "pen_contra": {
+        "n": 7,
+        "gol": 5,
+        "ataj": 2,
+        "err": 0
+      },
+      "ejecutores": [
+        {
+          "nombre": "Cristian Alberto Tarragona",
+          "gol": 4,
+          "n": 4,
+          "pct_est": 79.4,
+          "rol": "TIT"
+        },
+        {
+          "nombre": "Marcelo Estigarribia",
+          "gol": 2,
+          "n": 2,
+          "pct_est": 77.0,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 56.1
+    },
+    "Velez Sarsfield": {
+      "nombre": "Velez Sarsfield",
+      "escudo": "./escudos/velez-sarsfield.svg",
+      "arq": {
+        "nombre": "Tomás Marchiori",
+        "prob_xi": 99
+      },
+      "conv_sot_est": 0.81509,
+      "miss_est": 0.06104,
+      "save_sot_est": 0.20751,
+      "kick_vs_avg": 76.5,
+      "save_vs_avg": 19.5,
+      "hist_logodds": 0.0,
+      "tandas_v": 0,
+      "tandas_d": 0,
+      "pen_favor": {
+        "n": 6,
+        "gol": 5,
+        "ataj": 0,
+        "err": 1
+      },
+      "pen_contra": {
+        "n": 9,
+        "gol": 6,
+        "ataj": 1,
+        "err": 2
+      },
+      "ejecutores": [
+        {
+          "nombre": "Ronaldo Martínez",
+          "gol": 1,
+          "n": 1,
+          "pct_est": 76.5,
+          "rol": "TIT"
+        }
+      ],
+      "prob_vs_liga": 53.4
+    }
+  }
+}

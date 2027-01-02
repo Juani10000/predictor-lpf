@@ -252,7 +252,23 @@
         condVis[idx] = compilarCondicional(sim.dc.mat, 0);
       }
     }
-    return { pLoc, pEmp, condLoc, condEmp, condVis };
+    return { pLoc, pEmp, teamNames: teams.map((t) => t.nombre), condLoc, condEmp, condVis };
+  }
+
+  function probPenalEntre(pairs, idxA, idxB, n) {
+    const api = window.__LPF_PENALES;
+    if (!api || !api.isReady() || !pairs.teamNames) return 0.5;
+    if (!pairs._penReady) {
+      const mat = new Float64Array(n * n);
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          mat[i * n + j] = i === j ? 0.5 : api.probEntre(pairs.teamNames[i], pairs.teamNames[j]);
+        }
+      }
+      pairs._pPen = mat;
+      pairs._penReady = true;
+    }
+    return pairs._pPen[idxA * n + idxB];
   }
 
   function resolverCrucePlayoff(idxA, idxB, neutral, pairs, n) {
@@ -263,14 +279,14 @@
       const pDraw = 0.5 * (pairs.pEmp[ab] + pairs.pEmp[ba]);
       const r = Math.random();
       if (r < pAWin) return idxA;
-      if (r < pAWin + pDraw) return Math.random() < 0.5 ? idxA : idxB;
+      if (r < pAWin + pDraw) return Math.random() < probPenalEntre(pairs, idxA, idxB, n) ? idxA : idxB;
       return idxB;
     }
     // idxA es local (mejor clasificado)
     const ab = idxA * n + idxB;
     const r = Math.random();
     if (r < pairs.pLoc[ab]) return idxA;
-    if (r < pairs.pLoc[ab] + pairs.pEmp[ab]) return Math.random() < 0.5 ? idxA : idxB;
+    if (r < pairs.pLoc[ab] + pairs.pEmp[ab]) return Math.random() < probPenalEntre(pairs, idxA, idxB, n) ? idxA : idxB;
     return idxB;
   }
 

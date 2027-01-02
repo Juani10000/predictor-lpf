@@ -234,6 +234,10 @@ def ejecutar(forzar: bool = False):
                     print(correr_script("src/generar_prob_goleadores.py").strip())
                 except Exception as pg_err:
                     print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
+                try:
+                    print(correr_script("src/generar_penales.py").strip())
+                except Exception as pen_err:
+                    print(f"Aviso: no se pudieron actualizar penales ({pen_err}). Continuo igual.")
                 return
             if stats_nuevos > 0 or tiros_nuevos > 0 or planteles_nuevos > 0 or goles_nuevos > 0:
                 print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}, planteles=+{planteles_nuevos}). No hace falta reentrenar hoy.")
@@ -241,6 +245,10 @@ def ejecutar(forzar: bool = False):
                     print(correr_script("src/generar_prob_goleadores.py").strip())
                 except Exception as pg_err:
                     print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
+                try:
+                    print(correr_script("src/generar_penales.py").strip())
+                except Exception as pen_err:
+                    print(f"Aviso: no se pudieron actualizar penales ({pen_err}). Continuo igual.")
                 return
             print(
                 f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos) [{fuente_usada}]. "
@@ -304,6 +312,10 @@ def ejecutar(forzar: bool = False):
             print(correr_script("src/generar_prob_goleadores.py").strip())
         except Exception as pg_err:
             print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
+        try:
+            print(correr_script("src/generar_penales.py").strip())
+        except Exception as pen_err:
+            print(f"Aviso: no se pudieron actualizar penales ({pen_err}). Continuo igual.")
 
         # 5b. Descargar escudos faltantes sin frenar el pipeline
         try:
