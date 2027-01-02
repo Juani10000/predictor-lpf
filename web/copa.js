@@ -212,7 +212,9 @@
 
   function probsCruce(id1, id2) {
     if (!id1 || !id2) return { p1_90: 0.33, pe: 0.34, p2_90: 0.33, p1_av: 0.5, p2_av: 0.5, l1: 1.1, l2: 1.1 };
-    const key = id1 + "|" + id2;
+    const penApi = window.__LPF_PENALES;
+    const penOk = !!(penApi && penApi.isReady());
+    const key = id1 + "|" + id2 + (penOk ? "|P" : "|0");
     if (simState.matchCache.has(key)) return simState.matchCache.get(key);
     const eq1 = copaData.equipos[id1];
     const eq2 = copaData.equipos[id2];
@@ -231,12 +233,21 @@
       }
     }
     if (total > 0) { p1 /= total; pe /= total; p2 /= total; }
+    const n1 = (eq1 && (eq1.nombre || eq1.name)) || id1;
+    const n2 = (eq2 && (eq2.nombre || eq2.name)) || id2;
+    const penInfo = penOk ? penApi.detalleEntre(n1, n2) : null;
+    const pPen1 = penInfo ? penInfo.pA : 0.5;
+    const pKick1 = penInfo ? penInfo.pKickA : 0.76;
+    const pKick2 = penInfo ? penInfo.pKickB : 0.76;
     const res = {
       p1_90: p1,
       pe,
       p2_90: p2,
-      p1_av: p1 + pe * 0.5,
-      p2_av: p2 + pe * 0.5,
+      p1_av: p1 + pe * pPen1,
+      p2_av: p2 + pe * (1.0 - pPen1),
+      pPen1,
+      pKick1,
+      pKick2,
       l1,
       l2,
     };
@@ -244,22 +255,32 @@
     return res;
   }
 
-  function simularPenales() {
-    let a = 0, b = 0;
-    for (let i = 0; i < 5; i++) {
-      if (Math.random() < 0.76) a += 1;
-      const remA = 4 - i;
-      if (a > b + remA + 1 || b > a + remA) break;
-      if (Math.random() < 0.76) b += 1;
-      if (a > b + remA || b > a + remA) break;
+  function simularPenales(pKick1, pKick2, forceWinnerSide) {
+    const p1 = Math.max(0.55, Math.min(0.90, Number(pKick1) || 0.76));
+    const p2 = Math.max(0.55, Math.min(0.90, Number(pKick2) || 0.76));
+    const sd1 = Math.max(0.55, p1 - 0.02);
+    const sd2 = Math.max(0.55, p2 - 0.02);
+    for (let tries = 0; tries < 40; tries++) {
+      let a = 0, b = 0;
+      for (let i = 0; i < 5; i++) {
+        if (Math.random() < p1) a += 1;
+        const remA = 4 - i;
+        if (a > b + remA + 1 || b > a + remA) break;
+        if (Math.random() < p2) b += 1;
+        if (a > b + remA || b > a + remA) break;
+      }
+      let sd = 0;
+      while (a === b && sd < 30) {
+        a += Math.random() < sd1 ? 1 : 0;
+        b += Math.random() < sd2 ? 1 : 0;
+        sd += 1;
+      }
+      if (a === b) { a = forceWinnerSide === 2 ? 4 : 5; b = forceWinnerSide === 2 ? 5 : 4; }
+      if (!forceWinnerSide || (forceWinnerSide === 1 && a > b) || (forceWinnerSide === 2 && b > a)) {
+        return [a, b];
+      }
     }
-    while (a === b) {
-      const sa = Math.random() < 0.74 ? 1 : 0;
-      const sb = Math.random() < 0.74 ? 1 : 0;
-      a += sa;
-      b += sb;
-    }
-    return [a, b];
+    return forceWinnerSide === 2 ? [4, 5] : [5, 4];
   }
 
   function simularResultado(id1, id2) {
@@ -268,8 +289,9 @@
     const g2 = samplePoisson(pr.l2);
     if (g1 > g2) return { g1, g2, p1: null, p2: null, ganador: id1 };
     if (g2 > g1) return { g1, g2, p1: null, p2: null, ganador: id2 };
-    const [p1, p2] = simularPenales();
-    return { g1, g2, p1, p2, ganador: p1 > p2 ? id1 : id2 };
+    const gSide = Math.random() < (pr.pPen1 != null ? pr.pPen1 : 0.5) ? 1 : 2;
+    const [p1, p2] = simularPenales(pr.pKick1, pr.pKick2, gSide);
+    return { g1, g2, p1, p2, ganador: gSide === 1 ? id1 : id2 };
   }
 
   function fmtPct(v) {

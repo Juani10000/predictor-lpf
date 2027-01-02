@@ -32,6 +32,20 @@ K_SAVE_CLUB = 28.0
 K_TANDA_PRIOR = 10.0  # equivalente a 5V-5D de prior (evita 85/15 por racha corta)
 MAX_HIST_LOGODDS = 0.65  # tope de ajuste por historial de tandas por club
 
+P_CAL_PENALES = RAIZ / "data" / "penales_calibracion.json"
+if P_CAL_PENALES.exists():
+    try:
+        _cal = json.loads(P_CAL_PENALES.read_text(encoding="utf-8"))
+        if isinstance(_cal, dict):
+            _hl = float(_cal.get("half_life_tanda_dias") or HALF_LIFE_TANDA_DIAS)
+            _kp = float(_cal.get("k_tanda_prior") or K_TANDA_PRIOR)
+            if _hl >= 90.0:
+                HALF_LIFE_TANDA_DIAS = _hl
+            if _kp >= 2.0:
+                K_TANDA_PRIOR = _kp
+    except Exception:
+        pass
+
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
 
