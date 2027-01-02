@@ -1,0 +1,17 @@
+{
+  "generado_en": "2027-01-02 12:18",
+  "archivo_fuente": "tandas_wiki_globales.csv",
+  "n_tandas_total": 1469,
+  "n_tandas_evaluadas": 0,
+  "desde": "1980-06-21",
+  "hasta": "2026-11-08",
+  "half_life_tanda_dias": 730.0,
+  "k_tanda_prior": 10000.0,
+  "logloss_modelo": 0.693147,
+  "logloss_50_50": 0.693147,
+  "brier_modelo": 0.25,
+  "brier_50_50": 0.25,
+  "supera_50_50": false,
+  "first_shooter_win_rate": null,
+  "first_shooter_n": 0
+}
