@@ -1,0 +1,167 @@
+/* === BOTONES DE AYUDA (?) Y POPOVER COMPACTO === */
+.ayuda-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  margin-left: 4px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--v2-border-strong, rgba(148, 163, 184, 0.55));
+  background: var(--v2-card-2, rgba(25, 39, 66, 0.72));
+  color: var(--v2-muted, #94a3b8);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+.ayuda-btn::before {
+  content: "?";
+  display: block;
+  line-height: 1;
+  transform: translateY(0.2px);
+}
+
+/* Area tactil un poco mas comoda en celular sin agrandar el circulo */
+.ayuda-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.ayuda-btn:hover,
+.ayuda-btn:focus-visible,
+.ayuda-btn.is-open {
+  color: var(--v5-sol, #f59e0b);
+  border-color: var(--v5-sol, #f59e0b);
+  background: var(--v2-bg-soft, rgba(15, 23, 42, 0.96));
+  transform: scale(1.08);
+  outline: none;
+}
+
+html[data-theme="claro"] .ayuda-btn {
+  border-color: rgba(15, 23, 42, 0.34);
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+}
+
+html[data-theme="claro"] .ayuda-btn:hover,
+html[data-theme="claro"] .ayuda-btn:focus-visible,
+html[data-theme="claro"] .ayuda-btn.is-open {
+  color: #0f766e;
+  border-color: #0f766e;
+  background: #ffffff;
+}
+
+.ayuda-pop {
+  position: fixed;
+  z-index: 99999;
+  width: min(292px, calc(100vw - 20px));
+  padding: 10px 12px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--v2-border-strong, rgba(148, 163, 184, 0.42));
+  background: var(--v2-bg-soft, #0f1c17);
+  color: var(--v2-text, #f8fafc);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.42;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.13s ease, transform 0.13s ease;
+}
+
+.ayuda-pop.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+html[data-theme="claro"] .ayuda-pop {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.22);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+}
+
+.ayuda-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.ayuda-pop-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--v5-sol, #f4b942);
+  line-height: 1.25;
+}
+
+html[data-theme="claro"] .ayuda-pop-title {
+  color: #0f766e;
+}
+
+.ayuda-pop-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--v2-muted, #94a3b8);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ayuda-pop-close:hover {
+  color: var(--v2-text, #f8fafc);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+html[data-theme="claro"] .ayuda-pop-close:hover {
+  color: #0f172a;
+}
+
+.ayuda-pop-body {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--v2-text-soft, #d6e2dc);
+  margin: 0;
+}
+
+html[data-theme="claro"] .ayuda-pop-body {
+  color: #334155;
+}
+
+@media (max-width: 640px) {
+  .ayuda-btn {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    min-height: 15px;
+    font-size: 10px;
+  }
+}
