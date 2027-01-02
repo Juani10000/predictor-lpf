@@ -426,6 +426,16 @@ def main() -> None:
     nuevas_filas_st: list[dict] = []
     ev_types_seen: set[str] = set()
     fallos = 0
+    p_gol_cache = P_STATS.parent / "goleadores_cache.json"
+    gol_cache: dict = {}
+    if p_gol_cache.exists():
+        try:
+            loaded_gc = json.loads(p_gol_cache.read_text(encoding="utf-8"))
+            if isinstance(loaded_gc, dict):
+                gol_cache = loaded_gc
+        except Exception:
+            gol_cache = {}
+    gol_nuevos = 0
 
     for mid, f_iso, el, ev, hid, aid in pendientes_stats:
         if quota_rem is not None and quota_rem < 100:
@@ -439,6 +449,45 @@ def main() -> None:
             elif rem1 is not None:
                 quota_rem = rem1
             bundle = {"stats": r_stats, "events": r_events}
+            try:
+                evs_raw = ((r_events or {}).get("data") or {}).get("events") or []
+                id_to_name_g = {str(hid): el, str(aid): ev}
+                goles_part = []
+                for ev_item in evs_raw:
+                    if str(ev_item.get("event_type") or "").strip().lower() != "goal":
+                        continue
+                    per_g = str(ev_item.get("period") or "").strip().lower()
+                    if "shootout" in per_g:
+                        continue
+                    pl_g = ev_item.get("player") or {}
+                    pname_g = str(pl_g.get("name") or "").strip()
+                    if not pname_g:
+                        continue
+                    tid_g = str(ev_item.get("team_id") or "").strip()
+                    goles_part.append({
+                        "player_id": str(pl_g.get("id") or "").strip(),
+                        "player_name": pname_g,
+                        "team_id": tid_g,
+                        "team_name": id_to_name_g.get(tid_g, ""),
+                        "minute": ev_item.get("minute"),
+                        "minute_added": ev_item.get("minute_added"),
+                        "period": ev_item.get("period") or "",
+                        "is_penalty": bool(ev_item.get("is_penalty")),
+                        "is_own_goal": bool(ev_item.get("is_own_goal")),
+                    })
+                rec_g = {
+                    "fecha": f_iso,
+                    "home_id": str(hid),
+                    "home_name": el,
+                    "away_id": str(aid),
+                    "away_name": ev,
+                    "goals": goles_part,
+                }
+                if gol_cache.get(str(mid)) != rec_g:
+                    gol_cache[str(mid)] = rec_g
+                    gol_nuevos += 1
+            except Exception:
+                pass
             st_map = extraer_stats_all(bundle)
             if not st_map:
                 continue
@@ -487,11 +536,17 @@ def main() -> None:
     if fallos:
         print(f"[PitchAPI] Fallos en stats: {fallos}")
 
+    if gol_nuevos > 0:
+        tmp_gc = p_gol_cache.with_suffix(".json.tmp")
+        tmp_gc.write_text(json.dumps(gol_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_gc.replace(p_gol_cache)
+
     print("PITCHAPI_OK=1")
     print(f"PARTIDOS_NUEVOS={len(nuevos_partidos_rows)}")
     print(f"PROXIMOS_COUNT={len(set(proximos))}")
     print(f"PROXIMOS_CAMBIARON={1 if proximos_cambiaron else 0}")
     print(f"STATS_NUEVOS={len(nuevas_filas_st)}")
+    print(f"GOLEADORES_NUEVOS={gol_nuevos}")
 
 
 if __name__ == "__main__":
