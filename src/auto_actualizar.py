@@ -230,9 +230,17 @@ def ejecutar(forzar: bool = False):
                 print("Proximos partidos actualizados desde PitchAPI. Regenero predicciones sin reentrenar.")
                 salida_pred = correr_script("src/predecir.py")
                 print(salida_pred.strip())
+                try:
+                    print(correr_script("src/generar_prob_goleadores.py").strip())
+                except Exception as pg_err:
+                    print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
                 return
             if stats_nuevos > 0 or tiros_nuevos > 0 or planteles_nuevos > 0 or goles_nuevos > 0:
                 print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}, planteles=+{planteles_nuevos}). No hace falta reentrenar hoy.")
+                try:
+                    print(correr_script("src/generar_prob_goleadores.py").strip())
+                except Exception as pg_err:
+                    print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
                 return
             print(
                 f"Sin partidos nuevos desde {fecha_nueva.date()} ({filas_nuevas} partidos) [{fuente_usada}]. "
@@ -292,6 +300,10 @@ def ejecutar(forzar: bool = False):
         # 5. Regenerar predicciones y dashboard web
         salida_pred = correr_script("src/predecir.py")
         print(salida_pred.strip())
+        try:
+            print(correr_script("src/generar_prob_goleadores.py").strip())
+        except Exception as pg_err:
+            print(f"Aviso: no se pudieron actualizar prob. goleadores ({pg_err}). Continuo igual.")
 
         # 5b. Descargar escudos faltantes sin frenar el pipeline
         try:

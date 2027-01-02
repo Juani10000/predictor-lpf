@@ -542,6 +542,8 @@
       return;
     }
 
+    window.__LPF_LAST_PRED = partidos;
+    setTimeout(() => window.dispatchEvent(new CustomEvent("lpf:pred-updated", { detail: partidos })), 0);
     partidos.forEach((p) => {
       const card = el("article", "match-card");
 
@@ -726,6 +728,8 @@
       `+2.5 goles: ${sim.dc.over25.toFixed(1)}% | Ambos anotan: ${sim.dc.btts.toFixed(1)}%\n` +
       `Predictor LPF ${sim.dcUsaXg ? "V6" : "V4"}: ${window.location.href}`;
 
+    window.__LPF_LAST_SIM = { local: eqL.nombre, visitante: eqV.nombre, lamL: sim.lamL, lamV: sim.lamV, fecha: fechaIso };
+    setTimeout(() => window.dispatchEvent(new CustomEvent("lpf:sim-updated", { detail: window.__LPF_LAST_SIM })), 0);
     cont.replaceChildren();
 
     const grid = el("div", "sim-grid");
