@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="oscuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#071a13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Es por ahí — LPF Argentina</title>
+  <meta name="description" content="Pronósticos de la Liga Profesional Argentina: fecha, simulador de partidos y torneo, mapa de ataque y defensa y ranking de clubes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>/* esporahi-tema-init-v5 */try{var k="esporahi_user_prefs_v1",m="esporahi_v5_mig_1";var p=JSON.parse(localStorage.getItem(k)||"{}");if(!localStorage.getItem(m)){p.tema="oscuro";localStorage.setItem(k,JSON.stringify(p));localStorage.setItem(m,"1");}document.documentElement.setAttribute("data-theme",p&&p.tema==="claro"?"claro":"oscuro");}catch(e){document.documentElement.setAttribute("data-theme","oscuro");}</script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261225" />
+  <link rel="stylesheet" href="./portada.css?v=20261225">
+  <link rel="stylesheet" href="./config.css?v=20261225b">
+  <link rel="stylesheet" href="./club.css?v=20261226p3">
+  <link rel="stylesheet" href="./mobile.css?v=20261226" />
+  <link rel="stylesheet" href="./tablas.css?v=20261226" />
+  <link rel="stylesheet" href="minijuegos.css">
+  <link rel="stylesheet" href="duelo_bot.css">
+  <link rel="stylesheet" href="copa.css">
+  <link rel="stylesheet" href="./v2.css?v=v51_213613" />
+  <link rel="stylesheet" href="./impostor.css?v=imp_132108" />
+  <link rel="stylesheet" href="./dt_tribuna.css?v=dtt3_144219" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero hero-compact hero-slim">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 15.5,9.5 14.2,13.8 9.8,13.8 8.5,9.5" fill="rgba(255,255,255,0.22)"></polygon>
+              <line x1="12" y1="3" x2="12" y2="7"></line>
+              <line x1="19.5" y1="8.2" x2="15.5" y2="9.5"></line>
+              <line x1="16.8" y1="18.2" x2="14.2" y2="13.8"></line>
+              <line x1="7.2" y1="18.2" x2="9.8" y2="13.8"></line>
+              <line x1="4.5" y1="8.2" x2="8.5" y2="9.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Es por ahí</h1>
+            <p>Fútbol Argentino</p>
+          </div>
+        </div>
+        <div class="status-pills">
+          
+          <span id="badge-fecha" class="pill">Datos hasta —</span>
+        </div>
+        <div class="v2-top-actions" aria-label="Accesos rápidos">
+          <button type="button" class="v2-top-btn" data-v2-tab="modelo" aria-label="Aciertos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
+            </svg>
+            <span>Aciertos</span>
+          </button>
+          <button type="button" class="v2-top-btn" data-v2-tab="config" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+              <circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>
+            </svg>
+            <span>Ajustes</span>
+          </button>
+        </div>
+      </div>
+
+      
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones del predictor">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fecha">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="tab-lbl">Fecha</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulador">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span class="tab-lbl">Simular</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="mapa">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="20" x2="20" y2="20"></line>
+          <line x1="4" y1="20" x2="4" y2="4"></line>
+          <circle cx="9" cy="14" r="1.5" fill="currentColor"></circle>
+          <circle cx="14" cy="11" r="1.5" fill="currentColor"></circle>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="tab-lbl">Mapa</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ranking">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4a2 2 0 0 1 0-4h2"></path>
+          <path d="M18 9h2a2 2 0 0 0 0-4h-2"></path>
+          <path d="M6 4h12v6a6 6 0 0 1-12 0V4z"></path>
+          <path d="M12 16v4"></path>
+          <path d="M8 20h8"></path>
+        </svg>
+        <span class="tab-lbl">Tablas</span>
+      </button>
+      <button class="tab-btn v2-tab-header-mirror" role="tab" aria-selected="false" data-tab="modelo">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 9 11 13 14 20 7"></polyline>
+          <polyline points="15 7 20 7 20 12"></polyline>
+        </svg>
+        <span class="tab-lbl">Aciertos</span>
+      </button>
+      <button class="tab-btn v2-tab-header-mirror" role="tab" aria-selected="false" data-tab="config" aria-label="Configuración">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="tab-lbl">Ajustes</span>
+      </button>
+      <button class="v2-nav-juegos" type="button" data-open-minijuegos="hub" aria-label="Juegos">
+        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="4"/>
+          <path d="M7.5 12h4M9.5 10v4"/>
+          <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="tab-lbl">Juegos</span>
+      </button>
+    </nav>
+
+    <div id="error-global" class="banner error hidden"></div>
+
+    <!-- TAB 1: Próxima fecha -->
+    <section id="panel-fecha" class="tab-panel active" role="tabpanel">
+      <div id="mi-equipo-banner" class="ep-mi-banner-slot"></div>
+
+      <div id="lpf-hook-root" class="hook-root"></div>
+
+      <div class="panel-head">
+        <div>
+          <h2>Próxima fecha</h2>
+          <p id="fecha-meta"></p>
+        </div>
+        <input id="filtro-fecha" class="input" type="search" placeholder="Buscar equipo..." aria-label="Buscar equipo en la fecha" />
+      </div>
+      
+
+
+      <div id="lista-partidos" class="matches-grid"></div>
+    </section>
+
+    <!-- TAB 2: Simulador interactivo -->
+    <section id="panel-simulador" class="tab-panel" role="tabpanel">
+      <div class="sim-subtabs" role="tablist" aria-label="Modos del simulador">
+        <button class="sim-subtab-btn active" role="tab" aria-selected="true" data-simtab="partido">Partido</button>
+        <button class="sim-subtab-btn" role="tab" aria-selected="false" data-simtab="torneo">Torneo</button>
+      </div>
+
+      <div id="simpanel-partido" class="sim-subtab-panel active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Simulador de partidos</h2>
+          <p>Elegí dos clubes y mirá quién llega mejor, sus chances de ganar y los marcadores más probables.</p>
+        </div>
+        <button id="btn-copiar" class="btn btn-primary" type="button">Copiar pronóstico</button>
+      </div>
+
+      <div class="card">
+        <div class="sim-controls">
+          <div class="field">
+            <label for="sel-local">Equipo Local</label>
+            <select id="sel-local" class="select"></select>
+          </div>
+          <button id="btn-invertir" class="btn" type="button" title="Invertir localía">Invertir</button>
+          <div class="field">
+            <label for="sel-visitante">Equipo Visitante</label>
+            <select id="sel-visitante" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="sel-fecha-sim">Fecha simulada</label>
+            <input id="sel-fecha-sim" class="input" type="date" />
+          </div>
+        </div>
+
+        <div class="sim-options-bar">
+          <div class="checks">
+            <label><input id="chk-pausa" type="checkbox" checked /> Tener en cuenta el descanso y los parates (&gt;45 días)</label>
+          </div>
+          <div id="presets-clasicos" class="presets"></div>
+        </div>
+      </div>
+
+      <div id="aviso-mismo-equipo" class="banner error hidden" style="margin-top: 1rem;">
+        Elegí dos equipos distintos para simular el partido.
+      </div>
+      <div id="aviso-pausa" class="banner info hidden" style="margin-top: 1rem;"></div>
+
+      <div id="sim-resultado"></div>
+    </div>
+
+      <div id="simpanel-torneo" class="sim-subtab-panel" role="tabpanel">
+        <div class="torneo-subtabs" role="tablist" aria-label="Tipo de torneo">
+          <button class="torneo-subtab-btn active" type="button" role="tab" aria-selected="true" data-torneotab="liga">Liga</button>
+          <button class="torneo-subtab-btn" type="button" role="tab" aria-selected="false" data-torneotab="copa">Copa Argentina</button>
+        </div>
+        <div id="torneopanel-liga" class="torneo-subpanel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>¿Quién sale campeón?</h2>
+            <p id="torneo-res-meta">Simulamos miles de torneos completos para calcular las chances de título de cada club.</p>
+          </div>
+          <button id="btn-torneo-copiar" class="btn" type="button">Copiar tabla</button>
+        </div>
+
+        <div class="card">
+          <div class="torneo-controls">
+            <div class="field">
+              <label for="torneo-formato">Formato</label>
+              <select id="torneo-formato" class="select">
+                <option value="liga1">Liga todos contra todos (1 rueda)</option>
+                <option value="liga2">Liga ida y vuelta (2 ruedas)</option>
+                <option value="zonas">2 Zonas + Playoffs</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="torneo-sims">Simulaciones</label>
+              <select id="torneo-sims" class="select">
+                <option value="1000">1.000 (rápida)</option>
+                <option value="2500" selected>2.500 (equilibrada)</option>
+                <option value="5000">5.000 (precisa)</option>
+                <option value="10000">10.000 (máxima)</option>
+              </select>
+            </div>
+            <div class="torneo-btn-group">
+              <button id="btn-torneo-sortear" class="btn hidden" type="button">Sortear zonas</button>
+              <button id="btn-torneo-simular" class="btn btn-primary" type="button">Simular torneo</button>
+            </div>
+          </div>
+
+          <div class="torneo-opts-row">
+            <label class="map-check" style="min-height:auto;">
+              <input id="torneo-pausa" type="checkbox" checked />
+              <span>Tener en cuenta los parates (&gt;45 días)</span>
+            </label>
+            <span id="torneo-eq-count" class="muted"></span>
+          </div>
+
+          <details class="torneo-details">
+            <summary>Elegir equipos participantes</summary>
+            <div class="torneo-presets">
+              <button id="btn-eq-todos" type="button" class="preset-btn">Todos activos</button>
+              <button id="btn-eq-top30" type="button" class="preset-btn">Top 30 mejores</button>
+              <button id="btn-eq-top20" type="button" class="preset-btn">Top 20 mejores</button>
+            </div>
+            <div id="torneo-eq-grid" class="torneo-eq-grid"></div>
+          </details>
+
+          <details id="torneo-zonas-box" class="torneo-details hidden">
+            <summary>Ver armado de Zona A y Zona B</summary>
+            <div class="torneo-zonas-grid">
+              <div>
+                <div class="zona-head za-txt">Zona A</div>
+                <div id="torneo-zona-a-list" class="zona-pills"></div>
+              </div>
+              <div>
+                <div class="zona-head zb-txt">Zona B</div>
+                <div id="torneo-zona-b-list" class="zona-pills"></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="torneo-progress-wrap" class="torneo-progress hidden">
+          <div class="bar-track"><div id="torneo-progress-bar" class="bar-fill" style="width:0%;"></div></div>
+          <span id="torneo-progress-txt" class="muted">Preparando simulación...</span>
+        </div>
+
+        <div id="torneo-error" class="banner error hidden" style="margin-top:0.85rem;"></div>
+
+        <div id="torneo-salida">
+          <div id="torneo-favs" class="map-kpi-grid" style="margin-top:0.95rem;"></div>
+
+          <div class="card" style="margin-bottom:0.95rem;">
+            <h3 class="section-title">Principales candidatos al título</h3>
+            <div id="torneo-chart-top" class="torneo-bars-list"></div>
+          </div>
+
+          <div class="torneo-layout">
+            <div class="card" style="padding:0.75rem;">
+              <div class="eff-card-head" style="margin-bottom:0.65rem;">
+                <div>
+                  <h3 class="section-title" style="margin:0;">Tabla de probabilidades</h3>
+                  <p class="muted" style="margin:0.15rem 0 0; font-size:0.76rem;">Tocá un club para ver sus puntos y puestos posibles.</p>
+                </div>
+                <input id="torneo-filtro" class="input" type="search" placeholder="Filtrar club..." aria-label="Filtrar club en la tabla de torneo" style="max-width:190px;" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table torneo-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th class="sortable torneo-sort" data-tsort="nombre">Club</th>
+                      <th class="sortable torneo-sort" data-tsort="ptsProm">Pts</th>
+                      <th class="sortable torneo-sort hide-sm" data-tsort="dgProm">DG</th>
+                      <th id="th-torneo-clasif" class="sortable torneo-sort" data-tsort="clasif">Top 4</th>
+                      <th id="th-torneo-extra1" class="sortable torneo-sort hide-sm" data-tsort="extra1">Últ. 2</th>
+                      <th class="sortable torneo-sort" data-tsort="campPct">Campeón</th>
+                    </tr>
+                  </thead>
+                  <tbody id="torneo-tabla-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="torneo-detalle" class="card"></div>
+          </div>
+        </div>
+              </div>
+        <div id="torneopanel-copa" class="torneo-subpanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Mapa Ataque vs Defensa -->
+    <section id="panel-mapa" class="tab-panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>¿Quién ataca y quién defiende mejor?</h2>
+          <p>Tocá cualquier escudo para resaltarlo. Arriba a la derecha están los equipos que más atacan y menos reciben.</p>
+        </div>
+        <button id="btn-mapa-zoom" class="btn" type="button">Acercar</button>
+      </div>
+
+      <div class="card map-controls-card">
+        <div class="map-controls">
+          <div class="field">
+            <label for="mapa-modo">Métrica</label>
+            <select id="mapa-modo" class="select">
+              <option value="modelo">Actual (ataque vs defensa)</option>
+              <option value="historico">Goles por partido (a favor y en contra)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mapa-club-sel">Destacar club</label>
+            <select id="mapa-club-sel" class="select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="mapa-resumen" class="map-kpi-grid"></div>
+
+      <div class="map-layout">
+        <div class="card map-chart-card">
+          <div id="mapa-scroll-wrap" class="map-scroll-wrap">
+            <div id="mapa-svg-wrap" class="map-svg-wrap"></div>
+          </div>
+        </div>
+
+        <div id="mapa-detalle" class="card map-detail-card"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Ranking Elo -->
+    <section id="panel-ranking" class="tab-panel" role="tabpanel">
+      <div class="rank-subtabs" role="tablist" aria-label="Vistas de tablas">
+        <button class="rank-subtab-btn active" type="button" role="tab" aria-selected="true" data-ranktab="poder">Ranking</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="posiciones">Posiciones</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="goleadores">Goleadores</button>
+        <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="stats">Estadísticas</button>
+              <button class="rank-subtab-btn" type="button" role="tab" aria-selected="false" data-ranktab="copa">Copa Argentina</button>
+      </div>
+
+      <div id="rankpanel-poder" class="rank-subtab-panel active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Ranking de los clubes</h2>
+          <p>Tocá un club para ver su historia, copas, números y próximos partidos.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0.75rem;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="sortable" data-sort="nombre">Club</th>
+                <th class="sortable" data-sort="elo">Puntaje</th>
+                <th class="sortable" data-sort="atk">Ataque</th>
+                <th class="sortable" data-sort="def">Defensa</th>
+                <th class="sortable" data-sort="ema_pts">Forma</th>
+                <th class="sortable" data-sort="pj">PJ</th>
+                <th>Últimos 5</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ranking-body"></tbody>
+          </table>
+        </div>
+      </div>
+          </div>
+
+      <div id="rankpanel-posiciones" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Tabla de posiciones</h2>
+            <p>Suma de todos los partidos del año cargados en el sistema.</p>
+          </div>
+          <div class="tb-tools">
+            <select id="pos-anio" class="select" aria-label="Elegir año"></select>
+            <select id="pos-cond" class="select" aria-label="Local o visitante">
+              <option value="all">Todos</option>
+              <option value="L">De local</option>
+              <option value="V">De visitante</option>
+            </select>
+          </div>
+        </div>
+        <div class="card" style="padding:0.75rem;">
+          <div class="table-wrap">
+            <table class="data-table tb-table-pos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="sortable pos-sort" data-psort="nombre">Club</th>
+                  <th class="sortable pos-sort num" data-psort="pts">Pts</th>
+                  <th class="sortable pos-sort num" data-psort="pj">PJ</th>
+                  <th class="sortable pos-sort num" data-psort="g">G</th>
+                  <th class="sortable pos-sort num" data-psort="e">E</th>
+                  <th class="sortable pos-sort num" data-psort="p">P</th>
+                  <th class="sortable pos-sort num" data-psort="gf">GF</th>
+                  <th class="sortable pos-sort num" data-psort="gc">GC</th>
+                  <th class="sortable pos-sort num" data-psort="dg">DG</th>
+                  <th>Últ. 5</th>
+                </tr>
+              </thead>
+              <tbody id="pos-tabla-body"></tbody>
+            </table>
+          </div>
+          <p id="pos-nota" class="tb-note"></p>
+        </div>
+      </div>
+
+      <div id="rankpanel-goleadores" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Goleadores</h2>
+            <p id="tb-gol-meta">Cargando lista...</p>
+          </div>
+          <div class="tb-tools">
+            <div id="tb-gol-toggle" class="tb-gol-toggle hidden">
+              <button type="button" class="tb-gol-btn active" data-gmodo="goles">Goles</button>
+              <button type="button" class="tb-gol-btn" data-gmodo="asistencias">Asistencias</button>
+            </div>
+          </div>
+        </div>
+        <div id="tb-gol-body"></div>
+      </div>
+
+      <div id="rankpanel-stats" class="rank-subtab-panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Estadísticas del torneo</h2>
+            <p>Números de equipos y partidos armados con los resultados reales.</p>
+          </div>
+          <div class="tb-tools">
+            <select id="stats-anio" class="select" aria-label="Elegir año para estadísticas"></select>
+          </div>
+        </div>
+        <div id="tb-stats-kpis" class="tb-kpi-grid"></div>
+        <div id="tb-stats-split" class="tb-split-row"></div>
+        <div id="tb-stats-grid" class="tb-stats-grid"></div>
+      </div>
+    
+      <div id="rankpanel-copa" class="rank-subtab-panel" role="tabpanel"></div>
+    </section>
+
+    <!-- TAB 5: Resultados y Modelo -->
+    <section id="panel-modelo" class="tab-panel" role="tabpanel">
+
+      <!-- SUBTAB 1: Efectividad historica -->
+      <div id="subpanel-efectividad" class="subtab-panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>¿Qué tanto acierta?</h2>
+            <p id="eff-meta">Cargando historial de aciertos...</p>
+          </div>
+        </div>
+
+        <div id="eff-error" class="banner error hidden"></div>
+
+        <div id="eff-rachas" class="eff-rachas-grid"></div>
+
+
+        <div class="model-grid" style="margin-top:1rem;">
+          <div class="card">
+            <h3 class="section-title">Aciertos según qué tan claro es el partido</h3>
+            <div id="eff-por-confianza" class="eff-bars-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Local, empate o visitante</h3>
+            <div id="eff-por-resultado" class="eff-res-grid"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3 class="section-title">Rendimiento por año</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Año</th>
+                  <th>PJ</th>
+                  <th>Acierto</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="eff-tabla-anio"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div class="eff-card-head" style="margin-bottom:0.75rem;">
+            <h3 class="section-title" style="margin:0;">Últimos 30 partidos evaluados</h3>
+            <select id="eff-filtro-ult" class="select" aria-label="Filtrar partidos evaluados">
+              <option value="todos">Todos</option>
+              <option value="aciertos">Solo aciertos</option>
+              <option value="fallos">Solo fallos</option>
+            </select>
+          </div>
+          <div id="eff-ultimos-lista" class="eff-matches-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: Arquitectura y corridas del Modelo V3 -->
+
+      <div id="lista-ultimos-partidos" hidden aria-hidden="true"></div>
+    </section>
+
+    <section id="panel-config" class="tab-panel" role="tabpanel"></section>
+
+    <footer class="footer">
+      <div>
+        Predictor estadístico y educativo basado en datos históricos de <strong>football-data.co.uk</strong>. No promueve apuestas ni muestra cuotas.
+      </div>
+      <div>
+        <a href="https://github.com/Juani10000/predictor-lpf" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
+      </div>
+    </footer>
+    <details class="tech-drawer">
+      <summary>Info técnica</summary>
+      <div class="tech-drawer-body">
+        <div class="tech-pill-row"><span id="badge-modelo" class="pill pill-live">Cargando modelo...</span></div>
+        <div class="tech-kpi-slot"><div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Partidos históricos</div>
+          <div id="kpi-partidos" class="kpi-value">—</div>
+          <div id="kpi-partidos-sub" class="kpi-sub">Desde 2012</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Error (menor = mejor)</div>
+          <div id="kpi-logloss" class="kpi-value">—</div>
+          <div id="kpi-logloss-sub" class="kpi-sub">Menor = mejor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Desvío en orden</div>
+          <div id="kpi-rps" class="kpi-value">—</div>
+          <div id="kpi-rps-sub" class="kpi-sub">Qué tan cerca le pega</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mejor club actual</div>
+          <div id="kpi-lider" class="kpi-value">—</div>
+          <div id="kpi-lider-sub" class="kpi-sub">Puntaje actualizado</div>
+        </div>
+      </div></div>
+      </div>
+    </details>
+
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./mapa.js"></script>
+  <script src="./efectividad.js?v=20261226"></script>
+  <script src="./torneo.js"></script>
+  <script src="./portada.js?v=20261225"></script>
+    <script src="./config.js?v=20261225c"></script>
+    <script src="./club.js?v=20261226p2"></script>
+  <script src="./tablas.js?v=20261226"></script>
+  <script src="./app.js?v=20261226p"></script>
+  <script src="duelo_bot.js" defer></script>
+  <script src="minijuegos.js" defer></script>
+  <script src="copa.js" defer></script>
+  <script src="./v2.js?v=v51_213613" defer></script>
+  <script src="./impostor.js?v=imp_132108" defer></script>
+  <script src="./dt_tribuna.js?v=dtt3_144219" defer></script>
+</body>
+</html>
