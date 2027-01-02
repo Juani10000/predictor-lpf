@@ -382,15 +382,18 @@
     const promVDc = dcUsaXg && Number.isFinite(m.prom_v_dc) ? m.prom_v_dc : m.prom_v;
     const lamLDc = dcUsaXg ? clip(promLDc * Math.exp(atkLDc + defVDc), 0.15, 4.5) : lamL;
     const lamVDc = dcUsaXg ? clip(promVDc * Math.exp(atkVDc + defLDc), 0.15, 4.5) : lamV;
+    const rlUsaXg = Boolean(dcUsaXg && m.rl_usa_xg);
+    const lamLRl = rlUsaXg ? lamLDc : lamL;
+    const lamVRl = rlUsaXg ? lamVDc : lamV;
     const dc = matrizDixonColes(lamLDc, lamVDc, m.rho_dc);
 
     const h2hGd = calcularH2HGd(eqL.id, eqV.id, m);
     const featMap = {
       elo_diff: (eloL + m.ventaja_local_elo) - eloV,
       elo_abs: Math.abs((eloL + m.ventaja_local_elo) - eloV),
-      lam_l: lamL,
-      lam_v: lamV,
-      log_lam_diff: Math.log(lamL / lamV),
+      lam_l: lamLRl,
+      lam_v: lamVRl,
+      log_lam_diff: Math.log(lamLRl / lamVRl),
       ema_dg_diff: eqL.ema_dg - eqV.ema_dg,
       ema_pts_diff: eqL.ema_pts - eqV.ema_pts,
       mom_dg_diff: (eqL.ema_dg_s - eqL.ema_dg_l) - (eqV.ema_dg_s - eqV.ema_dg_l),
@@ -411,7 +414,7 @@
 
     return {
       eloL, eloV, descL, descV, pausaL, pausaV, diasL, diasV,
-      lamL: lamLDc, lamV: lamVDc, lamLRl: lamL, lamVRl: lamV, dcUsaXg,
+      lamL: lamLDc, lamV: lamVDc, lamLRl: lamLRl, lamVRl: lamVRl, dcUsaXg, rlUsaXg,
       dc, pRl, pFinal, h2hGd,
     };
   }
@@ -1060,7 +1063,7 @@
 
       if (validos.length === 1) {
         const t1 = crearSvgEl("text", { x: cx + 10, y: cy + 4, fill: "#38bdf8", "font-size": 11, "font-weight": 700 });
-        t1.textContent = `${state.datos.modelo?.dc_usa_xg ? "V6" : "V4"}: ${h.logloss_test.toFixed(4)}`;
+        t1.textContent = `${state.datos.modelo?.rl_usa_xg ? "V7" : (state.datos.modelo?.dc_usa_xg ? "V6" : "V4")}: ${h.logloss_test.toFixed(4)}`;
         const t2 = crearSvgEl("text", { x: cx + 10, y: cb + 4, fill: "#f59e0b", "font-size": 11, "font-weight": 700 });
         t2.textContent = `Baseline: ${h.logloss_baseline.toFixed(4)}`;
         svg.append(t1, t2);

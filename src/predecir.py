@@ -514,6 +514,7 @@ def predecir():
     ventaja = float(estado["ventaja_local_elo"])
     peso_rl = float(bundle["peso_reglog"])
     peso_dc = float(bundle["peso_dc"])
+    rl_usa_xg = bool(bundle.get("rl_usa_xg", estado.get("rl_usa_xg", False)))
 
     resultados = []
     for row in proximos.itertuples(index=False):
@@ -554,11 +555,13 @@ def predecir():
         if _ult_v_p and (row.fecha - pd.to_datetime(_ult_v_p)).days > 250:
             _pje_v *= 0.5
         _novato_val = float(np.exp(-_pje_l / 15.0) - np.exp(-_pje_v / 15.0))
+        lam_l_rl = lam_l_dc if rl_usa_xg else lam_l
+        lam_v_rl = lam_v_dc if rl_usa_xg else lam_v
         feat = {
             "elo_diff": elo_diff_val,
-            "lam_l": lam_l,
-            "lam_v": lam_v,
-            "log_lam_diff": float(np.log(lam_l / lam_v)),
+            "lam_l": lam_l_rl,
+            "lam_v": lam_v_rl,
+            "log_lam_diff": float(np.log(lam_l_rl / lam_v_rl)),
             "ema_dg_diff": dg_l - dg_v,
             "ema_pts_diff": pts_l - pts_v,
             "mom_dg_diff": mdg_l - mdg_v,
@@ -676,6 +679,7 @@ def predecir():
             "prom_l": round(prom_l, 5),
             "prom_v": round(prom_v, 5),
             "dc_usa_xg": bool(bundle.get("dc_usa_xg", estado.get("dc_usa_xg", False))),
+            "rl_usa_xg": rl_usa_xg,
             "prom_l_dc": round(prom_l_dc, 5),
             "prom_v_dc": round(prom_v_dc, 5),
             "xi_mle_dc": float(estado.get("xi_mle_dc", estado.get("xi_mle", 0.25))),

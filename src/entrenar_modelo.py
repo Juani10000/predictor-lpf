@@ -29,7 +29,8 @@ K_ELO = 24.0
 XI_MLE = 0.25
 L2_MLE = 22.0
 XI_MLE_XG = 2.50
-L2_MLE_XG = 0.4
+L2_MLE_XG = 3.0
+RL_USA_XG = True
 MIN_STATS_DC_XG = 30
 RED_FLOOR_XG = 0.25
 ALPHA_EMA_BASE = 0.06
@@ -222,18 +223,22 @@ def _ajustar_poisson_l2(
     l2: float,
     x0: np.ndarray,
     maxiter: int = 80,
+    a0=None,
+    d0=None,
 ) -> np.ndarray:
     def loss_and_grad(x: np.ndarray):
         mu = x[0]
         hfa = x[1]
         atk = x[2 : 2 + n_t]
         dfn = x[2 + n_t : 2 + 2 * n_t]
+        atk_p = atk if a0 is None else (atk - a0)
+        dfn_p = dfn if d0 is None else (dfn - d0)
         eta_h = np.clip(mu + hfa + atk[ih] + dfn[ia], -3.0, 2.5)
         eta_a = np.clip(mu + atk[ia] + dfn[ih], -3.0, 2.5)
         lh = np.exp(eta_h)
         la = np.exp(eta_a)
         loss = float(np.sum(w * (lh - gh * eta_h + la - ga * eta_a)))
-        loss += 0.5 * l2 * float(np.sum(atk * atk) + np.sum(dfn * dfn))
+        loss += 0.5 * l2 * float(np.sum(atk_p * atk_p) + np.sum(dfn_p * dfn_p))
         eh = w * (lh - gh)
         ea = w * (la - ga)
         g = np.empty_like(x)
@@ -242,12 +247,12 @@ def _ajustar_poisson_l2(
         g[2 : 2 + n_t] = (
             np.bincount(ih, weights=eh, minlength=n_t)
             + np.bincount(ia, weights=ea, minlength=n_t)
-            + l2 * atk
+            + l2 * atk_p
         )
         g[2 + n_t : 2 + 2 * n_t] = (
             np.bincount(ia, weights=eh, minlength=n_t)
             + np.bincount(ih, weights=ea, minlength=n_t)
-            + l2 * dfn
+            + l2 * dfn_p
         )
         return loss, g
 
@@ -483,9 +488,13 @@ def calcular_dixon_coles_xg_mle(
     xi: float = XI_MLE_XG,
     l2: float = L2_MLE_XG,
     min_roja=None,
+    xi_prior: float = XI_MLE,
+    l2_prior: float = L2_MLE,
 ):
     """
-    Quasi-Poisson causal mensual entrenado sobre xG escalado al promedio real de goles.
+    V7: Quasi-Poisson causal mensual entrenado solo en partidos con xG escalado al
+    promedio real de goles, con prior Bayesiano L2 hacia el MLE de goles del mes
+    para evitar encogimiento hacia cero en equipos con poca muestra xG.
     Cuando aun hay menos de MIN_STATS_DC_XG partidos con xG, deja valido_wf=False
     para usar fallback a goles sin fuga temporal.
     """
@@ -525,8 +534,10 @@ def calcular_dixon_coles_xg_mle(
     inicios = np.concatenate([[0], cambios])
     fines = np.concatenate([cambios, [n]])
 
+    prev_g = None
+    prev_nt_g = 0
     prev_x = None
-    prev_nt = 0
+    prev_nt_x = 0
     for ini, fin in zip(inicios, fines):
         if ini < 250:
             continue
@@ -534,42 +545,65 @@ def calcular_dixon_coles_xg_mle(
         ok_s = np.isfinite(xg_l[sl]) & np.isfinite(xg_v[sl])
         if int(ok_s.sum()) < MIN_STATS_DC_XG:
             continue
-        sum_xg = float(xg_l[sl][ok_s].sum() + xg_v[sl][ok_s].sum())
+        idx_x = np.flatnonzero(ok_s)
+        sum_xg = float(xg_l[idx_x].sum() + xg_v[idx_x].sum())
         if sum_xg <= 0.0:
             continue
 
         t_ref = fechas_d[ini]
-        ih, ia = id_l[sl], id_v[sl]
-        rat = float(gl_raw[sl][ok_s].sum() + gv_raw[sl][ok_s].sum()) / sum_xg
-        gh = gl_raw[sl].copy()
-        ga = gv_raw[sl].copy()
-        gh[ok_s] = xg_l[sl][ok_s] * rat
-        ga[ok_s] = xg_v[sl][ok_s] * rat
+        ih_all, ia_all = id_l[sl], id_v[sl]
+        n_t = int(max(ih_all.max(), ia_all.max())) + 1
 
-        w = np.exp(-xi * (t_ref - fechas_d[sl]) / 365.25) * w_red[sl]
-        n_t = int(max(ih.max(), ia.max())) + 1
-
-        x0 = np.zeros(2 * n_t + 2, dtype=np.float64)
-        if prev_x is not None:
-            x0[0], x0[1] = prev_x[0], prev_x[1]
-            x0[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
-            x0[2 + n_t : 2 + n_t + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+        # 1) Prior causal de goles hasta ini-1
+        wg = np.exp(-xi_prior * (t_ref - fechas_d[sl]) / 365.25)
+        x0_g = np.zeros(2 * n_t + 2, dtype=np.float64)
+        if prev_g is not None:
+            x0_g[0], x0_g[1] = prev_g[0], prev_g[1]
+            x0_g[2 : 2 + prev_nt_g] = prev_g[2 : 2 + prev_nt_g]
+            x0_g[2 + n_t : 2 + n_t + prev_nt_g] = prev_g[2 + prev_nt_g : 2 + 2 * prev_nt_g]
         else:
-            x0[0] = math.log(max(0.5, float(np.average(ga, weights=w))))
-            x0[1] = math.log(max(0.5, float(np.average(gh, weights=w)))) - x0[0]
+            x0_g[0] = math.log(max(0.5, float(np.average(gv_raw[sl], weights=wg))))
+            x0_g[1] = math.log(max(0.5, float(np.average(gl_raw[sl], weights=wg)))) - x0_g[0]
 
-        x = _ajustar_poisson_l2(ih, ia, gh, ga, w, n_t, l2, x0, maxiter=120)
+        xg_fit = _ajustar_poisson_l2(ih_all, ia_all, gl_raw[sl], gv_raw[sl], wg, n_t, l2_prior, x0_g, maxiter=120)
+        prev_g = xg_fit
+        prev_nt_g = n_t
+        a0 = xg_fit[2 : 2 + n_t]
+        d0 = xg_fit[2 + n_t : 2 + 2 * n_t]
+
+        # 2) Fit solo en partidos con xG, prior Bayesiano L2 hacia (a0, d0)
+        rat = float(gl_raw[idx_x].sum() + gv_raw[idx_x].sum()) / sum_xg
+        ih_x, ia_x = id_l[idx_x], id_v[idx_x]
+        gh_x = xg_l[idx_x] * rat
+        ga_x = xg_v[idx_x] * rat
+        wx = np.exp(-xi * (t_ref - fechas_d[idx_x]) / 365.25) * w_red[idx_x]
+
+        x0_x = np.zeros(2 * n_t + 2, dtype=np.float64)
+        if prev_x is not None:
+            x0_x[0], x0_x[1] = prev_x[0], prev_x[1]
+            x0_x[2 : 2 + prev_nt_x] = prev_x[2 : 2 + prev_nt_x]
+            x0_x[2 + n_t : 2 + n_t + prev_nt_x] = prev_x[2 + prev_nt_x : 2 + 2 * prev_nt_x]
+            if n_t > prev_nt_x:
+                x0_x[2 + prev_nt_x : 2 + n_t] = a0[prev_nt_x:n_t]
+                x0_x[2 + n_t + prev_nt_x : 2 + 2 * n_t] = d0[prev_nt_x:n_t]
+        else:
+            x0_x[0] = xg_fit[0]
+            x0_x[1] = xg_fit[1]
+            x0_x[2 : 2 + n_t] = a0
+            x0_x[2 + n_t : 2 + 2 * n_t] = d0
+
+        x = _ajustar_poisson_l2(ih_x, ia_x, gh_x, ga_x, wx, n_t, l2, x0_x, maxiter=120, a0=a0, d0=d0)
         prev_x = x
-        prev_nt = n_t
+        prev_nt_x = n_t
 
         mu, hfa = _aplicar_mult_hfa(float(x[0]), float(x[1]), HFA_MULT_DC)
         atk = x[2 : 2 + n_t]
         dfn = x[2 + n_t : 2 + 2 * n_t]
 
-        cnt_t = np.bincount(ih, minlength=n_t) + np.bincount(ia, minlength=n_t)
+        cnt_t = np.bincount(ih_all, minlength=n_t) + np.bincount(ia_all, minlength=n_t)
         last_day = np.full(n_t, -1e9, dtype=np.float64)
-        np.maximum.at(last_day, ih, fechas_d[sl])
-        np.maximum.at(last_day, ia, fechas_d[sl])
+        np.maximum.at(last_day, ih_all, fechas_d[sl])
+        np.maximum.at(last_day, ia_all, fechas_d[sl])
         est = (cnt_t >= 10) & ((t_ref - last_day) <= 400.0)
         if est.sum() < 10:
             est = cnt_t >= 10
@@ -586,29 +620,60 @@ def calcular_dixon_coles_xg_mle(
             lam_v_wf[j] = float(np.clip(math.exp(mu + a_v + d_l), 0.15, 4.5))
             valido_wf[j] = True
 
-    sum_xg_all = float(xg_l[ok_all].sum() + xg_v[ok_all].sum())
+    idx_x_all = np.flatnonzero(ok_all)
+    sum_xg_all = float(xg_l[idx_x_all].sum() + xg_v[idx_x_all].sum())
     if sum_xg_all <= 0.0:
         return lam_l_wf, lam_v_wf, valido_wf, None
 
-    rat_all = float(gl_raw[ok_all].sum() + gv_raw[ok_all].sum()) / sum_xg_all
-    gh_all = gl_raw.copy()
-    ga_all = gv_raw.copy()
-    gh_all[ok_all] = xg_l[ok_all] * rat_all
-    ga_all[ok_all] = xg_v[ok_all] * rat_all
-
     n_t_all = len(team_to_id)
     t_end = float(fechas_d[-1])
-    w_all = np.exp(-xi * (t_end - fechas_d) / 365.25) * w_red
+
+    w_g_all = np.exp(-xi_prior * (t_end - fechas_d) / 365.25)
+    x0_g_all = np.zeros(2 * n_t_all + 2, dtype=np.float64)
+    if prev_g is not None:
+        x0_g_all[0], x0_g_all[1] = prev_g[0], prev_g[1]
+        x0_g_all[2 : 2 + prev_nt_g] = prev_g[2 : 2 + prev_nt_g]
+        x0_g_all[2 + n_t_all : 2 + n_t_all + prev_nt_g] = prev_g[2 + prev_nt_g : 2 + 2 * prev_nt_g]
+    else:
+        x0_g_all[0] = math.log(max(0.5, float(np.average(gv_raw, weights=w_g_all))))
+        x0_g_all[1] = math.log(max(0.5, float(np.average(gl_raw, weights=w_g_all)))) - x0_g_all[0]
+
+    xg_final = _ajustar_poisson_l2(id_l, id_v, gl_raw, gv_raw, w_g_all, n_t_all, l2_prior, x0_g_all, maxiter=120)
+    a0_all = xg_final[2 : 2 + n_t_all]
+    d0_all = xg_final[2 + n_t_all : 2 + 2 * n_t_all]
+
+    rat_all = float(gl_raw[idx_x_all].sum() + gv_raw[idx_x_all].sum()) / sum_xg_all
+    gh_x_all = xg_l[idx_x_all] * rat_all
+    ga_x_all = xg_v[idx_x_all] * rat_all
+    w_x_all = np.exp(-xi * (t_end - fechas_d[idx_x_all]) / 365.25) * w_red[idx_x_all]
+
     x0_all = np.zeros(2 * n_t_all + 2, dtype=np.float64)
     if prev_x is not None:
         x0_all[0], x0_all[1] = prev_x[0], prev_x[1]
-        x0_all[2 : 2 + prev_nt] = prev_x[2 : 2 + prev_nt]
-        x0_all[2 + n_t_all : 2 + n_t_all + prev_nt] = prev_x[2 + prev_nt : 2 + 2 * prev_nt]
+        x0_all[2 : 2 + prev_nt_x] = prev_x[2 : 2 + prev_nt_x]
+        x0_all[2 + n_t_all : 2 + n_t_all + prev_nt_x] = prev_x[2 + prev_nt_x : 2 + 2 * prev_nt_x]
+        if n_t_all > prev_nt_x:
+            x0_all[2 + prev_nt_x : 2 + n_t_all] = a0_all[prev_nt_x:n_t_all]
+            x0_all[2 + n_t_all + prev_nt_x : 2 + 2 * n_t_all] = d0_all[prev_nt_x:n_t_all]
     else:
-        x0_all[0] = math.log(max(0.5, float(np.average(ga_all, weights=w_all))))
-        x0_all[1] = math.log(max(0.5, float(np.average(gh_all, weights=w_all)))) - x0_all[0]
+        x0_all[0] = xg_final[0]
+        x0_all[1] = xg_final[1]
+        x0_all[2 : 2 + n_t_all] = a0_all
+        x0_all[2 + n_t_all : 2 + 2 * n_t_all] = d0_all
 
-    x_final = _ajustar_poisson_l2(id_l, id_v, gh_all, ga_all, w_all, n_t_all, l2, x0_all, maxiter=120)
+    x_final = _ajustar_poisson_l2(
+        id_l[idx_x_all],
+        id_v[idx_x_all],
+        gh_x_all,
+        ga_x_all,
+        w_x_all,
+        n_t_all,
+        l2,
+        x0_all,
+        maxiter=120,
+        a0=a0_all,
+        d0=d0_all,
+    )
     mu_f, hfa_f = _aplicar_mult_hfa(float(x_final[0]), float(x_final[1]), HFA_MULT_DC)
     atk_f = x_final[2 : 2 + n_t_all]
     dfn_f = x_final[2 + n_t_all : 2 + 2 * n_t_all]
@@ -756,6 +821,8 @@ def construir_variables_y_estado(df: pd.DataFrame):
             lam_l_dc = lam_l
             lam_v_dc = lam_v
             dc_xg_row = False
+        lam_l_rl = lam_l_dc if (RL_USA_XG and dc_xg_row) else lam_l
+        lam_v_rl = lam_v_dc if (RL_USA_XG and dc_xg_row) else lam_v
 
         listo = jugados[local] >= 3 and jugados[vis] >= 3
 
@@ -781,12 +848,14 @@ def construir_variables_y_estado(df: pd.DataFrame):
         filas.append({
             "fecha": fecha,
             "elo_diff": elo_diff_val,
-            "lam_l": lam_l,
-            "lam_v": lam_v,
+            "lam_l": lam_l_rl,
+            "lam_v": lam_v_rl,
+            "lam_l_g": lam_l,
+            "lam_v_g": lam_v,
             "lam_l_dc": lam_l_dc,
             "lam_v_dc": lam_v_dc,
             "dc_xg_row": dc_xg_row,
-            "log_lam_diff": float(math.log(lam_l / lam_v)),
+            "log_lam_diff": float(math.log(lam_l_rl / lam_v_rl)),
             "ema_dg_diff": dg_l - dg_v,
             "ema_pts_diff": pts_l_e - pts_v_e,
             "mom_dg_diff": mom_dg_l - mom_dg_v,
@@ -886,8 +955,9 @@ def construir_variables_y_estado(df: pd.DataFrame):
 
     dc_usa_xg = estado_mle_xg is not None
     estado_final = {
-        "modelo_version": "V6" if dc_usa_xg else "V4",
+        "modelo_version": "V7" if dc_usa_xg else "V4",
         "dc_usa_xg": dc_usa_xg,
+        "rl_usa_xg": bool(dc_usa_xg and RL_USA_XG),
         "prom_l_dc": estado_mle_xg["prom_l"] if dc_usa_xg else estado_mle["prom_l"],
         "prom_v_dc": estado_mle_xg["prom_v"] if dc_usa_xg else estado_mle["prom_v"],
         "log_atk_dc": estado_mle_xg["log_atk"] if dc_usa_xg else estado_mle["log_atk"],
@@ -964,13 +1034,13 @@ def entrenar():
     dist = pd.Series(y_train).value_counts(normalize=True).reindex([0, 1, 2], fill_value=0.0).to_numpy()
 
     rho_eval_v4 = ajustar_rho_dc(
-        df_modelo["lam_l"].iloc[:corte].to_numpy(),
-        df_modelo["lam_v"].iloc[:corte].to_numpy(),
+        df_modelo["lam_l_g"].iloc[:corte].to_numpy(),
+        df_modelo["lam_v_g"].iloc[:corte].to_numpy(),
         y_train,
     )
     p_dc_v4_test = probs_dc_batch(
-        df_modelo["lam_l"].iloc[corte:].to_numpy(),
-        df_modelo["lam_v"].iloc[corte:].to_numpy(),
+        df_modelo["lam_l_g"].iloc[corte:].to_numpy(),
+        df_modelo["lam_v_g"].iloc[corte:].to_numpy(),
         rho_eval_v4,
     )
 
@@ -1008,7 +1078,7 @@ def entrenar():
     evaluar(f"RL (C={C_RL})", y_test, p_rl_test)
     evaluar(f"V4 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_v4_test)
     if dc_usa_xg:
-        evaluar(f"V6 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
+        evaluar(f"V7 Mezcla ({PESO_RL:.2f}/{PESO_DC:.2f})", y_test, p_mix_test)
         m_xg = df_modelo["dc_xg_row"].iloc[corte:].to_numpy(dtype=bool)
         if int(m_xg.sum()) >= 30:
             p4s = np.clip(p_mix_v4_test[m_xg], 1e-6, 1.0)
@@ -1041,7 +1111,7 @@ def entrenar():
 
     estado_final["rho_dc"] = rho_final
     nombre_bundle = (
-        f"V6 Mezcla RL + Dixon-Coles xG Roja (xi={XI_MLE_XG}, l2={L2_MLE_XG}, rf={RED_FLOOR_XG})"
+        f"V7 Mezcla RL-xG + DC-xG Prior (xi={XI_MLE_XG}, l2={L2_MLE_XG}, rf={RED_FLOOR_XG})"
         if dc_usa_xg
         else "V4 Mezcla RL+Dixon-Coles MLE + H2H + Opt + 5f"
     )
@@ -1053,6 +1123,7 @@ def entrenar():
         "peso_dc": PESO_DC,
         "rho_dc": rho_final,
         "dc_usa_xg": dc_usa_xg,
+        "rl_usa_xg": bool(dc_usa_xg and RL_USA_XG),
         "h2h_max_partidos": H2H_MAX_PARTIDOS,
         "h2h_decay": H2H_DECAY,
         "h2h_shrink": H2H_SHRINK,
@@ -1062,7 +1133,7 @@ def entrenar():
     ARCHIVO_ESTADO.write_text(
         json.dumps(estado_final, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    tag_v = "V6" if dc_usa_xg else "V4"
+    tag_v = "V7" if dc_usa_xg else "V4"
     print(f"\nGuardado {tag_v} (rho_final={rho_final:+.3f}) en {ARCHIVO_MODELO} y {ARCHIVO_ESTADO}")
 
 
