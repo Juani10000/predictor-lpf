@@ -9,7 +9,7 @@
     iniciado: false,
     runId: 0,
     corriendo: false,
-    formato: "liga1", // "liga1" | "liga2" | "zonas"
+    formato: "grupo30", // "grupo30" | "liga1" | "liga2" | "zonas"
     nSims: 2500,
     aplicarPausa: true,
     seleccionados: new Set(),
@@ -320,12 +320,14 @@
     const zA = tState.zonaAIds.map((id) => idToIdx.get(id)).filter((x) => x !== undefined);
     const zB = tState.zonaBIds.map((id) => idToIdx.get(id)).filter((x) => x !== undefined);
 
+    const esGrupo30 = formato === "grupo30";
     const esZonas = formato === "zonas";
     const minZona = Math.min(zA.length, zB.length);
-    const cuposZona = esZonas ? (minZona >= 8 ? 8 : (minZona >= 4 ? 4 : 2)) : 0;
+    const cuposGrupo = esGrupo30 ? (n >= 16 ? 16 : (n >= 8 ? 8 : (n >= 4 ? 4 : 1))) : 0;
+    const cuposZona = esZonas ? (minZona >= 8 ? 8 : (minZona >= 4 ? 4 : 2)) : (esGrupo30 ? cuposGrupo : 0);
 
     const pjPorEquipo = new Int32Array(n);
-    if (formato === "liga1") {
+    if (formato === "grupo30" || formato === "liga1") {
       pjPorEquipo.fill(n - 1);
     } else if (formato === "liga2") {
       pjPorEquipo.fill((n - 1) * 2);
@@ -419,7 +421,79 @@
         ga.fill(0);
         for (let i = 0; i < n; i++) tieRand[i] = Math.random();
 
-        if (formato === "liga1") {
+        if (formato === "grupo30") {
+          for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+              if (Math.random() < 0.5) jugarPartido(i, j);
+              else jugarPartido(j, i);
+            }
+          }
+          orderAll.sort(cmpTabla);
+          for (let pos = 0; pos < n; pos++) {
+            const idx = orderAll[pos];
+            seedRank[idx] = pos + 1;
+            sumPts[idx] += pts[idx];
+            sumGf[idx] += gf[idx];
+            sumGa[idx] += ga[idx];
+            sumPos[idx] += pos + 1;
+            posHist[idx * n + pos]++;
+            ptsHist[idx * stridePts + pts[idx]]++;
+            if (pos < cuposGrupo) cntClasif[idx]++;
+            if (pos < 4) cntTop4[idx]++;
+            if (pos >= n - 2) cntBottom2[idx]++;
+          }
+          const jugarLlaveG = (a, b) => {
+            const cmp = compararMejorSeed(a, b, seedRank, pts, gf, ga, pjPorEquipo, tieRand);
+            if (cmp <= 0) return resolverCrucePlayoff(a, b, false, pairs, n);
+            return resolverCrucePlayoff(b, a, false, pairs, n);
+          };
+          if (cuposGrupo === 16) {
+            const qfG = [
+              jugarLlaveG(orderAll[0], orderAll[15]),
+              jugarLlaveG(orderAll[7], orderAll[8]),
+              jugarLlaveG(orderAll[3], orderAll[12]),
+              jugarLlaveG(orderAll[4], orderAll[11]),
+              jugarLlaveG(orderAll[1], orderAll[14]),
+              jugarLlaveG(orderAll[6], orderAll[9]),
+              jugarLlaveG(orderAll[2], orderAll[13]),
+              jugarLlaveG(orderAll[5], orderAll[10]),
+            ];
+            const semisG = [
+              jugarLlaveG(qfG[0], qfG[1]),
+              jugarLlaveG(qfG[2], qfG[3]),
+              jugarLlaveG(qfG[4], qfG[5]),
+              jugarLlaveG(qfG[6], qfG[7]),
+            ];
+            for (let k = 0; k < 4; k++) cntSemis[semisG[k]]++;
+            const finA = jugarLlaveG(semisG[0], semisG[1]);
+            const finB = jugarLlaveG(semisG[2], semisG[3]);
+            cntFinal[finA]++;
+            cntFinal[finB]++;
+            cntCamp[resolverCrucePlayoff(finA, finB, true, pairs, n)]++;
+          } else if (cuposGrupo === 8) {
+            const semisG = [
+              jugarLlaveG(orderAll[0], orderAll[7]),
+              jugarLlaveG(orderAll[3], orderAll[4]),
+              jugarLlaveG(orderAll[1], orderAll[6]),
+              jugarLlaveG(orderAll[2], orderAll[5]),
+            ];
+            for (let k = 0; k < 4; k++) cntSemis[semisG[k]]++;
+            const finA = jugarLlaveG(semisG[0], semisG[1]);
+            const finB = jugarLlaveG(semisG[2], semisG[3]);
+            cntFinal[finA]++;
+            cntFinal[finB]++;
+            cntCamp[resolverCrucePlayoff(finA, finB, true, pairs, n)]++;
+          } else if (cuposGrupo === 4) {
+            for (let k = 0; k < 4; k++) cntSemis[orderAll[k]]++;
+            const finA = jugarLlaveG(orderAll[0], orderAll[3]);
+            const finB = jugarLlaveG(orderAll[1], orderAll[2]);
+            cntFinal[finA]++;
+            cntFinal[finB]++;
+            cntCamp[resolverCrucePlayoff(finA, finB, true, pairs, n)]++;
+          } else {
+            cntCamp[orderAll[0]]++;
+          }
+        } else if (formato === "liga1") {
           for (let i = 0; i < n; i++) {
             for (let j = i + 1; j < n; j++) {
               if (Math.random() < 0.5) jugarPartido(i, j);
@@ -630,16 +704,16 @@
   }
 
   function construirTextoResumen(res) {
-    const tit = res.formato === "liga1"
+    const tit = res.formato === "grupo30" ? `Grupo ?nico + Octavos (Top ${res.cuposZona})` : (res.formato === "liga1"
       ? "Liga 1 rueda"
-      : (res.formato === "liga2" ? "Liga ida y vuelta" : `2 Zonas + Playoffs (Top ${res.cuposZona} por zona)`);
+      : (res.formato === "liga2" ? "Liga ida y vuelta" : `2 Zonas + Playoffs (Top ${res.cuposZona} por zona)`));
     const top10 = res.filas
       .slice()
       .sort((a, b) => b.campPct - a.campPct || b.ptsProm - a.ptsProm)
       .slice(0, 10);
     const lineas = [
       `Simulación Monte Carlo LPF (${tit})`,
-      `${res.nSims.toLocaleString("es-AR")} torneos simulados · ${res.nEquipos} equipos · Modelo V3`,
+      `${res.nSims.toLocaleString("es-AR")} torneos simulados · ${res.nEquipos} equipos · Modelo V7`,
       "",
       "Top 10 probabilidad de campeón:",
     ];
@@ -950,7 +1024,7 @@
 
     const meta = document.getElementById("torneo-res-meta");
     if (meta) {
-      const fmtTxt = res.formato === "liga1"
+      const fmtTxt = res.formato === "grupo30" ? `Grupo ?nico (Top ${res.cuposZona} a octavos)` : (res.formato === "liga1"
         ? "Liga 1 rueda (localía aleatoria equilibrada)"
         : (res.formato === "liga2"
           ? "Liga ida y vuelta (2 ruedas)"

@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./dt_tribuna.css?v=dtt3_144219" />
   <link rel="stylesheet" href="./mapa_tiros.css?v=mt4_20270101" />
   <link rel="stylesheet" href="./sim_vivo.css?v=sv2_20270101" />
-  <link rel="stylesheet" href="ayuda.css?v=1" />
+  <link rel="stylesheet" href="posiciones_formato.css?v=1" />
 </head>
 <body>
   <div class="app-shell">
@@ -222,9 +222,9 @@
             <div class="field">
               <label for="torneo-formato">Formato</label>
               <select id="torneo-formato" class="select">
-                <option value="liga1">Liga todos contra todos (1 rueda)</option>
-                <option value="liga2">Liga ida y vuelta (2 ruedas)</option>
-                <option value="zonas">2 Zonas + Playoffs</option>
+                <option value="grupo30" selected>Grupo ?nico (30 equipos) + Octavos (Top 16)</option>
+                <option value="liga1">Liga todos contra todos (1 rueda, sin playoffs)</option>
+                <option value="liga2">Liga ida y vuelta (2 ruedas, sin playoffs)</option>
               </select>
             </div>
             <div class="field">
@@ -611,6 +611,7 @@
   <script src="./dt_tribuna.js?v=dtt3_json1" defer></script>
   <script src="./mapa_tiros.js?v=mt4_20270101" defer></script>
   <script src="./sim_vivo.js?v=sv2_20270101" defer></script>
-  <script src="ayuda.js?v=1" defer></script>
+  <script src="limpieza_ui.js?v=1" defer></script>
+  <script src="posiciones_formato.js?v=1" defer></script>
 </body>
 </html>
