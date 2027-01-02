@@ -219,12 +219,19 @@ def ejecutar(forzar: bool = False):
         )
 
         if not hay_novedad and not forzar and ARCHIVO_MODELO.exists():
+            m_gol = re.search(r"GOLEADORES_NUEVOS=(\d+)", salida_api) if "salida_api" in locals() else None
+            goles_nuevos = int(m_gol.group(1)) if m_gol else 0
+            if goles_nuevos > 0:
+                try:
+                    print(correr_script("src/generar_goleadores.py").strip())
+                except Exception as gol_err:
+                    print(f"Aviso: no se pudieron actualizar goleadores ({gol_err}). Continuo igual.")
             if proximos_cambiaron:
                 print("Proximos partidos actualizados desde PitchAPI. Regenero predicciones sin reentrenar.")
                 salida_pred = correr_script("src/predecir.py")
                 print(salida_pred.strip())
                 return
-            if stats_nuevos > 0 or tiros_nuevos > 0 or planteles_nuevos > 0:
+            if stats_nuevos > 0 or tiros_nuevos > 0 or planteles_nuevos > 0 or goles_nuevos > 0:
                 print(f"Novedades sin partidos nuevos (stats=+{stats_nuevos}, mapa_tiros=+{tiros_nuevos}, planteles=+{planteles_nuevos}). No hace falta reentrenar hoy.")
                 return
             print(
@@ -236,6 +243,12 @@ def ejecutar(forzar: bool = False):
 
         motivo = "ejecucion forzada" if (forzar and not hay_novedad) else f"+{partidos_nuevos} partidos nuevos ({fuente_usada})"
         print(f"Reentrenando modelo ({motivo})...")
+
+        # 3b. Actualizar goleadores antes de reentrenar
+        try:
+            print(correr_script("src/generar_goleadores.py").strip())
+        except Exception as gol_err:
+            print(f"Aviso: no se pudieron actualizar goleadores ({gol_err}). Continuo igual.")
 
         # 4. Reentrenar
         salida_ent = correr_script("src/entrenar_modelo.py")

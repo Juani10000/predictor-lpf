@@ -2,8 +2,8 @@ name: Auto-actualizar y reentrenar LPF
 
 on:
   schedule:
-    # 09:17 y 21:17 UTC (06:17 y 18:17 hora Argentina)
-    - cron: "17 9,21 * * *"
+    # 00:17, 03:17, 09:17, 15:17 y 21:17 UTC (21:17, 00:17, 06:17, 12:17 y 18:17 hora Argentina)
+    - cron: "17 0,3,9,15,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,9 @@ jobs:
           fi
           if [ -f web/planteles_xi.json ]; then
             git add web/planteles_xi.json
+          fi
+          if [ -f web/goleadores.json ]; then
+            git add web/goleadores.json
           fi
           if [ -d web/escudos ]; then
             git add web/escudos/

@@ -1,6 +1,497 @@
 {
-  "temporada": "2026",
-  "actualizado": "",
-  "goleadores": [],
+  "temporada": 2026,
+  "actualizado": "hasta 12/12/2026",
+  "datos_hasta": "2026-12-12",
+  "partidos_procesados": 507,
+  "goleadores": [
+    {
+      "nombre": "Cristian Alberto Tarragona",
+      "equipo": "Union de Santa Fe",
+      "goles": 17,
+      "penales": 3,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ronaldo Martínez",
+      "equipo": "Velez Sarsfield",
+      "goles": 15,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Jordy Caicedo",
+      "equipo": "Huracan",
+      "goles": 15,
+      "penales": 4,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Agustín Módica",
+      "equipo": "Gimnasia Mendoza",
+      "goles": 14,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Junior Marabel",
+      "equipo": "Sarmiento Junin",
+      "goles": 14,
+      "penales": 4,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ángel Di María",
+      "equipo": "Rosario Central",
+      "goles": 12,
+      "penales": 5,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Miguel Merentiel",
+      "equipo": "Boca Juniors",
+      "goles": 11,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Gabriel Ávalos",
+      "equipo": "Independiente",
+      "goles": 11,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "José Florentín",
+      "equipo": "Ind. Rivadavia",
+      "goles": 9,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ángel Correa",
+      "equipo": "River Plate",
+      "goles": 9,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Michael Santos",
+      "equipo": "Central Cordoba",
+      "goles": 9,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Álex Arce",
+      "equipo": "Ind. Rivadavia",
+      "goles": 9,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Marcelo Torres",
+      "equipo": "Gimnasia L.P.",
+      "goles": 9,
+      "penales": 4,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Fabrizio Sartori",
+      "equipo": "Ind. Rivadavia",
+      "goles": 8,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Gaston Avila",
+      "equipo": "Rosario Central",
+      "goles": 8,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ignacio Russo",
+      "equipo": "Tigre",
+      "goles": 8,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Agustín Auzmendi",
+      "equipo": "Gimnasia L.P.",
+      "goles": 8,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Alex Luna",
+      "equipo": "Instituto",
+      "goles": 8,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Gonzalo Montiel",
+      "equipo": "River Plate",
+      "goles": 8,
+      "penales": 3,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Andrés Vombergar",
+      "equipo": "Aldosivi",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "David Romero",
+      "equipo": "Tigre",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Enzo Copetti",
+      "equipo": "Rosario Central",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Mauro Méndez",
+      "equipo": "Tigre",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Rodrigo Auzmendi",
+      "equipo": "San Lorenzo",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Sebastián Driussi",
+      "equipo": "River Plate",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Tomás Galván",
+      "equipo": "River Plate",
+      "goles": 7,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Adrián Martínez",
+      "equipo": "Racing Club",
+      "goles": 7,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Nicolás Fernández",
+      "equipo": "Belgrano",
+      "goles": 7,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Leandro Díaz",
+      "equipo": "Atl. Tucuman",
+      "goles": 7,
+      "penales": 3,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Dylan Aquino",
+      "equipo": "Lanus",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Fabricio Pérez",
+      "equipo": "Estudiantes L.P.",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Giuliano Cerato",
+      "equipo": "Instituto",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ignacio Fernández",
+      "equipo": "Gimnasia L.P.",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Juan Gutiérrez",
+      "equipo": "Defensa y Justicia",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Lautaro Gómez",
+      "equipo": "Banfield",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Manuel Lanzini",
+      "equipo": "Velez Sarsfield",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Matías Pellegrini",
+      "equipo": "Velez Sarsfield",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Tiziano Perrotta",
+      "equipo": "Banfield",
+      "goles": 6,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Alexis Cuello",
+      "equipo": "San Lorenzo",
+      "goles": 6,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Florián Monzón",
+      "equipo": "Velez Sarsfield",
+      "goles": 6,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Matías Cóccaro",
+      "equipo": "Newells Old Boys",
+      "goles": 6,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Marcelo Estigarribia",
+      "equipo": "Union de Santa Fe",
+      "goles": 6,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Maximiliano Meza",
+      "equipo": "Independiente",
+      "goles": 6,
+      "penales": 3,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "David Barbona",
+      "equipo": "Defensa y Justicia",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Facundo Colidio",
+      "equipo": "River Plate",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Facundo Lencioni",
+      "equipo": "Gimnasia Mendoza",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Gastón Verón",
+      "equipo": "Argentinos Jrs",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Jáminton Campaz",
+      "equipo": "Rosario Central",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Leandro Fernández",
+      "equipo": "Defensa y Justicia",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Matías Abaldo",
+      "equipo": "Independiente",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Norberto Briasco",
+      "equipo": "Barracas Central",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Ramiro Hernandes",
+      "equipo": "Belgrano",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Santiago Ascacíbar",
+      "equipo": "Boca Juniors",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Santiago Gabriel Montiel",
+      "equipo": "Independiente",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Tiago Palacios",
+      "equipo": "Estudiantes L.P.",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Tomás Molina",
+      "equipo": "Argentinos Jrs",
+      "goles": 5,
+      "penales": 0,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Alan Lescano",
+      "equipo": "Argentinos Jrs",
+      "goles": 5,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Lucas Passerini",
+      "equipo": "Belgrano",
+      "goles": 5,
+      "penales": 1,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Bruno Sepúlveda",
+      "equipo": "Platense",
+      "goles": 5,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Thiago Almada",
+      "equipo": "River Plate",
+      "goles": 5,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    },
+    {
+      "nombre": "Walter Mazzantti",
+      "equipo": "Newells Old Boys",
+      "goles": 5,
+      "penales": 2,
+      "pj": 0,
+      "asistencias": 0
+    }
+  ],
   "asistencias": []
 }
