@@ -1028,7 +1028,7 @@
         ? "Liga 1 rueda (localía aleatoria equilibrada)"
         : (res.formato === "liga2"
           ? "Liga ida y vuelta (2 ruedas)"
-          : `2 Zonas + Playoffs (Top ${res.cuposZona} por zona, final neutral con penales 50/50)`);
+          : `2 Zonas + Playoffs (Top ${res.cuposZona} por zona, final neutral con penales 50/50)`));
       meta.textContent = `${res.nSims.toLocaleString("es-AR")} simulaciones · ${res.nEquipos} equipos · ${fmtTxt}`;
     }
 

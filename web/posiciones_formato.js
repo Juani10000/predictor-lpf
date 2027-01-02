@@ -13,6 +13,7 @@
     lastCheckMs: 0,
     prevLatestYear: 0,
     tbodyObserver: null,
+    reRenderTimer: null,
   };
 
   function el(tag, cls, txt) {
@@ -104,7 +105,6 @@
       return 0;
     });
 
-    // Detectar corte entre Apertura y Clausura buscando el mayor receso (meses 5..7)
     var splitIdx = -1;
     var bestGap = -1;
     for (var i = 0; i < rows.length - 1; i++) {
@@ -161,7 +161,6 @@
       return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: 0 };
     }
 
-    // Moda de la mitad inferior (los eliminados en grupos comparten el mismo PJ)
     var half = vals.slice(0, Math.max(4, Math.floor(vals.length * 0.5)));
     var freq = {};
     var groupPj = half[0];
@@ -175,7 +174,6 @@
       }
     }
 
-    // Blindaje contra falsos positivos en medio de una fecha o con postergados
     var countGe = 0;
     var countEq = 0;
     for (var c = 0; c < vals.length; c++) {
@@ -208,7 +206,6 @@
       seen[rm[2]] = pv + 1;
     }
 
-    // Validar llave de hasta 16 equipos / 15 partidos
     var elimTeams = {};
     for (var e = 0; e < elim.length; e++) {
       elimTeams[elim[e][1]] = true;
@@ -219,7 +216,6 @@
       return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: groupPj };
     }
 
-    // En 2027+ si solo hubo 1-7 partidos extra en un torneo menor a 29 fechas, exigir pausa >= 3 dias
     if (anioNum >= 2027 && groupPj < 28 && grupos.length > 0 && elim.length < 8) {
       var gapElim = parseDay(elim[0][0]) - parseDay(grupos[grupos.length - 1][0]);
       if (gapElim < 3) {
@@ -227,7 +223,6 @@
       }
     }
 
-    // Agrupar partidos de eliminatoria por ronda
     var epj = {};
     var byDepth = {};
     for (var q = 0; q < elim.length; q++) {
@@ -387,6 +382,7 @@
       ? thEls.map(function (th, idx) { return detectColKey(th, idx); })
       : ["pos", "club", "pts", "pj", "pg", "pe", "pp", "gf", "gc", "dg", "racha"];
 
+    var frag = document.createDocumentFragment();
     var vis = 0;
     for (var i = 0; i < rows.length; i++) {
       var x = rows[i];
@@ -394,6 +390,7 @@
       vis++;
       var pos = i + 1;
       var tr = document.createElement("tr");
+      tr.setAttribute("data-pf-row", "1");
       if (markTop16 && pos <= 16) tr.className = "pf-clasifica";
 
       for (var c = 0; c < colKeys.length; c++) {
@@ -439,18 +436,20 @@
         }
         tr.appendChild(td);
       }
-      tbody.appendChild(tr);
+      frag.appendChild(tr);
     }
 
     if (vis === 0) {
       var trE = document.createElement("tr");
+      trE.setAttribute("data-pf-row", "1");
       var tdE = document.createElement("td");
       tdE.colSpan = Math.max(8, colKeys.length);
       tdE.className = "pf-empty";
       tdE.textContent = emptyMsg || "No hay partidos para mostrar con este filtro.";
       trE.appendChild(tdE);
-      tbody.appendChild(trE);
+      frag.appendChild(trE);
     }
+    tbody.appendChild(frag);
   }
 
   function renderEliminatoria(wrap, tor, tituloTorneo, filtro) {
@@ -588,6 +587,10 @@
   function renderAll() {
     if (!st.mounted || !st.datos || st.rendering) return;
     st.rendering = true;
+    var tbodyObs = document.getElementById("pos-tabla-body");
+    if (st.tbodyObserver) {
+      try { st.tbodyObserver.disconnect(); } catch (e) {}
+    }
     try {
       ensureYearOptions();
 
@@ -690,7 +693,15 @@
           renderGruposTable(tbody, calcularTablaRows(tor.grupos, ctrl.cond), ctrl.filtro, true, msgT);
         }
       }
+    } catch (err) {
+      console.error("posiciones_formato.js renderAll:", err);
     } finally {
+      if (st.tbodyObserver && tbodyObs) {
+        try {
+          st.tbodyObserver.takeRecords();
+          st.tbodyObserver.observe(tbodyObs, { childList: true });
+        } catch (e) {}
+      }
       st.rendering = false;
     }
   }
@@ -698,9 +709,30 @@
   function observeTbody() {
     var tbody = document.getElementById("pos-tabla-body");
     if (!tbody || st.tbodyObserver) return;
-    st.tbodyObserver = new MutationObserver(function () {
+    st.tbodyObserver = new MutationObserver(function (mutations) {
       if (st.rendering || !st.mounted || !st.datos) return;
-      renderAll();
+      if (st.sub === "elo" || ((st.sub === "apertura" || st.sub === "clausura") && st.fase === "eliminatoria")) {
+        return;
+      }
+      var hasForeign = false;
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var node = added[j];
+          if (node.nodeType === 1 && node.getAttribute && node.getAttribute("data-pf-row") === "1") {
+            continue;
+          }
+          hasForeign = true;
+          break;
+        }
+        if (hasForeign) break;
+      }
+      if (!hasForeign) return;
+      if (st.reRenderTimer) clearTimeout(st.reRenderTimer);
+      st.reRenderTimer = setTimeout(function () {
+        st.reRenderTimer = null;
+        renderAll();
+      }, 20);
     });
     st.tbodyObserver.observe(tbody, { childList: true });
   }
@@ -819,13 +851,16 @@
     });
 
     st.mounted = true;
-    observeTbody();
     renderAll();
+    observeTbody();
   }
 
   function fetchDatos() {
     return fetch("./datos_web.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.json(); });
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
   }
 
   function checkForNewMatches() {
@@ -836,8 +871,7 @@
       .then(function (d) {
         var oldN = Number(st.datos.total_partidos || 0);
         var newN = Number(d.total_partidos || 0);
-        if (newN > oldN || (d.datos_hasta && d.datos_hasta !== st.datos.datos_hasta)) {
-          // Recarga limpia para actualizar Ranking, Posiciones, Estadisticas y Simuladores juntos
+        if (oldN > 0 && (newN > oldN || (d.datos_hasta && st.datos.datos_hasta && d.datos_hasta !== st.datos.datos_hasta))) {
           window.location.reload();
         }
       })
@@ -851,8 +885,6 @@
         st.datos = d;
         st.prevLatestYear = latestYear();
         mountUI();
-        setTimeout(renderAll, 150);
-        setTimeout(renderAll, 600);
         setInterval(checkForNewMatches, 300000);
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "visible") checkForNewMatches();
