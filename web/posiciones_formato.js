@@ -8,7 +8,11 @@
     eloSort: "elo",
     eloDir: "desc",
     mounted: false,
+    rendering: false,
     cacheAnio: {},
+    lastCheckMs: 0,
+    prevLatestYear: 0,
+    tbodyObserver: null,
   };
 
   function el(tag, cls, txt) {
@@ -22,6 +26,8 @@
     return (s || "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[\u25b2\u25bc\u2191\u2193\u21c5▲▼↑↓⇅]/g, "")
+      .replace(/\s+/g, " ")
       .toLowerCase()
       .trim();
   }
@@ -53,6 +59,37 @@
       if (y > mx) mx = y;
     }
     return mx || new Date().getFullYear();
+  }
+
+  function ensureYearOptions() {
+    var ids = ["pos-anio", "stats-anio"];
+    var targetYear = "2027";
+    var curMax = latestYear();
+    if (curMax > 2027) targetYear = String(curMax);
+
+    for (var i = 0; i < ids.length; i++) {
+      var sel = document.getElementById(ids[i]);
+      if (!sel) continue;
+      var exists = false;
+      var insertBefore = null;
+      for (var j = 0; j < sel.options.length; j++) {
+        var opt = sel.options[j];
+        if (String(opt.value) === targetYear) {
+          exists = true;
+          break;
+        }
+        if (!insertBefore && /^\d{4}$/.test(String(opt.value)) && Number(opt.value) < Number(targetYear)) {
+          insertBefore = opt;
+        }
+      }
+      if (!exists) {
+        var o = document.createElement("option");
+        o.value = targetYear;
+        o.textContent = targetYear;
+        if (insertBefore) sel.insertBefore(o, insertBefore);
+        else sel.appendChild(o);
+      }
+    }
   }
 
   function splitAnio(anio) {
@@ -117,8 +154,10 @@
       pj[r[1]] = (pj[r[1]] || 0) + 1;
       pj[r[2]] = (pj[r[2]] || 0) + 1;
     }
-    var vals = Object.keys(pj).map(function (k) { return pj[k]; }).sort(function (a, b) { return a - b; });
-    if (vals.length < 16) {
+    var teamIds = Object.keys(pj);
+    var nTeams = teamIds.length;
+    var vals = teamIds.map(function (k) { return pj[k]; }).sort(function (a, b) { return a - b; });
+    if (nTeams < 16) {
       return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: 0 };
     }
 
@@ -136,9 +175,20 @@
       }
     }
 
-    // Solo considerar eliminatoria si ya hay equipos con mas partidos que groupPj
-    var hayMas = vals[vals.length - 1] > groupPj;
-    if (!hayMas || groupPj < 10) {
+    // Blindaje contra falsos positivos en medio de una fecha o con postergados
+    var countGe = 0;
+    var countEq = 0;
+    for (var c = 0; c < vals.length; c++) {
+      if (vals[c] >= groupPj) countGe++;
+      if (vals[c] === groupPj) countEq++;
+    }
+    var maxPj = vals[vals.length - 1];
+    if (
+      groupPj < 14 ||
+      maxPj <= groupPj ||
+      countGe < Math.floor(nTeams * 0.85) ||
+      countEq < Math.max(10, Math.floor(nTeams * 0.35))
+    ) {
       return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: groupPj };
     }
 
@@ -158,7 +208,7 @@
       seen[rm[2]] = pv + 1;
     }
 
-    // Validar que sea una llave de hasta 16 equipos / 15 partidos
+    // Validar llave de hasta 16 equipos / 15 partidos
     var elimTeams = {};
     for (var e = 0; e < elim.length; e++) {
       elimTeams[elim[e][1]] = true;
@@ -169,7 +219,15 @@
       return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: groupPj };
     }
 
-    // Agrupar partidos de eliminatoria por ronda segun profundidad
+    // En 2027+ si solo hubo 1-7 partidos extra en un torneo menor a 29 fechas, exigir pausa >= 3 dias
+    if (anioNum >= 2027 && groupPj < 28 && grupos.length > 0 && elim.length < 8) {
+      var gapElim = parseDay(elim[0][0]) - parseDay(grupos[grupos.length - 1][0]);
+      if (gapElim < 3) {
+        return { all: matches, grupos: matches, eliminatoria: [], etapas: [], groupPj: groupPj };
+      }
+    }
+
+    // Agrupar partidos de eliminatoria por ronda
     var epj = {};
     var byDepth = {};
     for (var q = 0; q < elim.length; q++) {
@@ -251,6 +309,40 @@
     return arr;
   }
 
+  function detectColKey(th, idx) {
+    var ds = norm(th.getAttribute("data-sort") || "");
+    if (ds) {
+      if (ds === "nombre" || ds === "club" || ds === "equipo") return "club";
+      if (ds === "pts" || ds === "puntos") return "pts";
+      if (ds === "pj" || ds === "j") return "pj";
+      if (ds === "pg" || ds === "g" || ds === "v") return "pg";
+      if (ds === "pe" || ds === "e") return "pe";
+      if (ds === "pp" || ds === "p" || ds === "d") return "pp";
+      if (ds === "gf") return "gf";
+      if (ds === "gc" || ds === "ga") return "gc";
+      if (ds === "dg" || ds === "dif" || ds === "gd") return "dg";
+      if (ds === "ppm" || ds === "prom") return "ppm";
+      if (ds === "eff" || ds === "pct") return "eff";
+    }
+    var t = norm(th.textContent || "").replace(/\./g, "").trim();
+    if (!t || t === "#" || t === "pos" || t === "posicion" || t === "nro") return "pos";
+    if (t.indexOf("club") !== -1 || t.indexOf("equipo") !== -1) return "club";
+    if (t === "pts/pj" || t === "ppm" || t.indexOf("prom") !== -1) return "ppm";
+    if (t === "pts" || t === "ptos" || t.indexOf("punto") !== -1) return "pts";
+    if (t === "pj" || t === "j" || t === "partidos") return "pj";
+    if (t === "pg" || t === "g" || t === "v" || t === "gan" || t === "ganados") return "pg";
+    if (t === "pe" || t === "e" || t === "emp" || t === "empatados") return "pe";
+    if (t === "pp" || t === "p" || t === "d" || t === "per" || t === "perdidos") return "pp";
+    if (t === "gf" || t.indexOf("favor") !== -1) return "gf";
+    if (t === "gc" || t === "ga" || t.indexOf("contra") !== -1) return "gc";
+    if (t === "dg" || t === "dif" || t === "diferencia" || t === "gd") return "dg";
+    if (t.indexOf("ult") !== -1 || t.indexOf("racha") !== -1 || t.indexOf("forma") !== -1) return "racha";
+    if (t === "%" || t.indexOf("efec") !== -1) return "eff";
+    if (idx === 0) return "pos";
+    if (idx === 1) return "club";
+    return "unknown";
+  }
+
   function makeClubCell(nombre, escudo) {
     var wrap = el("div", "pf-club-cell");
     if (escudo) {
@@ -287,13 +379,15 @@
     return { rawAnio: rawAnio, cond: cond, filtro: filtro, sAnio: sAnio, sCond: sCond };
   }
 
-  function renderGruposTable(tbody, rows, filtro, markTop16) {
+  function renderGruposTable(tbody, rows, filtro, markTop16, emptyMsg) {
     tbody.innerHTML = "";
-    // Ajustar colCount segun el thead existente
     var table = tbody.closest("table");
-    var ths = table ? table.querySelectorAll("thead th").length : 9;
-    var vis = 0;
+    var thEls = table ? Array.prototype.slice.call(table.querySelectorAll("thead th")) : [];
+    var colKeys = thEls.length
+      ? thEls.map(function (th, idx) { return detectColKey(th, idx); })
+      : ["pos", "club", "pts", "pj", "pg", "pe", "pp", "gf", "gc", "dg", "racha"];
 
+    var vis = 0;
     for (var i = 0; i < rows.length; i++) {
       var x = rows[i];
       if (filtro && norm(x.nombre).indexOf(filtro) === -1) continue;
@@ -302,38 +396,48 @@
       var tr = document.createElement("tr");
       if (markTop16 && pos <= 16) tr.className = "pf-clasifica";
 
-      var tdPos = document.createElement("td");
-      var posWrap = el("div", "pf-pos-cell");
-      posWrap.appendChild(el("span", "", String(pos)));
-      if (markTop16 && pos <= 16) {
-        posWrap.appendChild(el("span", "pf-badge-8", "8vos"));
-      }
-      tdPos.appendChild(posWrap);
-      tr.appendChild(tdPos);
-
-      var tdClub = document.createElement("td");
-      tdClub.appendChild(makeClubCell(x.nombre, x.escudo));
-      tr.appendChild(tdClub);
-
-      tr.appendChild(el("td", "", String(x.pj)));
-      tr.appendChild(el("td", "", String(x.pg)));
-      tr.appendChild(el("td", "", String(x.pe)));
-      tr.appendChild(el("td", "", String(x.pp)));
-      tr.appendChild(el("td", "", String(x.gf)));
-      tr.appendChild(el("td", "", String(x.gc)));
-
-      var tdDg = el("td", x.dg > 0 ? "pf-pos-num" : (x.dg < 0 ? "pf-neg-num" : ""), (x.dg > 0 ? "+" : "") + x.dg);
-      tr.appendChild(tdDg);
-
-      if (ths >= 10) {
-        var tdPts = el("td", "", String(x.pts));
-        tdPts.style.fontWeight = "800";
-        tr.appendChild(tdPts);
-      }
-      if (ths >= 11) {
-        var tdR = document.createElement("td");
-        tdR.appendChild(makeRacha(x.ult));
-        tr.appendChild(tdR);
+      for (var c = 0; c < colKeys.length; c++) {
+        var k = colKeys[c];
+        var td;
+        if (k === "pos") {
+          td = document.createElement("td");
+          var posWrap = el("div", "pf-pos-cell");
+          posWrap.appendChild(el("span", "", String(pos)));
+          if (markTop16 && pos <= 16) {
+            posWrap.appendChild(el("span", "pf-badge-8", "8vos"));
+          }
+          td.appendChild(posWrap);
+        } else if (k === "club") {
+          td = document.createElement("td");
+          td.appendChild(makeClubCell(x.nombre, x.escudo));
+        } else if (k === "pts") {
+          td = el("td", "", String(x.pts));
+          td.style.fontWeight = "800";
+        } else if (k === "pj") {
+          td = el("td", "", String(x.pj));
+        } else if (k === "pg") {
+          td = el("td", "", String(x.pg));
+        } else if (k === "pe") {
+          td = el("td", "", String(x.pe));
+        } else if (k === "pp") {
+          td = el("td", "", String(x.pp));
+        } else if (k === "gf") {
+          td = el("td", "", String(x.gf));
+        } else if (k === "gc") {
+          td = el("td", "", String(x.gc));
+        } else if (k === "dg") {
+          td = el("td", x.dg > 0 ? "pf-pos-num" : (x.dg < 0 ? "pf-neg-num" : ""), (x.dg > 0 ? "+" : "") + x.dg);
+        } else if (k === "ppm") {
+          td = el("td", "", x.pj > 0 ? (x.pts / x.pj).toFixed(2) : "0.00");
+        } else if (k === "eff") {
+          td = el("td", "", x.pj > 0 ? ((x.pts / (x.pj * 3)) * 100).toFixed(0) + "%" : "0%");
+        } else if (k === "racha") {
+          td = document.createElement("td");
+          td.appendChild(makeRacha(x.ult));
+        } else {
+          td = el("td", "", "-");
+        }
+        tr.appendChild(td);
       }
       tbody.appendChild(tr);
     }
@@ -341,9 +445,9 @@
     if (vis === 0) {
       var trE = document.createElement("tr");
       var tdE = document.createElement("td");
-      tdE.colSpan = Math.max(8, ths);
+      tdE.colSpan = Math.max(8, colKeys.length);
       tdE.className = "pf-empty";
-      tdE.textContent = "No hay partidos para mostrar con este filtro.";
+      tdE.textContent = emptyMsg || "No hay partidos para mostrar con este filtro.";
       trE.appendChild(tdE);
       tbody.appendChild(trE);
     }
@@ -352,7 +456,7 @@
   function renderEliminatoria(wrap, tor, tituloTorneo, filtro) {
     wrap.innerHTML = "";
     if (!tor || !tor.etapas || tor.etapas.length === 0) {
-      wrap.appendChild(el("div", "pf-empty", "Todavía no se jugó la fase eliminatoria del " + tituloTorneo + " (o este año no tuvo llave de octavos)."));
+      wrap.appendChild(el("div", "pf-empty", "Todavía no se jugó la fase eliminatoria del " + tituloTorneo + "."));
       return;
     }
 
@@ -482,97 +586,123 @@
   }
 
   function renderAll() {
-    if (!st.mounted || !st.datos) return;
+    if (!st.mounted || !st.datos || st.rendering) return;
+    st.rendering = true;
+    try {
+      ensureYearOptions();
 
-    var panel = document.getElementById("rankpanel-posiciones");
-    if (!panel) return;
+      var panel = document.getElementById("rankpanel-posiciones");
+      if (!panel) return;
 
-    var ctrl = getControls();
-    var anio = ctrl.rawAnio === "todos" || !/^\d{4}$/.test(ctrl.rawAnio) ? String(latestYear()) : ctrl.rawAnio;
-    var split = splitAnio(anio);
+      var ctrl = getControls();
+      var anio = ctrl.rawAnio === "todos" || !/^\d{4}$/.test(ctrl.rawAnio) ? String(latestYear()) : ctrl.rawAnio;
+      var split = splitAnio(anio);
 
-    // Actualizar botones activos
-    panel.querySelectorAll(".pf-subtab-btn").forEach(function (b) {
-      var on = b.getAttribute("data-pf-sub") === st.sub;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-
-    var faseBar = panel.querySelector("#pf-fase-toggle");
-    var esTorneo = st.sub === "apertura" || st.sub === "clausura";
-    if (faseBar) {
-      faseBar.classList.toggle("pf-hidden", !esTorneo);
-      faseBar.querySelectorAll(".pf-fase-btn").forEach(function (b) {
-        b.classList.toggle("active", b.getAttribute("data-pf-fase") === st.fase);
+      panel.querySelectorAll(".pf-subtab-btn").forEach(function (b) {
+        var on = b.getAttribute("data-pf-sub") === st.sub;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
       });
-    }
 
+      var faseBar = panel.querySelector("#pf-fase-toggle");
+      var esTorneo = st.sub === "apertura" || st.sub === "clausura";
+      if (faseBar) {
+        faseBar.classList.toggle("pf-hidden", !esTorneo);
+        faseBar.querySelectorAll(".pf-fase-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-pf-fase") === st.fase);
+        });
+      }
+
+      var tbody = document.getElementById("pos-tabla-body");
+      var tableCard = tbody ? tbody.closest(".card") : null;
+      var elimWrap = panel.querySelector("#pf-elim-wrap");
+      var eloWrap = panel.querySelector("#pf-elo-wrap");
+      var infoBar = panel.querySelector("#pf-info-bar");
+      var notaOld = document.getElementById("pos-nota");
+      if (notaOld) notaOld.classList.add("pf-hidden");
+
+      if (ctrl.sAnio && ctrl.sAnio.closest(".field, label")) {
+        ctrl.sAnio.closest(".field, label").classList.toggle("pf-hidden", st.sub === "elo");
+      }
+      if (ctrl.sCond && ctrl.sCond.closest(".field, label")) {
+        ctrl.sCond.closest(".field, label").classList.toggle("pf-hidden", st.sub === "elo" || (esTorneo && st.fase === "eliminatoria"));
+      }
+
+      if (tableCard) tableCard.classList.add("pf-hidden");
+      if (elimWrap) elimWrap.classList.add("pf-hidden");
+      if (eloWrap) eloWrap.classList.add("pf-hidden");
+
+      var actualizado = st.datos.datos_hasta ? " · Datos hasta " + fmtFecha(st.datos.datos_hasta) : "";
+
+      if (st.sub === "elo") {
+        if (infoBar) {
+          infoBar.innerHTML = '<span>Ranking de fuerza actual según Elo (tocá un encabezado para ordenar)' + actualizado + '.</span>';
+        }
+        if (eloWrap) {
+          eloWrap.classList.remove("pf-hidden");
+          renderElo(eloWrap.querySelector("#pf-elo-body"), ctrl.filtro);
+        }
+        return;
+      }
+
+      if (st.sub === "anual") {
+        var anualMatches = split.apertura.grupos.concat(split.clausura.grupos);
+        var elimExcl = split.apertura.eliminatoria.length + split.clausura.eliminatoria.length;
+        if (infoBar) {
+          infoBar.innerHTML =
+            '<span>Tabla anual ' + anio + ': suma de <strong>Apertura + Clausura</strong> solo en fase de grupos (' +
+            anualMatches.length + ' partidos' +
+            (elimExcl > 0 ? ' · ' + elimExcl + ' de eliminatoria excluidos' : '') +
+            actualizado + ').</span>';
+        }
+        if (tableCard && tbody) {
+          tableCard.classList.remove("pf-hidden");
+          var msgA = anualMatches.length === 0
+            ? "Todavía no se jugaron partidos de " + anio + ". Se actualiza automáticamente al cargar cada resultado."
+            : undefined;
+          renderGruposTable(tbody, calcularTablaRows(anualMatches, ctrl.cond), ctrl.filtro, false, msgA);
+        }
+        return;
+      }
+
+      var tor = st.sub === "apertura" ? split.apertura : split.clausura;
+      var label = (st.sub === "apertura" ? "Apertura " : "Clausura ") + anio;
+
+      if (st.fase === "eliminatoria") {
+        if (infoBar) {
+          infoBar.innerHTML = '<span>Fase eliminatoria de <strong>' + label + '</strong> (Octavos → Cuartos → Semis → Final)' + actualizado + '.</span>';
+        }
+        if (elimWrap) {
+          elimWrap.classList.remove("pf-hidden");
+          renderEliminatoria(elimWrap, tor, label, ctrl.filtro);
+        }
+      } else {
+        if (infoBar) {
+          infoBar.innerHTML =
+            '<span><strong>' + label + '</strong> · Fase de grupos (' + tor.grupos.length + ' partidos' + actualizado + ').</span>' +
+            '<span class="pf-legend"><span class="pf-dot-oct"></span> 1° al 16° clasifican a octavos de final</span>';
+        }
+        if (tableCard && tbody) {
+          tableCard.classList.remove("pf-hidden");
+          var msgT = tor.grupos.length === 0
+            ? "Todavía no se jugaron partidos del " + label + ". Se actualiza automáticamente al cargar cada resultado."
+            : undefined;
+          renderGruposTable(tbody, calcularTablaRows(tor.grupos, ctrl.cond), ctrl.filtro, true, msgT);
+        }
+      }
+    } finally {
+      st.rendering = false;
+    }
+  }
+
+  function observeTbody() {
     var tbody = document.getElementById("pos-tabla-body");
-    var tableCard = tbody ? tbody.closest(".card") : null;
-    var elimWrap = panel.querySelector("#pf-elim-wrap");
-    var eloWrap = panel.querySelector("#pf-elo-wrap");
-    var infoBar = panel.querySelector("#pf-info-bar");
-    var notaOld = document.getElementById("pos-nota");
-    if (notaOld) notaOld.classList.add("pf-hidden");
-
-    if (ctrl.sAnio) ctrl.sAnio.closest(".field, label") && ctrl.sAnio.closest(".field, label").classList.toggle("pf-hidden", st.sub === "elo");
-    if (ctrl.sCond) ctrl.sCond.closest(".field, label") && ctrl.sCond.closest(".field, label").classList.toggle("pf-hidden", st.sub === "elo" || (esTorneo && st.fase === "eliminatoria"));
-
-    if (tableCard) tableCard.classList.add("pf-hidden");
-    if (elimWrap) elimWrap.classList.add("pf-hidden");
-    if (eloWrap) eloWrap.classList.add("pf-hidden");
-
-    if (st.sub === "elo") {
-      if (infoBar) {
-        infoBar.innerHTML = '<span>Ranking de fuerza actual según el sistema Elo (tocá un encabezado para ordenar).</span>';
-      }
-      if (eloWrap) {
-        eloWrap.classList.remove("pf-hidden");
-        renderElo(eloWrap.querySelector("#pf-elo-body"), ctrl.filtro);
-      }
-      return;
-    }
-
-    if (st.sub === "anual") {
-      var anualMatches = split.apertura.grupos.concat(split.clausura.grupos);
-      var elimExcl = split.apertura.eliminatoria.length + split.clausura.eliminatoria.length;
-      if (infoBar) {
-        infoBar.innerHTML =
-          '<span>Tabla anual ' + anio + ': suma de <strong>Apertura + Clausura</strong> solo en fase de grupos (' +
-          anualMatches.length + ' partidos' +
-          (elimExcl > 0 ? ' · ' + elimExcl + ' de eliminatoria excluidos' : '') +
-          ').</span>';
-      }
-      if (tableCard && tbody) {
-        tableCard.classList.remove("pf-hidden");
-        renderGruposTable(tbody, calcularTablaRows(anualMatches, ctrl.cond), ctrl.filtro, false);
-      }
-      return;
-    }
-
-    // Apertura o Clausura
-    var tor = st.sub === "apertura" ? split.apertura : split.clausura;
-    var label = (st.sub === "apertura" ? "Apertura " : "Clausura ") + anio;
-
-    if (st.fase === "eliminatoria") {
-      if (infoBar) {
-        infoBar.innerHTML = '<span>Fase eliminatoria de <strong>' + label + '</strong> (Octavos → Cuartos → Semis → Final).</span>';
-      }
-      if (elimWrap) {
-        elimWrap.classList.remove("pf-hidden");
-        renderEliminatoria(elimWrap, tor, label, ctrl.filtro);
-      }
-    } else {
-      if (infoBar) {
-        infoBar.innerHTML =
-          '<span><strong>' + label + '</strong> · Fase de grupos (' + tor.grupos.length + ' partidos).</span>' +
-          '<span class="pf-legend"><span class="pf-dot-oct"></span> 1° al 16° clasifican a octavos de final</span>';
-      }
-      if (tableCard && tbody) {
-        tableCard.classList.remove("pf-hidden");
-        renderGruposTable(tbody, calcularTablaRows(tor.grupos, ctrl.cond), ctrl.filtro, true);
-      }
-    }
+    if (!tbody || st.tbodyObserver) return;
+    st.tbodyObserver = new MutationObserver(function () {
+      if (st.rendering || !st.mounted || !st.datos) return;
+      renderAll();
+    });
+    st.tbodyObserver.observe(tbody, { childList: true });
   }
 
   function mountUI() {
@@ -583,9 +713,7 @@
     var tableCard = tbody.closest(".card");
     if (!tableCard) return;
 
-    // 1) Barra de subdivisiones + toggle de fase
     var bar = el("div", "pf-bar");
-
     var subtabs = el("div", "pf-subtabs");
     subtabs.setAttribute("role", "tablist");
     [
@@ -627,11 +755,9 @@
     var infoBar = el("div", "pf-info");
     infoBar.id = "pf-info-bar";
 
-    // 2) Contenedor de Eliminatoria
     var elimWrap = el("div", "pf-elim-wrap pf-hidden");
     elimWrap.id = "pf-elim-wrap";
 
-    // 3) Contenedor de Ranking Elo dentro de Posiciones
     var eloWrap = el("div", "card pf-hidden");
     eloWrap.id = "pf-elo-wrap";
     eloWrap.style.padding = "0.75rem";
@@ -672,13 +798,11 @@
     tableCard.parentElement.insertBefore(elimWrap, tableCard.nextSibling);
     tableCard.parentElement.insertBefore(eloWrap, elimWrap.nextSibling);
 
-    // Actualizar subtitulo de la cabecera de Posiciones
     var pHead = panel.querySelector(".panel-head p");
     if (pHead) {
       pHead.textContent = "Apertura y Clausura de 30 equipos (Top 16 a octavos), Tabla anual sin eliminatorias y Ranking Elo.";
     }
 
-    // Re-renderizar cuando cambien los filtros existentes (despues de tablas.js)
     ["pos-anio", "pos-cond", "stats-anio"].forEach(function (id) {
       var node = document.getElementById(id);
       if (node) node.addEventListener("change", function () { setTimeout(renderAll, 0); });
@@ -695,17 +819,44 @@
     });
 
     st.mounted = true;
+    observeTbody();
     renderAll();
   }
 
+  function fetchDatos() {
+    return fetch("./datos_web.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); });
+  }
+
+  function checkForNewMatches() {
+    var now = Date.now();
+    if (!st.datos || now - st.lastCheckMs < 60000) return;
+    st.lastCheckMs = now;
+    fetchDatos()
+      .then(function (d) {
+        var oldN = Number(st.datos.total_partidos || 0);
+        var newN = Number(d.total_partidos || 0);
+        if (newN > oldN || (d.datos_hasta && d.datos_hasta !== st.datos.datos_hasta)) {
+          // Recarga limpia para actualizar Ranking, Posiciones, Estadisticas y Simuladores juntos
+          window.location.reload();
+        }
+      })
+      .catch(function () {});
+  }
+
   function start() {
-    fetch("./datos_web.json", { cache: "no-cache" })
-      .then(function (r) { return r.json(); })
+    st.lastCheckMs = Date.now();
+    fetchDatos()
       .then(function (d) {
         st.datos = d;
+        st.prevLatestYear = latestYear();
         mountUI();
         setTimeout(renderAll, 150);
         setTimeout(renderAll, 600);
+        setInterval(checkForNewMatches, 300000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") checkForNewMatches();
+        });
       })
       .catch(function (err) {
         console.error("posiciones_formato.js: no se pudo cargar datos_web.json", err);
