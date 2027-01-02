@@ -32,17 +32,37 @@ K_SAVE_CLUB = 28.0
 K_TANDA_PRIOR = 10.0  # equivalente a 5V-5D de prior (evita 85/15 por racha corta)
 MAX_HIST_LOGODDS = 0.65  # tope de ajuste por historial de tandas por club
 
+P_WIKI_SEQ = RAIZ / "data" / "tandas_wiki_secuencias.csv"
+P_WIKI_SEQ = RAIZ / "data" / "tandas_wiki_secuencias.csv"
 P_CAL_PENALES = RAIZ / "data" / "penales_calibracion.json"
+K_KICK_PRIOR = 100000.0
+K_DEF_PRIOR = 1200.0
+MAX_DELTA_LOGODDS = 0.40
+P_GOL_TANDA_CONMEBOL = 0.7088
+P_GOL_TANDA_GLOBAL = 0.7283
+P_GOL_TANDA_EUROPA = 0.7300
+HALF_LIFE_EB_DIAS = 0.0
+USA_EB_WIKI = False
+
 if P_CAL_PENALES.exists():
     try:
         _cal = json.loads(P_CAL_PENALES.read_text(encoding="utf-8"))
         if isinstance(_cal, dict):
-            _hl = float(_cal.get("half_life_tanda_dias") or HALF_LIFE_TANDA_DIAS)
-            _kp = float(_cal.get("k_tanda_prior") or K_TANDA_PRIOR)
-            if _hl >= 90.0:
-                HALF_LIFE_TANDA_DIAS = _hl
-            if _kp >= 2.0:
-                K_TANDA_PRIOR = _kp
+            _hl_t = float(_cal.get("half_life_tanda_dias") or HALF_LIFE_TANDA_DIAS)
+            _kp_t = float(_cal.get("k_tanda_prior") or K_TANDA_PRIOR)
+            if _hl_t >= 90.0:
+                HALF_LIFE_TANDA_DIAS = _hl_t
+            if _kp_t >= 2.0:
+                K_TANDA_PRIOR = _kp_t
+            if "k_def_prior" in _cal:
+                K_DEF_PRIOR = float(_cal.get("k_def_prior") or 100000.0)
+                K_KICK_PRIOR = float(_cal.get("k_kick_prior") or 100000.0)
+                MAX_DELTA_LOGODDS = float(_cal.get("max_delta_logodds") or 0.40)
+                HALF_LIFE_EB_DIAS = float(_cal.get("half_life_pen_dias") or 0.0)
+                P_GOL_TANDA_CONMEBOL = float(_cal.get("p_gol_tanda_conmebol") or P_GOL_TANDA_CONMEBOL)
+                P_GOL_TANDA_GLOBAL = float(_cal.get("p_gol_tanda_global") or P_GOL_TANDA_GLOBAL)
+                P_GOL_TANDA_EUROPA = float(_cal.get("p_gol_tanda_europa") or P_GOL_TANDA_EUROPA)
+                USA_EB_WIKI = True
     except Exception:
         pass
 
@@ -236,6 +256,96 @@ def asegurar_archivo_tandas() -> None:
     }
     P_TANDAS.parent.mkdir(parents=True, exist_ok=True)
     P_TANDAS.write_text(json.dumps(plantilla, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+import csv as _csv_mod
+
+_CAT_CONMEBOL = {"Copa Argentina", "Torneos ARG", "Libertadores", "Sudamericana"}
+_CAT_EUROPA = {
+    "Champions League", "Europa League", "Conference League",
+    "Coupe de France", "EFL Cup", "FA Cup",
+    "DFB-Pokal", "Copa del Rey", "Coppa Italia",
+}
+
+def _region_torneo(torneo: str) -> str:
+    t = str(torneo or "").strip()
+    if t in _CAT_CONMEBOL:
+        return "CONMEBOL"
+    if t in _CAT_EUROPA:
+        return "EUROPA"
+    return "GLOBAL"
+
+def _norm_nospace(s: str) -> str:
+    txt = unicodedata.normalize("NFD", str(s or ""))
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "", txt.lower())
+
+def cargar_wiki_secuencias(mapa: dict[str, str], ref_dt: datetime) -> tuple[dict[str, dict], int, int]:
+    """Agrega exceso regionalizado de pateo y arco/contencion desde Wikipedia."""
+    res: dict[str, dict] = defaultdict(lambda: {
+        "tandas": 0, "pat_g": 0, "pat_n": 0, "con_g": 0, "con_n": 0,
+        "ex_pat": 0.0, "wt_pat": 0.0, "ex_def": 0.0, "wt_def": 0.0,
+    })
+    if not P_WIKI_SEQ.exists():
+        return res, 0, 0
+
+    mapa_nk = {_norm_nospace(k): v for k, v in mapa.items()}
+    ln2_eb = (math.log(2.0) / HALF_LIFE_EB_DIAS) if HALF_LIFE_EB_DIAS >= 90.0 else 0.0
+    p0_map = {
+        "CONMEBOL": clamp(P_GOL_TANDA_CONMEBOL, 0.55, 0.85),
+        "EUROPA": clamp(P_GOL_TANDA_EUROPA, 0.55, 0.85),
+        "GLOBAL": clamp(P_GOL_TANDA_GLOBAL, 0.55, 0.85),
+    }
+
+    def resolve(raw_nm: str) -> str:
+        c = canonizar(raw_nm, mapa)
+        nk = _norm_nospace(c)
+        return mapa_nk.get(nk, c)
+
+    n_t = 0
+    n_k = 0
+    with P_WIKI_SEQ.open("r", encoding="utf-8-sig", newline="") as f:
+        for r in _csv_mod.DictReader(f):
+            try:
+                dt = parse_fecha(str(r["fecha"])[:10])
+                gg, ng = int(r["g_gan"]), int(r["n_gan"])
+                gp, np_ = int(r["g_per"]), int(r["n_per"])
+            except Exception:
+                continue
+            if dt is None or ng < 3 or np_ < 3:
+                continue
+            gan = resolve(str(r.get("ganador") or ""))
+            per = resolve(str(r.get("perdedor") or ""))
+            if not gan or not per or norm_eq(gan) == norm_eq(per):
+                continue
+            p0 = p0_map[_region_torneo(str(r.get("torneo") or ""))]
+            ng0 = 1.0 - p0
+            v0 = p0 * ng0
+            w_t = math.exp(-ln2_eb * max(0.0, float((ref_dt - dt).days))) if ln2_eb else 1.0
+
+            # Ganador: patea (gg/ng), enfrenta (gp/np_)
+            rg = res[gan]
+            rg["tandas"] += 1
+            rg["pat_g"] += gg; rg["pat_n"] += ng
+            rg["con_g"] += gp; rg["con_n"] += np_
+            rg["ex_pat"] += w_t * (gg - ng * p0)
+            rg["wt_pat"] += w_t * (ng * v0)
+            rg["ex_def"] += w_t * ((np_ - gp) - np_ * ng0)
+            rg["wt_def"] += w_t * (np_ * v0)
+
+            # Perdedor: patea (gp/np_), enfrenta (gg/ng)
+            rp = res[per]
+            rp["tandas"] += 1
+            rp["pat_g"] += gp; rp["pat_n"] += np_
+            rp["con_g"] += gg; rp["con_n"] += ng
+            rp["ex_pat"] += w_t * (gp - np_ * p0)
+            rp["wt_pat"] += w_t * (np_ * v0)
+            rp["ex_def"] += w_t * ((ng - gg) - ng * ng0)
+            rp["wt_def"] += w_t * (ng * v0)
+
+            n_t += 1
+            n_k += ng + np_
+    return res, n_t, n_k
 
 
 def cargar_tandas(mapa: dict[str, str], ref_dt: datetime) -> tuple[dict[str, dict], int]:
@@ -434,28 +544,52 @@ def main() -> None:
             if x["fecha"] >= pr["ult"]:
                 pr["ult"] = x["fecha"]
 
+    # Cargar secuencias reales de tandas de Wikipedia (regionalizadas)
+    wiki_club, n_wiki_tandas, n_wiki_penales = cargar_wiki_secuencias(mapa, ref_dt)
+
+    # Tasa base calibrada de tanda (ARG+CONMEBOL si existe calibracion Wiki)
+    p_gol_tanda_base = clamp(P_GOL_TANDA_CONMEBOL, 0.55, 0.85) if (USA_EB_WIKI and n_wiki_tandas > 0) else p_gol_liga
+    c0_tanda = clamp(p_gol_tanda_base / max(0.50, 1.0 - p_mis_liga), 0.55, 0.90)
+    p_save_sot_tanda = 1.0 - c0_tanda
+    v0_tanda = p_gol_tanda_base * (1.0 - p_gol_tanda_base)
+    lo_c0_tanda = logit(c0_tanda)
+    v_pa = max(1e-4, p_gol_liga * (1.0 - p_gol_liga))
+    ng0_pa = 1.0 - p_gol_liga
+    use_pat_eb = K_KICK_PRIOR < 50000.0
+    use_def_eb = K_DEF_PRIOR < 50000.0
+
+    wiki_club, n_wiki_tandas, n_wiki_penales = cargar_wiki_secuencias(mapa, ref_dt)
+
+    p_gol_tanda_base = clamp(P_GOL_TANDA_CONMEBOL, 0.55, 0.85) if (USA_EB_WIKI and n_wiki_tandas > 0) else p_gol_liga
+    c0_tanda = clamp(p_gol_tanda_base / max(0.50, 1.0 - p_mis_liga), 0.55, 0.90)
+    p_save_sot_tanda = 1.0 - c0_tanda
+    v0_tanda = p_gol_tanda_base * (1.0 - p_gol_tanda_base)
+    lo_c0_tanda = logit(c0_tanda)
+    v_pa = max(1e-4, p_gol_liga * (1.0 - p_gol_liga))
+    ng0_pa = 1.0 - p_gol_liga
+    use_pat_eb = K_KICK_PRIOR < 50000.0
+    use_def_eb = K_DEF_PRIOR < 50000.0
+
     # Construir perfil por club
     todos_clubes = sorted(set(equipos_web) | set(planteles.keys()) | set(for_c.keys()) | set(vs_c.keys()))
     equipos_out: dict[str, dict] = {}
     liga_avg_rec = {
-        "conv_sot_est": c0_liga,
+        "conv_sot_est": c0_tanda,
         "miss_est": p_mis_liga,
-        "save_sot_est": p_sav_sot_liga,
+        "save_sot_est": p_save_sot_tanda,
         "hist_logodds": 0.0,
     }
 
     for club in todos_clubes:
         fc = for_c[club]
         vc = vs_c[club]
+        wk = wiki_club.get(club) or {
+            "tandas": 0, "pat_g": 0, "pat_n": 0, "con_g": 0, "con_n": 0,
+            "ex_pat": 0.0, "wt_pat": 0.0, "ex_def": 0.0, "wt_def": 0.0,
+        }
         pl_info = planteles.get(club) or {"arq": None, "jugadores": []}
         pl_list = pl_info["jugadores"]
 
-        # Club raw + shrunk (on target conversion y miss rate)
-        w_sot_f = fc["w_gol"] + fc["w_sav"]
-        club_conv_sot = (fc["w_gol"] + K_KICK_CLUB * c0_liga) / (w_sot_f + K_KICK_CLUB)
-        miss_est = (fc["w_mis"] + K_MISS_CLUB * p_mis_liga) / (fc["w_n"] + K_MISS_CLUB)
-
-        # Ejecutores activos del club (si hay plantel, prioriza quienes siguen en el club)
         takers_act = []
         for _pid, pr in players_c.get(club, {}).items():
             m_pl = emparejar_en_plantel(pr["nombre"], pl_list) if pl_list else None
@@ -463,14 +597,12 @@ def main() -> None:
                 continue
             dias_ult = (ref_dt - (parse_fecha(pr["ult"]) or ref_dt)).days
             activo = (m_pl is not None) if pl_list else (dias_ult <= 150)
-            p_conv_sot = (pr["w_gol"] + K_KICK_PLAYER * c0_liga) / (pr["w_sot"] + K_KICK_PLAYER)
-            p_conv_tot = (pr["w_gol"] + K_KICK_PLAYER * p_gol_liga) / (pr["w_n"] + K_KICK_PLAYER)
+            p_conv_tot = (pr["w_gol"] + 20.0 * p_gol_liga) / (pr["w_n"] + 20.0)
             takers_act.append({
                 "nombre": m_pl["name"] if m_pl else pr["nombre"],
                 "n": pr["n"],
                 "gol": pr["gol"],
                 "pct_est": round(p_conv_tot * 100.0, 1),
-                "conv_sot": p_conv_sot,
                 "w_n": pr["w_n"],
                 "activo": activo,
                 "rol": m_pl["rol"] if m_pl else "",
@@ -480,20 +612,35 @@ def main() -> None:
         takers_pool = [t for t in takers_act if t["activo"]] or takers_act
         takers_pool.sort(key=lambda t: (-t["w_n"], -t["gol"], -t["pct_est"], t["nombre"].lower()))
         top5 = takers_pool[:5]
-        if top5:
-            wt_sum = sum(t["w_n"] for t in top5)
-            # Mezcla conservadora: 60% tasa club + 40% ejecutores activos con peso real
-            w_pool = min(0.40, 0.40 * (wt_sum / (wt_sum + 3.0)))
-            avg_top = sum(t["conv_sot"] * max(0.3, t["w_n"]) for t in top5) / sum(max(0.3, t["w_n"]) for t in top5)
-            conv_sot_est = (1.0 - w_pool) * club_conv_sot + w_pool * avg_top
+
+        if USA_EB_WIKI and n_wiki_tandas > 0:
+            ex_pat_pa = fc["w_gol"] - fc["w_n"] * p_gol_liga
+            wt_pat_pa = fc["w_n"] * v_pa
+            ex_def_pa = (vc["w_sav"] + vc["w_mis"]) - vc["w_n"] * ng0_pa
+            wt_def_pa = vc["w_n"] * v_pa
+
+            d_pat = clamp(
+                (wk["ex_pat"] + ex_pat_pa) / (wk["wt_pat"] + wt_pat_pa + K_KICK_PRIOR * v0_tanda),
+                -MAX_DELTA_LOGODDS,
+                MAX_DELTA_LOGODDS,
+            ) if use_pat_eb else 0.0
+
+            d_def = clamp(
+                (wk["ex_def"] + ex_def_pa) / (wk["wt_def"] + wt_def_pa + K_DEF_PRIOR * v0_tanda),
+                -MAX_DELTA_LOGODDS,
+                MAX_DELTA_LOGODDS,
+            ) if use_def_eb else 0.0
+
+            conv_sot_est = sigmoid(lo_c0_tanda + d_pat)
+            miss_est = p_mis_liga
+            save_sot_est = 1.0 - sigmoid(lo_c0_tanda - d_def)
         else:
-            conv_sot_est = club_conv_sot
+            w_sot_f = fc["w_gol"] + fc["w_sav"]
+            conv_sot_est = (fc["w_gol"] + K_KICK_CLUB * c0_tanda) / (w_sot_f + K_KICK_CLUB)
+            miss_est = (fc["w_mis"] + K_MISS_CLUB * p_mis_liga) / (fc["w_n"] + K_MISS_CLUB)
+            w_sot_v = vc["w_gol"] + vc["w_sav"]
+            save_sot_est = (vc["w_sav"] + K_SAVE_CLUB * p_save_sot_tanda) / (w_sot_v + K_SAVE_CLUB)
 
-        # Save rate del club (penales en contra que fueron al arco)
-        w_sot_v = vc["w_gol"] + vc["w_sav"]
-        save_sot_est = (vc["w_sav"] + K_SAVE_CLUB * p_sav_sot_liga) / (w_sot_v + K_SAVE_CLUB)
-
-        # Historial real de tandas (opcional, desde data/tandas_penales.json)
         tc = tandas_club.get(club) or {"v": 0, "d": 0, "w_v": 0.0, "w_d": 0.0}
         hist_lo = clamp(
             math.log((tc["w_v"] + K_TANDA_PRIOR * 0.5) / (tc["w_d"] + K_TANDA_PRIOR * 0.5)),
@@ -515,6 +662,13 @@ def main() -> None:
             "tandas_d": int(tc["d"]),
             "pen_favor": {"n": fc["n"], "gol": fc["gol"], "ataj": fc["sav"], "err": fc["mis"]},
             "pen_contra": {"n": vc["n"], "gol": vc["gol"], "ataj": vc["sav"], "err": vc["mis"]},
+            "wiki_penales": {
+                "tandas": int(wk["tandas"]),
+                "pat_gol": int(wk["pat_g"]),
+                "pat_n": int(wk["pat_n"]),
+                "con_nogol": int(wk["con_n"] - wk["con_g"]),
+                "con_n": int(wk["con_n"]),
+            },
             "ejecutores": [
                 {
                     "nombre": t["nombre"],
@@ -526,7 +680,7 @@ def main() -> None:
                 for t in top5[:3]
             ],
         }
-        p_vs_avg, _pab, _pba = calc_shootout_prob(rec, liga_avg_rec, c0_liga)
+        p_vs_avg, _pab, _pba = calc_shootout_prob(rec, liga_avg_rec, c0_tanda)
         rec["prob_vs_liga"] = round(p_vs_avg * 100.0, 1)
         equipos_out[club] = rec
 
@@ -535,19 +689,26 @@ def main() -> None:
         "meta": {
             "generado_en": ahora_str,
             "datos_hasta": datos_hasta,
-            "modelo": "Tanda exacta (mejor de 5 + muerte subita) con odds-ratio + shrinkage bayesiano",
+            "modelo": "Tanda exacta (mejor de 5 + muerte subita) - Empirical Bayes regionalizado (Wiki + PitchAPI)",
             "penales_analizados": n_tot,
+            "wiki_secuencias": n_wiki_tandas,
+            "wiki_penales": n_wiki_penales,
             "goles_liga": n_gol,
             "atajados_liga": n_sav,
             "errados_liga": n_mis,
-            "p_gol_liga": round(p_gol_liga, 5),
+            "p_gol_liga": round(p_gol_tanda_base, 5),
+            "p_gol_pitchapi": round(p_gol_liga, 5),
             "p_miss_liga": round(p_mis_liga, 5),
-            "p_save_sot_liga": round(p_sav_sot_liga, 5),
+            "p_save_sot_liga": round(p_save_sot_tanda, 5),
+            "p_save_sot_pitchapi": round(p_sav_sot_liga, 5),
+            "k_kick_prior": K_KICK_PRIOR,
+            "k_def_prior": K_DEF_PRIOR,
+            "half_life_eb_dias": HALF_LIFE_EB_DIAS,
             "tandas_cargadas": n_tandas,
             "half_life_pen_dias": HALF_LIFE_PEN_DIAS,
             "half_life_tanda_dias": HALF_LIFE_TANDA_DIAS,
             "equipos_count": len(equipos_out),
-            "nota_fuente": "PitchAPI aporta penales en juego (2025-2026); tandas historicas opcionales via data/tandas_penales.json.",
+            "nota_fuente": "Calibrado con secuencias exactas de Wikipedia (CONMEBOL ~70.9% / global ~72.8%) + penales en juego de PitchAPI.",
         },
         "escudos": escudos,
         "equipos": equipos_out,
@@ -586,7 +747,7 @@ def main() -> None:
     ]:
         ac, bc = canonizar(a_n, mapa), canonizar(b_n, mapa)
         if ac in equipos_out and bc in equipos_out:
-            p, pab, pba = calc_shootout_prob(equipos_out[ac], equipos_out[bc], c0_liga)
+            p, pab, pba = calc_shootout_prob(equipos_out[ac], equipos_out[bc], c0_tanda)
             print(f"  {ac} vs {bc}: {p*100:.1f}% - {(1-p)*100:.1f}% (por penal: {pab*100:.1f}% vs {pba*100:.1f}%)")
 
 

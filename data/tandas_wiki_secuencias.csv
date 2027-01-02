@@ -1,0 +1,1495 @@
+fecha,torneo,ganador,perdedor,marcador,g_gan,n_gan,g_per,n_per,fuente
+1980-06-21,Selecciones,Checoslovaquia,Italia,9-8,9,9,8,9,en:UEFA Euro 1980 knockout stage
+1984-06-24,Selecciones,España,Dinamarca,5-4,5,5,4,5,en:UEFA Euro 1984 knockout stage
+1986-06-21,Selecciones,Alemania Occidental,México,4-1,4,4,1,3,en:1986 FIFA World Cup knockout stage
+1986-06-21,Selecciones,Francia,Brasil,4-3,4,5,3,5,en:1986 FIFA World Cup knockout stage
+1986-06-22,Selecciones,Bélgica,España,5-4,5,5,4,5,en:1986 FIFA World Cup knockout stage
+1990-06-25,Selecciones,Irlanda,Rumania,5-4,5,5,4,5,en:1990 FIFA World Cup knockout stage
+1990-06-30,Selecciones,Argentina,Yugoslavia,3-2,3,5,2,5,en:1990 FIFA World Cup knockout stage
+1990-07-03,Selecciones,Argentina,Italia,4-3,4,4,3,5,en:1990 FIFA World Cup knockout stage
+1990-07-04,Selecciones,Alemania Occidental,Inglaterra,4-3,4,4,3,5,en:1990 FIFA World Cup knockout stage
+1992-06-22,Selecciones,Dinamarca,Países Bajos,5-4,5,5,4,5,en:UEFA Euro 1992 knockout stage
+1993-06-26,Otra,Colombia,Uruguay,5-3,5,5,3,4,en:1993 Copa América
+1993-06-27,Otra,Argentina,Brasil,6-5,6,6,5,6,en:1993 Copa América
+1993-07-01,Otra,Argentina,Colombia,6-5,6,6,5,6,en:1993 Copa América
+1994-07-05,Selecciones,Bulgaria,México,3-1,3,4,1,4,en:1994 FIFA World Cup knockout stage
+1994-07-10,Selecciones,Suecia,Rumania,5-4,5,6,4,6,en:1994 FIFA World Cup knockout stage
+1995-07-16,Otra,Colombia,Paraguay,5-4,5,5,4,5,en:1995 Copa América
+1995-07-17,Otra,Brasil,Argentina,4-2,4,5,2,4,en:1995 Copa América
+1995-07-17,Otra,Estados Unidos,México,4-1,4,4,1,3,en:1995 Copa América
+1995-07-23,Otra,Uruguay,Brasil,5-3,5,5,3,4,en:1995 Copa América
+1996-06-22,Selecciones,Francia,Países Bajos,5-4,5,5,4,5,en:UEFA Euro 1996 knockout stage
+1996-06-22,Selecciones,Inglaterra,España,4-2,4,4,2,4,en:UEFA Euro 1996 knockout stage
+1996-06-26,Selecciones,Alemania,Inglaterra,6-5,6,6,5,6,en:UEFA Euro 1996 knockout stage
+1996-06-26,Selecciones,República Checa,Francia,6-5,6,6,5,6,en:UEFA Euro 1996 knockout stage
+1997-06-22,Otra,México,Ecuador,4-3,4,6,3,6,en:1997 Copa América
+1998-06-30,Selecciones,Argentina,Inglaterra,4-3,4,5,3,5,en:1998 FIFA World Cup knockout stage
+1998-07-03,Selecciones,Francia,Italia,4-3,4,5,3,5,en:1998 FIFA World Cup knockout stage
+1998-07-07,Selecciones,Brasil,Países Bajos,4-2,4,4,2,4,en:1998 FIFA World Cup knockout stage
+1999-07-10,Otra,México,Perú,4-2,4,4,2,4,en:1999 Copa América
+1999-07-10,Otra,Uruguay,Paraguay,5-3,5,5,3,4,en:1999 Copa América
+1999-07-13,Otra,Uruguay,Chile,5-3,5,5,3,4,en:1999 Copa América
+2000-01-14,Otra,Club Necaxa,Real Madrid CF,4-3,4,5,3,5,en:2000 FIFA Club World Championship
+2000-01-14,Otra,Sport Club Corinthians Paulista,CR Vasco da Gama,4-3,4,5,3,5,en:2000 FIFA Club World Championship
+2000-05-09,Libertadores,Sport Club Corinthians Paulista,Rosario Central,4-3,4,5,3,5,es:Copa Libertadores 2000
+2000-05-10,Libertadores,Club Bolívar,Club Nacional de Football,5-3,5,5,3,4,es:Copa Libertadores 2000
+2000-05-11,Libertadores,Clube Atlético Mineiro,Clube Atlético Paranaense,5-3,5,5,3,4,es:Copa Libertadores 2000
+2000-05-11,Libertadores,Sociedade Esportiva Palmeiras,Club Atlético Peñarol,3-2,3,4,2,5,es:Copa Libertadores 2000
+2000-06-06,Libertadores,Sociedade Esportiva Palmeiras,Sport Club Corinthians Paulista,5-4,5,5,4,5,es:Copa Libertadores 2000
+2000-06-21,Libertadores,Boca Juniors,Sociedade Esportiva Palmeiras,4-2,4,4,2,4,es:Final de la Copa Libertadores 2000
+2000-06-29,Selecciones,Italia,Países Bajos,3-1,3,4,1,4,en:UEFA Euro 2000 knockout stage
+2001-05-16,Libertadores,Sociedade Esportiva Palmeiras,Associação Desportiva São Caetano,5-3,5,5,3,4,es:Copa Libertadores 2001
+2001-05-29,Libertadores,Rosario Central,América de Cali,4-3,4,8,3,8,es:Copa Libertadores 2001
+2001-05-30,Libertadores,Sociedade Esportiva Palmeiras,Cruzeiro Esporte Clube,4-3,4,7,3,7,es:Copa Libertadores 2001
+2001-06-13,Libertadores,Boca Juniors,Sociedade Esportiva Palmeiras,3-2,3,4,2,5,es:Copa Libertadores 2001
+2001-06-28,Libertadores,Boca Juniors,Club de Fútbol Cruz Azul,3-1,3,4,1,4,es:Final de la Copa Libertadores 2001
+2001-07-29,Otra,Honduras,Uruguay,5-4,5,5,4,5,en:2001 Copa América knockout stage
+2002-04-30,Libertadores,Club Atlético Peñarol,Montevideo Wanderers Fútbol Club,3-0,3,4,0,3,es:Copa Libertadores 2002
+2002-05-01,Libertadores,Associação Desportiva São Caetano,Club Deportivo Universidad Católica,4-2,4,5,2,4,es:Copa Libertadores 2002
+2002-05-14,Libertadores,Associação Desportiva São Caetano,Club Atlético Peñarol,3-1,3,4,1,4,es:Copa Libertadores 2002
+2002-06-16,Selecciones,España,Irlanda,3-2,3,5,2,5,en:2002 FIFA World Cup knockout stage
+2002-06-22,Selecciones,Corea del Sur,España,5-3,5,5,3,4,en:2002 FIFA World Cup knockout stage
+2002-07-17,Libertadores,Club Olimpia,Grêmio Foot-Ball Porto Alegrense,5-4,5,5,4,5,es:Copa Libertadores 2002
+2002-07-31,Libertadores,Club Olimpia,Associação Desportiva São Caetano,4-2,4,4,2,4,es:Copa Libertadores 2002
+2002-09-26,Sudamericana,Club Alianza Lima,Barcelona Sporting Club,6-5,6,7,5,7,es:Copa Sudamericana 2002
+2002-10-23,Sudamericana,San Lorenzo,Racing Club,4-3,4,5,3,5,es:Copa Sudamericana 2002
+2002-10-29,Sudamericana,Atlético Nacional,Club de Deportes Santiago Wanderers,6-5,6,7,5,7,es:Copa Sudamericana 2002
+2002-11-12,Sudamericana,Atlético Nacional,Club Nacional de Football,5-3,5,5,3,4,es:Copa Sudamericana 2002
+2003-05-06,Libertadores,Independiente Medellín,Club Cerro Porteño,4-2,4,5,2,4,es:Copa Libertadores 2003
+2003-05-07,Libertadores,Santos Futebol Clube,Club Nacional de Football,3-1,3,3,1,4,es:Copa Libertadores 2003
+2003-05-13,Libertadores,América de Cali,Racing Club,6-5,6,6,5,6,es:Copa Libertadores 2003
+2003-05-13,Libertadores,Cruz Azul Fútbol Club,Deportivo Cali,3-2,3,4,2,5,es:Copa Libertadores 2003
+2003-10-02,Sudamericana,Club Libertad,Club Nacional de Football,3-2,3,4,2,5,es:Anexo:Segunda fase de la Copa Sudamericana 2003
+2003-12-03,Sudamericana,River Plate,São Paulo Futebol Clube,4-2,4,4,2,4,es:Copa Sudamericana 2003
+2004-04-28,Libertadores,Associação Desportiva São Caetano,Independiente,4-2,4,4,2,4,es:Copa Libertadores 2004
+2004-05-11,Libertadores,River Plate,Club Santos Laguna,4-2,4,5,2,4,es:Copa Libertadores 2004
+2004-05-11,Libertadores,Santos Futebol Clube,Liga Deportiva Universitaria de Quito,5-3,5,5,3,4,es:Copa Libertadores 2004
+2004-05-12,Libertadores,São Paulo Futebol Clube,Rosario Central,5-4,5,6,4,6,es:Copa Libertadores 2004
+2004-05-13,Libertadores,Deportivo Cali,Cruzeiro Esporte Clube,3-0,3,4,0,3,es:Copa Libertadores 2004
+2004-05-13,Libertadores,Once Caldas,Barcelona Sporting Club,4-2,4,4,2,4,es:Copa Libertadores 2004
+2004-05-25,Libertadores,Boca Juniors,Associação Desportiva São Caetano,4-3,4,6,3,6,es:Copa Libertadores 2004
+2004-06-17,Libertadores,Boca Juniors,River Plate,5-4,5,5,4,5,es:Copa Libertadores 2004
+2004-06-24,Selecciones,Portugal,Inglaterra,6-5,6,7,5,7,en:UEFA Euro 2004 knockout stage
+2004-06-26,Selecciones,Países Bajos,Suecia,5-4,5,6,4,6,en:UEFA Euro 2004 knockout stage
+2004-07-01,Libertadores,Once Caldas,Boca Juniors,2-0,2,4,0,4,es:Final de la Copa Libertadores 2004
+2004-07-21,Otra,Brazil,Uruguay,5-3,5,5,3,4,en:2004 Copa América
+2004-07-25,Otra,Brazil,Argentina,4-2,4,4,2,4,en:2004 Copa América
+2004-09-29,Sudamericana,Boca Juniors,San Lorenzo,4-1,4,4,1,3,es:Copa Sudamericana 2004
+2004-11-10,Sudamericana,Boca Juniors,Club Cerro Porteño,8-7,8,10,7,10,es:Copa Sudamericana 2004
+2005-05-26,Libertadores,Clube Atlético Paranaense,Club Cerro Porteño,5-4,5,5,4,5,es:Copa Libertadores 2005
+2005-08-19,DFB-Pokal,FC Energie Cottbus,Rot-Weiss Essen,5-4,5,6,4,6,en:2005–06 DFB-Pokal
+2005-08-20,DFB-Pokal,1. FC Saarbrücken,FC Ingolstadt 04,5-4,5,6,4,6,en:2005–06 DFB-Pokal
+2005-08-21,DFB-Pokal,Dynamo Dresden,FC Sachsen Leipzig,5-3,5,5,3,4,en:2005–06 DFB-Pokal
+2005-08-21,DFB-Pokal,VfL Osnabrück,SpVgg Greuther Fürth,10-9,10,10,9,10,en:2005–06 DFB-Pokal
+2005-10-25,DFB-Pokal,SV Werder Bremen,VfL Wolfsburg,5-4,5,6,4,6,en:2005–06 DFB-Pokal
+2005-10-26,DFB-Pokal,1. FSV Mainz 05,VfL Osnabrück,4-2,4,5,2,4,en:2005–06 DFB-Pokal
+2005-12-18,Sudamericana,Boca Juniors,Pumas UNAM,4-3,4,6,3,6,en:2005 Copa Sudamericana
+2005-12-20,DFB-Pokal,1. FSV Mainz 05,1. FC Kaiserslautern,4-3,4,6,3,6,en:2005–06 DFB-Pokal
+2005-12-21,DFB-Pokal,Eintracht Frankfurt,1. FC Nürnberg,4-1,4,4,1,3,en:2005–06 DFB-Pokal
+2005-12-21,DFB-Pokal,Kickers Offenbach,F.C. Hansa Rostock,4-3,4,5,3,5,en:2005–06 DFB-Pokal
+2006-01-25,DFB-Pokal,Arminia Bielefeld,Kickers Offenbach,4-2,4,4,2,4,en:2005–06 DFB-Pokal
+2006-05-04,Libertadores,Club Libertad,Club de Fútbol Tigres de la Universidad Autónoma de Nuevo León,5-3,5,5,3,4,es:Copa Libertadores 2006
+2006-06-26,Selecciones,Ucrania,Suiza,3-0,3,4,0,3,en:2006 FIFA World Cup knockout stage
+2006-06-30,Selecciones,Alemania,Argentina,4-2,4,4,2,4,en:2006 FIFA World Cup knockout stage
+2006-07-01,Selecciones,Portugal,Inglaterra,3-1,3,5,1,4,en:2006 FIFA World Cup knockout stage
+2006-07-19,Libertadores,São Paulo Futebol Clube,Estudiantes L.P.,4-3,4,5,3,5,es:Copa Libertadores 2006
+2006-08-31,Sudamericana,Club Social y Deportivo Colo-Colo,Club Deportivo Huachipato,5-3,5,5,3,4,es:Anexo:Fase preliminar de la Copa Sudamericana 2006
+2006-10-12,Sudamericana,Club Nacional de Football,Boca Juniors,3-1,3,4,1,4,es:Copa Sudamericana 2006
+2007-05-23,Libertadores,Grêmio Foot-Ball Porto Alegrense,Defensor Sporting Club,4-2,4,4,2,4,en:2007 Copa Libertadores knockout stage
+2007-07-10,Otra,Brasil,Uruguay,5-4,5,7,4,7,en:2007 Copa América
+2007-07-21,Selecciones,Japón,Australia,4-3,4,5,3,5,en:2007 AFC Asian Cup knockout stage
+2007-07-22,Selecciones,Corea del Sur,Irán,4-2,4,5,2,4,en:2007 AFC Asian Cup knockout stage
+2007-07-25,Selecciones,Irak,Corea del Sur,4-3,4,4,3,5,en:2007 AFC Asian Cup knockout stage
+2007-07-28,Selecciones,Corea del Sur,Japón,6-5,6,6,5,6,en:2007 AFC Asian Cup knockout stage
+2007-10-04,Sudamericana,Millonarios Fútbol Club,Club Social y Deportivo Colo-Colo,7-6,7,7,6,7,es:Copa Sudamericana 2007
+2007-11-14,Sudamericana,Arsenal Sarandi,River Plate,4-2,4,5,2,4,es:Copa Sudamericana 2007
+2007-12-16,Mundial de Clubes,Urawa Red Diamonds,Étoile Sportive du Sahel,4-2,4,4,2,4,en:2007 FIFA Club World Cup
+2008-05-22,Libertadores,LDU Quito,San Lorenzo,5-3,5,5,3,4,en:2008 Copa Libertadores knockout stage
+2008-06-20,Selecciones,Turquía,Croacia,3-1,3,3,1,4,en:UEFA Euro 2008 knockout stage
+2008-06-22,Selecciones,España,Italia,4-2,4,5,2,4,en:UEFA Euro 2008 knockout stage
+2008-07-02,Libertadores,LDU Quito,Fluminense Football Club,3-1,3,4,1,4,en:2008 Copa Libertadores knockout stage
+2009-03-01,EFL Cup,Manchester United F.C,Tottenham Hotspur F.C,4-1,4,4,1,3,en:2008–09 Football League Cup
+2009-03-11,Champions League,Arsenal F.C,AS Roma,7-6,7,8,6,8,en:2008–09 UEFA Champions League knockout phase
+2009-04-22,DFB-Pokal,SV Werder Bremen,Hamburger SV,3-1,3,3,1,4,en:2008–09 DFB-Pokal
+2009-05-12,Libertadores,Sociedade Esportiva Palmeiras,Sport Club do Recife,3-1,3,4,1,4,en:2009 Copa Libertadores knockout stage
+2009-07-07,Champions League,UE Sant Julià,Tre Fiori FC,5-4,5,6,4,6,en:2009–10 UEFA Champions League qualifying
+2009-07-23,Selecciones,México,Costa Rica,5-3,5,5,3,4,en:2009 CONCACAF Gold Cup knockout stage
+2009-08-01,DFB-Pokal,Rot Weiss Ahlen,SV Wacker Burghausen,5-4,5,5,4,5,en:2009–10 DFB-Pokal
+2009-08-03,DFB-Pokal,Hamburger SV,Fortuna Düsseldorf,4-1,4,4,1,3,en:2009–10 DFB-Pokal
+2009-09-23,DFB-Pokal,TSV 1860 München,Hertha BSC,4-1,4,4,1,3,en:2009–10 DFB-Pokal
+2009-09-23,DFB-Pokal,VfL Osnabrück,Hamburger SV,4-2,4,4,2,4,en:2009–10 DFB-Pokal
+2009-11-04,Sudamericana,Club Atlético River Plate (Uruguay),San Lorenzo,7-6,7,9,6,9,es:Copa Sudamericana 2009
+2009-12-02,EFL Cup,Blackburn Rovers F.C,Chelsea F.C,4-3,4,5,3,5,en:2009–10 Football League Cup
+2009-12-19,Mundial de Clubes,Pohang Steelers,Atlante F.C,4-3,4,5,3,5,en:2009 FIFA Club World Cup
+2010-01-25,Selecciones,Nigeria,Zambia,5-4,5,5,4,5,en:2010 Africa Cup of Nations knockout stage
+2010-02-09,Libertadores,Club Deportivo Universidad Católica,Colon Santa Fe,5-3,5,5,3,4,en:2010 Copa Libertadores First Stage
+2010-05-04,Libertadores,São Paulo FC,Universitario de Deportes,3-1,3,4,1,4,en:2010 Copa Libertadores knockout stage
+2010-05-04,Libertadores,São Paulo Futebol Clube,Club Universitario de Deportes,3-1,3,4,1,4,es:Copa Libertadores 2010
+2010-06-29,Selecciones,Paraguay,Japón,5-3,5,5,3,4,en:2010 FIFA World Cup knockout stage
+2010-07-02,Selecciones,Uruguay,Ghana,4-2,4,5,2,4,en:2010 FIFA World Cup knockout stage
+2010-07-21,Champions League,Lech Poznań,Shamakhi FK,9-8,9,11,8,11,en:2010–11 UEFA Champions League qualifying
+2010-08-04,Champions League,FC Sheriff Tiraspol,GNK Dinamo Zagreb,6-5,6,9,5,9,en:2010–11 UEFA Champions League qualifying
+2010-08-13,DFB-Pokal,Arminia Bielefeld,SSV Jahn Regensburg,6-5,6,6,5,6,en:2010–11 DFB-Pokal
+2010-08-14,DFB-Pokal,FC Augsburg,SV Sandhausen,3-1,3,4,1,4,en:2010–11 DFB-Pokal
+2010-08-14,DFB-Pokal,SV Elversberg,Hannover 96,5-4,5,5,4,5,en:2010–11 DFB-Pokal
+2010-08-24,Champions League,FK Partizan,R.S.C. Anderlecht,3-2,3,5,2,5,en:2010–11 UEFA Champions League qualifying
+2010-10-27,DFB-Pokal,Borussia Mönchengladbach,Bayer 04 Leverkusen,5-4,5,5,4,5,en:2010–11 DFB-Pokal
+2010-10-27,DFB-Pokal,Kickers Offenbach,Borussia Dortmund,4-2,4,5,2,4,en:2010–11 DFB-Pokal
+2010-12-08,Sudamericana,Independiente,Goiás Esporte Clube,5-3,5,5,3,4,en:2010 Copa Sudamericana
+2010-12-15,Mundial de Clubes,C.F. Pachuca,Al Wahda FC,4-2,4,4,2,4,en:2010 FIFA Club World Cup
+2010-12-22,DFB-Pokal,Alemannia Aachen,Eintracht Frankfurt,5-3,5,5,3,4,en:2010–11 DFB-Pokal
+2011-01-25,Selecciones,Japón,Corea del Sur,3-0,3,4,0,3,en:2011 AFC Asian Cup knockout stage
+2011-05-05,Libertadores,Cerro Porteño,Estudiantes L.P.,5-3,5,5,3,4,en:2011 Copa Libertadores knockout stage
+2011-06-18,Selecciones,Honduras,Costa Rica,4-2,4,4,2,4,en:2011 CONCACAF Gold Cup knockout stage
+2011-06-19,Selecciones,Panamá,ESA,5-3,5,5,3,4,en:2011 CONCACAF Gold Cup knockout stage
+2011-07-16,Otra,Uruguay,Argentina,5-4,5,5,4,5,en:2011 Copa América
+2011-07-17,Otra,Paraguay,Brasil,2-0,2,3,0,4,en:2011 Copa América
+2011-07-20,Otra,Paraguay,Venezuela,5-3,5,5,3,4,en:2011 Copa América
+2011-07-29,DFB-Pokal,Rot-Weiss Essen,1. FC Union Berlin,4-3,4,5,3,5,en:2011–12 DFB-Pokal
+2011-07-30,DFB-Pokal,VfL Bochum,F.C. Hansa Rostock,5-3,5,5,3,4,en:2011–12 DFB-Pokal
+2011-08-09,EFL Cup,Carlisle United F.C,Oldham Athletic A.F.C,4-2,4,5,2,4,en:2011–12 Football League Cup
+2011-08-09,EFL Cup,Leyton Orient F.C,Southend United F.C,4-3,4,5,3,5,en:2011–12 Football League Cup
+2011-08-09,EFL Cup,Nottingham Forest F.C,Notts County F.C,4-3,4,6,3,6,en:2011–12 Football League Cup
+2011-08-09,EFL Cup,Sheffield United F.C,Hartlepool United F.C,4-3,4,5,3,5,en:2011–12 Football League Cup
+2011-08-09,EFL Cup,Wycombe Wanderers F.C,Colchester United F.C,5-4,5,5,4,5,en:2011–12 Football League Cup
+2011-08-11,EFL Cup,Sheffield Wednesday F.C,Blackpool F.C,4-2,4,4,2,4,en:2011–12 Football League Cup
+2011-08-23,Champions League,KRC Genk,Maccabi Haifa F.C,4-1,4,4,1,3,en:2011–12 UEFA Champions League qualifying
+2011-08-23,EFL Cup,Bristol Rovers F.C,Watford F.C,4-2,4,5,2,4,en:2011–12 Football League Cup
+2011-09-20,EFL Cup,Stoke City F.C,Tottenham Hotspur F.C,7-6,7,8,6,8,en:2011–12 Football League Cup
+2011-09-21,EFL Cup,Cardiff City F.C,Leicester City F.C,7-6,7,7,6,7,en:2011–12 Football League Cup
+2011-09-21,EFL Cup,Chelsea F.C,Fulham F.C,4-3,4,5,3,5,en:2011–12 Football League Cup
+2011-10-20,Sudamericana,Club Universitario de Deportes,Godoy Cruz,3-2,3,5,2,5,es:Copa Sudamericana 2011
+2011-10-25,DFB-Pokal,Borussia Mönchengladbach,1. FC Heidenheim 1846,4-3,4,4,3,5,en:2011–12 DFB-Pokal
+2011-11-17,Sudamericana,Liga Deportiva Universitaria de Quito,Club Libertad,5-4,5,6,4,6,es:Copa Sudamericana 2011
+2011-11-22,Copa Argentina,Aldosivi,Ind. Rivadavia,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-23,Copa Argentina,Club Atlético Atlanta,All Boys,4-3,4,4,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-23,Copa Argentina,Sportivo Belgrano,Club Almirante Brown,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-24,Copa Argentina,Club Sportivo Italiano,Godoy Cruz,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-29,Copa Argentina,Patronato,Newells Old Boys,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-30,Copa Argentina,Atl. Rafaela,Club Ferro Carril Oeste,4-2,4,4,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-11-30,Copa Argentina,Club Atlético Excursionistas,Huracan,4-3,4,5,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-12-06,Copa Argentina,Club Atlético Central Córdoba (Rosario),Club Atlético Boca Unidos,6-5,6,6,5,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-12-07,Copa Argentina,Quilmes,Dep. Riestra,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2011-12-11,Mundial de Clubes,Kashiwa Reysol,C.F. Monterrey,4-3,4,5,3,5,en:2011 FIFA Club World Cup
+2011-12-18,Mundial de Clubes,Al Sadd SC,Kashiwa Reysol,5-3,5,5,3,4,en:2011 FIFA Club World Cup
+2011-12-20,DFB-Pokal,Borussia Dortmund,Fortuna Düsseldorf,5-4,5,5,4,5,en:2011–12 DFB-Pokal
+2012-01-24,EFL Cup,Cardiff City F.C,Crystal Palace F.C,3-1,3,4,1,4,en:2011–12 Football League Cup
+2012-02-02,Copa Argentina,Boca Juniors,Club Deportivo Santamarina,4-3,4,5,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2012-02-05,Selecciones,Malí,GAB,5-4,5,5,4,5,en:2012 Africa Cup of Nations knockout stage
+2012-02-07,Copa Argentina,Barracas Central,Lanus,8-7,8,9,7,9,es:Anexo:Treintaidosavos de final de la Copa Argentina 2011-12
+2012-02-12,Selecciones,Zambia,Costa de Marfil,8-7,8,9,7,9,en:2012 Africa Cup of Nations knockout stage
+2012-02-26,EFL Cup,Liverpool F.C,Cardiff City F.C,3-2,3,5,2,5,en:2011–12 Football League Cup
+2012-03-07,Champions League,APOEL,Lyon,4-3,4,4,3,5,en:2011–12 UEFA Champions League knockout phase
+2012-03-13,Copa Argentina,Club Social y Deportivo Merlo,Estudiantes L.P.,5-4,5,7,4,7,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-03-14,Copa Argentina,San Lorenzo,Chacarita Juniors,3-1,3,4,1,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-03-20,Copa Argentina,Atl. Tucuman,Club Sportivo Italiano,4-3,4,5,3,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-03-20,Copa Argentina,Tigre,Gimnasia L.P.,4-1,4,4,1,3,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-03-21,DFB-Pokal,FC Bayern Munich,Borussia Mönchengladbach,4-2,4,4,2,4,en:2011–12 DFB-Pokal
+2012-03-22,Copa Argentina,Olimpo Bahia Blanca,Club Atlético Excursionistas,5-4,5,5,4,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-03-29,Copa Argentina,Rosario Central,Velez Sarsfield,5-4,5,6,4,6,es:Anexo:Dieciseisavos de final de la Copa Argentina 2011-12
+2012-04-12,Copa Argentina,Atl. Tucuman,Atl. Rafaela,4-3,4,5,3,5,es:Anexo:Octavos de final de la Copa Argentina 2011-12
+2012-04-25,Champions League,Bayern Munich,Real Madrid,3-1,3,5,1,4,en:2011–12 UEFA Champions League knockout phase
+2012-04-25,Copa Argentina,Boca Juniors,Olimpo Bahia Blanca,11-10,11,13,10,13,es:Anexo:Octavos de final de la Copa Argentina 2011-12
+2012-05-09,Libertadores,CR Vasco da Gama,Lanus,5-4,5,5,4,5,en:2012 Copa Libertadores knockout stage
+2012-05-24,Libertadores,Club Universidad de Chile,Club Libertad,5-3,5,5,3,4,en:2012 Copa Libertadores knockout stage
+2012-05-24,Libertadores,Santos FC,Velez Sarsfield,4-2,4,4,2,4,en:2012 Copa Libertadores knockout stage
+2012-05-30,Copa Argentina,Boca Juniors,Rosario Central,4-2,4,5,2,4,es:Anexo:Cuartos de final de la Copa Argentina 2011-12
+2012-06-24,Selecciones,Italia,Inglaterra,4-2,4,5,2,4,en:UEFA Euro 2012 knockout stage
+2012-06-27,Selecciones,España,Portugal,4-2,4,5,2,4,en:UEFA Euro 2012 knockout stage
+2012-07-10,Champions League,Linfield F.C,B36 Tórshavn,4-3,4,4,3,5,en:2012–13 UEFA Champions League qualifying
+2012-08-05,Coppa Italia,F.C. Südtirol-Alto Adige,A.C. Cuneo 1905,4-3,4,5,3,5,en:2012–13 Coppa Italia
+2012-08-11,EFL Cup,Burton Albion F.C,Sheffield United F.C,5-4,5,6,4,6,en:2012–13 Football League Cup
+2012-08-11,EFL Cup,Doncaster Rovers F.C,York City F.C,4-2,4,4,2,4,en:2012–13 Football League Cup
+2012-08-11,EFL Cup,Hull City A.F.C,Rotherham United F.C,7-6,7,7,6,7,en:2012–13 Football League Cup
+2012-08-11,EFL Cup,Milton Keynes Dons F.C,Cheltenham Town F.C,5-3,5,5,3,4,en:2012–13 Football League Cup
+2012-08-11,EFL Cup,Wolverhampton Wanderers F.C,Aldershot Town F.C,7-6,7,7,6,7,en:2012–13 Football League Cup
+2012-08-12,Coppa Italia,Calcio Padova,A.C. Pisa 1909,4-2,4,4,2,4,en:2012–13 Coppa Italia
+2012-08-14,EFL Cup,Crawley Town F.C,Millwall F.C,4-1,4,4,1,3,en:2012–13 Football League Cup
+2012-08-14,EFL Cup,Leyton Orient F.C,Charlton Athletic F.C,4-3,4,5,3,5,en:2012–13 Football League Cup
+2012-08-14,EFL Cup,Oxford United F.C,A.F.C. Bournemouth,5-3,5,5,3,4,en:2012–13 Football League Cup
+2012-08-14,EFL Cup,Scunthorpe United F.C,Derby County F.C,7-6,7,9,6,9,en:2012–13 Football League Cup
+2012-08-18,Coppa Italia,Hellas Verona F.C,Genoa C.F.C,4-1,4,4,1,3,en:2012–13 Coppa Italia
+2012-08-18,Coppa Italia,S.S. Juve Stabia,U.C. Sampdoria,4-3,4,5,3,5,en:2012–13 Coppa Italia
+2012-08-28,Champions League,S.C. Braga,Udinese Calcio,5-4,5,5,4,5,en:2012–13 UEFA Champions League qualifying
+2012-08-28,EFL Cup,Burnley F.C,Plymouth Argyle F.C,3-2,3,5,2,5,en:2012–13 Football League Cup
+2012-09-12,Copa del Rey,AE Prat,Real Oviedo,5-4,5,8,4,8,en:2012–13 Copa del Rey
+2012-09-12,Copa del Rey,CD Constancia,CD Ourense,3-1,3,4,1,4,en:2012–13 Copa del Rey
+2012-09-12,Copa del Rey,Huracán CF,Albacete Balompié,4-2,4,4,2,4,en:2012–13 Copa del Rey
+2012-09-12,Copa del Rey,SD Noja,CE L'Hospitalet,4-3,4,5,3,5,en:2012–13 Copa del Rey
+2012-09-12,Copa del Rey,UD Melilla,Real Balompédica Linense,6-5,6,7,5,7,en:2012–13 Copa del Rey
+2012-10-17,Copa del Rey,SD Ponferradina,SD Huesca,4-3,4,5,3,5,en:2012–13 Copa del Rey
+2012-10-17,Copa del Rey,UD Melilla,CD Constancia,8-7,8,9,7,9,en:2012–13 Copa del Rey
+2012-10-23,Copa Argentina,Unión (Villa Krause),Sportivo Del Bono,4-2,4,4,2,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Alvear FBC,Ferro Carril Oeste (Gral. Pico),3-2,3,3,2,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Atenas (Río IV),Estudiantes (Río IV),4-3,4,6,3,6,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Atlético Paraná,Belgrano (Paraná),5-4,5,7,4,7,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Atlético Policial,Peñarol (San Juan),5-4,5,5,4,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Comunicaciones (Mercedes),Huracán de Goya,4-3,4,5,3,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Defensores de Pronunciamiento,Sanjustino,3-2,3,4,2,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Deportivo Fontana,Sol de América,5-4,5,6,4,6,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Deportivo Mandiyú,Textil Mandiyú,3-1,3,5,1,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Jorge Gibson Brown,Rosamonte,4-3,4,6,3,6,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Jorge Newbery (Comodoro Rivadavia),Huracán (Comodoro Rivadavia),5-4,5,5,4,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Juventud Alianza,Trinidad,5-3,5,5,3,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Juventud Unida (Gualeguaychú),Atlético Uruguay,4-1,4,4,1,3,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Maronense,Independiente (Neuquén),7-6,7,9,6,9,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Mitre (Salta),Unión Aconquija,11-10,11,11,10,11,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,San Martín (Mendoza),Huracán Las Heras,4-3,4,6,3,6,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Sarmiento (Resistencia),Chaco For Ever,4-3,4,6,3,6,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Sol de Mayo,Deportivo Patagones,4-3,4,4,3,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Sp. Rivadavia (V. Tuerto),Jorge Newbery (V. Tuerto),3-1,3,3,1,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Sportivo Ben Hur,Unión (Sunchales),4-2,4,5,2,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Tiro Federal (Bahía Blanca),Liniers (Bahía Blanca),5-4,5,5,4,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-24,Copa Argentina,Villa Mitre,Bella Vista,5-4,5,5,4,5,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-25,Copa Argentina,Defensores de Salto,Ferro Carril Sud,4-2,4,4,2,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-25,Copa Argentina,El Linqueño,Villa Belgrano,4-2,4,4,2,4,es:Anexo:Fase preliminar de la Copa Argentina 2012-13
+2012-10-30,DFB-Pokal,1. FC Köln,Wormatia Worms,4-3,4,5,3,5,en:2012–13 DFB-Pokal
+2012-10-30,EFL Cup,Bradford City A.F.C,Wigan Athletic F.C,4-2,4,4,2,4,en:2012–13 Football League Cup
+2012-10-31,DFB-Pokal,Hannover 96,Dynamo Dresden,4-3,4,5,3,5,en:2012–13 DFB-Pokal
+2012-12-11,EFL Cup,Bradford City A.F.C,Arsenal F.C,3-2,3,5,2,5,en:2012–13 Football League Cup
+2012-12-12,Coppa Italia,Calcio Catania,Parma F.C,4-3,4,5,3,5,en:2012–13 Coppa Italia
+2013-01-09,Coppa Italia,S.S. Lazio,A.C. Siena,4-1,4,4,1,3,en:2012–13 Coppa Italia
+2013-01-29,Libertadores,Deportes Iquique,Club León,4-2,4,5,2,4,en:2013 Copa Libertadores first stage
+2013-01-30,Libertadores,Grêmio Foot-Ball Porto Alegrense,LDU Quito,5-4,5,6,4,6,en:2013 Copa Libertadores first stage
+2013-02-02,Selecciones,Malí,Sudáfrica,3-1,3,3,1,4,en:2013 Africa Cup of Nations knockout stage
+2013-02-06,Selecciones,Burkina Faso,Ghana,3-2,3,4,2,5,en:2013 Africa Cup of Nations knockout stage
+2013-02-21,Europa League,FCSB,AFC Ajax,4-2,4,4,2,4,en:2012–13 UEFA Europa League knockout phase
+2013-04-11,Europa League,FC Basel,Tottenham Hotspur F.C,4-1,4,4,1,3,en:2012–13 UEFA Europa League knockout phase
+2013-05-09,Libertadores,Real Garcilaso,Club Nacional de Football,4-1,4,4,1,3,en:2013 Copa Libertadores knockout stage
+2013-05-29,Libertadores,Newells Old Boys,Boca Juniors,10-9,10,13,9,13,en:2013 Copa Libertadores knockout stage
+2013-07-10,Libertadores,Clube Atlético Mineiro,Newells Old Boys,3-2,3,5,2,5,en:2013 Copa Libertadores knockout stage
+2013-07-24,Copa do Brasil,Botafogo de Futebol e Regatas,Figueirense Futebol Clube,5-4,5,7,4,7,en:2013 Copa do Brasil
+2013-07-24,Libertadores,Clube Atlético Mineiro,Club Olimpia,4-3,4,4,3,5,en:2013 Copa Libertadores finals
+2013-08-02,DFB-Pokal,TSV 1860 Munich,1. FC Heidenheim,4-3,4,4,3,5,en:2013–14 DFB-Pokal
+2013-08-03,Coppa Italia,Aurora Pro Patria 1919,Paganese Calcio 1926,4-3,4,5,3,5,en:2013–14 Coppa Italia
+2013-08-03,Coppa Italia,U.S. Grosseto F.C,F.B.C. Unione Venezia,6-5,6,7,5,7,en:2013–14 Coppa Italia
+2013-08-04,DFB-Pokal,SV Darmstadt 98,Borussia Mönchengladbach,5-4,5,6,4,6,en:2013–14 DFB-Pokal
+2013-08-04,DFB-Pokal,SV Sandhausen,1. FC Nürnberg,4-3,4,4,3,5,en:2013–14 DFB-Pokal
+2013-08-06,EFL Cup,Barnsley F.C,Scunthorpe United F.C,5-4,5,9,4,9,en:2013–14 Football League Cup
+2013-08-07,EFL Cup,Carlisle United F.C,Blackburn Rovers F.C,4-3,4,5,3,5,en:2013–14 Football League Cup
+2013-08-27,EFL Cup,Birmingham City F.C,Yeovil Town F.C,3-2,3,5,2,5,en:2013–14 Football League Cup
+2013-08-27,EFL Cup,Fulham F.C,Burton Albion F.C,5-4,5,5,4,5,en:2013–14 Football League Cup
+2013-08-27,EFL Cup,Tranmere Rovers F.C,Bolton Wanderers F.C,4-2,4,4,2,4,en:2013–14 Football League Cup
+2013-09-04,Copa del Rey,Haro Deportivo,Real Oviedo,4-2,4,4,2,4,en:2013–14 Copa del Rey
+2013-09-04,Copa del Rey,Xerez CD,CD El Palo,4-2,4,5,2,4,en:2013–14 Copa del Rey
+2013-09-04,Copa del Rey,Écija Balompié,La Hoya Lorca CF,3-2,3,4,2,5,en:2013–14 Copa del Rey
+2013-09-11,Copa del Rey,CD Lugo,CD Mirandés,4-3,4,5,3,5,en:2013–14 Copa del Rey
+2013-09-11,Copa del Rey,Deportivo de La Coruña,Córdoba CF,13-12,13,14,12,14,en:2013–14 Copa del Rey
+2013-09-11,Copa del Rey,Gimnàstic de Tarragona,Albacete Balompié,4-1,4,4,1,3,en:2013–14 Copa del Rey
+2013-09-11,Copa del Rey,Xerez CD,CF Fuenlabrada,4-3,4,5,3,5,en:2013–14 Copa del Rey
+2013-09-25,EFL Cup,Arsenal F.C,West Bromwich Albion F.C,4-3,4,5,3,5,en:2013–14 Football League Cup
+2013-10-16,Copa del Rey,Algeciras CF,Haro Deportivo,3-1,3,4,1,4,en:2013–14 Copa del Rey
+2013-10-16,Copa del Rey,CD Olímpic de Xàtiva,CD Laudio,8-7,8,9,7,9,en:2013–14 Copa del Rey
+2013-10-16,Copa del Rey,Girona FC,Deportivo Alavés,4-2,4,4,2,4,en:2013–14 Copa del Rey
+2013-10-16,Copa del Rey,Racing de Santander,CD Leganés,5-3,5,5,3,4,en:2013–14 Copa del Rey
+2013-10-23,Copa do Brasil,Grêmio Foot-Ball Porto Alegrense,Sport Club Corinthians Paulista,3-2,3,5,2,5,en:2013 Copa do Brasil
+2013-10-24,Sudamericana,Atlético Nacional,Esporte Clube Bahia,4-3,4,5,3,5,es:Copa Sudamericana 2013
+2013-10-29,EFL Cup,Stoke City F.C,Birmingham City F.C,4-2,4,4,2,4,en:2013–14 Football League Cup
+2013-10-30,EFL Cup,Tottenham Hotspur F.C,Hull City A.F.C,8-7,8,9,7,9,en:2013–14 Football League Cup
+2013-12-17,Copa del Rey,AD Alcorcón,Granada CF,5-4,5,6,4,6,en:2013–14 Copa del Rey
+2014-01-22,EFL Cup,Sunderland A.F.C,Manchester United F.C,2-1,2,5,1,5,en:2013–14 Football League Cup
+2014-02-05,Libertadores,Clube Atlético Paranaense,Sporting Cristal,5-4,5,7,4,7,en:2014 Copa Libertadores first stage
+2014-03-20,Copa Argentina,Juventud Unida Universitario,Defensores de Cambaceres,4-2,4,4,2,4,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-03-20,Copa Argentina,Ramón Santamarina,Sacachispas,3-1,3,4,1,4,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-03-20,Europa League,Sevilla FC,Real Betis,4-3,4,5,3,5,en:2013–14 UEFA Europa League knockout phase
+2014-04-02,Copa Argentina,Club Cipolletti,Club Atlético Villa San Carlos,4-2,4,5,2,4,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-04-16,Copa Argentina,Defensa y Justicia,Club Atlético Brown,4-1,4,4,1,3,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-04-23,Copa Argentina,Club Atlético Estudiantes,Club de Gimnasia y Esgrima de Jujuy,4-2,4,5,2,4,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-04-29,Libertadores,Defensor Sporting,The Strongest,4-2,4,5,2,4,en:2014 Copa Libertadores knockout stage
+2014-04-29,Libertadores,Defensor Sporting Club,Club The Strongest,4-2,4,5,2,4,es:Copa Libertadores 2014
+2014-04-30,Copa Argentina,Instituto,Patronato,5-4,5,5,4,5,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-04-30,Libertadores,San Lorenzo,Grêmio Foot-Ball Porto Alegrense,4-2,4,4,2,4,en:2014 Copa Libertadores knockout stage
+2014-05-07,Copa Argentina,Douglas Haig,Boca Unidos,3-0,3,3,0,3,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-05-07,Copa Argentina,Huracan,Crucero del Norte,5-4,5,7,4,7,es:Anexo:Fase final de la Copa Argentina 2013-14
+2014-06-28,Selecciones,Brasil,Chile,3-2,3,5,2,5,en:2014 FIFA World Cup knockout stage
+2014-06-29,Selecciones,Costa Rica,Grecia,5-3,5,5,3,4,en:2014 FIFA World Cup knockout stage
+2014-07-05,Selecciones,Países Bajos,Costa Rica,4-3,4,4,3,5,en:2014 FIFA World Cup knockout stage
+2014-07-09,Selecciones,Argentina,Países Bajos,4-2,4,4,2,4,en:2014 FIFA World Cup knockout stage
+2014-07-22,Copa Argentina,Atl. Rafaela,Olimpo Bahia Blanca,4-2,4,5,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2013-14
+2014-07-23,Copa Argentina,Defensa y Justicia,Godoy Cruz,4-2,4,4,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2013-14
+2014-07-25,Copa Argentina,Argentinos Jrs,Gimnasia L.P.,4-2,4,4,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2013-14
+2014-07-27,Copa Argentina,River Plate,Club Ferro Carril Oeste,6-5,6,8,5,8,es:Anexo:Dieciseisavos de final de la Copa Argentina 2013-14
+2014-07-28,Copa Argentina,Tigre,All Boys,5-4,5,8,4,8,es:Anexo:Dieciseisavos de final de la Copa Argentina 2013-14
+2014-08-12,EFL Cup,Brentford F.C,Dagenham & Redbridge F.C,4-2,4,4,2,4,en:2014–15 Football League Cup
+2014-08-12,EFL Cup,Leyton Orient F.C,Plymouth Argyle F.C,6-5,6,7,5,7,en:2014–15 Football League Cup
+2014-08-15,DFB-Pokal,Chemnitzer FC,1. FSV Mainz 05,5-4,5,5,4,5,en:2014–15 DFB-Pokal
+2014-08-16,Coppa Italia,Modena F.C,A.C. Monza Brianza 1912,3-2,3,4,2,5,en:2014–15 Coppa Italia
+2014-08-16,Coppa Italia,Virtus Entella,Benevento Calcio,5-4,5,7,4,7,en:2014–15 Coppa Italia
+2014-08-16,DFB-Pokal,1. FC Kaiserslautern,SV Wehen Wiesbaden,5-3,5,5,3,4,en:2014–15 DFB-Pokal
+2014-08-16,DFB-Pokal,FSV Frankfurt,Sportfreunde Siegen,5-4,5,8,4,8,en:2014–15 DFB-Pokal
+2014-08-17,Coppa Italia,Calcio Como,Frosinone Calcio,3-1,3,5,1,4,en:2014–15 Coppa Italia
+2014-08-17,Coppa Italia,Delfino Pescara 1936,A.C. Renate,5-4,5,7,4,7,en:2014–15 Coppa Italia
+2014-08-17,Coppa Italia,F.C. Casertana,F.C. Crotone,4-3,4,5,3,5,en:2014–15 Coppa Italia
+2014-08-17,Coppa Italia,U.S. Latina Calcio,Novara Calcio,4-3,4,5,3,5,en:2014–15 Coppa Italia
+2014-08-17,DFB-Pokal,VfL Wolfsburg,SV Darmstadt 98,5-4,5,6,4,6,en:2014–15 DFB-Pokal
+2014-08-17,DFB-Pokal,VfR Aalen,BSV Schwarz-Weiß Rehden,4-3,4,5,3,5,en:2014–15 DFB-Pokal
+2014-08-18,DFB-Pokal,Hamburger SV,FC Energie Cottbus,4-1,4,4,1,3,en:2014–15 DFB-Pokal
+2014-08-18,DFB-Pokal,Kickers Offenbach,FC Ingolstadt 04,4-2,4,4,2,4,en:2014–15 DFB-Pokal
+2014-08-26,EFL Cup,Sheffield United F.C,West Ham United F.C,5-4,5,5,4,5,en:2014–15 Football League Cup
+2014-08-26,EFL Cup,West Bromwich Albion F.C,Oxford United F.C,7-6,7,9,6,9,en:2014–15 Football League Cup
+2014-08-26,Sudamericana,Club Deportivo de la Universidad Católica (Ecuador),Deportivo Anzoátegui Sport Club,5-4,5,7,4,7,es:Anexo:Primera fase de la Copa Sudamericana 2014
+2014-08-27,Champions League,PFC Ludogorets Razgrad,FCSB,6-5,6,7,5,7,en:2014–15 UEFA Champions League qualifying
+2014-09-03,Copa del Rey,CD Alcoyano,SCR Peña Deportiva,9-8,9,10,8,10,en:2014–15 Copa del Rey
+2014-09-03,Copa del Rey,CD Eldense,Hércules CF,4-3,4,5,3,5,en:2014–15 Copa del Rey
+2014-09-03,Copa del Rey,CF Villanovense,La Hoya Lorca CF,3-1,3,4,1,4,en:2014–15 Copa del Rey
+2014-09-03,Copa del Rey,Gimnàstic de Tarragona,CD Atlético Baleares,5-3,5,5,3,4,en:2014–15 Copa del Rey
+2014-09-03,Copa del Rey,Real Avilés,Marino de Luanco,4-2,4,4,2,4,en:2014–15 Copa del Rey
+2014-09-03,Copa del Rey,UE Cornellà,Real Jaén CF,4-3,4,5,3,5,en:2014–15 Copa del Rey
+2014-09-09,Copa del Rey,Girona FC,CD Tenerife,6-5,6,7,5,7,en:2014–15 Copa del Rey
+2014-09-10,Copa del Rey,CD Numancia,CD Leganés,4-1,4,4,1,3,en:2014–15 Copa del Rey
+2014-09-10,Copa del Rey,SD Huesca,CF Villanovense,4-3,4,6,3,6,en:2014–15 Copa del Rey
+2014-09-10,Copa del Rey,UCAM Murcia CF,CD Eldense,3-2,3,4,2,5,en:2014–15 Copa del Rey
+2014-09-23,EFL Cup,Liverpool F.C,Middlesbrough F.C,14-13,14,15,13,15,en:2014–15 Football League Cup
+2014-09-25,Copa Argentina,Huracan,Banfield,3-2,3,4,2,5,es:Anexo:Octavos de final de la Copa Argentina 2013-14
+2014-10-08,Copa Argentina,Huracan,Estudiantes L.P.,3-2,3,5,2,5,es:Anexo:Cuartos de final de la Copa Argentina 2013-14
+2014-10-09,Copa Argentina,Rosario Central,River Plate,5-4,5,5,4,5,es:Anexo:Cuartos de final de la Copa Argentina 2013-14
+2014-10-15,Copa del Rey,Real Betis,CD Lugo,5-4,5,5,4,5,en:2014–15 Copa del Rey
+2014-10-15,Sudamericana,Club Sport Emelec,Goiás Esporte Clube,6-5,6,7,5,7,es:Copa Sudamericana 2014
+2014-10-15,Sudamericana,Universidad César Vallejo Club de Fútbol,Esporte Clube Bahia,7-6,7,10,6,10,es:Copa Sudamericana 2014
+2014-10-16,Copa Argentina,Argentinos Jrs,Estudiantes de Caseros,5-4,5,5,4,5,es:Anexo:Cuartos de final de la Copa Argentina 2013-14
+2014-10-22,Sudamericana,Estudiantes L.P.,Club Atlético Peñarol,3-1,3,4,1,4,es:Copa Sudamericana 2014
+2014-10-23,Sudamericana,Boca Juniors,Deportivo Capiatá,4-3,4,6,3,6,es:Copa Sudamericana 2014
+2014-10-28,DFB-Pokal,1. FC Köln,MSV Duisburg,4-1,4,4,1,3,en:2014–15 DFB-Pokal
+2014-10-28,DFB-Pokal,Arminia Bielefeld,Hertha BSC,4-2,4,5,2,4,en:2014–15 DFB-Pokal
+2014-10-29,DFB-Pokal,Bayer 04 Leverkusen,1. FC Magdeburg,5-4,5,7,4,7,en:2014–15 DFB-Pokal
+2014-11-26,Copa Argentina,Huracan,Rosario Central,5-4,5,7,4,7,es:Anexo:Final de la Copa Argentina 2013-14
+2014-11-26,Sudamericana,Atlético Nacional,São Paulo Futebol Clube,4-1,4,4,1,3,es:Copa Sudamericana 2014
+2014-12-04,Coppa Italia,Cagliari Calcio,Modena F.C,5-4,5,7,4,7,en:2014–15 Coppa Italia
+2014-12-10,Mundial de Clubes,Auckland City FC,Moghreb Tétouan,4-3,4,5,3,5,en:2014 FIFA Club World Cup
+2014-12-17,Mundial de Clubes,ES Sétif,Western Sydney Wanderers FC,5-4,5,8,4,8,en:2014 FIFA Club World Cup
+2014-12-20,Mundial de Clubes,Auckland City FC,Cruz Azul,4-2,4,5,2,4,en:2014 FIFA Club World Cup
+2015-01-22,Coppa Italia,S.S.C. Napoli,Udinese Calcio,5-4,5,5,4,5,en:2014–15 Coppa Italia
+2015-01-23,Selecciones,Emiratos Árabes,Japón,5-4,5,6,4,6,en:2015 AFC Asian Cup knockout stage
+2015-01-23,Selecciones,Irak,Irán,7-6,7,8,6,8,en:2015 AFC Asian Cup knockout stage
+2015-02-07,Selecciones,DRC,EQG,4-2,4,4,2,4,en:2015 Africa Cup of Nations knockout stage
+2015-02-08,Selecciones,Costa de Marfil,Ghana,9-8,9,11,8,11,en:2015 Africa Cup of Nations knockout stage
+2015-02-26,Europa League,Beşiktaş J.K,Liverpool F.C,5-4,5,5,4,5,en:2014–15 UEFA Europa League knockout phase
+2015-03-17,Champions League,Atlético Madrid,Bayer Leverkusen,3-2,3,5,2,5,en:2014–15 UEFA Champions League knockout phase
+2015-04-08,DFB-Pokal,Arminia Bielefeld,Borussia Mönchengladbach,5-4,5,6,4,6,en:2014–15 DFB-Pokal
+2015-04-08,DFB-Pokal,FC Bayern Munich,Bayer 04 Leverkusen,5-3,5,5,3,4,en:2014–15 DFB-Pokal
+2015-04-28,DFB-Pokal,Borussia Dortmund,FC Bayern Munich,2-0,2,3,0,4,en:2014–15 DFB-Pokal
+2015-05-13,Libertadores,Cruzeiro Esporte Clube,São Paulo Futebol Clube,4-3,4,6,3,6,es:Copa Libertadores 2015
+2015-05-28,Copa Argentina,Club Atlético Acassuso,Colon Santa Fe,5-4,5,5,4,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2014-15
+2015-06-11,Copa Argentina,San Martin S.J.,Club Atlético Estudiantes,7-6,7,8,6,8,es:Anexo:Treintaidosavos de final de la Copa Argentina 2014-15
+2015-06-26,Otra,Argentina,Colombia,5-4,5,7,4,7,en:2015 Copa América
+2015-06-27,Otra,Paraguay,Brasil,4-3,4,5,3,5,en:2015 Copa América
+2015-07-19,Selecciones,Panamá,Trinidad y Tobago,6-5,6,9,5,9,en:2015 CONCACAF Gold Cup knockout stage
+2015-07-25,Selecciones,Panamá,Estados Unidos,3-2,3,4,2,5,en:2015 CONCACAF Gold Cup knockout stage
+2015-08-02,Coppa Italia,Brescia Calcio,U.S. Cremonese,4-3,4,5,3,5,en:2015–16 Coppa Italia
+2015-08-02,Coppa Italia,U.S. Lecce,U.S. Catanzaro 1929,3-2,3,5,2,5,en:2015–16 Coppa Italia
+2015-08-05,Copa Argentina,Club Ferro Carril Oeste,Club Atlético Los Andes,4-1,4,4,1,3,es:Anexo:Dieciseisavos de final de la Copa Argentina 2014-15
+2015-08-06,Copa Argentina,Defensa y Justicia,Temperley,5-3,5,5,3,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2014-15
+2015-08-09,Coppa Italia,Vicenza Calcio,Cosenza Calcio,4-2,4,4,2,4,en:2015–16 Coppa Italia
+2015-08-09,DFB-Pokal,1. FC Kaiserslautern,F.C. Hansa Rostock,5-4,5,5,4,5,en:2015–16 DFB-Pokal
+2015-08-09,DFB-Pokal,Fortuna Düsseldorf,Rot-Weiss Essen,3-1,3,5,1,4,en:2015–16 DFB-Pokal
+2015-08-09,DFB-Pokal,SV Sandhausen,Bahlinger SC,5-3,5,5,3,4,en:2015–16 DFB-Pokal
+2015-08-10,DFB-Pokal,1. FC Nürnberg,VfR Aalen,2-1,2,5,1,5,en:2015–16 DFB-Pokal
+2015-08-11,EFL Cup,Barnsley F.C,Scunthorpe United F.C,7-6,7,8,6,8,en:2015–16 Football League Cup
+2015-08-11,EFL Cup,Hull City A.F.C,Accrington Stanley F.C,4-3,4,6,3,6,en:2015–16 Football League Cup
+2015-08-11,EFL Cup,Rochdale A.F.C,Coventry City F.C,5-3,5,5,3,4,en:2015–16 Football League Cup
+2015-08-11,EFL Cup,York City F.C,Bradford City A.F.C,4-2,4,5,2,4,en:2015–16 Football League Cup
+2015-08-13,EFL Cup,Doncaster Rovers F.C,Leeds United F.C,4-2,4,4,2,4,en:2015–16 Football League Cup
+2015-08-15,Coppa Italia,Cagliari Calcio,Trapani Calcio,4-2,4,5,2,4,en:2015–16 Coppa Italia
+2015-08-15,Coppa Italia,Spezia Calcio,Frosinone Calcio,6-5,6,7,5,7,en:2015–16 Coppa Italia
+2015-08-19,Sudamericana,Corporación Club Deportes Tolima,Carabobo Fútbol Club,3-1,3,4,1,4,es:Anexo:Primera fase de la Copa Sudamericana 2015
+2015-08-25,EFL Cup,Stoke City F.C,Luton Town F.C,8-7,8,8,7,8,en:2015–16 Football League Cup
+2015-08-25,EFL Cup,West Bromwich Albion F.C,Port Vale F.C,5-3,5,5,3,4,en:2015–16 Football League Cup
+2015-08-26,Copa Argentina,Racing Club,Club Atlético Atlanta,4-2,4,5,2,4,es:Anexo:Octavos de final de la Copa Argentina 2014-15
+2015-08-27,Copa Argentina,Rosario Central,Club Ferro Carril Oeste,5-3,5,5,3,4,es:Anexo:Octavos de final de la Copa Argentina 2014-15
+2015-09-02,Copa del Rey,CD Castellón,CE Sabadell FC,4-2,4,4,2,4,en:2015–16 Copa del Rey
+2015-09-02,Copa del Rey,CD Ebro,Real Unión,4-3,4,5,3,5,en:2015–16 Copa del Rey
+2015-09-03,Copa Argentina,Estudiantes L.P.,Quilmes,3-1,3,4,1,4,es:Anexo:Octavos de final de la Copa Argentina 2014-15
+2015-09-03,Copa Argentina,Union de Santa Fe,Estudiantes L.P.,5-4,5,6,4,6,es:Anexo:Octavos de final de la Copa Argentina 2015-16
+2015-09-09,Copa Argentina,Lanus,Velez Sarsfield,4-2,4,4,2,4,es:Anexo:Cuartos de final de la Copa Argentina 2014-15
+2015-09-09,Copa del Rey,Gimnàstic de Tarragona,Girona FC,5-4,5,5,4,5,en:2015–16 Copa del Rey
+2015-09-09,Copa del Rey,UD Almería,Elche CF,4-3,4,5,3,5,en:2015–16 Copa del Rey
+2015-09-22,EFL Cup,AFC Bournemouth,Preston North End F.C,3-2,3,4,2,5,en:2015–16 Football League Cup
+2015-09-23,EFL Cup,Liverpool F.C,Carlisle United F.C,3-2,3,5,2,5,en:2015–16 Football League Cup
+2015-09-28,Copa Argentina,Boca Juniors,Lanus,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Argentina 2015-16
+2015-10-01,Sudamericana,Associação Chapecoense de Futebol,Club Libertad,5-3,5,5,3,4,es:Copa Sudamericana 2015
+2015-10-01,Sudamericana,Defensor Sporting Club,Lanus,5-3,5,5,3,4,es:Copa Sudamericana 2015
+2015-10-14,Copa del Rey,UD Logroñés,UCAM Murcia CF,5-4,5,5,4,5,en:2015–16 Copa del Rey
+2015-10-27,EFL Cup,Everton F.C,Norwich City F.C,4-3,4,4,3,5,en:2015–16 Football League Cup
+2015-10-27,EFL Cup,Hull City A.F.C,Leicester City F.C,5-4,5,5,4,5,en:2015–16 Football League Cup
+2015-10-27,EFL Cup,Stoke City F.C,Chelsea F.C,5-4,5,5,4,5,en:2015–16 Football League Cup
+2015-10-28,DFB-Pokal,1. FC Heidenheim,SV Sandhausen,4-3,4,5,3,5,en:2015–16 DFB-Pokal
+2015-10-28,EFL Cup,Middlesbrough F.C,Manchester United F.C,3-1,3,4,1,4,en:2015–16 Football League Cup
+2015-11-17,Copa Argentina,Gimnasia L.P.,San Lorenzo,4-2,4,4,2,4,es:Anexo:Cuartos de final de la Copa Argentina 2015-16
+2015-12-02,Copa do Brasil,SE Palmeiras,Santos FC,4-3,4,5,3,5,en:2015 Copa do Brasil
+2015-12-09,Sudamericana,Independiente Santa Fe,Huracan,3-1,3,3,1,4,es:Copa Sudamericana 2015
+2015-12-16,Coppa Italia,Spezia Calcio,A.S. Roma,4-2,4,4,2,4,en:2015–16 Coppa Italia
+2016-01-26,EFL Cup,Liverpool F.C,Stoke City F.C,6-5,6,7,5,7,en:2015–16 Football League Cup
+2016-02-28,EFL Cup,Manchester City F.C,Liverpool F.C,3-1,3,4,1,4,en:2015–16 Football League Cup
+2016-03-02,Coppa Italia,Juventus FC,Inter Milan,5-3,5,5,3,4,en:2015–16 Coppa Italia
+2016-03-15,Champions League,Atlético Madrid,PSV Eindhoven,8-7,8,8,7,8,en:2015–16 UEFA Champions League knockout phase
+2016-04-14,Europa League,Sevilla,Athletic Bilbao,5-4,5,5,4,5,en:2015–16 UEFA Europa League knockout phase
+2016-05-19,Libertadores,Boca Juniors,Club Nacional de Football,4-3,4,6,3,6,es:Copa Libertadores 2016
+2016-05-24,Libertadores,Independiente del Valle,Club Universidad Nacional,5-3,5,5,3,4,es:Copa Libertadores 2016
+2016-06-25,Selecciones,Polonia,Suiza,5-4,5,5,4,5,en:UEFA Euro 2016 knockout stage
+2016-06-30,Selecciones,Portugal,Polonia,5-3,5,5,3,4,en:UEFA Euro 2016 knockout stage
+2016-07-02,Selecciones,Alemania,Italia,6-5,6,9,5,9,en:UEFA Euro 2016 knockout stage
+2016-07-20,Champions League,Partizani,Ferencváros,3-1,3,4,1,4,en:2016–17 UEFA Champions League qualifying
+2016-07-30,Coppa Italia,S.S. Maceratese 1922,A.C.D. Campodarsego,4-3,4,5,3,5,en:2016–17 Coppa Italia
+2016-07-31,Coppa Italia,Bassano Virtus 55 S.T,S.S. Fidelis Andria 1928,5-3,5,5,3,4,en:2016–17 Coppa Italia
+2016-07-31,Coppa Italia,U.S.D. 1913 Seregno Calcio,Calcio Padova,4-3,4,5,3,5,en:2016–17 Coppa Italia
+2016-08-03,Champions League,Young Boys,Shakhtar Donetsk,4-2,4,5,2,4,en:2016–17 UEFA Champions League qualifying
+2016-08-07,Coppa Italia,Salernitana Calcio,Benevento Calcio,4-2,4,4,2,4,en:2016–17 Coppa Italia
+2016-08-08,Coppa Italia,U.S. Lecce,Ascoli Picchio F.C. 1898,7-6,7,8,6,8,en:2016–17 Coppa Italia
+2016-08-09,EFL Cup,Accrington Stanley F.C,Bradford City A.F.C,11-10,11,12,10,12,en:2016–17 EFL Cup
+2016-08-10,EFL Cup,Leeds United F.C,Fleetwood Town F.C,5-4,5,5,4,5,en:2016–17 EFL Cup
+2016-08-10,EFL Cup,Queens Park Rangers F.C,Swindon Town F.C,4-2,4,4,2,4,en:2016–17 EFL Cup
+2016-08-14,Coppa Italia,A.C. Pisa 1909,U.S. Salernitana 1919,4-3,4,5,3,5,en:2016–17 Coppa Italia
+2016-08-16,Sudamericana,Montevideo Wanderers Fútbol Club,Club Deportivo O'Higgins,5-4,5,6,4,6,es:Anexo:Primera fase de la Copa Sudamericana 2016
+2016-08-17,Sudamericana,Club Blooming,Club Plaza Colonia de Deportes,4-1,4,4,1,3,es:Anexo:Primera fase de la Copa Sudamericana 2016
+2016-08-18,Sudamericana,Club Sol de América (Asunción),Club Deportivo Jorge Wilstermann,5-4,5,6,4,6,es:Anexo:Primera fase de la Copa Sudamericana 2016
+2016-08-18,Sudamericana,Zamora Fútbol Club,Barcelona Sporting Club,3-0,3,3,0,3,es:Anexo:Primera fase de la Copa Sudamericana 2016
+2016-08-20,DFB-Pokal,1. FC Nürnberg,FC Viktoria Köln,6-5,6,6,5,6,en:2016–17 DFB-Pokal
+2016-08-20,DFB-Pokal,Arminia Bielefeld,Rot-Weiss Essen,5-4,5,5,4,5,en:2016–17 DFB-Pokal
+2016-08-20,DFB-Pokal,Dynamo Dresden,RB Leipzig,5-4,5,5,4,5,en:2016–17 DFB-Pokal
+2016-08-21,DFB-Pokal,1. FSV Mainz 05,SpVgg Unterhaching,4-2,4,4,2,4,en:2016–17 DFB-Pokal
+2016-08-21,DFB-Pokal,Eintracht Frankfurt,1. FC Magdeburg,4-3,4,6,3,6,en:2016–17 DFB-Pokal
+2016-08-21,DFB-Pokal,FC Ingolstadt 04,FC Erzgebirge Aue,8-7,8,8,7,8,en:2016–17 DFB-Pokal
+2016-08-21,DFB-Pokal,Hertha BSC,SSV Jahn Regensburg,5-3,5,5,3,4,en:2016–17 DFB-Pokal
+2016-08-23,EFL Cup,Derby County F.C,Carlisle United F.C,14-13,14,16,13,16,en:2016–17 EFL Cup
+2016-08-23,EFL Cup,Northampton Town F.C,West Bromwich Albion F.C,4-3,4,5,3,5,en:2016–17 EFL Cup
+2016-08-23,EFL Cup,Reading F.C,Milton Keynes Dons F.C,4-2,4,5,2,4,en:2016–17 EFL Cup
+2016-08-31,Copa del Rey,CA Cirbonero,SD Ponferradina,6-5,6,7,5,7,en:2016–17 Copa del Rey
+2016-08-31,Copa del Rey,SD Formentera,Atlético Saguntino,4-3,4,5,3,5,en:2016–17 Copa del Rey
+2016-09-06,Copa del Rey,Elche CF,CD Mirandés,4-3,4,4,3,5,en:2016–17 Copa del Rey
+2016-09-07,Copa del Rey,CA Cirbonero,Racing de Ferrol,5-4,5,6,4,6,en:2016–17 Copa del Rey
+2016-09-07,Copa del Rey,Cádiz CF,Levante UD,3-2,3,4,2,5,en:2016–17 Copa del Rey
+2016-09-07,Copa del Rey,Hércules CF,FC Cartagena,6-5,6,7,5,7,en:2016–17 Copa del Rey
+2016-09-07,Copa del Rey,SD Amorebieta,Barakaldo CF,3-2,3,5,2,5,en:2016–17 Copa del Rey
+2016-09-07,Copa del Rey,SD Formentera,Lorca FC,10-9,10,13,9,13,en:2016–17 Copa del Rey
+2016-09-28,Sudamericana,Associação Chapecoense de Futebol,Independiente,5-4,5,8,4,8,es:Copa Sudamericana 2016
+2016-09-28,Sudamericana,Coritiba Foot Ball Club,Belgrano,4-3,4,5,3,5,es:Copa Sudamericana 2016
+2016-09-28,Sudamericana,Junior de Barranquilla,Montevideo Wanderers Fútbol Club,4-3,4,5,3,5,es:Copa Sudamericana 2016
+2016-10-12,Copa del Rey,Gimnàstic de Tarragona,Rayo Vallecano,5-4,5,7,4,7,en:2016–17 Copa del Rey
+2016-10-12,Copa del Rey,SD Formentera,CD Tudelano,4-3,4,5,3,5,en:2016–17 Copa del Rey
+2016-10-25,DFB-Pokal,Eintracht Frankfurt,FC Ingolstadt 04,4-1,4,4,1,3,en:2016–17 DFB-Pokal
+2016-10-25,DFB-Pokal,Sportfreunde Lotte,Bayer 04 Leverkusen,4-3,4,6,3,6,en:2016–17 DFB-Pokal
+2016-10-25,DFB-Pokal,SV Sandhausen,SC Freiburg,4-3,4,6,3,6,en:2016–17 DFB-Pokal
+2016-10-25,DFB-Pokal,TSV 1860 Munich,Würzburger Kickers,4-3,4,5,3,5,en:2016–17 DFB-Pokal
+2016-10-25,EFL Cup,Leeds United F.C,Norwich City F.C,3-2,3,5,2,5,en:2016–17 EFL Cup
+2016-10-26,DFB-Pokal,Borussia Dortmund,1. FC Union Berlin,3-0,3,3,0,3,en:2016–17 DFB-Pokal
+2016-11-12,Coupe de France,Olympique Alès,CS Volvic (6),3-1,3,4,1,4,en:2016–17 Coupe de France
+2016-11-29,EFL Cup,Hull City A.F.C,Newcastle United F.C,3-1,3,3,1,4,en:2016–17 EFL Cup
+2016-11-30,Coppa Italia,Spezia Calcio,U.S. Città di Palermo,5-4,5,6,4,6,en:2016–17 Coppa Italia
+2016-12-03,Coupe de France,Chamois Niortais F.C,Genêts Anglet,5-4,5,6,4,6,en:2016–17 Coupe de France
+2016-12-03,Coupe de France,LB Châteauroux,Stade Briochin,3-1,3,3,1,4,en:2016–17 Coupe de France
+2016-12-18,Mundial de Clubes,Atlético Nacional,Club América,4-3,4,5,3,5,en:2016 FIFA Club World Cup
+2016-12-22,Copa del Rey,AD Alcorcón,RCD Espanyol,4-3,4,5,3,5,en:2016–17 Copa del Rey
+2017-01-28,Selecciones,Camerún,Senegal,5-4,5,5,4,5,en:2017 Africa Cup of Nations knockout stage
+2017-02-01,Selecciones,Egipto,Burkina Faso,4-3,4,5,3,5,en:2017 Africa Cup of Nations knockout stage
+2017-02-07,DFB-Pokal,Arminia Bielefeld,FC Astoria Walldorf,5-4,5,6,4,6,en:2016–17 DFB-Pokal
+2017-02-08,DFB-Pokal,Borussia Dortmund,Hertha BSC,3-2,3,4,2,5,en:2016–17 DFB-Pokal
+2017-02-08,Libertadores,Clube Atlético Paranaense,Millonarios F.C,4-2,4,4,2,4,en:2017 Copa Libertadores qualifying stages
+2017-02-22,Libertadores,Botafogo de Futebol e Regatas,Club Olimpia,3-1,3,3,1,4,en:2017 Copa Libertadores qualifying stages
+2017-03-01,Coupe de France,US Avranches,RC Strasbourg,6-5,6,7,5,7,en:2016–17 Coupe de France
+2017-03-22,Copa Argentina,Cipolletti,Deportivo Madryn,4-2,4,4,2,4,es:Anexo:Fase preliminar regional de la Copa Argentina 2016-17
+2017-04-20,Europa League,Lyon,Beşiktaş,7-6,7,8,6,8,en:2016–17 UEFA Europa League knockout phase
+2017-04-25,DFB-Pokal,Eintracht Frankfurt,Borussia Mönchengladbach,7-6,7,8,6,8,en:2016–17 DFB-Pokal
+2017-05-03,Copa Argentina,Huracan,Club Atlético Defensores Unidos,3-1,3,3,1,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-09,Copa Argentina,Dep. Riestra,Tigre,3-1,3,4,1,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-10,Copa Argentina,Gimnasia Mendoza,Quilmes,4-1,4,4,1,3,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-10,Sudamericana,Club Deportivo Palestino,Atlético Venezuela Club de Fútbol,7-6,7,9,6,9,es:Anexo:Primera fase de la Copa Sudamericana 2017
+2017-05-10,Sudamericana,Club Nacional (Paraguay),Cruzeiro Esporte Clube,3-2,3,5,2,5,es:Anexo:Primera fase de la Copa Sudamericana 2017
+2017-05-11,Sudamericana,Sport Club do Recife,Danubio Fútbol Club,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2017
+2017-05-17,Copa Argentina,Independiente,Club Atlético Social y Deportivo Camioneros,5-4,5,5,4,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-23,Copa Argentina,Sacachispas Fútbol Club,Arsenal Sarandi,6-5,6,7,5,7,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-24,Copa Argentina,Belgrano,Club Atlético Estudiantes,3-2,3,4,2,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-05-30,Sudamericana,Patriotas Boyacá,Everton de Viña del Mar,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2017
+2017-06-01,Sudamericana,Club Deportivo Oriente Petrolero,Club Deportivo Cuenca (Ecuador),8-7,8,8,7,8,es:Anexo:Primera fase de la Copa Sudamericana 2017
+2017-06-08,Copa Argentina,Atl. Tucuman,All Boys,4-1,4,4,1,3,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-06-29,Copa Argentina,Union de Santa Fe,Nueva Chicago,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-07-25,Sudamericana,Associação Chapecoense de Futebol,Defensa y Justicia,4-2,4,4,2,4,es:Anexo:Segunda fase de la Copa Sudamericana 2017
+2017-07-30,Coppa Italia,A.S. Livorno Calcio,FeralpiSalò,5-4,5,5,4,5,en:2017–18 Coppa Italia
+2017-08-02,Sudamericana,Liga Deportiva Universitaria de Quito,Club Bolívar,6-5,6,7,5,7,es:Anexo:Segunda fase de la Copa Sudamericana 2017
+2017-08-03,Sudamericana,Atlético Junior,Deportivo Cali,3-2,3,5,2,5,es:Anexo:Segunda fase de la Copa Sudamericana 2017
+2017-08-05,Coppa Italia,A.C. Renate,Empoli F.C,4-3,4,6,3,6,en:2017–18 Coppa Italia
+2017-08-08,EFL Cup,Scunthorpe United F.C,Notts County F.C,6-5,6,6,5,6,en:2017–18 EFL Cup
+2017-08-09,Libertadores,Barcelona Sporting Club,Sociedade Esportiva Palmeiras,5-4,5,6,4,6,es:Copa Libertadores 2017
+2017-08-10,Libertadores,San Lorenzo,Club Sport Emelec,5-4,5,6,4,6,es:Copa Libertadores 2017
+2017-08-12,Coppa Italia,Cagliari Calcio,U.S. Città di Palermo,4-2,4,4,2,4,en:2017–18 Coppa Italia
+2017-08-12,Coppa Italia,Carpi F.C. 1909,U.S. Salernitana 1919,4-3,4,5,3,5,en:2017–18 Coppa Italia
+2017-08-13,DFB-Pokal,VfB Stuttgart,FC Energie Cottbus,4-3,4,5,3,5,en:2017–18 DFB-Pokal
+2017-08-15,Copa Argentina,San Lorenzo,Club Cipolletti,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2016-17
+2017-08-30,Copa del Rey,Elche CF,CF Badalona,3-1,3,4,1,4,en:2017–18 Copa del Rey
+2017-08-30,Copa del Rey,UE Olot,CD Olímpic de Xàtiva,5-4,5,5,4,5,en:2017–18 Copa del Rey
+2017-09-01,Copa Argentina,Gimnasia Mendoza,Talleres Cordoba,4-2,4,5,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2016-17
+2017-09-02,Copa Argentina,Belgrano,Club Atlético y Social Defensores de Belgrano,6-5,6,7,5,7,es:Anexo:Dieciseisavos de final de la Copa Argentina 2016-17
+2017-09-05,Copa del Rey,CD Lugo,Gimnàstic de Tarragona,3-1,3,3,1,4,en:2017–18 Copa del Rey
+2017-09-06,Copa del Rey,Lleida Esportiu,RCD Mallorca,4-3,4,4,3,5,en:2017–18 Copa del Rey
+2017-09-06,Copa del Rey,SD Formentera,SD Tarazona,5-4,5,5,4,5,en:2017–18 Copa del Rey
+2017-09-06,Copa del Rey,UD Logroñés,AD Unión Adarve,8-7,8,9,7,9,en:2017–18 Copa del Rey
+2017-09-08,Copa Argentina,Newells Old Boys,Atl. Tucuman,5-3,5,5,3,4,es:Anexo:Octavos de final de la Copa Argentina 2017-18
+2017-09-19,Copa del Rey,CD Numancia,Sporting de Gijón,3-1,3,4,1,4,en:2017–18 Copa del Rey
+2017-09-19,EFL Cup,Leeds United F.C,Burnley F.C,5-3,5,5,3,4,en:2017–18 EFL Cup
+2017-09-21,Libertadores,Lanus,San Lorenzo,4-3,4,4,3,5,es:Copa Libertadores 2017
+2017-10-03,Copa Argentina,Rosario Central,Club Almagro,5-4,5,6,4,6,es:Anexo:Octavos de final de la Copa Argentina 2017-18
+2017-10-04,Copa Argentina,Club Deportivo Morón,Union de Santa Fe,5-4,5,6,4,6,es:Anexo:Octavos de final de la Copa Argentina 2016-17
+2017-10-06,Copa Argentina,Velez Sarsfield,Huracan,3-1,3,3,1,4,es:Anexo:Octavos de final de la Copa Argentina 2016-17
+2017-10-13,Copa Argentina,Gimnasia L.P.,Central Cordoba,4-3,4,4,3,4,es:Anexo:Cuartos de final de la Copa Argentina 2017-18
+2017-10-24,EFL Cup,Manchester City F.C,Wolverhampton Wanderers F.C,4-1,4,4,1,3,en:2017–18 EFL Cup
+2017-10-25,DFB-Pokal,FC Bayern Munich,RB Leipzig,5-4,5,5,4,5,en:2017–18 DFB-Pokal
+2017-10-31,Copa Argentina,Temperley,San Lorenzo,4-1,4,4,1,3,es:Anexo:Cuartos de final de la Copa Argentina 2017-18
+2017-11-10,Copa Argentina,Atl. Tucuman,Rosario Central,3-1,3,3,1,4,es:Anexo:Semifinales de la Copa Argentina 2016-17
+2017-11-18,Copa Argentina,Rosario Central,Temperley,4-2,4,5,2,4,es:Anexo:Semifinales de la Copa Argentina 2017-18
+2017-11-28,Copa Argentina,Gimnasia L.P.,River Plate,5-4,5,6,4,6,es:Anexo:Semifinales de la Copa Argentina 2017-18
+2017-11-29,Coppa Italia,Hellas Verona F.C,A.C. ChievoVerona,5-4,5,5,4,5,en:2017–18 Coppa Italia
+2017-12-12,Coppa Italia,Inter Milan,Pordenone Calcio,5-4,5,7,4,7,en:2017–18 Coppa Italia
+2017-12-19,EFL Cup,Manchester City F.C,Leicester City F.C,4-3,4,4,3,5,en:2017–18 EFL Cup
+2018-01-24,Copa del Rey,Valencia CF,Deportivo Alavés,3-2,3,4,2,5,en:2017–18 Copa del Rey
+2018-02-07,Coupe de France,Stade Malherbe Caen,FC Metz,3-2,3,6,2,6,en:2017–18 Coupe de France
+2018-02-21,Libertadores,Club de Regatas Vasco da Gama,Club Deportivo Jorge Wilstermann,3-2,3,5,2,5,es:Anexo:Fase 3 de la Copa Libertadores 2018
+2018-02-21,Libertadores,CR Vasco da Gama,C.D. Jorge Wilstermann,3-2,3,5,2,5,en:2018 Copa Libertadores qualifying stages
+2018-02-27,Coupe de France,Les Herbiers VF,RC Lens,4-2,4,5,2,4,en:2017–18 Coupe de France
+2018-02-28,Coppa Italia,A.C. Milan,S.S. Lazio,5-4,5,7,4,7,en:2017–18 Coppa Italia
+2018-03-07,Sudamericana,Club Deportivo Cuenca (Ecuador),Club Sportivo Luqueño,6-5,6,6,5,6,es:Anexo:Primera fase de la Copa Sudamericana 2018
+2018-03-08,Sudamericana,Club Nacional (Paraguay),Club Deportivo Mineros de Guayana,4-3,4,6,3,6,es:Anexo:Primera fase de la Copa Sudamericana 2018
+2018-05-26,Copa Argentina,Club Cipolletti,Arsenal Sarandi,3-2,3,4,2,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-01,Selecciones,Croacia,Dinamarca,3-2,3,5,2,5,en:2018 FIFA World Cup knockout stage
+2018-07-01,Selecciones,Rusia,España,4-3,4,4,3,5,en:2018 FIFA World Cup knockout stage
+2018-07-03,Selecciones,Inglaterra,Colombia,4-3,4,5,3,5,en:2018 FIFA World Cup knockout stage
+2018-07-07,Selecciones,Croacia,Rusia,4-3,4,5,3,5,en:2018 FIFA World Cup knockout stage
+2018-07-17,Copa Argentina,Central Cordoba,Velez Sarsfield,4-3,4,4,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-17,Copa Argentina,Club Villa Dálmine,Club Deportivo UAI Urquiza,4-3,4,6,3,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-18,Copa Argentina,Club Atlético General Lamadrid,Banfield,3-2,3,5,2,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-20,Copa Argentina,Olimpo Bahia Blanca,Aldosivi,4-3,4,6,3,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-21,Copa Argentina,Club Atlético Brown,San Martin S.J.,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-21,Copa Argentina,Colon Santa Fe,Club Deportivo Morón,4-3,4,5,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-23,Copa Argentina,Club Atlético Defensores Unidos,Godoy Cruz,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-24,Sudamericana,Junior de Barranquilla,Lanus,3-2,3,5,2,5,es:Anexo:Segunda fase de la Copa Sudamericana 2018
+2018-07-29,Coppa Italia,A.C. Pisa 1909,U.S. Triestina Calcio 1918,5-3,5,5,3,4,en:2018–19 Coppa Italia
+2018-07-29,Coppa Italia,S.S. Monopoli 1966,Piacenza Calcio 1919,5-3,5,5,3,4,en:2018–19 Coppa Italia
+2018-07-29,Coppa Italia,Ternana Calcio,U.S. Città di Pontedera,4-2,4,4,2,4,en:2018–19 Coppa Italia
+2018-07-30,Copa Argentina,Lanus,Club Atlético Douglas Haig,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2017-18
+2018-07-31,Sudamericana,Club Deportivo Cuenca (Ecuador),Club Deportivo Jorge Wilstermann,6-5,6,8,5,8,es:Anexo:Segunda fase de la Copa Sudamericana 2018
+2018-08-05,Copa Argentina,Argentinos Jrs,Defensa y Justicia,4-3,4,5,3,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2017-18
+2018-08-05,Coppa Italia,A.C. Pisa 1909,U.S. Cremonese,4-2,4,4,2,4,en:2018–19 Coppa Italia
+2018-08-05,Coppa Italia,A.S. Livorno Calcio,Casertana F.C,7-6,7,8,6,8,en:2018–19 Coppa Italia
+2018-08-05,Coppa Italia,Brescia Calcio,F.C. Pro Vercelli 1892,4-1,4,4,1,3,en:2018–19 Coppa Italia
+2018-08-05,Coppa Italia,Delfino Pescara 1936,Pordenone Calcio,4-3,4,6,3,6,en:2018–19 Coppa Italia
+2018-08-12,Coppa Italia,Novara Calcio,Brescia Calcio,5-4,5,5,4,5,en:2018–19 Coppa Italia
+2018-08-14,EFL Cup,Cheltenham Town F.C,Colchester United F.C,6-5,6,7,5,7,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Exeter City F.C,Ipswich Town F.C,4-2,4,5,2,4,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Fleetwood Town F.C,Crewe Alexandra F.C,4-3,4,5,3,5,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Hull City A.F.C,Sheffield United F.C,5-4,5,5,4,5,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Macclesfield Town F.C,Bradford City F.C,4-2,4,5,2,4,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Middlesbrough F.C,Notts County F.C,4-3,4,4,3,5,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Millwall F.C,Gillingham F.C,3-1,3,4,1,4,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Nottingham Forest F.C,Bury F.C,10-9,10,11,9,11,en:2018–19 EFL Cup
+2018-08-14,EFL Cup,Wycombe Wanderers F.C,Northampton Town F.C,7-6,7,8,6,8,en:2018–19 EFL Cup
+2018-08-16,Sudamericana,Colon Santa Fe,São Paulo Futebol Clube,5-3,5,5,3,4,es:Anexo:Segunda fase de la Copa Sudamericana 2018
+2018-08-20,DFB-Pokal,SC Freiburg,FC Energie Cottbus,5-3,5,5,3,4,en:2018–19 DFB-Pokal
+2018-08-28,EFL Cup,Macclesfield Town F.C,Walsall F.C,3-1,3,3,1,4,en:2018–19 EFL Cup
+2018-08-28,EFL Cup,Wycombe Wanderers F.C,Forest Green Rovers F.C,4-3,4,5,3,5,en:2018–19 EFL Cup
+2018-08-28,Libertadores,Grêmio Foot-Ball Porto Alegrense,Estudiantes L.P.,5-3,5,5,3,4,es:Anexo:Octavos de final de la Copa Libertadores 2018
+2018-09-05,Copa del Rey,CD Calahorra,Gimnástica de Torrelavega,4-2,4,5,2,4,en:2018–19 Copa del Rey
+2018-09-05,Copa del Rey,CF Fuenlabrada,Internacional de Madrid CF,5-4,5,5,4,5,en:2018–19 Copa del Rey
+2018-09-05,Copa del Rey,Real Jaén CF,CF Talavera de la Reina,4-3,4,6,3,6,en:2018–19 Copa del Rey
+2018-09-05,Copa del Rey,UD Mutilvera,Barakaldo CF,4-3,4,6,3,6,en:2018–19 Copa del Rey
+2018-09-05,Copa del Rey,UE Sant Andreu,UE Cornellà,3-2,3,6,2,6,en:2018–19 Copa del Rey
+2018-09-06,Copa Argentina,Estudiantes L.P.,Club Luján,4-1,4,4,1,3,es:Anexo:Dieciseisavos de final de la Copa Argentina 2017-18
+2018-09-06,Copa Argentina,Rosario Central,Talleres Cordoba,5-3,5,5,3,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2017-18
+2018-09-07,Copa Argentina,San Lorenzo,Colon Santa Fe,3-1,3,4,1,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2017-18
+2018-09-10,Copa Argentina,Club Atlético Brown,Independiente,4-3,4,4,3,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2017-18
+2018-09-19,Sudamericana,Deportivo Cali,Liga Deportiva Universitaria de Quito,3-1,3,5,1,4,es:Copa Sudamericana 2018
+2018-09-25,EFL Cup,Derby County F.C,Manchester United F.C,8-7,8,8,7,8,en:2018–19 EFL Cup
+2018-09-25,EFL Cup,Leicester City F.C,Wolverhampton Wanderers F.C,3-1,3,5,1,4,en:2018–19 EFL Cup
+2018-09-25,EFL Cup,Middlesbrough F.C,Preston North End F.C,4-3,4,4,3,5,en:2018–19 EFL Cup
+2018-09-26,EFL Cup,Tottenham Hotspur F.C,Watford F.C,4-2,4,4,2,4,en:2018–19 EFL Cup
+2018-10-02,EFL Cup,Southampton F.C,Everton F.C,4-3,4,5,3,5,en:2018–19 EFL Cup
+2018-10-02,Sudamericana,Independiente Santa Fe,Millonarios Fútbol Club,5-3,5,5,3,4,es:Copa Sudamericana 2018
+2018-10-03,Sudamericana,Esporte Clube Bahia,Botafogo de Futebol e Regatas,5-4,5,6,4,6,es:Copa Sudamericana 2018
+2018-10-18,Copa del Rey,Sporting de Gijón,CF Rayo Majadahonda,4-3,4,6,3,6,en:2018–19 Copa del Rey
+2018-10-31,DFB-Pokal,1. FC Nürnberg,F.C. Hansa Rostock,4-2,4,4,2,4,en:2018–19 DFB-Pokal
+2018-10-31,DFB-Pokal,FC Schalke 04,1. FC Köln,6-5,6,7,5,7,en:2018–19 DFB-Pokal
+2018-10-31,Sudamericana,Clube Atlético Paranaense,Esporte Clube Bahia,4-1,4,4,1,3,es:Copa Sudamericana 2018
+2018-11-20,FA Cup,Bradford City A.F.C,Aldershot Town F.C,4-1,4,4,1,3,en:2018–19 FA Cup
+2018-11-20,FA Cup,Slough Town F.C,Sutton United F.C,8-7,8,9,7,9,en:2018–19 FA Cup
+2018-11-27,EFL Cup,Leicester City F.C,Southampton F.C,6-5,6,6,5,6,en:2018–19 EFL Cup
+2018-12-06,Copa Argentina,Rosario Central,Gimnasia L.P.,4-1,4,4,1,3,es:Anexo:Final de la Copa Argentina 2017-18
+2018-12-06,Coppa Italia,Virtus Entella,Genoa C.F.C,7-6,7,8,6,8,en:2018–19 Coppa Italia
+2018-12-11,FA Cup,Peterborough United F.C,Bradford City A.F.C,3-2,3,4,2,5,en:2018–19 FA Cup
+2018-12-12,Mundial de Clubes,Al Ain FC,Team Wellington FC,4-3,4,5,3,5,en:2018 FIFA Club World Cup
+2018-12-12,Sudamericana,Clube Atlético Paranaense,Junior de Barranquilla,4-3,4,5,3,5,es:Anexo:Final de la Copa Sudamericana 2018
+2018-12-18,EFL Cup,Manchester City F.C,Leicester City F.C,3-1,3,4,1,4,en:2018–19 EFL Cup
+2018-12-18,Mundial de Clubes,Al Ain FC,River Plate,5-4,5,5,4,5,en:2018 FIFA Club World Cup
+2018-12-18,Mundial de Clubes,Espérance Sportive de Tunis,C.D. Guadalajara,6-5,6,8,5,8,en:2018 FIFA Club World Cup
+2019-01-05,Coupe de France,Marignane Gignac F.C,Clermont Foot,3-0,3,3,0,3,en:2018–19 Coupe de France
+2019-01-05,Coupe de France,SC Bastia,US Concarneau,5-4,5,6,4,6,en:2018–19 Coupe de France
+2019-01-06,Coupe de France,Stade Rennais F.C,Stade Brestois 29,5-4,5,7,4,7,en:2018–19 Coupe de France
+2019-01-16,FA Cup,Derby County F.C,Southampton F.C,5-3,5,5,3,4,en:2018–19 FA Cup
+2019-01-20,Selecciones,VIE,Jordania,4-2,4,5,2,4,en:2019 AFC Asian Cup knockout stage
+2019-01-21,Selecciones,Australia,Uzbekistán,4-2,4,5,2,4,en:2019 AFC Asian Cup knockout stage
+2019-01-22,Coupe de France,Toulouse FC,Stade de Reims,4-3,4,5,3,5,en:2018–19 Coupe de France
+2019-01-24,EFL Cup,Chelsea F.C,Tottenham Hotspur F.C,4-2,4,4,2,4,en:2018–19 EFL Cup
+2019-01-31,Coppa Italia,S.S. Lazio,Inter Milan,4-3,4,5,3,5,en:2018–19 Coppa Italia
+2019-02-05,Coupe de France,Stade Malherbe Caen,SC Bastia,5-3,5,5,3,4,en:2018–19 Coupe de France
+2019-02-05,DFB-Pokal,SV Werder Bremen,Borussia Dortmund,4-2,4,4,2,4,en:2018–19 DFB-Pokal
+2019-02-12,Libertadores,Club Deportivo Palestino,Independiente Medellín,4-1,4,4,1,3,en:2019 Copa Libertadores qualifying stages
+2019-02-26,Copa Argentina,Club Sol de Mayo,Rosario Central,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-02-27,Sudamericana,Royal Pari Fútbol Club,Monagas Sport Club,4-2,4,5,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-02-27,Sudamericana,Sport Club Corinthians Paulista,Racing Club,5-4,5,7,4,7,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-02-28,Libertadores,Club Libertad,Atlético Nacional,5-4,5,5,4,5,en:2019 Copa Libertadores qualifying stages
+2019-03-06,Copa Argentina,San Martin T.,Club Agropecuario Argentino,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-03-07,Copa Argentina,Club Almagro,Atl. Rafaela,4-2,4,4,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-03-13,Copa Argentina,Patronato,Club Sportivo Dock Sud,2-1,2,5,1,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-03-17,FA Cup,Brighton & Hove Albion F.C,Millwall F.C,5-4,5,6,4,6,en:2018–19 FA Cup
+2019-03-21,Copa Argentina,Gimnasia L.P.,Club Atlético y Social Defensores de Belgrano,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-04-16,Sudamericana,Club Deportivo La Equidad,Independiente de Campo Grande,4-3,4,6,3,6,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-04-16,Sudamericana,Zulia Fútbol Club,Club Atlético Nacional Potosí,2-0,2,4,0,4,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-04-17,Sudamericana,Independiente del Valle,Union de Santa Fe,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-04-17,Sudamericana,Águilas Doradas Rionegro,Club Deportivo Oriente Petrolero,3-0,3,4,0,3,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-04-18,Sudamericana,Unión Española,Mushuc Runa Sporting Club,6-5,6,7,5,7,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-04-19,Torneos ARG,San Lorenzo,Huracan,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa de la Superliga 2019
+2019-04-20,Torneos ARG,Godoy Cruz,Patronato,5-4,5,5,4,5,es:Anexo:Primera fase de la Copa de la Superliga 2019
+2019-04-20,Torneos ARG,Talleres Cordoba,San Martin S.J.,3-2,3,4,2,5,es:Anexo:Primera fase de la Copa de la Superliga 2019
+2019-04-30,Sudamericana,Club Deportivo de la Universidad Católica (Ecuador),Club Social y Deportivo Colo-Colo,3-0,3,4,0,3,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-05-01,Sudamericana,Club Sol de América (Asunción),Club Deportivo Mineros de Guayana,4-3,4,4,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-05-02,Sudamericana,Deportivo Cali,Club Guaraní,4-1,4,4,1,3,es:Anexo:Primera fase de la Copa Sudamericana 2019
+2019-05-09,Europa League,Chelsea,Eintracht Frankfurt,4-3,4,5,3,5,en:2018–19 UEFA Europa League knockout phase
+2019-05-16,Torneos ARG,Boca Juniors,Velez Sarsfield,5-4,5,5,4,5,es:Anexo:Cuartos de final de la Copa de la Superliga 2019
+2019-05-28,Sudamericana,Clube Atlético Mineiro,Unión La Calera,3-0,3,3,0,3,es:Anexo:Segunda fase de la Copa Sudamericana 2019
+2019-06-27,Otra,Brasil,Paraguay,4-3,4,5,3,5,en:2019 Copa América knockout stage
+2019-06-28,Otra,Chile,Colombia,5-4,5,5,4,5,en:2019 Copa América knockout stage
+2019-06-29,Otra,Perú,Uruguay,5-4,5,5,4,5,en:2019 Copa América knockout stage
+2019-06-29,Selecciones,México,Costa Rica,5-4,5,6,4,6,en:2019 CONCACAF Gold Cup knockout stage
+2019-07-05,Selecciones,BEN,Marruecos,4-1,4,4,1,3,en:2019 Africa Cup of Nations knockout stage
+2019-07-07,Selecciones,MAD,RD del Congo,4-2,4,4,2,4,en:2019 Africa Cup of Nations knockout stage
+2019-07-08,Selecciones,Túnez,Ghana,5-4,5,5,4,5,en:2019 Africa Cup of Nations knockout stage
+2019-07-11,Selecciones,Argelia,Costa de Marfil,4-3,4,5,3,5,en:2019 Africa Cup of Nations knockout stage
+2019-07-14,Copa Argentina,Godoy Cruz,Huracan,2-1,2,4,1,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-07-16,Copa Argentina,River Plate,Gimnasia Mendoza,5-4,5,5,4,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-07-17,Champions League,Dundalk,Riga,5-4,5,7,4,7,en:2019–20 UEFA Champions League qualifying
+2019-07-17,Champions League,Sutjeska,Slovan Bratislava,3-2,3,5,2,5,en:2019–20 UEFA Champions League qualifying
+2019-07-18,Sudamericana,Colon Santa Fe,Argentinos Jrs,4-3,4,7,3,7,es:Anexo:Octavos de final de la Copa Sudamericana 2019
+2019-07-20,Copa Argentina,Defensa y Justicia,Gimnasia L.P.,4-3,4,4,3,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-07-21,Copa Argentina,Club Atlético Boca Unidos,Racing Club,4-3,4,6,3,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2018-19
+2019-07-30,Libertadores,River Plate,Cruzeiro Esporte Clube,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Libertadores 2019
+2019-07-31,Libertadores,Clube de Regatas do Flamengo,Club Sport Emelec,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Libertadores 2019
+2019-08-04,Coppa Italia,Carrarese Calcio,Fermana F.C,5-4,5,6,4,6,en:2019–20 Coppa Italia
+2019-08-04,Coppa Italia,Imolese Calcio 1919,S.S. Sambenedettese Calcio,4-3,4,5,3,5,en:2019–20 Coppa Italia
+2019-08-04,Coppa Italia,Piacenza Calcio 1919,A.S. Viterbese Castrense,3-2,3,5,2,5,en:2019–20 Coppa Italia
+2019-08-10,DFB-Pokal,TSG 1899 Hoffenheim,Würzburger Kickers,5-4,5,6,4,6,en:2019–20 DFB-Pokal
+2019-08-11,Coppa Italia,A.C. ChievoVerona,Ravenna F.C,3-1,3,4,1,4,en:2019–20 Coppa Italia
+2019-08-11,Coppa Italia,Imolese Calcio 1919,S.S. Juve Stabia,3-2,3,5,2,5,en:2019–20 Coppa Italia
+2019-08-11,DFB-Pokal,1. FC Köln,SV Wehen Wiesbaden,3-2,3,5,2,5,en:2019–20 DFB-Pokal
+2019-08-11,DFB-Pokal,FC St. Pauli,VfB Lübeck,4-3,4,5,3,5,en:2019–20 DFB-Pokal
+2019-08-11,DFB-Pokal,Hamburger SV,Chemnitzer FC,6-5,6,7,5,7,en:2019–20 DFB-Pokal
+2019-08-11,DFB-Pokal,SC Paderborn 07,SV Rödinghausen,4-2,4,4,2,4,en:2019–20 DFB-Pokal
+2019-08-13,Champions League,Red Star Belgrade,Copenhagen,7-6,7,11,6,11,en:2019–20 UEFA Champions League qualifying
+2019-08-13,Copa Argentina,Club Almagro,Boca Juniors,3-1,3,3,1,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-08-13,EFL Cup,Cambridge United F.C,Brentford F.C,5-4,5,6,4,6,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Crewe Alexandra F.C,Middlesbrough F.C,4-2,4,4,2,4,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Forest Green Rovers F.C,Charlton Athletic F.C,5-3,5,5,3,4,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Macclesfield Town F.C,Blackpool F.C,4-2,4,5,2,4,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Milton Keynes Dons F.C,AFC Wimbledon,4-2,4,5,2,4,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Morecambe F.C,Mansfield Town F.C,6-5,6,8,5,8,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Newport County A.F.C,Gillingham F.C,4-1,4,4,1,3,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Queens Park Rangers F.C,Bristol City F.C,5-4,5,7,4,7,en:2019–20 EFL Cup
+2019-08-13,EFL Cup,Reading F.C,Wycombe Wanderers F.C,4-2,4,4,2,4,en:2019–20 EFL Cup
+2019-08-21,Copa Argentina,Argentinos Jrs,San Martin T.,3-2,3,6,2,6,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-08-27,EFL Cup,Colchester United F.C,Crystal Palace F.C,5-4,5,5,4,5,en:2019–20 EFL Cup
+2019-08-27,EFL Cup,Oxford United F.C,Millwall F.C,4-2,4,4,2,4,en:2019–20 EFL Cup
+2019-08-27,EFL Cup,Preston North End F.C,Hull City F.C,5-4,5,5,4,5,en:2019–20 EFL Cup
+2019-08-27,EFL Cup,Stoke City F.C,Leeds United F.C,5-4,5,5,4,5,en:2019–20 EFL Cup
+2019-08-28,EFL Cup,A.F.C. Bournemouth,Forest Green Rovers F.C,3-0,3,4,0,3,en:2019–20 EFL Cup
+2019-08-28,EFL Cup,Leicester City F.C,Newcastle United F.C,4-2,4,5,2,4,en:2019–20 EFL Cup
+2019-09-04,Copa Argentina,Atl. Tucuman,Club Atlético Boca Unidos,5-4,5,6,4,6,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-09-10,Copa Argentina,Colon Santa Fe,Atl. Tucuman,4-3,4,5,3,5,es:Anexo:Octavos de final de la Copa Argentina 2018-19
+2019-09-10,EFL Cup,Grimsby Town F.C,Macclesfield Town F.C,5-4,5,6,4,6,en:2019–20 EFL Cup
+2019-09-18,Copa Argentina,Talleres Cordoba,Banfield,6-5,6,7,5,7,es:Anexo:Dieciseisavos de final de la Copa Argentina 2018-19
+2019-09-24,EFL Cup,Colchester United F.C,Tottenham Hotspur F.C,4-3,4,5,3,5,en:2019–20 EFL Cup
+2019-09-24,EFL Cup,Crawley Town F.C,Stoke City F.C,5-3,5,5,3,4,en:2019–20 EFL Cup
+2019-09-25,Copa Argentina,Club Atlético Estudiantes,Real Pilar Fútbol Club,4-3,4,4,3,5,es:Anexo:Octavos de final de la Copa Argentina 2018-19
+2019-09-25,EFL Cup,Manchester United F.C,Rochdale A.F.C,5-3,5,5,3,4,en:2019–20 EFL Cup
+2019-09-25,EFL Cup,Wolverhampton Wanderers F.C,Reading F.C,4-2,4,4,2,4,en:2019–20 EFL Cup
+2019-09-26,Sudamericana,Colon Santa Fe,Clube Atlético Mineiro,4-3,4,5,3,5,es:Anexo:Semifinales de la Copa Sudamericana 2019
+2019-10-10,Copa Argentina,Estudiantes L.P.,Club Sportivo Estudiantes (San Luis),4-2,4,5,2,4,es:Anexo:Octavos de final de la Copa Argentina 2018-19
+2019-10-16,Copa Argentina,Club Atlético Estudiantes,Colon Santa Fe,7-6,7,8,6,8,es:Anexo:Cuartos de final de la Copa Argentina 2018-19
+2019-10-29,EFL Cup,Oxford United F.C,Sunderland A.F.C,4-2,4,4,2,4,en:2019–20 EFL Cup
+2019-10-30,DFB-Pokal,1. FC Kaiserslautern,1. FC Nürnberg,6-5,6,6,5,6,en:2019–20 DFB-Pokal
+2019-10-30,DFB-Pokal,Hertha BSC,Dynamo Dresden,5-4,5,6,4,6,en:2019–20 DFB-Pokal
+2019-10-30,DFB-Pokal,SC Verl,Holstein Kiel,8-7,8,9,7,9,en:2019–20 DFB-Pokal
+2019-10-30,EFL Cup,Liverpool F.C,Arsenal F.C,5-4,5,5,4,5,en:2019–20 EFL Cup
+2019-11-13,Copa del Rey,Comillas CF,CD Barquereño,3-2,3,5,2,5,en:2019–20 Copa del Rey
+2019-12-17,Copa del Rey,AD Ceuta FC,CD Numancia,3-2,3,4,2,5,en:2019–20 Copa del Rey
+2019-12-17,Copa del Rey,CD Leganés,FC Andorra,6-5,6,8,5,8,en:2019–20 Copa del Rey
+2019-12-18,Copa del Rey,Barakaldo CF,Villarrubia CF,5-3,5,5,3,4,en:2019–20 Copa del Rey
+2019-12-18,Copa del Rey,Sestao River Club,CD Lugo,6-5,6,6,5,6,en:2019–20 Copa del Rey
+2019-12-18,EFL Cup,Leicester City F.C,Everton F.C,4-2,4,5,2,4,en:2019–20 EFL Cup
+2019-12-21,Mundial de Clubes,C.F. Monterrey,Al Hilal SFC,4-3,4,5,3,5,en:2019 FIFA Club World Cup
+2020-01-04,Coupe de France,ESM Gonfreville,Stade Briochin,4-3,4,4,3,5,en:2019–20 Coupe de France
+2020-01-04,Coupe de France,Nîmes Olympique,Tours FC,4-2,4,5,2,4,en:2019–20 Coupe de France
+2020-01-04,Coupe de France,Pau FC,Sablé FC (France),4-2,4,4,2,4,en:2019–20 Coupe de France
+2020-01-04,Coupe de France,Stade Rennais F.C,Amiens SC,5-4,5,7,4,7,en:2019–20 Coupe de France
+2020-01-05,Coupe de France,FC Limonest Saint-Didier,Le Puy Foot 43 Auvergne,3-1,3,4,1,4,en:2019–20 Coupe de France
+2020-01-05,Coupe de France,Olympique de Marseille,Trélissac FC,4-2,4,4,2,4,en:2019–20 Coupe de France
+2020-01-08,Copa del Rey,Mérida AD,CF La Nucía,3-2,3,5,2,5,en:2019–20 Copa del Rey
+2020-01-09,Coppa Italia,Torino F.C,Genoa C.F.C,5-3,5,5,3,4,en:2019–20 Coppa Italia
+2020-01-11,Copa del Rey,CD Tenerife,CF Rayo Majadahonda,4-2,4,4,2,4,en:2019–20 Copa del Rey
+2020-01-11,Copa del Rey,Real Valladolid,Marbella FC,4-1,4,4,1,3,en:2019–20 Copa del Rey
+2020-01-11,Copa del Rey,Recreativo de Huelva,CF Fuenlabrada,5-4,5,5,4,5,en:2019–20 Copa del Rey
+2020-01-11,Copa del Rey,UD Ibiza,Albacete Balompié,5-3,5,5,3,4,en:2019–20 Copa del Rey
+2020-01-11,Copa del Rey,UD Logroñés,Cádiz CF,4-2,4,5,2,4,en:2019–20 Copa del Rey
+2020-01-12,Copa del Rey,Levante UD,Real Jaén CF,5-4,5,5,4,5,en:2019–20 Copa del Rey
+2020-01-12,Copa del Rey,Unionistas de Salamanca CF,Deportivo de La Coruña,8-7,8,9,7,9,en:2019–20 Copa del Rey
+2020-01-19,Copa Argentina,Deportivo Camioneros,Círculo Deportivo,3-0,3,3,0,3,es:Anexo:Fase preliminar regional de la Copa Argentina 2019-20
+2020-01-22,Copa del Rey,Athletic Bilbao,Elche CF,5-4,5,7,4,7,en:2019–20 Copa del Rey
+2020-01-23,Copa del Rey,Rayo Vallecano,Real Betis,4-2,4,4,2,4,en:2019–20 Copa del Rey
+2020-01-28,Copa del Rey,Athletic Bilbao,CD Tenerife,4-2,4,5,2,4,en:2019–20 Copa del Rey
+2020-01-28,Coupe de France,ASM Belfort,Montpellier HSC,5-4,5,6,4,6,en:2019–20 Coupe de France
+2020-01-29,Copa del Rey,Valencia CF,Cultural y Deportiva Leonesa,4-2,4,4,2,4,en:2019–20 Copa del Rey
+2020-02-04,FA Cup,Birmingham City F.C,Coventry City F.C,4-1,4,4,1,3,en:2019–20 FA Cup
+2020-02-04,FA Cup,Reading F.C,Cardiff City F.C,4-1,4,4,1,3,en:2019–20 FA Cup
+2020-02-05,DFB-Pokal,1. FC Saarbrücken,Karlsruher SC,5-3,5,5,3,4,en:2019–20 DFB-Pokal
+2020-02-12,Libertadores,Atl. Tucuman,The Strongest,6-5,6,7,5,7,en:2020 Copa Libertadores qualifying stages
+2020-02-18,Sudamericana,Foot Ball Club Melgar,Club Atlético Nacional Potosí,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2020
+2020-02-25,Libertadores,Independiente Medellín,Atl. Tucuman,4-2,4,4,2,4,en:2020 Copa Libertadores qualifying stages
+2020-02-27,Copa Argentina,Patronato,Instituto,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2020-03-03,DFB-Pokal,1. FC Saarbrücken,Fortuna Düsseldorf,7-6,7,10,6,10,en:2019–20 DFB-Pokal
+2020-03-04,Copa Argentina,Club Social y Cultural Deportivo Laferrere,Estudiantes L.P.,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2020-03-04,FA Cup,Norwich City F.C,Tottenham Hotspur F.C,3-2,3,4,2,5,en:2019–20 FA Cup
+2020-03-05,Copa Argentina,Club Sportivo Dock Sud,Union de Santa Fe,6-5,6,7,5,7,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2020-08-19,Champions League,FK Sūduva,FC Flora,4-2,4,5,2,4,en:2020–21 UEFA Champions League qualifying
+2020-08-20,Europa League,FK Iskra Danilovgrad,FC Santa Coloma,4-3,4,5,3,5,en:2020–21 UEFA Europa League qualifying
+2020-08-26,Champions League,GNK Dinamo Zagreb,CFR Cluj,6-5,6,7,5,7,en:2020–21 UEFA Champions League qualifying
+2020-08-27,Europa League,Coleraine F.C,NK Maribor,5-4,5,5,4,5,en:2020–21 UEFA Europa League qualifying
+2020-08-27,Europa League,FC Sfîntul Gheorghe,FC Shakhtyor Soligorsk,4-1,4,4,1,3,en:2020–21 UEFA Europa League qualifying
+2020-08-27,Europa League,Fehérvár FC,Bohemian F.C,4-2,4,5,2,4,en:2020–21 UEFA Europa League qualifying
+2020-08-27,Europa League,KF Laçi,Shamakhi FK,5-4,5,5,4,5,en:2020–21 UEFA Europa League qualifying
+2020-08-27,Europa League,Shamrock Rovers F.C,Ilves,12-11,12,13,11,13,en:2020–21 UEFA Europa League qualifying
+2020-08-29,EFL Cup,Portsmouth F.C,Stevenage F.C,3-1,3,3,1,4,en:2020–21 EFL Cup
+2020-08-29,EFL Cup,Stoke City F.C,Blackpool F.C,5-4,5,7,4,7,en:2020–21 EFL Cup
+2020-09-04,EFL Cup,Burton Albion F.C,Accrington Stanley F.C,4-2,4,4,2,4,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Derby County F.C,Barrow A.F.C,3-2,3,5,2,5,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Harrogate Town A.F.C,Tranmere Rovers F.C,8-7,8,10,7,10,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Hull City A.F.C,Sunderland A.F.C,5-4,5,5,4,5,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Morecambe F.C,Grimsby Town F.C,4-3,4,5,3,5,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Oxford United F.C,AFC Wimbledon,4-3,4,5,3,5,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Salford City F.C,Rotherham United F.C,4-2,4,4,2,4,en:2020–21 EFL Cup
+2020-09-05,EFL Cup,Sheffield Wednesday F.C,Walsall F.C,4-2,4,4,2,4,en:2020–21 EFL Cup
+2020-09-06,EFL Cup,Brentford F.C,Wycombe Wanderers F.C,4-2,4,5,2,4,en:2020–21 EFL Cup
+2020-09-13,DFB-Pokal,SSV Jahn Regensburg,1. FC Kaiserslautern,4-3,4,5,3,5,en:2020–21 DFB-Pokal
+2020-09-13,DFB-Pokal,TSG 1899 Hoffenheim,Chemnitzer FC,3-2,3,5,2,5,en:2020–21 DFB-Pokal
+2020-09-15,EFL Cup,AFC Bournemouth,Crystal Palace F.C,11-10,11,12,10,12,en:2020–21 EFL Cup
+2020-09-15,EFL Cup,Gillingham F.C,Coventry City F.C,5-4,5,5,4,5,en:2020–21 EFL Cup
+2020-09-15,EFL Cup,Watford F.C,Oxford United F.C,3-0,3,3,0,3,en:2020–21 EFL Cup
+2020-09-16,Champions League,AC Omonia,Red Star Belgrade,4-2,4,4,2,4,en:2020–21 UEFA Champions League qualifying
+2020-09-16,Champions League,Molde FK,Qarabağ FK,6-5,6,6,5,6,en:2020–21 UEFA Champions League qualifying
+2020-09-16,EFL Cup,Hull City A.F.C,Leeds United F.C,9-8,9,10,8,10,en:2020–21 EFL Cup
+2020-09-16,Europa League,B36 Tórshavn,The New Saints F.C,5-4,5,6,4,6,en:2020–21 UEFA Europa League qualifying
+2020-09-17,EFL Cup,Burnley F.C,Sheffield United F.C,5-4,5,5,4,5,en:2020–21 EFL Cup
+2020-09-17,Europa League,FCSB,FK TSC,5-4,5,5,4,5,en:2020–21 UEFA Europa League qualifying
+2020-09-17,Europa League,Kuopion Palloseura,ŠK Slovan Bratislava,4-3,4,5,3,5,en:2020–21 UEFA Europa League qualifying
+2020-09-17,Europa League,Motherwell F.C,Coleraine F.C,3-0,3,3,0,3,en:2020–21 UEFA Europa League qualifying
+2020-09-22,EFL Cup,Brentford F.C,West Bromwich Albion F.C,5-4,5,5,4,5,en:2020–21 EFL Cup
+2020-09-24,Europa League,APOEL FC,HŠK Zrinjski Mostar,4-2,4,5,2,4,en:2020–21 UEFA Europa League qualifying
+2020-09-24,Europa League,Dundalk F.C,FC Sheriff Tiraspol,5-3,5,5,3,4,en:2020–21 UEFA Europa League qualifying
+2020-09-24,Europa League,FC Flora,Floriana F.C,4-2,4,5,2,4,en:2020–21 UEFA Europa League qualifying
+2020-09-24,Europa League,Fehérvár FC,Stade de Reims,4-1,4,4,1,3,en:2020–21 UEFA Europa League qualifying
+2020-09-24,Europa League,Rio Ave F.C,Beşiktaş J.K,4-2,4,4,2,4,en:2020–21 UEFA Europa League qualifying
+2020-09-29,EFL Cup,Tottenham Hotspur F.C,Chelsea F.C,5-4,5,5,4,5,en:2020–21 EFL Cup
+2020-09-30,Coppa Italia,A.C. Reggiana 1919,S.S. Monopoli 1966,4-3,4,5,3,5,en:2020–21 Coppa Italia
+2020-09-30,Coppa Italia,Cosenza Calcio,U.S. Alessandria Calcio 1912,3-1,3,3,1,4,en:2020–21 Coppa Italia
+2020-09-30,Coppa Italia,Delfino Pescara 1936,S.S.D. San Nicolò Calcio,8-7,8,10,7,10,en:2020–21 Coppa Italia
+2020-09-30,Coppa Italia,S.P.A.L,S.S.C. Bari,4-2,4,5,2,4,en:2020–21 Coppa Italia
+2020-09-30,Coppa Italia,U.S. Catanzaro 1929,A.C. ChievoVerona,7-6,7,8,6,8,en:2020–21 Coppa Italia
+2020-09-30,EFL Cup,Newcastle United F.C,Newport County A.F.C,5-4,5,6,4,6,en:2020–21 EFL Cup
+2020-10-01,EFL Cup,Arsenal F.C,Liverpool F.C,5-4,5,6,4,6,en:2020–21 EFL Cup
+2020-10-01,Europa League,AC Milan,Rio Ave F.C,9-8,9,12,8,12,en:2020–21 UEFA Europa League qualifying
+2020-10-27,Coppa Italia,A.C. Monza,Pordenone Calcio,4-1,4,4,1,3,en:2020–21 Coppa Italia
+2020-10-28,Coppa Italia,Hellas Verona F.C,Venezia F.C,3-1,3,3,1,4,en:2020–21 Coppa Italia
+2020-10-28,Coppa Italia,S.P.A.L,F.C. Crotone,4-3,4,5,3,5,en:2020–21 Coppa Italia
+2020-11-04,Sudamericana,Deportivo Cali,Millonarios Fútbol Club,5-4,5,6,4,6,es:Anexo:Segunda fase de la Copa Sudamericana 2020
+2020-11-07,FA Cup,Boreham Wood F.C,Southend United F.C,4-3,4,5,3,5,en:2020–21 FA Cup
+2020-11-07,FA Cup,Brackley Town F.C,Bishop's Stortford F.C,3-2,3,4,2,5,en:2020–21 FA Cup
+2020-11-07,FA Cup,Marine A.F.C,Colchester United F.C,5-3,5,5,3,4,en:2020–21 FA Cup
+2020-11-07,FA Cup,Stevenage F.C,Concord Rangers F.C,5-4,5,5,4,5,en:2020–21 FA Cup
+2020-11-08,FA Cup,Carlisle United F.C,Hayes & Yeading United F.C,4-3,4,6,3,6,en:2020–21 FA Cup
+2020-11-08,FA Cup,Milton Keynes Dons F.C,Eastleigh F.C,4-3,4,5,3,5,en:2020–21 FA Cup
+2020-11-11,Copa del Rey,CD Marchamalo,Móstoles CF,5-4,5,5,4,5,en:2020–21 Copa del Rey
+2020-11-11,Copa del Rey,CE Cardassar,AD Épila CF,4-3,4,4,3,5,en:2020–21 Copa del Rey
+2020-11-26,FA Cup,AFC Wimbledon,Barrow A.F.C,4-2,4,4,2,4,en:2020–21 FA Cup
+2020-11-29,FA Cup,Stevenage F.C,Hull City A.F.C,6-5,6,7,5,7,en:2020–21 FA Cup
+2020-12-01,Libertadores,Racing Club,Clube de Regatas do Flamengo,5-3,5,5,3,4,es:Copa Libertadores 2020
+2020-12-02,Libertadores,Club Nacional de Football,Independiente del Valle,4-2,4,5,2,4,es:Copa Libertadores 2020
+2020-12-03,Sudamericana,Junior de Barranquilla,Club de Deportes Unión La Calera,4-2,4,4,2,4,es:Copa Sudamericana 2020
+2020-12-09,Libertadores,Boca Juniors,Sport Club Internacional,5-4,5,6,4,6,es:Copa Libertadores 2020
+2020-12-22,DFB-Pokal,SpVgg Greuther Fürth,TSG 1899 Hoffenheim,7-6,7,9,6,9,en:2020–21 DFB-Pokal
+2020-12-23,DFB-Pokal,SSV Jahn Regensburg,SV Wehen Wiesbaden,4-2,4,4,2,4,en:2020–21 DFB-Pokal
+2020-12-23,DFB-Pokal,VfL Bochum,1. FSV Mainz 05,3-0,3,3,0,3,en:2020–21 DFB-Pokal
+2021-01-06,Copa Argentina,Temperley,Dep. Riestra,4-2,4,5,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2021-01-06,Copa del Rey,CF Fuenlabrada,RCD Mallorca,7-6,7,8,6,8,en:2020–21 Copa del Rey
+2021-01-07,Copa del Rey,Cádiz CF,Pontevedra CF,5-4,5,5,4,5,en:2020–21 Copa del Rey
+2021-01-07,Copa del Rey,SCR Peña Deportiva,CE Sabadell FC,2-0,2,4,0,4,en:2020–21 Copa del Rey
+2021-01-09,FA Cup,Blackpool F.C,West Bromwich Albion F.C,3-2,3,5,2,5,en:2020–21 FA Cup
+2021-01-09,FA Cup,Burnley F.C,Milton Keynes Dons F.C,4-3,4,5,3,5,en:2020–21 FA Cup
+2021-01-10,FA Cup,Brighton & Hove Albion F.C,Newport County A.F.C,4-3,4,7,3,7,en:2020–21 FA Cup
+2021-01-12,Coppa Italia,A.C. Milan,Torino F.C,5-4,5,5,4,5,en:2020–21 Coppa Italia
+2021-01-13,DFB-Pokal,Holstein Kiel,FC Bayern Munich,6-5,6,6,5,6,en:2020–21 DFB-Pokal
+2021-01-16,Copa del Rey,Levante UD,CF Fuenlabrada,4-2,4,4,2,4,en:2020–21 Copa del Rey
+2021-01-17,Torneos ARG,Boca Juniors,Banfield,5-3,5,5,3,4,es:Copa de la Liga Profesional 2020
+2021-01-19,Coupe de France,Amiens SC,USL Dunkerque,4-2,4,5,2,4,en:2020–21 Coupe de France
+2021-01-19,Coupe de France,Rodez AF,Pau FC,8-7,8,9,7,9,en:2020–21 Coupe de France
+2021-01-20,Coupe de France,Grenoble Foot 38,Clermont Foot,4-2,4,4,2,4,en:2020–21 Coupe de France
+2021-01-27,Copa del Rey,UD Almería,CA Osasuna,5-4,5,6,4,6,en:2020–21 Copa del Rey
+2021-02-02,DFB-Pokal,Holstein Kiel,SV Darmstadt 98,7-6,7,9,6,9,en:2020–21 DFB-Pokal
+2021-02-03,DFB-Pokal,SSV Jahn Regensburg,1. FC Köln,4-3,4,5,3,5,en:2020–21 DFB-Pokal
+2021-02-04,Copa del Rey,Athletic Bilbao,Real Betis,4-1,4,4,1,3,en:2020–21 Copa del Rey
+2021-02-11,Mundial de Clubes,Al Ahly SC,SE Palmeiras,3-2,3,5,2,5,en:2020 FIFA Club World Cup
+2021-02-20,Copa Argentina,Tigre,Club Atlético Alvarado,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2021-02-21,Copa Argentina,Club Atlético Villa San Carlos,Club Atlético Atlanta,4-3,4,4,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2021-02-25,Copa Argentina,Club Sportivo Estudiantes,Huracan,5-4,5,6,4,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2021-03-02,Copa Argentina,Talleres Cordoba,Atl. Rafaela,6-5,6,9,5,9,es:Anexo:Treintaidosavos de final de la Copa Argentina 2019-20
+2021-03-06,Coupe de France,GFA Rumilly-Vallières,Annecy FC,6-5,6,8,5,8,en:2020–21 Coupe de France
+2021-03-06,Coupe de France,Olympique Saumur FC,US Montagnarde,4-3,4,6,3,6,en:2020–21 Coupe de France
+2021-04-06,Copa Argentina,Patronato,Lanus,5-3,5,5,3,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2019-20
+2021-04-06,Coupe de France,AS Monaco FC,FC Metz,5-4,5,5,4,5,en:2020–21 Coupe de France
+2021-04-06,Sudamericana,12 de Octubre Football Club,Club Nacional (Paraguay),5-4,5,5,4,5,es:Anexo:Primera fase de la Copa Sudamericana 2021
+2021-04-07,Copa Argentina,Talleres Cordoba,Velez Sarsfield,3-1,3,4,1,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2019-20
+2021-04-08,Coupe de France,Olympique Lyonnais,Red Star F.C,5-4,5,5,4,5,en:2020–21 Coupe de France
+2021-04-14,Copa Argentina,Racing Club,San Martin S.J.,4-1,4,4,1,3,es:Anexo:Dieciseisavos de final de la Copa Argentina 2019-20
+2021-05-11,Torneos ARG,Independiente,Estudiantes L.P.,4-1,4,4,1,3,es:Copa de la Liga Profesional 2021
+2021-05-12,Coupe de France,Paris Saint-Germain F.C,Montpellier HSC,6-5,6,6,5,6,en:2020–21 Coupe de France
+2021-05-15,Torneos ARG,Colon Santa Fe,Talleres Cordoba,5-3,5,5,3,4,es:Copa de la Liga Profesional 2021
+2021-05-16,Torneos ARG,Boca Juniors,River Plate,4-2,4,5,2,4,es:Copa de la Liga Profesional 2021
+2021-05-16,Torneos ARG,Racing Club,Velez Sarsfield,4-2,4,5,2,4,es:Copa de la Liga Profesional 2021
+2021-05-31,Torneos ARG,Racing Club,Boca Juniors,4-2,4,5,2,4,es:Copa de la Liga Profesional 2021
+2021-06-28,Selecciones,Suiza,Francia,5-4,5,5,4,5,en:UEFA Euro 2020 knockout stage
+2021-07-02,Otra,Perú,Paraguay,4-3,4,6,3,6,en:2021 Copa América knockout stage
+2021-07-02,Selecciones,España,Suiza,3-1,3,5,1,4,en:UEFA Euro 2020 knockout stage
+2021-07-03,Otra,Colombia,Uruguay,4-2,4,4,2,4,en:2021 Copa América knockout stage
+2021-07-06,Otra,Argentina,Colombia,3-2,3,4,2,5,en:2021 Copa América knockout stage
+2021-07-06,Selecciones,Italia,España,4-2,4,5,2,4,en:UEFA Euro 2020 knockout stage
+2021-07-20,Libertadores,Clube Atlético Mineiro,Boca Juniors,3-1,3,5,1,4,es:Anexo:Octavos de final de la Copa Libertadores 2021
+2021-07-22,Libertadores,Club Olimpia,Sport Club Internacional,5-4,5,5,4,5,es:Anexo:Octavos de final de la Copa Libertadores 2021
+2021-08-01,EFL Cup,Huddersfield Town A.F.C,Sheffield Wednesday F.C,4-2,4,4,2,4,en:2021–22 EFL Cup
+2021-08-04,Copa Argentina,Boca Juniors,River Plate,4-1,4,4,1,3,es:Anexo:Octavos de final de la Copa Argentina 2019-20
+2021-08-06,DFB-Pokal,TSV 1860 Munich,SV Darmstadt 98,5-4,5,5,4,5,en:2021–22 DFB-Pokal
+2021-08-07,Coppa Italia,U.S. Catanzaro 1929,Como 1907,4-3,4,5,3,5,en:2021–22 Coppa Italia
+2021-08-07,DFB-Pokal,SV Babelsberg 03,SpVgg Greuther Fürth,5-4,5,6,4,6,en:2021–22 DFB-Pokal
+2021-08-08,Coppa Italia,Ternana Calcio,U.S. Avellino 1912,4-3,4,6,3,6,en:2021–22 Coppa Italia
+2021-08-08,DFB-Pokal,1. FC Köln,FC Carl Zeiss Jena,4-2,4,4,2,4,en:2021–22 DFB-Pokal
+2021-08-08,DFB-Pokal,1. FSV Mainz 05,SV Elversberg,8-7,8,8,7,8,en:2021–22 DFB-Pokal
+2021-08-10,Champions League,Ludogorets Razgrad,Olympiacos,4-1,4,4,1,3,en:2021–22 UEFA Champions League qualifying
+2021-08-10,EFL Cup,Bolton Wanderers F.C,Barnsley F.C,5-4,5,5,4,5,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Cambridge United F.C,Swindon Town F.C,3-1,3,3,1,4,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Derby County F.C,Salford City F.C,5-3,5,5,3,4,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Doncaster Rovers F.C,Walsall F.C,4-3,4,7,3,7,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Forest Green Rovers F.C,Bristol City F.C,6-5,6,7,5,7,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Gillingham F.C,Crawley Town F.C,10-9,10,10,9,10,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Oldham Athletic A.F.C,Tranmere Rovers F.C,4-3,4,5,3,5,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Shrewsbury Town F.C,Lincoln City F.C,4-2,4,5,2,4,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Stevenage F.C,Luton Town F.C,3-0,3,3,0,3,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Wigan Athletic F.C,Hull City F.C,8-7,8,8,7,8,en:2021–22 EFL Cup
+2021-08-10,EFL Cup,Wycombe Wanderers F.C,Exeter City F.C,4-3,4,6,3,6,en:2021–22 EFL Cup
+2021-08-10,Europa League,Omonia,Flora,5-4,5,6,4,6,en:2021–22 UEFA Europa League qualifying
+2021-08-11,Copa Argentina,Talleres Cordoba,Estudiantes Rio Cuarto,6-5,6,6,5,6,es:Anexo:Octavos de final de la Copa Argentina 2019-20
+2021-08-11,EFL Cup,Oxford United F.C,Burton Albion F.C,4-2,4,4,2,4,en:2021–22 EFL Cup
+2021-08-11,EFL Cup,Queens Park Rangers F.C,Leyton Orient F.C,5-3,5,5,3,4,en:2021–22 EFL Cup
+2021-08-15,Coppa Italia,Torino F.C,U.S. Cremonese,4-1,4,4,1,3,en:2021–22 Coppa Italia
+2021-08-15,Coppa Italia,Venezia F.C,Frosinone Calcio,8-7,8,9,7,9,en:2021–22 Coppa Italia
+2021-08-16,Coppa Italia,F.C. Crotone,Brescia Calcio,4-2,4,4,2,4,en:2021–22 Coppa Italia
+2021-08-24,EFL Cup,Cheltenham Town F.C,Gillingham F.C,5-4,5,5,4,5,en:2021–22 EFL Cup
+2021-08-24,EFL Cup,Oldham Athletic A.F.C,Accrington Stanley F.C,5-4,5,6,4,6,en:2021–22 EFL Cup
+2021-08-24,EFL Cup,Wigan Athletic F.C,Bolton Wanderers F.C,5-4,5,6,4,6,en:2021–22 EFL Cup
+2021-08-24,EFL Cup,Wycombe Wanderers F.C,Stevenage F.C,5-3,5,5,3,4,en:2021–22 EFL Cup
+2021-08-25,EFL Cup,Burnley F.C,Newcastle United F.C,4-3,4,5,3,5,en:2021–22 EFL Cup
+2021-08-26,Europa League,Antwerp,Omonia,3-2,3,4,2,5,en:2021–22 UEFA Europa League qualifying
+2021-09-08,Copa Argentina,Tigre,Defensa y Justicia,5-4,5,7,4,7,es:Anexo:Octavos de final de la Copa Argentina 2019-20
+2021-09-21,EFL Cup,Leeds United F.C,Fulham F.C,6-5,6,8,5,8,en:2021–22 EFL Cup
+2021-09-21,EFL Cup,Queens Park Rangers F.C,Everton F.C,8-7,8,8,7,8,en:2021–22 EFL Cup
+2021-09-21,EFL Cup,Southampton F.C,Sheffield United F.C,4-2,4,5,2,4,en:2021–22 EFL Cup
+2021-09-22,Copa Argentina,Boca Juniors,Patronato,4-2,4,4,2,4,es:Anexo:Cuartos de final de la Copa Argentina 2019-20
+2021-09-22,Copa Argentina,Godoy Cruz,Racing Club,5-4,5,5,4,5,es:Anexo:Octavos de final de la Copa Argentina 2019-20
+2021-09-22,EFL Cup,Chelsea F.C,Aston Villa F.C,4-3,4,5,3,5,en:2021–22 EFL Cup
+2021-09-22,EFL Cup,Tottenham Hotspur F.C,Wolverhampton Wanderers F.C,3-2,3,4,2,5,en:2021–22 EFL Cup
+2021-10-26,DFB-Pokal,Hamburger SV,1. FC Nürnberg,4-2,4,4,2,4,en:2021–22 DFB-Pokal
+2021-10-26,DFB-Pokal,SC Freiburg,VfL Osnabrück,3-2,3,5,2,5,en:2021–22 DFB-Pokal
+2021-10-26,EFL Cup,Chelsea F.C,Southampton F.C,4-3,4,5,3,5,en:2021–22 EFL Cup
+2021-10-26,EFL Cup,Sunderland A.F.C,Queens Park Rangers F.C,3-1,3,3,1,4,en:2021–22 EFL Cup
+2021-10-27,DFB-Pokal,FC Hansa Rostock,SSV Jahn Regensburg,4-2,4,4,2,4,en:2021–22 DFB-Pokal
+2021-10-27,DFB-Pokal,VfL Bochum,FC Augsburg,5-4,5,5,4,5,en:2021–22 DFB-Pokal
+2021-10-27,EFL Cup,Leicester City F.C,Brighton & Hove Albion F.C,4-2,4,4,2,4,en:2021–22 EFL Cup
+2021-10-27,EFL Cup,West Ham United F.C,Manchester City F.C,5-3,5,5,3,4,en:2021–22 EFL Cup
+2021-11-17,Copa del Rey,SD Solares-Medio Cudeyo,Nalón CF,4-3,4,4,3,5,en:2021–22 Copa del Rey
+2021-11-30,Copa del Rey,UD Almería,Águilas FC,5-3,5,5,3,4,en:2021–22 Copa del Rey
+2021-12-01,Copa del Rey,CD Atlético Baleares,CD Calahorra,5-4,5,6,4,6,en:2021–22 Copa del Rey
+2021-12-01,Copa del Rey,Linares Deportivo,Gimnàstic de Tarragona,6-5,6,7,5,7,en:2021–22 Copa del Rey
+2021-12-02,Copa del Rey,CD Lugo,AD Unión Adarve,4-3,4,5,3,5,en:2021–22 Copa del Rey
+2021-12-02,Copa del Rey,Rayo Vallecano,CD Guijuelo,4-3,4,5,3,5,en:2021–22 Copa del Rey
+2021-12-08,Copa Argentina,Boca Juniors,Talleres Cordoba,5-4,5,5,4,5,es:Anexo:Final de la Copa Argentina 2019-20
+2021-12-14,Copa del Rey,CD Alcoyano,Levante UD,3-1,3,4,1,4,en:2021–22 Copa del Rey
+2021-12-14,Copa del Rey,CF Fuenlabrada,UD San Sebastián de los Reyes,5-4,5,7,4,7,en:2021–22 Copa del Rey
+2021-12-15,Copa del Rey,Sevilla FC,CE Andratx,6-5,6,7,5,7,en:2021–22 Copa del Rey
+2021-12-18,Coupe de France,AS Nancy,Troyes AC,4-2,4,4,2,4,en:2021–22 Coupe de France
+2021-12-18,Coupe de France,FC Nantes,FC Sochaux Montbéliard,5-4,5,5,4,5,en:2021–22 Coupe de France
+2021-12-19,Coupe de France,Bergerac Périgord FC,FC Metz,5-4,5,5,4,5,en:2021–22 Coupe de France
+2021-12-22,EFL Cup,Liverpool F.C,Leicester City F.C,5-4,5,6,4,6,en:2021–22 EFL Cup
+2022-01-02,Coupe de France,Amiens SC,ESA Linas-Montlhéry,4-3,4,4,3,5,en:2021–22 Coupe de France
+2022-01-02,Coupe de France,AS Nancy,Stade Rennais F.C,4-3,4,6,3,6,en:2021–22 Coupe de France
+2022-01-02,Coupe de France,Bergerac Périgord FC,US Créteil-Lusitanos,5-4,5,5,4,5,en:2021–22 Coupe de France
+2022-01-04,Copa del Rey,RCD Espanyol,SD Ponferradina,3-1,3,3,1,4,en:2021–22 Copa del Rey
+2022-01-04,Coupe de France,RC Lens,Lille OSC,4-3,4,5,3,5,en:2021–22 Coupe de France
+2022-01-08,FA Cup,Queens Park Rangers F.C,Rotherham United F.C,8-7,8,9,7,9,en:2021–22 FA Cup
+2022-01-15,Copa del Rey,Cádiz CF,Sporting de Gijón,4-2,4,4,2,4,en:2021–22 Copa del Rey
+2022-01-18,DFB-Pokal,Hamburger SV,1. FC Köln,4-3,4,5,3,5,en:2021–22 DFB-Pokal
+2022-01-23,Selecciones,Burkina Faso,GAB,7-6,7,9,6,9,en:2021 Africa Cup of Nations knockout stage
+2022-01-26,Selecciones,Egipto,Costa de Marfil,5-4,5,5,4,5,en:2021 Africa Cup of Nations knockout stage
+2022-01-26,Selecciones,EQG,Malí,6-5,6,8,5,8,en:2021 Africa Cup of Nations knockout stage
+2022-01-29,Coupe de France,Olympique Marseille,Montpellier HSC,5-4,5,5,4,5,en:2021–22 Coupe de France
+2022-01-29,Coupe de France,SC Bastia,Stade de Reims,5-3,5,5,3,4,en:2021–22 Coupe de France
+2022-01-31,Coupe de France,OGC Nice,Paris Saint-Germain F.C,6-5,6,7,5,7,en:2021–22 Coupe de France
+2022-02-03,Selecciones,Egipto,Camerún,3-1,3,3,1,4,en:2021 Africa Cup of Nations knockout stage
+2022-02-04,FA Cup,Middlesbrough F.C,Manchester United F.C,8-7,8,8,7,8,en:2021–22 FA Cup
+2022-02-05,Selecciones,Camerún,Burkina Faso,5-3,5,5,3,4,en:2021 Africa Cup of Nations knockout stage
+2022-02-09,Coupe de France,FC Versailles 78,Bergerac Périgord FC,5-4,5,5,4,5,en:2021–22 Coupe de France
+2022-02-15,Libertadores,Barcelona,Montevideo City Torque,8-7,8,8,7,8,en:2022 Copa Libertadores qualifying stages
+2022-02-24,Conference League,PAOK,Midtjylland,5-3,5,5,3,4,en:2021–22 UEFA Europa Conference League knockout phase
+2022-02-24,Europa League,Braga,Sheriff Tiraspol,3-2,3,5,2,5,en:2021–22 UEFA Europa League knockout phase
+2022-03-02,Coupe de France,FC Nantes,AS Monaco FC,4-2,4,4,2,4,en:2021–22 Coupe de France
+2022-03-02,DFB-Pokal,Hamburger SV,Karlsruher SC,3-2,3,4,2,5,en:2021–22 DFB-Pokal
+2022-03-02,Libertadores,América Futebol Clube (MG),Club Guaraní,5-4,5,7,4,7,es:Anexo:Fase 2 de la Copa Libertadores 2022
+2022-03-02,Libertadores,América Mineiro,Guaraní,5-4,5,7,4,7,en:2022 Copa Libertadores qualifying stages
+2022-03-15,Copa Argentina,Club Atlético Chaco For Ever,Arsenal Sarandi,5-4,5,7,4,7,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-03-15,Libertadores,América Futebol Clube (MG),Barcelona Sporting Club,5-4,5,5,4,5,es:Anexo:Fase 3 de la Copa Libertadores 2022
+2022-03-15,Libertadores,América Mineiro,Barcelona,5-4,5,5,4,5,en:2022 Copa Libertadores qualifying stages
+2022-03-16,Libertadores,Club Olimpia,Fluminense Football Club,4-1,4,4,1,3,es:Anexo:Fase 3 de la Copa Libertadores 2022
+2022-03-16,Libertadores,Olimpia,Fluminense,4-1,4,4,1,3,en:2022 Copa Libertadores qualifying stages
+2022-03-16,Sudamericana,Deportivo Independiente Medellín,América de Cali,3-1,3,4,1,4,es:Anexo:Primera fase de la Copa Sudamericana 2022
+2022-03-17,Sudamericana,Club de Deportes Antofagasta,Unión Española,4-1,4,4,1,3,es:Anexo:Primera fase de la Copa Sudamericana 2022
+2022-03-23,Copa Argentina,Union de Santa Fe,Sportivo Atlético Club,4-3,4,6,3,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-03-26,Copa Argentina,Independiente,Club Atlético Central Norte (Salta),4-3,4,4,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-04-05,Copa Argentina,Club Atlético Gimnasia y Esgrima (Jujuy),Central Cordoba,4-3,4,6,3,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-04-13,Copa Argentina,Club Atlético Racing,San Lorenzo,4-2,4,4,2,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-05-03,Copa Argentina,Aldosivi,Club Atlético Colegiales (Munro),3-2,3,6,2,6,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-05-11,Torneos ARG,Argentinos Jrs,Estudiantes L.P.,4-3,4,5,3,5,es:Copa de la Liga Profesional 2022
+2022-05-13,Copa Argentina,Rosario Central,Club Social y Deportivo Sol de Mayo,5-3,5,5,3,4,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-05-14,Torneos ARG,Boca Juniors,Racing Club,6-5,6,7,5,7,es:Copa de la Liga Profesional 2022
+2022-05-15,Torneos ARG,Tigre,Argentinos Jrs,3-1,3,3,1,4,es:Copa de la Liga Profesional 2022
+2022-05-24,Copa Argentina,Club Social y Deportivo Madryn,Huracan,4-3,4,4,3,5,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-05-25,Copa Argentina,Belgrano,Platense,4-1,4,4,1,3,es:Anexo:Treintaidosavos de final de la Copa Argentina 2022
+2022-06-22,Copa Argentina,Patronato,Colon Santa Fe,3-2,3,5,2,5,es:Anexo:Dieciseisavos de final de la Copa Argentina 2022
+2022-06-22,Copa Argentina,Talleres Cordoba,Club Atlético Chaco For Ever,4-3,4,7,3,7,es:Anexo:Dieciseisavos de final de la Copa Argentina 2022
+2022-07-05,Libertadores,Sport Club Corinthians Paulista,Boca Juniors,6-5,6,8,5,8,es:Anexo:Octavos de final de la Copa Libertadores 2022
+2022-07-06,Sudamericana,Deportivo Táchira Fútbol Club,Santos Fútbol Club,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Sudamericana 2022
+2022-07-07,Sudamericana,Atlético Clube Goianiense,Club Olimpia,5-3,5,5,3,4,es:Anexo:Octavos de final de la Copa Sudamericana 2022
+2022-07-12,Champions League,HJK,RFS,5-4,5,5,4,5,en:2022–23 UEFA Champions League qualifying
+2022-07-13,Champions League,Pyunik,CFR Cluj,4-3,4,4,3,5,en:2022–23 UEFA Champions League qualifying
+2022-07-26,Champions League,Midtjylland,AEK Larnaca,4-3,4,5,3,5,en:2022–23 UEFA Champions League qualifying
+2022-07-27,Copa Argentina,Club Social y Deportivo Madryn,Tigre,4-2,4,5,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2022
+2022-07-30,DFB-Pokal,SSV Jahn Regensburg,1. FC Köln,4-3,4,5,3,5,en:2022–23 DFB-Pokal
+2022-07-31,DFB-Pokal,Eintracht Braunschweig,Hertha BSC,6-5,6,7,5,7,en:2022–23 DFB-Pokal
+2022-07-31,DFB-Pokal,SV Waldhof Mannheim,Holstein Kiel,5-3,5,5,3,4,en:2022–23 DFB-Pokal
+2022-08-04,Copa Argentina,Quilmes,Rosario Central,4-2,4,5,2,4,es:Anexo:Dieciseisavos de final de la Copa Argentina 2022
+2022-08-09,EFL Cup,Barrow A.F.C,Blackpool F.C,4-3,4,5,3,5,en:2022–23 EFL Cup
+2022-08-09,EFL Cup,Charlton Athletic F.C,Queens Park Rangers F.C,5-3,5,5,3,4,en:2022–23 EFL Cup
+2022-08-09,EFL Cup,Morecambe F.C,Stoke City F.C,5-3,5,5,3,4,en:2022–23 EFL Cup
+2022-08-09,EFL Cup,Norwich City F.C,Birmingham City F.C,4-2,4,5,2,4,en:2022–23 EFL Cup
+2022-08-09,EFL Cup,Oxford United F.C,Swansea City A.F.C,5-3,5,5,3,4,en:2022–23 EFL Cup
+2022-08-09,EFL Cup,Tranmere Rovers F.C,Accrington Stanley F.C,12-11,12,13,11,13,en:2022–23 EFL Cup
+2022-08-10,Libertadores,Sociedade Esportiva Palmeiras,Clube Atlético Mineiro,6-5,6,6,5,6,es:Anexo:Cuartos de final de la Copa Libertadores 2022
+2022-08-10,Sudamericana,São Paulo Futebol Clube,Ceará Sporting Club,4-3,4,6,3,6,es:Copa Sudamericana 2022
+2022-08-11,Europa League,Olympiacos,Slovan Bratislava,4-3,4,5,3,5,en:2022–23 UEFA Europa League qualifying
+2022-08-11,Sudamericana,Foot Ball Club Melgar,Sport Club Internacional,3-1,3,4,1,4,es:Copa Sudamericana 2022
+2022-08-23,EFL Cup,AFC Bournemouth,Norwich City F.C,5-3,5,5,3,4,en:2022–23 EFL Cup
+2022-08-23,EFL Cup,Gillingham F.C,Exeter City F.C,6-5,6,6,5,6,en:2022–23 EFL Cup
+2022-08-23,EFL Cup,Leicester City F.C,Stockport County F.C,3-1,3,5,1,4,en:2022–23 EFL Cup
+2022-08-23,EFL Cup,Lincoln City F.C,Barrow A.F.C,3-1,3,3,1,4,en:2022–23 EFL Cup
+2022-08-25,Europa League,Olympiacos,Apollon Limassol,3-1,3,4,1,4,en:2022–23 UEFA Europa League qualifying
+2022-08-25,Europa League,Sheriff Tiraspol,Pyunik,3-2,3,6,2,6,en:2022–23 UEFA Europa League qualifying
+2022-08-31,Copa Argentina,Godoy Cruz,Belgrano,5-4,5,5,4,5,es:Anexo:Octavos de final de la Copa Argentina 2022
+2022-09-07,Copa Argentina,Quilmes,Club Social y Deportivo Madryn,4-1,4,4,1,3,es:Anexo:Octavos de final de la Copa Argentina 2022
+2022-09-08,Sudamericana,São Paulo Futebol Clube,Atlético Clube Goianiense,4-2,4,5,2,4,es:Copa Sudamericana 2022
+2022-09-27,Copa Argentina,Banfield,Godoy Cruz,3-1,3,4,1,4,es:Anexo:Cuartos de final de la Copa Argentina 2022
+2022-09-28,Copa Argentina,Patronato,River Plate,4-3,4,5,3,5,es:Anexo:Cuartos de final de la Copa Argentina 2022
+2022-09-28,Copa Argentina,Talleres Cordoba,Independiente,4-2,4,5,2,4,es:Anexo:Cuartos de final de la Copa Argentina 2022
+2022-10-19,Copa del Rey,CD Autol,Dinamo de San Juan CF,8-7,8,9,7,9,en:2022–23 Copa del Rey
+2022-10-19,Copa del Rey,CD Rincón,Montilla CF,5-3,5,5,3,4,en:2022–23 Copa del Rey
+2022-10-19,DFB-Pokal,SC Paderborn 07,SV Werder Bremen,5-4,5,5,4,5,en:2022–23 DFB-Pokal
+2022-10-19,DFB-Pokal,SV Sandhausen,Karlsruher SC,8-7,8,8,7,8,en:2022–23 DFB-Pokal
+2022-10-20,Coppa Italia,U.C. Sampdoria,Ascoli Calcio 1898 F.C,9-8,9,11,8,11,en:2022–23 Coppa Italia
+2022-10-26,Copa Argentina,Patronato,Boca Juniors,3-2,3,4,2,5,es:Anexo:Semifinales de la Copa Argentina 2022
+2022-11-08,EFL Cup,Charlton Athletic F.C,Stevenage F.C,5-4,5,5,4,5,en:2022–23 EFL Cup
+2022-11-08,EFL Cup,Gillingham F.C,Brentford F.C,6-5,6,6,5,6,en:2022–23 EFL Cup
+2022-11-09,EFL Cup,Blackburn Rovers F.C,West Ham United F.C,10-9,10,10,9,10,en:2022–23 EFL Cup
+2022-11-09,EFL Cup,Liverpool F.C,Derby County F.C,3-2,3,5,2,5,en:2022–23 EFL Cup
+2022-11-09,EFL Cup,Newcastle United F.C,Crystal Palace F.C,3-2,3,5,2,5,en:2022–23 EFL Cup
+2022-11-09,EFL Cup,Southampton F.C,Sheffield Wednesday F.C,6-5,6,6,5,6,en:2022–23 EFL Cup
+2022-11-12,Copa del Rey,Gernika Club,CD Leganés,6-5,6,6,5,6,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,AD Alcorcón,Ourense CF,4-2,4,4,2,4,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,Burgos CF,Recreativo de Huelva,4-3,4,5,3,5,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,CD Arnedo,CD Atlético Baleares,4-3,4,6,3,6,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,CD Atlético Paso,Real Murcia,3-2,3,6,2,6,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,CD Eldense,Coruxo FC,4-2,4,4,2,4,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,Juventud de Torremolinos CF,SD Huesca,4-2,4,4,2,4,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,Málaga CF,SCR Peña Deportiva,8-7,8,8,7,8,en:2022–23 Copa del Rey
+2022-11-13,Copa del Rey,Mérida AD,Utebo FC,4-3,4,5,3,5,en:2022–23 Copa del Rey
+2022-11-15,FA Cup,Cambridge United F.C,Curzon Ashton F.C,4-2,4,4,2,4,en:2022–23 FA Cup
+2022-11-15,FA Cup,Hartlepool United F.C,Solihull Moors F.C,4-3,4,5,3,5,en:2022–23 FA Cup
+2022-12-20,Copa del Rey,FC Cartagena,AD Alcorcón,4-2,4,5,2,4,en:2022–23 Copa del Rey
+2022-12-21,Copa del Rey,Rayo Vallecano,Atlético Saguntino,3-1,3,3,1,4,en:2022–23 Copa del Rey
+2022-12-21,EFL Cup,Charlton Athletic F.C,Brighton & Hove Albion F.C,4-3,4,7,3,7,en:2022–23 EFL Cup
+2022-12-22,Copa del Rey,CF La Nucía,UD Las Palmas,6-5,6,6,5,6,en:2022–23 Copa del Rey
+2023-01-06,Coupe de France,Angers SCO,RC Strasbourg Alsace,5-4,5,6,4,6,en:2022–23 Coupe de France
+2023-01-07,Coupe de France,FCO Strasbourg Koenigshoffen 06,Clermont Foot,4-3,4,5,3,5,en:2022–23 Coupe de France
+2023-01-07,Coupe de France,Rodez AF,AS Monaco FC,5-4,5,6,4,6,en:2022–23 Coupe de France
+2023-01-08,Coupe de France,AJ Auxerre,USL Dunkerque,5-4,5,5,4,5,en:2022–23 Coupe de France
+2023-01-11,EFL Cup,Nottingham Forest F.C,Wolverhampton Wanderers F.C,4-3,4,5,3,5,en:2022–23 EFL Cup
+2023-01-17,Coppa Italia,U.S. Cremonese,S.S.C. Napoli,5-4,5,5,4,5,en:2022–23 Coppa Italia
+2023-01-18,Copa del Rey,CA Osasuna,Real Betis,4-2,4,4,2,4,en:2022–23 Copa del Rey
+2023-01-21,Coupe de France,FC Lorient,SC Bastia,4-1,4,4,1,3,en:2022–23 Coupe de France
+2023-01-21,Coupe de France,Rodez AF,RC Grasse,5-4,5,7,4,7,en:2022–23 Coupe de France
+2023-01-22,Coupe de France,FC Annecy,ASM Belfort,4-3,4,5,3,5,en:2022–23 Coupe de France
+2023-01-22,Coupe de France,FC Nantes,ES Thaon,4-2,4,5,2,4,en:2022–23 Coupe de France
+2023-01-22,Coupe de France,Vierzon FC,Le Puy Foot 43 Auvergne,5-3,5,5,3,4,en:2022–23 Coupe de France
+2023-02-04,Mundial de Clubes,Al-Hilal Saudi FC,Wydad AC,5-3,5,5,3,4,en:2022 FIFA Club World Cup
+2023-02-08,Copa Argentina,Centro Social y Recreativo Español,Tigre,5-4,5,6,4,6,en:2023 Copa Argentina
+2023-02-08,Coupe de France,FC Annecy,Paris FC,6-5,6,8,5,8,en:2022–23 Coupe de France
+2023-02-08,Coupe de France,FC Nantes,Angers SCO,4-2,4,4,2,4,en:2022–23 Coupe de France
+2023-02-08,Coupe de France,Olympique Lyonnais,Lille OSC,4-2,4,4,2,4,en:2022–23 Coupe de France
+2023-02-08,DFB-Pokal,1. FC Nürnberg,Fortuna Düsseldorf,5-3,5,5,3,4,en:2022–23 DFB-Pokal
+2023-02-09,Coupe de France,RC Lens,FC Lorient,4-2,4,4,2,4,en:2022–23 Coupe de France
+2023-02-22,Copa Argentina,CA Excursionistas,Gimnasia L.P.,6-5,6,8,5,8,en:2023 Copa Argentina
+2023-02-23,Conference League,Anderlecht,Ludogorets Razgrad,3-0,3,3,0,3,en:2022–23 UEFA Europa Conference League knockout phase
+2023-02-23,Conference League,Gent,Qarabağ,5-3,5,5,3,4,en:2022–23 UEFA Europa Conference League knockout phase
+2023-02-23,Europa League,Bayer Leverkusen,Monaco,5-3,5,5,3,4,en:2022–23 UEFA Europa League knockout phase
+2023-02-23,Europa League,Shakhtar Donetsk,Rennes,5-4,5,7,4,7,en:2022–23 UEFA Europa League knockout phase
+2023-03-01,Coupe de France,FC Annecy,Olympique de Marseille,7-6,7,8,6,8,en:2022–23 Coupe de France
+2023-03-07,Sudamericana,Tacuary Football Club,Club General Caballero (Mallorquín),4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2023
+2023-03-08,Copa Argentina,Chaco For Ever,Sarmiento Junin,6-5,6,6,5,6,en:2023 Copa Argentina
+2023-03-08,Sudamericana,Danubio Fútbol Club,Defensor Sporting Club,4-3,4,6,3,6,es:Anexo:Primera fase de la Copa Sudamericana 2023
+2023-03-08,Sudamericana,Estudiantes de Mérida Fútbol Club,Deportivo Táchira Fútbol Club,3-1,3,4,1,4,es:Anexo:Primera fase de la Copa Sudamericana 2023
+2023-03-16,Conference League,Basel,Slovan Bratislava,4-1,4,4,1,3,en:2022–23 UEFA Europa Conference League knockout phase
+2023-03-16,Europa League,Sporting CP,Arsenal,5-3,5,5,3,4,en:2022–23 UEFA Europa League knockout phase
+2023-04-20,Conference League,AZ,Anderlecht,4-1,4,4,1,3,en:2022–23 UEFA Europa Conference League knockout phase
+2023-04-23,FA Cup,Manchester United F.C,Brighton & Hove Albion F.C,7-6,7,7,6,7,en:2022–23 FA Cup
+2023-05-02,Copa Argentina,Club Villa Mitre,Arsenal Sarandi,7-6,7,8,6,8,en:2023 Copa Argentina
+2023-05-09,Copa Argentina,Club Almagro,Union de Santa Fe,4-3,4,6,3,6,en:2023 Copa Argentina
+2023-05-17,Copa Argentina,All Boys,Gimnasia Mendoza,4-2,4,5,2,4,en:2023 Copa Argentina
+2023-07-09,Selecciones,Estados Unidos,Canadá,3-2,3,4,2,5,en:2023 CONCACAF Gold Cup knockout stage
+2023-07-12,Selecciones,Panamá,Estados Unidos,5-4,5,6,4,6,en:2023 CONCACAF Gold Cup knockout stage
+2023-07-18,Champions League,Zrinjski Mostar,Urartu,4-3,4,5,3,5,en:2023–24 UEFA Champions League qualifying
+2023-07-20,Copa Argentina,Club Villa Mitre,Godoy Cruz,4-2,4,4,2,4,en:2023 Copa Argentina
+2023-07-20,Copa Argentina,San Martin S.J.,Velez Sarsfield,5-4,5,5,4,5,en:2023 Copa Argentina
+2023-07-26,Copa Argentina,San Lorenzo,Platense,4-3,4,5,3,5,en:2023 Copa Argentina
+2023-08-02,Champions League,KÍ,BK Häcken,4-3,4,5,3,5,en:2023–24 UEFA Champions League qualifying
+2023-08-02,Champions League,Servette,Genk,4-1,4,4,1,3,en:2023–24 UEFA Champions League qualifying
+2023-08-06,Coppa Italia,Cesena FC,Virtus Entella,6-5,6,9,5,9,en:2023–24 Coppa Italia
+2023-08-08,EFL Cup,Bradford City A.F.C,Accrington Stanley F.C,4-1,4,4,1,3,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Crewe Alexandra F.C,Sunderland A.F.C,5-3,5,5,3,4,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Peterborough United F.C,Swindon Town F.C,4-1,4,4,1,3,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Rotherham United F.C,Morecambe F.C,4-2,4,4,2,4,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Salford City F.C,Preston North End F.C,4-2,4,4,2,4,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Sheffield Wednesday F.C,Stockport County F.C,4-1,4,4,1,3,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Stevenage F.C,Watford F.C,4-3,4,5,3,5,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Sutton United F.C,Cambridge United F.C,6-5,6,7,5,7,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Tranmere Rovers F.C,Barnsley F.C,7-6,7,8,6,8,en:2023–24 EFL Cup
+2023-08-08,EFL Cup,Wrexham A.F.C,Wigan Athletic F.C,4-2,4,4,2,4,en:2023–24 EFL Cup
+2023-08-08,Libertadores,Club Bolívar,Club Athletico Paranaense,5-4,5,5,4,5,es:Copa Libertadores 2023
+2023-08-08,Libertadores,Sport Club Internacional,River Plate,9-8,9,10,8,10,es:Copa Libertadores 2023
+2023-08-09,EFL Cup,Cardiff City F.C,Colchester United F.C,3-0,3,4,0,3,en:2023–24 EFL Cup
+2023-08-09,Libertadores,Boca Juniors,Club Nacional de Football,4-2,4,5,2,4,es:Copa Libertadores 2023
+2023-08-10,Sudamericana,América Futebol Clube (Belo Horizonte),Red Bull Bragantino,4-3,4,5,3,5,es:Copa Sudamericana 2023
+2023-08-10,Sudamericana,Liga Deportiva Universitaria de Quito,Club Deportivo Ñublense,4-3,4,4,3,5,es:Copa Sudamericana 2023
+2023-08-11,DFB-Pokal,SV Sandhausen,Hannover 96,4-2,4,4,2,4,en:2023–24 DFB-Pokal
+2023-08-12,DFB-Pokal,Arminia Bielefeld,VfL Bochum,4-1,4,4,1,3,en:2023–24 DFB-Pokal
+2023-08-13,DFB-Pokal,FC Hansa Rostock,FSV Frankfurt,3-0,3,3,0,3,en:2023–24 DFB-Pokal
+2023-08-14,Coppa Italia,Spezia Calcio,Venezia FC,4-3,4,5,3,5,en:2023–24 Coppa Italia
+2023-08-14,Coppa Italia,UC Sampdoria,FC Südtirol,7-6,7,8,6,8,en:2023–24 Coppa Italia
+2023-08-15,Champions League,Copenhagen,Sparta Prague,4-2,4,4,2,4,en:2023–24 UEFA Champions League qualifying
+2023-08-15,Champions League,Panathinaikos,Marseille,5-3,5,5,3,4,en:2023–24 UEFA Champions League qualifying
+2023-08-15,Copa Argentina,Independiente,Central Cordoba,7-6,7,8,6,8,en:2023 Copa Argentina
+2023-08-23,Copa Argentina,Chaco For Ever,Club Villa Mitre,4-3,4,4,3,5,en:2023 Copa Argentina
+2023-08-29,EFL Cup,Bradford City A.F.C,Wrexham A.F.C,4-3,4,5,3,5,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Brentford F.C,Newport County A.F.C,3-0,3,3,0,3,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Exeter City F.C,Stevenage F.C,5-3,5,5,3,4,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Fulham F.C,Tottenham Hotspur F.C,5-3,5,5,3,4,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Ipswich Town F.C,Reading F.C,3-1,3,4,1,4,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Mansfield Town F.C,Sheffield Wednesday F.C,5-4,5,6,4,6,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Peterborough United F.C,Portsmouth F.C,5-4,5,6,4,6,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Port Vale F.C,Crewe Alexandra F.C,2-0,2,3,0,4,en:2023–24 EFL Cup
+2023-08-29,EFL Cup,Salford City F.C,Leeds United F.C,9-8,9,10,8,10,en:2023–24 EFL Cup
+2023-08-29,Sudamericana,Sport Club Corinthians Paulista,Estudiantes L.P.,3-2,3,4,2,5,es:Copa Sudamericana 2023
+2023-08-30,Copa Argentina,Talleres Cordoba,Colon Santa Fe,3-1,3,5,1,4,en:2023 Copa Argentina
+2023-08-30,EFL Cup,Lincoln City F.C,Sheffield United F.C,3-2,3,4,2,5,en:2023–24 EFL Cup
+2023-08-30,Libertadores,Boca Juniors,Racing Club,4-1,4,4,1,3,es:Anexo:Cuartos de final de la Copa Libertadores 2023
+2023-08-31,Sudamericana,Liga Deportiva Universitaria de Quito,São Paulo Futebol Clube,5-4,5,5,4,5,es:Copa Sudamericana 2023
+2023-09-06,Copa Argentina,Defensa y Justicia,Estudiantes Rio Cuarto,6-5,6,6,5,6,en:2023 Copa Argentina
+2023-09-09,Copa Argentina,Estudiantes L.P.,Independiente,3-1,3,3,1,4,en:2023 Copa Argentina
+2023-09-10,Copa Argentina,Boca Juniors,Club Almagro,4-3,4,5,3,5,en:2023 Copa Argentina
+2023-09-26,EFL Cup,Mansfield Town F.C,Peterborough United F.C,3-1,3,5,1,4,en:2023–24 EFL Cup
+2023-10-05,Libertadores,Boca Juniors,Sociedade Esportiva Palmeiras,4-2,4,5,2,4,es:Copa Libertadores 2023
+2023-10-11,Copa Argentina,Defensa y Justicia,Chaco For Ever,7-6,7,8,6,8,en:2023 Copa Argentina
+2023-10-12,Copa del Rey,UE Rubí,UD Rotlet Molinar,4-2,4,4,2,4,en:2023–24 Copa del Rey
+2023-10-15,Copa Argentina,Boca Juniors,Talleres Cordoba,4-1,4,4,1,3,en:2023 Copa Argentina
+2023-10-28,Sudamericana,Liga Deportiva Universitaria de Quito,Fortaleza Esporte Clube,4-3,4,6,3,6,es:Copa Sudamericana 2023
+2023-10-31,DFB-Pokal,Hamburger SV,Arminia Bielefeld,4-3,4,5,3,5,en:2023–24 DFB-Pokal
+2023-11-01,Copa del Rey,Cádiz CF,CF Badalona Futur,4-2,4,4,2,4,en:2023–24 Copa del Rey
+2023-11-01,Copa del Rey,FC Cartagena,CD Azuaga,3-2,3,6,2,6,en:2023–24 Copa del Rey
+2023-11-01,Copa del Rey,Linares Deportivo,UCAM Murcia CF,7-6,7,8,6,8,en:2023–24 Copa del Rey
+2023-11-01,Copa del Rey,Málaga CF,Barakaldo CF,4-2,4,5,2,4,en:2023–24 Copa del Rey
+2023-11-01,Copa del Rey,Orihuela CF,Gimnàstic de Tarragona,6-5,6,7,5,7,en:2023–24 Copa del Rey
+2023-11-01,Copa del Rey,Zamora CF,Racing de Santander,4-3,4,4,3,5,en:2023–24 Copa del Rey
+2023-11-01,DFB-Pokal,1. FC Magdeburg,Holstein Kiel,4-3,4,5,3,5,en:2023–24 DFB-Pokal
+2023-11-02,Coppa Italia,US Sassuolo Calcio,Spezia Calcio,5-4,5,5,4,5,en:2023–24 Coppa Italia
+2023-11-14,FA Cup,Peterborough United F.C,Salford City F.C,5-4,5,7,4,7,en:2023–24 FA Cup
+2023-12-02,Torneos ARG,Godoy Cruz,Banfield,5-3,5,5,3,4,es:Copa de la Liga Profesional 2023
+2023-12-02,Torneos ARG,Platense,Huracan,4-2,4,4,2,4,es:Copa de la Liga Profesional 2023
+2023-12-03,Torneos ARG,Rosario Central,Racing Club,7-6,7,8,6,8,es:Copa de la Liga Profesional 2023
+2023-12-06,Copa del Rey,FC Cartagena,AD Alcorcón,5-4,5,7,4,7,en:2023–24 Copa del Rey
+2023-12-06,Coppa Italia,ACF Fiorentina,Parma Calcio 1913,4-1,4,4,1,3,en:2023–24 Coppa Italia
+2023-12-06,DFB-Pokal,Hertha BSC,Hamburger SV,5-3,5,5,3,4,en:2023–24 DFB-Pokal
+2023-12-07,Copa del Rey,SD Eibar,UD Melilla,4-1,4,4,1,3,en:2023–24 Copa del Rey
+2023-12-09,Torneos ARG,Platense,Godoy Cruz,6-5,6,10,5,10,es:Copa de la Liga Profesional 2023
+2023-12-09,Torneos ARG,Rosario Central,River Plate,2-0,2,3,0,4,es:Copa de la Liga Profesional 2023
+2023-12-12,FA Cup,Stevenage F.C,Port Vale F.C,4-3,4,5,3,5,en:2023–24 FA Cup
+2023-12-19,EFL Cup,Chelsea F.C,Newcastle United F.C,4-2,4,4,2,4,en:2023–24 EFL Cup
+2023-12-19,EFL Cup,Fulham F.C,Everton F.C,7-6,7,8,6,8,en:2023–24 EFL Cup
+2024-01-05,Coupe de France,Clermont Foot,FC Metz,3-1,3,4,1,4,en:2023–24 Coupe de France
+2024-01-06,Coupe de France,FC Girondins de Bordeaux,Entente SSG,4-2,4,5,2,4,en:2023–24 Coupe de France
+2024-01-06,Coupe de France,OGC Nice,AJ Auxerre,4-2,4,5,2,4,en:2023–24 Coupe de France
+2024-01-07,Coupe de France,AS Monaco FC,RC Lens,6-5,6,9,5,9,en:2023–24 Coupe de France
+2024-01-08,Copa del Rey,Unionistas de Salamanca CF,Villarreal CF,7-6,7,8,6,8,en:2023–24 Copa del Rey
+2024-01-09,Coppa Italia,ACF Fiorentina,Bologna FC 1909,5-4,5,5,4,5,en:2023–24 Coppa Italia
+2024-01-21,Coupe de France,FC Rouen,Toulouse FC,12-11,12,12,11,12,en:2023–24 Coupe de France
+2024-01-21,Coupe de France,FC Sochaux-Montbéliard,Stade de Reims,5-4,5,6,4,6,en:2023–24 Coupe de France
+2024-01-21,Coupe de France,Stade Rennais F.C,Olympique de Marseille,9-8,9,9,8,9,en:2023–24 Coupe de France
+2024-01-28,Selecciones,RD del Congo,Egipto,8-7,8,9,7,9,en:2023 Africa Cup of Nations knockout stage
+2024-01-28,Selecciones,TJK,Emiratos Árabes,5-3,5,5,3,4,en:2023 AFC Asian Cup knockout stage
+2024-01-29,Selecciones,Costa de Marfil,Senegal,5-4,5,5,4,5,en:2023 Africa Cup of Nations knockout stage
+2024-01-30,DFB-Pokal,Fortuna Düsseldorf,FC St. Pauli,4-3,4,5,3,5,en:2023–24 DFB-Pokal
+2024-01-30,Selecciones,Corea del Sur,Arabia Saudita,4-2,4,4,2,4,en:2023 AFC Asian Cup knockout stage
+2024-01-31,Selecciones,Irán,Siria,5-3,5,5,3,4,en:2023 AFC Asian Cup knockout stage
+2024-02-03,Selecciones,Catar,Uzbekistán,3-2,3,5,2,5,en:2023 AFC Asian Cup knockout stage
+2024-02-03,Selecciones,Sudáfrica,Cabo Verde,2-1,2,4,1,5,en:2023 Africa Cup of Nations knockout stage
+2024-02-07,FA Cup,Nottingham Forest F.C,Bristol City F.C,5-3,5,5,3,4,en:2023–24 FA Cup
+2024-02-07,Selecciones,Nigeria,Sudáfrica,4-2,4,5,2,4,en:2023 Africa Cup of Nations knockout stage
+2024-02-08,Coupe de France,FC Rouen,AS Monaco FC,6-5,6,7,5,7,en:2023–24 Coupe de France
+2024-02-10,Selecciones,Sudáfrica,RD del Congo,6-5,6,7,5,7,en:2023 Africa Cup of Nations knockout stage
+2024-02-13,Libertadores,Academia Puerto Cabello,Defensor Sporting,4-2,4,5,2,4,en:2024 Copa Libertadores qualifying stages
+2024-02-13,Libertadores,Academia Puerto Cabello Club de Fútbol,Defensor Sporting Club,4-2,4,5,2,4,es:Anexo:Fase 1 de la Copa Libertadores 2024
+2024-02-21,Copa Argentina,Chacarita Juniors,Tigre,5-4,5,5,4,5,en:2024 Copa Argentina
+2024-02-22,Europa League,Roma,Feyenoord,4-2,4,5,2,4,en:2023–24 UEFA Europa League knockout phase
+2024-02-27,Copa Argentina,Temperley,Sarmiento Junin,4-3,4,5,3,5,en:2024 Copa Argentina
+2024-02-27,Copa del Rey,RCD Mallorca,Real Sociedad,5-4,5,5,4,5,en:2023–24 Copa del Rey
+2024-02-27,Coupe de France,Olympique Lyonnais,RC Strasbourg Alsace,4-3,4,4,3,5,en:2023–24 Coupe de France
+2024-02-27,FA Cup,Newcastle United F.C,Blackburn Rovers F.C,4-3,4,5,3,5,en:2023–24 FA Cup
+2024-02-27,Libertadores,Red Bull Bragantino,Águilas Doradas,4-3,4,4,3,5,en:2024 Copa Libertadores qualifying stages
+2024-02-28,Coupe de France,Valenciennes FC,FC Rouen,4-2,4,5,2,4,en:2023–24 Coupe de France
+2024-03-05,Sudamericana,Club Deportivo Garcilaso,Asociación Deportiva Tarma,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2024
+2024-03-05,Sudamericana,Club Deportivo Real Tomayapo,Club Deportivo Jorge Wilstermann,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2024
+2024-03-05,Sudamericana,Deportivo Independiente Medellín,Deportes Tolima,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2024
+2024-03-05,Sudamericana,Metropolitanos Fútbol Club,Carabobo Fútbol Club,5-4,5,5,4,5,es:Anexo:Primera fase de la Copa Sudamericana 2024
+2024-03-07,Sudamericana,Deportivo Rayo Zuliano,Deportivo La Guaira Fútbol Club,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2024
+2024-03-12,Champions League,Arsenal,Porto,4-2,4,4,2,4,en:2023–24 UEFA Champions League knockout phase
+2024-03-12,Libertadores,Club Deportivo Palestino,Club Nacional (Paraguay),3-1,3,3,1,4,es:Anexo:Fase 3 de la Copa Libertadores 2024
+2024-03-12,Libertadores,Palestino,Nacional,3-1,3,3,1,4,en:2024 Copa Libertadores qualifying stages
+2024-03-13,Champions League,Atlético Madrid,Inter Milan,3-2,3,4,2,5,en:2023–24 UEFA Champions League knockout phase
+2024-03-14,Conference League,Viktoria Plzeň,Servette,3-1,3,3,1,4,en:2023–24 UEFA Europa Conference League knockout phase
+2024-03-14,Copa Argentina,Rosario Central,Club Atlético Douglas Haig,4-3,4,6,3,6,en:2024 Copa Argentina
+2024-03-14,Libertadores,Club Nacional de Football,Club Always Ready,5-4,5,5,4,5,es:Anexo:Fase 3 de la Copa Libertadores 2024
+2024-03-14,Libertadores,Nacional,Always Ready,5-4,5,5,4,5,en:2024 Copa Libertadores qualifying stages
+2024-03-25,Copa Argentina,Godoy Cruz,San Martin S.J.,4-3,4,5,3,5,en:2024 Copa Argentina
+2024-03-25,Copa Argentina,Platense,Olimpo Bahia Blanca,4-2,4,5,2,4,en:2024 Copa Argentina
+2024-04-03,Copa Argentina,Huracan,Club Villa Mitre,4-2,4,4,2,4,en:2024 Copa Argentina
+2024-04-10,Copa Argentina,Barracas Central,Club Atlético San Miguel,4-2,4,4,2,4,en:2024 Copa Argentina
+2024-04-17,Champions League,Real Madrid,Manchester City,4-3,4,5,3,5,en:2023–24 UEFA Champions League knockout phase
+2024-04-18,Conference League,Aston Villa,Lille,4-3,4,5,3,5,en:2023–24 UEFA Europa Conference League knockout phase
+2024-04-18,Conference League,Olympiacos,Fenerbahçe,3-2,3,5,2,5,en:2023–24 UEFA Europa Conference League knockout phase
+2024-04-18,Copa Argentina,Juventud Unida Universitario,Deportivo Maipú,8-7,8,9,7,9,en:2024 Copa Argentina
+2024-04-18,Europa League,Marseille,Benfica,4-2,4,4,2,4,en:2023–24 UEFA Europa League knockout phase
+2024-04-20,Torneos ARG,Argentinos Jrs,Defensa y Justicia,3-2,3,6,2,6,es:Copa de la Liga Profesional 2024
+2024-04-21,FA Cup,Manchester United F.C,Coventry City F.C,4-2,4,5,2,4,en:2023–24 FA Cup
+2024-04-28,Torneos ARG,Velez Sarsfield,Argentinos Jrs,4-2,4,5,2,4,es:Copa de la Liga Profesional 2024
+2024-04-30,Torneos ARG,Estudiantes L.P.,Boca Juniors,3-1,3,4,1,4,es:Copa de la Liga Profesional 2024
+2024-05-05,Torneos ARG,Estudiantes L.P.,Velez Sarsfield,4-3,4,6,3,6,es:Copa de la Liga Profesional 2024
+2024-05-15,Copa Argentina,Club Almirante Brown,San Martin T.,3-1,3,5,1,4,en:2024 Copa Argentina
+2024-05-21,Copa Argentina,Temperley,River Plate,5-4,5,6,4,6,en:2024 Copa Argentina
+2024-06-08,Copa Argentina,Huracan,Platense,5-4,5,6,4,6,en:2024 Copa Argentina
+2024-07-01,Selecciones,Portugal,Eslovenia,3-0,3,3,0,3,en:UEFA Euro 2024 knockout stage
+2024-07-04,Otra,Argentina,Ecuador,4-2,4,5,2,4,en:2024 Copa América knockout stage
+2024-07-05,Otra,Canadá,Venezuela,4-3,4,6,3,6,en:2024 Copa América knockout stage
+2024-07-05,Selecciones,Francia,Portugal,5-3,5,5,3,4,en:UEFA Euro 2024 knockout stage
+2024-07-06,Otra,Uruguay,Brasil,4-2,4,5,2,4,en:2024 Copa América knockout stage
+2024-07-06,Selecciones,Inglaterra,Suiza,5-3,5,5,3,4,en:UEFA Euro 2024 knockout stage
+2024-07-13,Otra,Uruguay,Canadá,4-3,4,4,3,5,en:2024 Copa América knockout stage
+2024-07-16,Champions League,Lincoln Red Imps,Hamrun Spartans,5-4,5,5,4,5,en:2024–25 UEFA Champions League qualifying
+2024-07-16,Champions League,UE Santa Coloma,Ballkani,6-5,6,7,5,7,en:2024–25 UEFA Champions League qualifying
+2024-07-17,Champions League,Borac Banja Luka,Egnatia,4-1,4,4,1,3,en:2024–25 UEFA Champions League qualifying
+2024-07-18,Europa League,Sheriff Tiraspol,Zira,5-4,5,5,4,5,en:2024–25 UEFA Europa League qualifying
+2024-07-23,Sudamericana,Club Deportivo Huachipato,Racing Club de Montevideo,3-0,3,3,0,3,es:Copa Sudamericana 2024
+2024-07-31,Copa Argentina,Temperley,Club Atlético Mitre,3-2,3,5,2,5,en:2024 Copa Argentina
+2024-08-09,Coppa Italia,AC Monza,FC Südtirol,9-8,9,9,8,9,en:2024–25 Coppa Italia
+2024-08-10,Coppa Italia,SSC Napoli,Modena FC 2018,4-3,4,5,3,5,en:2024–25 Coppa Italia
+2024-08-10,Coppa Italia,US Cremonese,SSC Bari,5-4,5,6,4,6,en:2024–25 Coppa Italia
+2024-08-11,Coppa Italia,UC Sampdoria,Como 1907,4-3,4,5,3,5,en:2024–25 Coppa Italia
+2024-08-12,Coppa Italia,US Salernitana 1919,Spezia Calcio,5-4,5,5,4,5,en:2024–25 Coppa Italia
+2024-08-13,EFL Cup,Barnsley F.C,Wigan Athletic F.C,4-2,4,5,2,4,en:2024–25 EFL Cup
+2024-08-13,EFL Cup,Bolton Wanderers F.C,Mansfield Town F.C,5-4,5,7,4,7,en:2024–25 EFL Cup
+2024-08-13,EFL Cup,Colchester United F.C,Reading F.C,4-3,4,4,3,5,en:2024–25 EFL Cup
+2024-08-13,EFL Cup,Grimsby Town F.C,Bradford City A.F.C,9-8,9,10,8,10,en:2024–25 EFL Cup
+2024-08-13,EFL Cup,Shrewsbury Town F.C,Notts County F.C,4-3,4,5,3,5,en:2024–25 EFL Cup
+2024-08-13,EFL Cup,Walsall F.C,Exeter City F.C,4-3,4,5,3,5,en:2024–25 EFL Cup
+2024-08-14,Copa Argentina,Huracan,Argentinos Jrs,5-4,5,6,4,6,en:2024 Copa Argentina
+2024-08-15,Copa Argentina,Talleres de Remedios de Escalada,Banfield,4-3,4,6,3,6,en:2024 Copa Argentina
+2024-08-15,Europa League,Ajax,Panathinaikos,13-12,13,17,12,17,en:2024–25 UEFA Europa League qualifying
+2024-08-16,DFB-Pokal,TSG 1899 Hoffenheim,FC Würzburger Kickers,5-3,5,5,3,4,en:2024–25 DFB-Pokal
+2024-08-18,DFB-Pokal,1. FC Nürnberg,1. FC Saarbrücken,5-3,5,5,3,4,en:2024–25 DFB-Pokal
+2024-08-20,Libertadores,Fluminense Football Club,Grêmio Foot-Ball Porto Alegrense,4-2,4,5,2,4,es:Copa Libertadores 2024
+2024-08-20,Sudamericana,Sport Club Corinthians Paulista,Red Bull Bragantino,5-4,5,7,4,7,es:Anexo:Octavos de final de la Copa Sudamericana 2024
+2024-08-21,Copa Argentina,Central Cordoba,Newells Old Boys,3-2,3,5,2,5,en:2024 Copa Argentina
+2024-08-22,Sudamericana,Club Libertad,Club Sportivo Ameliano,4-3,4,6,3,6,es:Anexo:Octavos de final de la Copa Sudamericana 2024
+2024-08-22,Sudamericana,Cruzeiro Esporte Clube,Boca Juniors,5-4,5,5,4,5,es:Anexo:Octavos de final de la Copa Sudamericana 2024
+2024-08-27,EFL Cup,Barrow A.F.C,Derby County F.C,3-2,3,4,2,5,en:2024–25 EFL Cup
+2024-08-27,EFL Cup,Queens Park Rangers F.C,Luton Town F.C,4-1,4,4,1,3,en:2024–25 EFL Cup
+2024-08-28,EFL Cup,AFC Wimbledon,Ipswich Town F.C,4-2,4,5,2,4,en:2024–25 EFL Cup
+2024-08-28,EFL Cup,Newcastle United F.C,Nottingham Forest F.C,4-3,4,5,3,5,en:2024–25 EFL Cup
+2024-08-29,Europa League,Ferencváros,Borac Banja Luka,3-2,3,4,2,5,en:2024–25 UEFA Europa League qualifying
+2024-08-29,Europa League,IF Elfsborg,Molde,4-2,4,4,2,4,en:2024–25 UEFA Europa League qualifying
+2024-08-29,Europa League,RFS,APOEL,4-2,4,4,2,4,en:2024–25 UEFA Europa League qualifying
+2024-09-07,Copa Argentina,Boca Juniors,Talleres Cordoba,8-7,8,11,7,11,en:2024 Copa Argentina
+2024-09-17,EFL Cup,Preston North End F.C,Fulham F.C,16-15,16,17,15,17,en:2024–25 EFL Cup
+2024-09-17,EFL Cup,Southampton F.C,Everton F.C,6-5,6,6,5,6,en:2024–25 EFL Cup
+2024-09-17,EFL Cup,Stoke City F.C,Fleetwood Town F.C,2-1,2,4,1,5,en:2024–25 EFL Cup
+2024-09-24,EFL Cup,Leicester City F.C,Walsall F.C,3-0,3,3,0,3,en:2024–25 EFL Cup
+2024-09-25,Coppa Italia,UC Sampdoria,Genoa CFC,6-5,6,7,5,7,en:2024–25 Coppa Italia
+2024-09-25,Libertadores,Botafogo de Futebol e Regatas,São Paulo Futebol Clube,5-4,5,6,4,6,es:Copa Libertadores 2024
+2024-09-25,Sudamericana,Lanus,Deportivo Independiente Medellín,6-5,6,7,5,7,es:Anexo:Cuartos de final de la Copa Sudamericana 2024
+2024-10-09,Copa del Rey,San Tirso SD,Selaya FC,5-3,5,5,3,4,en:2024–25 Copa del Rey
+2024-10-23,Copa Argentina,Boca Juniors,Gimnasia L.P.,2-1,2,4,1,5,en:2024 Copa Argentina
+2024-10-29,EFL Cup,Brentford F.C,Sheffield Wednesday F.C,5-4,5,5,4,5,en:2024–25 EFL Cup
+2024-10-31,Copa del Rey,Real Ávila CF,Real Oviedo,3-0,3,3,0,3,en:2024–25 Copa del Rey
+2024-11-02,FA Cup,Brackley Town F.C,Braintree Town F.C,5-4,5,7,4,7,en:2024–25 FA Cup
+2024-11-02,FA Cup,Gainsborough Trinity F.C,Hednesford Town F.C,5-4,5,9,4,9,en:2024–25 FA Cup
+2024-11-02,FA Cup,Stevenage F.C,Guiseley A.F.C,5-4,5,7,4,7,en:2024–25 FA Cup
+2024-11-03,FA Cup,Leyton Orient F.C,Boreham Wood F.C,3-1,3,4,1,4,en:2024–25 FA Cup
+2024-11-30,FA Cup,Accrington Stanley F.C,Swindon Town F.C,4-1,4,4,1,3,en:2024–25 FA Cup
+2024-11-30,FA Cup,Bristol Rovers F.C,Barnsley F.C,4-3,4,4,3,5,en:2024–25 FA Cup
+2024-12-01,FA Cup,Tamworth F.C,Burton Albion F.C,4-3,4,5,3,5,en:2024–25 FA Cup
+2024-12-03,Copa del Rey,Granada CF,Real Zaragoza,5-4,5,6,4,6,en:2024–25 Copa del Rey
+2024-12-04,Copa del Rey,CD Leganés,CD Estepona FS,5-4,5,5,4,5,en:2024–25 Copa del Rey
+2024-12-04,Copa del Rey,CD Tenerife,Zamora CF,3-1,3,4,1,4,en:2024–25 Copa del Rey
+2024-12-04,Copa del Rey,UD Logroñés,Girona FC,4-3,4,5,3,5,en:2024–25 Copa del Rey
+2024-12-04,Coppa Italia,Empoli FC,ACF Fiorentina,4-3,4,5,3,5,en:2024–25 Coppa Italia
+2024-12-04,DFB-Pokal,FC Augsburg,Karlsruher SC,5-4,5,5,4,5,en:2024–25 DFB-Pokal
+2024-12-05,Copa del Rey,CD Minera,Deportivo Alavés,4-2,4,4,2,4,en:2024–25 Copa del Rey
+2024-12-05,Copa del Rey,Getafe CF,Orihuela CF,3-0,3,3,0,3,en:2024–25 Copa del Rey
+2024-12-05,Copa del Rey,SD Ponferradina,CD Castellón,4-3,4,6,3,6,en:2024–25 Copa del Rey
+2024-12-21,Coupe de France,OGC Nice,USC Corte,5-3,5,5,3,4,en:2024–25 Coupe de France
+2024-12-22,Coupe de France,Paris Saint-Germain FC,RC Lens,4-3,4,4,3,5,en:2024–25 Coupe de France
+2025-01-04,Copa del Rey,Athletic Bilbao,UD Logroñés,4-3,4,5,3,5,en:2024–25 Copa del Rey
+2025-01-11,FA Cup,Coventry City F.C,Sheffield Wednesday F.C,4-3,4,5,3,5,en:2024–25 FA Cup
+2025-01-12,FA Cup,Doncaster Rovers F.C,Hull City A.F.C,5-4,5,6,4,6,en:2024–25 FA Cup
+2025-01-12,FA Cup,Manchester United F.C,Arsenal F.C,5-3,5,5,3,4,en:2024–25 FA Cup
+2025-01-14,Coupe de France,En Avant Guingamp,FC Sochaux-Montbéliard,9-8,9,11,8,11,en:2024–25 Coupe de France
+2025-01-14,Coupe de France,Le Mans FC,Valenciennes FC,4-3,4,5,3,5,en:2024–25 Coupe de France
+2025-01-14,Coupe de France,Lille OSC,Olympique de Marseille,4-3,4,4,3,5,en:2024–25 Coupe de France
+2025-01-14,Coupe de France,Stade de Reims,AS Monaco FC,3-1,3,4,1,4,en:2024–25 Coupe de France
+2025-01-14,FA Cup,Leyton Orient F.C,Derby County F.C,6-5,6,6,5,6,en:2024–25 FA Cup
+2025-01-15,Coupe de France,FC Bourgoin-Jallieu,Olympique Lyonnais,4-2,4,5,2,4,en:2024–25 Coupe de France
+2025-02-04,Coupe de France,USL Dunkerque,Lille OSC,5-4,5,7,4,7,en:2024–25 Coupe de France
+2025-02-06,Coupe de France,Stade de Reims,FC Bourgoin-Jallieu,3-2,3,5,2,5,en:2024–25 Coupe de France
+2025-02-08,FA Cup,Cardiff City F.C,Stoke City F.C,4-2,4,5,2,4,en:2024–25 FA Cup
+2025-02-08,FA Cup,Preston North End F.C,Wycombe Wanderers F.C,4-2,4,5,2,4,en:2024–25 FA Cup
+2025-02-11,FA Cup,Nottingham Forest F.C,Exeter City F.C,4-2,4,4,2,4,en:2024–25 FA Cup
+2025-02-12,Copa Argentina,San Martin T.,Colon Santa Fe,3-1,3,5,1,4,en:2025 Copa Argentina
+2025-02-13,Libertadores,Club Deportivo El Nacional,Club Blooming,4-3,4,5,3,5,es:Anexo:Fase 1 de la Copa Libertadores 2025
+2025-02-13,Libertadores,El Nacional,Blooming,4-3,4,5,3,5,en:2025 Copa Libertadores qualifying stages
+2025-02-20,Conference League,Molde,Shamrock Rovers,5-4,5,5,4,5,en:2024–25 UEFA Conference League knockout phase
+2025-02-25,Coupe de France,Stade de Reims,Angers SCO,5-3,5,5,3,4,en:2024–25 Coupe de France
+2025-02-25,Libertadores,Alianza Lima,Boca Juniors,5-4,5,5,4,5,en:2025 Copa Libertadores qualifying stages
+2025-02-25,Libertadores,Club de Deportes Iquique,Club Independiente Santa Fe,2-1,2,4,1,5,es:Anexo:Fase 2 de la Copa Libertadores 2025
+2025-02-25,Libertadores,Deportes Iquique,Santa Fe,2-1,2,4,1,5,en:2025 Copa Libertadores qualifying stages
+2025-02-26,Coppa Italia,Empoli FC,Juventus FC,4-2,4,4,2,4,en:2024–25 Coppa Italia
+2025-03-01,FA Cup,AFC Bournemouth,Wolverhampton Wanderers F.C,5-4,5,6,4,6,en:2024–25 FA Cup
+2025-03-02,FA Cup,Fulham F.C,Manchester United F.C,4-3,4,4,3,5,en:2024–25 FA Cup
+2025-03-03,FA Cup,Nottingham Forest F.C,Ipswich Town F.C,5-4,5,5,4,5,en:2024–25 FA Cup
+2025-03-04,Sudamericana,Club Cienciano,Asociación Deportiva Tarma,6-5,6,7,5,7,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-04,Sudamericana,Club Deportivo Palestino,Club Deportivo Universidad Católica,5-4,5,5,4,5,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-05,Copa Argentina,Dep. Riestra,Club Atlético San Telmo,3-1,3,3,1,4,en:2025 Copa Argentina
+2025-03-05,Sudamericana,Racing Club de Montevideo,Montevideo Wanderers Fútbol Club,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-05,Sudamericana,Unión Española,Everton de Viña del Mar,3-1,3,4,1,4,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-06,Sudamericana,América de Cali,Junior de Barranquilla,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-06,Sudamericana,Cerro Largo Fútbol Club,Danubio Fútbol Club,4-3,4,4,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-06,Sudamericana,Club Atlético Grau,Cusco Fútbol Club,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-06,Sudamericana,Club Deportivo de la Universidad Católica (Ecuador),Sociedad Deportiva Aucas,4-2,4,4,2,4,es:Anexo:Primera fase de la Copa Sudamericana 2025
+2025-03-11,Champions League,Paris Saint-Germain,Liverpool,4-1,4,4,1,3,en:2024–25 UEFA Champions League knockout phase
+2025-03-11,Copa do Brasil,Red Bull Bragantino,Esporte Clube São José,4-2,4,4,2,4,en:2025 Copa do Brasil
+2025-03-12,Champions League,Real Madrid,Atlético Madrid,4-2,4,5,2,4,en:2024–25 UEFA Champions League knockout phase
+2025-03-12,Copa do Brasil,Ceará Sporting Club,Associação Desportiva Confiança,3-0,3,3,0,3,en:2025 Copa do Brasil
+2025-03-12,Copa do Brasil,Grêmio FBPA,Athletic Club (MG),8-7,8,8,7,8,en:2025 Copa do Brasil
+2025-03-12,Copa do Brasil,Maracanã Esporte Clube,Ceilândia Esporte Clube,4-3,4,6,3,6,en:2025 Copa do Brasil
+2025-03-12,Copa do Brasil,Retrô Futebol Clube Brasil,Atlético Clube Goianiense,4-1,4,4,1,3,en:2025 Copa do Brasil
+2025-03-13,Conference League,Celje,Lugano,3-1,3,3,1,4,en:2024–25 UEFA Conference League knockout phase
+2025-03-13,Europa League,Rangers,Fenerbahçe,3-2,3,4,2,5,en:2024–25 UEFA Europa League knockout phase
+2025-03-19,Copa Argentina,Aldosivi,Gimnasia y Tiro,6-5,6,6,5,6,en:2025 Copa Argentina
+2025-03-19,Copa Argentina,Deportivo Armenio,Talleres Cordoba,5-4,5,6,4,6,en:2025 Copa Argentina
+2025-03-23,Copa Argentina,San Lorenzo,Sportivo Las Parejas,6-5,6,8,5,8,en:2025 Copa Argentina
+2025-03-26,Copa Argentina,San Martin S.J.,Gimnasia y Esgrima de Jujuy,3-0,3,3,0,3,en:2025 Copa Argentina
+2025-03-29,FA Cup,Nottingham Forest F.C,Brighton & Hove Albion F.C,4-3,4,5,3,5,en:2024–25 FA Cup
+2025-04-03,Copa Argentina,Newells Old Boys,Kimberley de Mar del Plata,5-4,5,6,4,6,en:2025 Copa Argentina
+2025-04-17,Europa League,Bodø/Glimt,Lazio,3-2,3,5,2,5,en:2024–25 UEFA Europa League knockout phase
+2025-05-11,Copa Argentina,Central Córdoba de Rosario,Gimnasia L.P.,5-4,5,6,4,6,en:2025 Copa Argentina
+2025-05-20,Copa do Brasil,CR Vasco da Gama,Operário Ferroviário Esporte Clube,7-6,7,9,6,9,en:2025 Copa do Brasil
+2025-05-21,Copa do Brasil,Retrô Futebol Clube Brasil,Fortaleza Esporte Clube,4-1,4,4,1,3,en:2025 Copa do Brasil
+2025-05-22,Copa do Brasil,Clube de Regatas Brasil,Santos FC,5-4,5,6,4,6,en:2025 Copa do Brasil
+2025-05-24,Copa Argentina,Dep. Riestra,Deportivo Armenio,4-3,4,4,3,5,en:2025 Copa Argentina
+2025-06-01,Copa Argentina,Aldosivi,Estudiantes L.P.,4-2,4,4,2,4,en:2025 Copa Argentina
+2025-06-28,Copa Argentina,Union de Santa Fe,Rosario Central,3-1,3,4,1,4,en:2025 Copa Argentina
+2025-06-28,Selecciones,Honduras,Panamá,5-4,5,6,4,6,en:2025 CONCACAF Gold Cup knockout stage
+2025-06-29,Selecciones,Estados Unidos,Costa Rica,4-3,4,6,3,6,en:2025 CONCACAF Gold Cup knockout stage
+2025-06-29,Selecciones,Guatemala,Canadá,6-5,6,7,5,7,en:2025 CONCACAF Gold Cup knockout stage
+2025-07-02,Copa Argentina,Ind. Rivadavia,Platense,3-1,3,4,1,4,en:2025 Copa Argentina
+2025-07-03,Copa Argentina,Huracan,Instituto,3-2,3,4,2,5,en:2025 Copa Argentina
+2025-07-05,Copa Argentina,San Lorenzo,Quilmes,4-3,4,4,3,5,en:2025 Copa Argentina
+2025-07-15,Champions League,Hamrun Spartans,Žalgiris,11-10,11,14,10,14,en:2025–26 UEFA Champions League qualifying
+2025-07-17,Europa League,AEK Larnaca,Partizan,6-5,6,8,5,8,en:2025–26 UEFA Europa League qualifying
+2025-07-17,Europa League,Levski Sofia,Hapoel Be'er Sheva,3-1,3,4,1,4,en:2025–26 UEFA Europa League qualifying
+2025-07-24,Sudamericana,Clube Atlético Mineiro,Atlético Bucaramanga,3-1,3,5,1,4,es:Copa Sudamericana 2025
+2025-07-29,EFL Cup,Newport County A.F.C,Barnet F.C,4-2,4,5,2,4,en:2025–26 EFL Cup
+2025-07-31,Europa League,BK Häcken,Anderlecht,4-2,4,4,2,4,en:2025–26 UEFA Europa League qualifying
+2025-08-06,Copa do Brasil,Club Athletico Paranaense,São Paulo FC,3-0,3,3,0,3,en:2025 Copa do Brasil
+2025-08-06,Copa do Brasil,Clube Atlético Mineiro,CR Flamengo,4-3,4,5,3,5,en:2025 Copa do Brasil
+2025-08-12,Champions League,Kairat,Slovan Bratislava,4-3,4,5,3,5,en:2025–26 UEFA Champions League qualifying
+2025-08-12,EFL Cup,AFC Wimbledon,Gillingham F.C,4-2,4,4,2,4,en:2025–26 EFL Cup
+2025-08-12,EFL Cup,Bromley F.C,Ipswich Town F.C,5-4,5,6,4,6,en:2025–26 EFL Cup
+2025-08-12,EFL Cup,Derby County F.C,West Bromwich Albion F.C,3-2,3,5,2,5,en:2025–26 EFL Cup
+2025-08-12,EFL Cup,Rotherham United F.C,Salford City F.C,3-2,3,4,2,5,en:2025–26 EFL Cup
+2025-08-12,EFL Cup,Stoke City F.C,Walsall F.C,4-3,4,5,3,5,en:2025–26 EFL Cup
+2025-08-12,EFL Cup,Wrexham A.F.C,Hull City A.F.C,5-3,5,5,3,4,en:2025–26 EFL Cup
+2025-08-13,EFL Cup,Barnsley F.C,Fleetwood Town F.C,5-4,5,6,4,6,en:2025–26 EFL Cup
+2025-08-13,EFL Cup,Huddersfield Town A.F.C,Leicester City F.C,3-2,3,4,2,5,en:2025–26 EFL Cup
+2025-08-13,EFL Cup,Sheffield Wednesday F.C,Bolton Wanderers F.C,4-2,4,4,2,4,en:2025–26 EFL Cup
+2025-08-14,Europa League,Lincoln Red Imps,Noah,6-5,6,7,5,7,en:2025–26 UEFA Europa League qualifying
+2025-08-14,Europa League,Panathinaikos,Shakhtar Donetsk,4-3,4,6,3,6,en:2025–26 UEFA Europa League qualifying
+2025-08-15,Coppa Italia,Empoli FC,AC Reggiana 1919,3-0,3,4,0,3,en:2025–26 Coppa Italia
+2025-08-16,Coppa Italia,Cagliari Calcio,Virtus Entella,5-4,5,6,4,6,en:2025–26 Coppa Italia
+2025-08-16,Coppa Italia,Palermo FC,US Cremonese,5-4,5,5,4,5,en:2025–26 Coppa Italia
+2025-08-16,DFB-Pokal,FC St. Pauli,FC Eintracht Norderstedt 03,3-2,3,5,2,5,en:2025–26 DFB-Pokal
+2025-08-16,DFB-Pokal,FV Illertissen,1. FC Nürnberg,6-5,6,7,5,7,en:2025–26 DFB-Pokal
+2025-08-17,Coppa Italia,Pisa SC,Cesena FC,2-1,2,5,1,5,en:2025–26 Coppa Italia
+2025-08-18,Coppa Italia,Hellas Verona FC,SS Audace Cerignola,4-2,4,5,2,4,en:2025–26 Coppa Italia
+2025-08-18,Coppa Italia,Spezia Calcio,UC Sampdoria,4-2,4,4,2,4,en:2025–26 Coppa Italia
+2025-08-18,DFB-Pokal,Hertha BSC,SC Preußen Münster,5-3,5,5,3,4,en:2025–26 DFB-Pokal
+2025-08-19,EFL Cup,Burton Albion F.C,Tranmere Rovers F.C,5-4,5,7,4,7,en:2025–26 EFL Cup
+2025-08-19,Libertadores,São Paulo Futebol Clube,Atlético Nacional,4-3,4,5,3,5,es:Anexo:Octavos de final de la Copa Libertadores 2025
+2025-08-19,Sudamericana,Independiente del Valle,Mushuc Runa Sporting Club,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Sudamericana 2025
+2025-08-21,Libertadores,River Plate,Club Libertad,3-1,3,4,1,4,es:Anexo:Octavos de final de la Copa Libertadores 2025
+2025-08-21,Sudamericana,Lanus,Central Cordoba,4-2,4,4,2,4,es:Anexo:Octavos de final de la Copa Sudamericana 2025
+2025-08-26,Champions League,Kairat,Celtic,3-2,3,4,2,5,en:2025–26 UEFA Champions League qualifying
+2025-08-26,DFB-Pokal,VfB Stuttgart,Eintracht Braunschweig,8-7,8,10,7,10,en:2025–26 DFB-Pokal
+2025-08-26,EFL Cup,Huddersfield Town A.F.C,Sunderland A.F.C,6-5,6,6,5,6,en:2025–26 EFL Cup
+2025-08-26,EFL Cup,Sheffield Wednesday F.C,Leeds United F.C,3-0,3,3,0,3,en:2025–26 EFL Cup
+2025-08-26,EFL Cup,Swansea City A.F.C,Plymouth Argyle F.C,5-3,5,5,3,4,en:2025–26 EFL Cup
+2025-08-26,EFL Cup,Wycombe Wanderers F.C,Bromley F.C,5-4,5,7,4,7,en:2025–26 EFL Cup
+2025-08-27,EFL Cup,Grimsby Town F.C,Manchester United F.C,12-11,12,13,11,13,en:2025–26 EFL Cup
+2025-08-28,Copa Argentina,River Plate,Union de Santa Fe,4-3,4,5,3,5,en:2025 Copa Argentina
+2025-09-11,Copa do Brasil,CR Vasco da Gama,Botafogo de Futebol e Regatas,5-3,5,5,3,4,en:2025 Copa do Brasil
+2025-09-16,EFL Cup,Brentford F.C,Aston Villa F.C,4-2,4,4,2,4,en:2025–26 EFL Cup
+2025-09-16,EFL Cup,Crystal Palace F.C,Millwall F.C,4-2,4,4,2,4,en:2025–26 EFL Cup
+2025-09-24,Coppa Italia,Parma Calcio 1913,Spezia Calcio,4-3,4,5,3,5,en:2025–26 Coppa Italia
+2025-09-24,Coppa Italia,Venezia FC,Hellas Verona FC,5-4,5,5,4,5,en:2025–26 Coppa Italia
+2025-09-24,Sudamericana,Independiente del Valle,Once Caldas,5-4,5,6,4,6,es:Copa Sudamericana 2025
+2025-09-25,Libertadores,Clube de Regatas do Flamengo,Estudiantes L.P.,4-2,4,4,2,4,es:Anexo:Cuartos de final de la Copa Libertadores 2025
+2025-10-24,Copa Argentina,Ind. Rivadavia,River Plate,4-3,4,5,3,5,en:2025 Copa Argentina
+2025-10-28,DFB-Pokal,Borussia Dortmund,Eintracht Frankfurt,4-2,4,4,2,4,en:2025–26 DFB-Pokal
+2025-10-28,DFB-Pokal,FC St. Pauli,TSG 1899 Hoffenheim,8-7,8,9,7,9,en:2025–26 DFB-Pokal
+2025-10-28,EFL Cup,Fulham F.C,Wycombe Wanderers F.C,5-4,5,7,4,7,en:2025–26 EFL Cup
+2025-11-01,FA Cup,Brackley Town F.C,Notts County F.C,4-3,4,5,3,5,en:2025–26 FA Cup
+2025-11-01,FA Cup,Newport County A.F.C,Gillingham F.C,4-3,4,5,3,5,en:2025–26 FA Cup
+2025-11-01,FA Cup,Salford City F.C,Lincoln City F.C,4-2,4,4,2,4,en:2025–26 FA Cup
+2025-11-01,FA Cup,Wigan Athletic F.C,Hemel Hempstead Town F.C,5-3,5,5,3,4,en:2025–26 FA Cup
+2025-11-05,Copa Argentina,Ind. Rivadavia,Argentinos Jrs,5-3,5,5,3,4,en:2025 Copa Argentina
+2025-11-22,Sudamericana,Lanus,Clube Atlético Mineiro,5-4,5,7,4,7,es:Copa Sudamericana 2025
+2025-12-03,Copa del Rey,Villarreal CF,CA Antoniano,5-3,5,5,3,4,en:2025–26 Copa del Rey
+2025-12-03,Coppa Italia,SSC Napoli,Cagliari Calcio,9-8,9,10,8,10,en:2025–26 Coppa Italia
+2025-12-03,DFB-Pokal,Holstein Kiel,Hamburger SV,4-2,4,5,2,4,en:2025–26 DFB-Pokal
+2025-12-04,Copa del Rey,RC Celta de Vigo,UE Sant Andreu,7-6,7,7,6,7,en:2025–26 Copa del Rey
+2025-12-06,FA Cup,Cambridge United F.C,Stockport County F.C,5-4,5,5,4,5,en:2025–26 FA Cup
+2025-12-06,FA Cup,Fleetwood Town F.C,Luton Town F.C,4-2,4,4,2,4,en:2025–26 FA Cup
+2025-12-06,FA Cup,Mansfield Town F.C,Accrington Stanley F.C,3-1,3,3,1,4,en:2025–26 FA Cup
+2025-12-06,FA Cup,Wigan Athletic F.C,Barrow A.F.C,4-3,4,4,3,5,en:2025–26 FA Cup
+2025-12-14,Copa do Brasil,CR Vasco da Gama,Fluminense FC,4-3,4,5,3,5,en:2025 Copa do Brasil
+2025-12-14,Copa do Brasil,Sport Club Corinthians Paulista,Cruzeiro Esporte Clube,5-4,5,6,4,6,en:2025 Copa do Brasil
+2025-12-17,Copa del Rey,Albacete Balompié,RC Celta de Vigo,3-0,3,3,0,3,en:2025–26 Copa del Rey
+2025-12-19,Coupe de France,Angers SCO,Les Herbiers VF,6-5,6,8,5,8,en:2025–26 Coupe de France
+2025-12-19,Coupe de France,US Avranches,Stade Brestois 29,5-4,5,5,4,5,en:2025–26 Coupe de France
+2025-12-20,Coupe de France,Istres FC,SA Mérignac (6),6-5,6,7,5,7,en:2025–26 Coupe de France
+2025-12-23,EFL Cup,Arsenal F.C,Crystal Palace F.C,8-7,8,8,7,8,en:2025–26 EFL Cup
+2026-01-03,Selecciones,Malí,Túnez,3-2,3,5,2,5,en:2025 Africa Cup of Nations knockout stage
+2026-01-09,FA Cup,Oxford United F.C,Milton Keynes Dons F.C,4-3,4,4,3,5,en:2025–26 FA Cup
+2026-01-09,FA Cup,Wrexham A.F.C,Nottingham Forest F.C,4-3,4,5,3,5,en:2025–26 FA Cup
+2026-01-10,Coupe de France,Stade de Reims,Le Puy Foot 43 Auvergne,3-0,3,4,0,3,en:2025–26 Coupe de France
+2026-01-10,Coupe de France,Toulouse FC,Angers SCO,6-5,6,7,5,7,en:2025–26 Coupe de France
+2026-01-10,FA Cup,Newcastle United F.C,AFC Bournemouth,7-6,7,9,6,9,en:2025–26 FA Cup
+2026-01-10,FA Cup,Sunderland A.F.C,Everton F.C,3-0,3,3,0,3,en:2025–26 FA Cup
+2026-01-11,Coupe de France,Le Mans FC,AS Nancy Lorraine,4-1,4,4,1,3,en:2025–26 Coupe de France
+2026-01-11,Coupe de France,OGC Nice,FC Nantes,5-3,5,5,3,4,en:2025–26 Coupe de France
+2026-01-11,FA Cup,Hull City A.F.C,Blackburn Rovers F.C,4-3,4,5,3,5,en:2025–26 FA Cup
+2026-01-11,FA Cup,West Bromwich Albion F.C,Swansea City A.F.C,6-5,6,7,5,7,en:2025–26 FA Cup
+2026-01-13,Copa del Rey,Real Sociedad,CA Osasuna,4-3,4,5,3,5,en:2025–26 Copa del Rey
+2026-01-14,Selecciones,Marruecos,Nigeria,4-2,4,5,2,4,en:2025 Africa Cup of Nations knockout stage
+2026-01-17,Selecciones,Nigeria,Egipto,4-2,4,5,2,4,en:2025 Africa Cup of Nations knockout stage
+2026-01-21,Copa Argentina,Club Ferrocarril Midland,Argentinos Jrs,6-5,6,8,5,8,en:2026 Copa Argentina
+2026-02-05,Copa Argentina,Barracas Central,Temperley,4-3,4,4,3,5,en:2026 Copa Argentina
+2026-02-10,Coppa Italia,Como 1907,SSC Napoli,7-6,7,8,6,8,en:2025–26 Coppa Italia
+2026-02-10,DFB-Pokal,SC Freiburg,Hertha BSC,5-4,5,6,4,6,en:2025–26 DFB-Pokal
+2026-02-10,Libertadores,Deportivo Táchira,The Strongest,5-3,5,5,3,4,en:2026 Copa Libertadores qualifying stages
+2026-02-10,Libertadores,Deportivo Táchira Fútbol Club,Club The Strongest,5-3,5,5,3,4,es:Anexo:Fase 1 de la Copa Libertadores 2026
+2026-02-11,Copa Argentina,Gimnasia y Esgrima de Jujuy,Central Cordoba,5-4,5,5,4,5,en:2026 Copa Argentina
+2026-02-11,Coppa Italia,SS Lazio,Bologna FC 1909,4-1,4,4,1,3,en:2025–26 Coppa Italia
+2026-02-12,Libertadores,Club Atlético Juventud (Las Piedras),Club Deportivo Universidad Católica (Ecuador),4-3,4,5,3,5,es:Anexo:Fase 1 de la Copa Libertadores 2026
+2026-02-12,Libertadores,Juventud,Universidad Católica,4-3,4,5,3,5,en:2026 Copa Libertadores qualifying stages
+2026-02-15,FA Cup,Leeds United F.C,Birmingham City F.C,4-2,4,4,2,4,en:2025–26 FA Cup
+2026-02-24,Libertadores,Club Sporting Cristal,Club Sportivo 2 de Mayo,5-4,5,6,4,6,es:Anexo:Fase 2 de la Copa Libertadores 2026
+2026-02-24,Libertadores,Sporting Cristal,2 de Mayo,5-4,5,6,4,6,en:2026 Copa Libertadores qualifying stages
+2026-02-25,Libertadores,Barcelona,Argentinos Jrs,5-4,5,7,4,7,en:2026 Copa Libertadores qualifying stages
+2026-02-25,Libertadores,Club Deportivo O'Higgins,Esporte Clube Bahia,4-3,4,5,3,5,es:Anexo:Fase 2 de la Copa Libertadores 2026
+2026-02-25,Libertadores,O'Higgins,Bahia,4-3,4,5,3,5,en:2026 Copa Libertadores qualifying stages
+2026-02-26,Europa League,Panathinaikos,Viktoria Plzeň,4-3,4,5,3,5,en:2025–26 UEFA Europa League knockout phase
+2026-02-26,Libertadores,Deportes Tolima,Deportivo Táchira,3-0,3,4,0,3,en:2026 Copa Libertadores qualifying stages
+2026-03-03,Sudamericana,Academia Puerto Cabello Club de Fútbol,Monagas Sport Club,5-3,5,5,3,4,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-03,Sudamericana,Audax Italiano,Club de Deportes Cobresal,3-2,3,4,2,5,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-03,Sudamericana,Club Independiente Petrolero,Club Deportivo Socio Cultural Guabirá,3-2,3,4,2,5,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-04,Coupe de France,OGC Nice,FC Lorient,6-5,6,8,5,8,en:2025–26 Coupe de France
+2026-03-04,Coupe de France,Toulouse FC,Olympique de Marseille,4-3,4,5,3,5,en:2025–26 Coupe de France
+2026-03-04,Sudamericana,Caracas Fútbol Club,Metropolitanos Fútbol Club,4-3,4,5,3,5,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-05,Coupe de France,RC Lens,Olympique Lyonnais,5-4,5,5,4,5,en:2025–26 Coupe de France
+2026-03-05,Sudamericana,Club Cienciano,Foot Ball Club Melgar,5-4,5,5,4,5,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-05,Sudamericana,Recoleta Football Club,Club Nacional (Paraguay),5-4,5,6,4,6,es:Anexo:Primera fase de la Copa Sudamericana 2026
+2026-03-09,FA Cup,West Ham United F.C,Brentford F.C,5-3,5,5,3,4,en:2025–26 FA Cup
+2026-03-11,Libertadores,Club Sporting Cristal,Carabobo Fútbol Club,3-2,3,5,2,5,es:Anexo:Fase 3 de la Copa Libertadores 2026
+2026-03-11,Libertadores,Sporting Cristal,Carabobo,3-2,3,5,2,5,en:2026 Copa Libertadores qualifying stages
+2026-03-19,Europa League,Nottingham Forest,Midtjylland,3-0,3,3,0,3,en:2025–26 UEFA Europa League knockout phase
+2026-04-05,FA Cup,Leeds United F.C,West Ham United F.C,4-2,4,5,2,4,en:2025–26 FA Cup
+2026-04-07,Copa Argentina,San Martin T.,Estudiantes Rio Cuarto,4-3,4,4,3,5,en:2026 Copa Argentina
+2026-04-15,Copa Argentina,Gimnasia y Tiro,Gimnasia Mendoza,4-3,4,7,3,7,en:2026 Copa Argentina
+2026-04-15,Copa Argentina,Gimnasia y Tiro (S),Gimnasia y Esgrima (M),4-3,4,7,3,7,es:Anexo:Treintaidosavos de final de la Copa Argentina 2026
+2026-04-22,Coppa Italia,SS Lazio,Atalanta BC,2-1,2,4,1,5,en:2025–26 Coppa Italia
+2026-05-08,Copa Argentina,Banfield,San Martin T.,5-4,5,5,4,5,en:2026 Copa Argentina
+2026-05-13,Copa Argentina,Platense,San Martin S.J.,4-3,4,4,3,5,en:2026 Copa Argentina
+2026-05-13,Copa do Brasil,Clube Atlético Mineiro,Ceará Sporting Club,4-2,4,5,2,4,en:2026 Copa do Brasil
+2026-05-14,Copa do Brasil,Club Athletico Paranaense,Atlético Clube Goianiense,4-1,4,4,1,3,en:2026 Copa do Brasil
+2026-05-30,Copa Argentina,Belgrano,Gimnasia y Esgrima de Jujuy,4-2,4,4,2,4,en:2026 Copa Argentina
+2026-07-17,Copa Argentina,Dep. Riestra,San Lorenzo,5-4,5,5,4,5,en:2026 Copa Argentina
+2026-07-30,Sudamericana,Boca Juniors,Club Deportivo O'Higgins,4-3,4,5,3,5,es:Anexo:Eliminatoria de octavos de final de la Copa Sudamericana 2026
+2026-08-18,Copa Argentina,Banfield,Club Ferrocarril Midland,4-3,4,5,3,5,en:2026 Copa Argentina
+2026-08-18,Copa Argentina,Dep. Riestra,Gimnasia L.P.,4-2,4,4,2,4,en:2026 Copa Argentina
+2026-08-18,Libertadores,Fluminense Football Club,Ind. Rivadavia,5-4,5,6,4,6,es:Anexo:Octavos de final de la Copa Libertadores 2026
+2026-08-19,Libertadores,Platense,Coquimbo Unido,7-6,7,7,6,7,es:Anexo:Octavos de final de la Copa Libertadores 2026
+2026-08-20,Libertadores,Liga Deportiva Universitaria de Quito,Mirassol Futebol Clube,5-4,5,5,4,5,es:Anexo:Octavos de final de la Copa Libertadores 2026
+2026-08-26,Sudamericana,Club Independiente Santa Fe,River Plate,8-7,8,11,7,11,es:Copa Sudamericana 2026
+2026-08-27,Copa Argentina,Platense,Instituto,3-1,3,3,1,4,en:2026 Copa Argentina
+2026-09-02,Copa Argentina,Boca Juniors,Velez Sarsfield,4-3,4,5,3,5,en:2026 Copa Argentina
+2026-09-09,Copa Argentina,Banfield,Dep. Riestra,7-6,7,7,6,7,en:2026 Copa Argentina
+2026-09-16,Copa Argentina,Atl. Tucuman,Ind. Rivadavia,3-2,3,4,2,5,en:2026 Copa Argentina
+2026-09-16,Libertadores,Sociedade Esportiva Palmeiras,Liga Deportiva Universitaria de Quito,4-3,4,5,3,5,es:Anexo:Cuartos de final de la Copa Libertadores 2026
+2026-09-16,Sudamericana,Clube Atlético Mineiro,Santos Futebol Clube,3-1,3,4,1,4,es:Anexo:Cuartos de final de la Copa Sudamericana 2026
+2026-10-21,Libertadores,Sociedade Esportiva Palmeiras,Fluminense Football Club,5-3,5,5,3,4,es:Copa Libertadores 2026
+2026-10-22,Libertadores,Estudiantes L.P.,Clube de Regatas do Flamengo,3-2,3,4,2,5,es:Copa Libertadores 2026
+2026-10-28,Copa Argentina,Platense,Atl. Tucuman,5-4,5,5,4,5,en:2026 Copa Argentina
+2026-11-08,Copa do Brasil,SE Palmeiras,CR Vasco da Gama,5-4,5,6,4,6,en:2026 Copa do Brasil

@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, deque
 import csv
-from datetime import datetime
+from datetime import datetime, timedelta
 import hashlib
 import html
 import json
@@ -200,6 +200,13 @@ EXTRA_ALIASES: dict[str, str] = {
     "union sf": "Union de Santa Fe",
     "club atletico velez sarsfield": "Velez Sarsfield",
     "velez sarsfield": "Velez Sarsfield",
+    "talleres c": "Talleres Cordoba",
+    "club atletico talleres c": "Talleres Cordoba",
+    "gimnasia y esgrima lp": "Gimnasia L.P.",
+    "gimnasia y esgrima l p": "Gimnasia L.P.",
+    "gimnasia y esgrima de la plata lp": "Gimnasia L.P.",
+    "union de santafe": "Union de Santa Fe",
+    "rosariocentral": "Rosario Central",
 }
 
 FIFA_PAISES = {
@@ -241,18 +248,27 @@ MESES = {
 }
 
 # Claves de plantilla (normalizadas con norm_key)
-K_TEAM1 = {"team1", "local", "equipo1", "home", "equipolocal"}
-K_TEAM2 = {"team2", "visitante", "visita", "equipo2", "away", "equipovisitante"}
+K_TEAM1 = {"team1", "local", "equipo1", "home", "equipolocal", "equipoa", "eq1"}
+K_TEAM2 = {"team2", "visitante", "visita", "equipo2", "away", "equipovisitante", "equipob", "eq2"}
 K_DATE = {"date", "fecha", "data"}
 K_SCORE = {"score", "resultado", "marcador"}
 K_PEN_SCORE = {
-    "penaltyscore", "penaltiesscore", "penaltis", "penales", "resultadopenaltis",
-    "penaltisresultado", "marcadorpenaltis", "resultadopenales", "penalesresultado",
-    "marcadorpenales", "penscore", "desempate", "tanda", "tandadepenaltis",
-    "tandadepenales", "penaltiesresult", "penaltyshootout", "pen",
+    "penaltyscore", "penaltiesscore", "penaltis", "penales", "penalti",
+    "resultadopenaltis", "resultadopenalti", "resultadopenales", "resultadopenal",
+    "resultadodelospenaltis", "resultadodelospenales",
+    "penaltisresultado", "penaltiresultado", "penalesresultado",
+    "marcadorpenaltis", "marcadorpenalti", "marcadorpenales",
+    "penscore", "desempate", "tanda", "tandadepenaltis", "tandadepenales",
+    "tandapenaltis", "tandapenales", "penaltiesresult", "penaltyshootout", "pen",
 }
-K_PEN1 = {"penalties1", "penaltis1", "penales1", "penaltieshome", "penaltislocal", "penaleslocal"}
-K_PEN2 = {"penalties2", "penaltis2", "penales2", "penaltiesaway", "penaltisvisita", "penalesvisita", "penaltisvisitante"}
+K_PEN1 = {
+    "penalties1", "penaltis1", "penales1", "penalti1",
+    "penaltieshome", "penaltislocal", "penaleslocal", "penaltisl",
+}
+K_PEN2 = {
+    "penalties2", "penaltis2", "penales2", "penalti2",
+    "penaltiesaway", "penaltisvisita", "penalesvisita", "penaltisvisitante", "penaltisv",
+}
 
 DROP_TEMPLATES = {
     "flagicon", "flag", "bandera", "bandera2", "banderaicono", "flagdeco",
@@ -294,6 +310,8 @@ def cargar_mapa_canon() -> tuple[dict[str, str], set[str]]:
         for k, v in EXTRA_ALIASES.items():
             if v in eq_canon:
                 mapa[norm_club(k)] = v
+    for k, v in list(mapa.items()):
+        mapa["__nk__" + norm_key(k)] = v
     return mapa, eq_canon
 
 
@@ -669,26 +687,46 @@ def parse_year_span(title: str) -> tuple[int | None, int | None]:
     return None, None
 
 
+MES_NUM_ES = {
+    1: "enero", 2: "febrero", 3: "marzo", 4: "abril",
+    5: "mayo", 6: "junio", 7: "julio", 8: "agosto",
+    9: "septiembre", 10: "octubre", 11: "noviembre", 12: "diciembre",
+}
+
+
 def extraer_fecha(raw: str, y_span: tuple[int | None, int | None]) -> str | None:
     t = html.unescape(str(raw or ""))
-    # Convertir plantillas de fecha ANTES de limpiar
+
     def repl_dt(m: re.Match) -> str:
         parts = [p.strip() for p in m.group(1).split("|")]
         tn = norm_key(parts[0])
-        if tn == "fecha" and len(parts) >= 4:
-            return f"{parts[1]} de {parts[2]} de {parts[3]}"
-        if tn in ("startdate", "startdateandage", "dts") and len(parts) >= 4:
+        if tn == "fecha":
+            pos = [p for p in parts[1:] if "=" not in p]
+            if len(pos) >= 2 and pos[0].isdigit():
+                dd = int(pos[0])
+                mm_raw = pos[1].strip()
+                mm = int(mm_raw) if mm_raw.isdigit() else MESES.get(norm_club(mm_raw), 0)
+                yy_raw = pos[2].strip() if len(pos) >= 3 else ""
+                if 1 <= mm <= 12 and 1 <= dd <= 31:
+                    if yy_raw.isdigit() and 1970 <= int(yy_raw) <= 2027:
+                        return f"{int(yy_raw):04d}-{mm:02d}-{dd:02d}"
+                    return f"{dd} de {MES_NUM_ES[mm]}"
+            if len(pos) >= 3:
+                return f"{pos[0]} de {pos[1]} de {pos[2]}"
+        if tn in ("startdate", "startdateandage", "dts", "fechadeinicio") and len(parts) >= 4:
             nums = [p for p in parts[1:] if p.isdigit()]
             if len(nums) >= 3:
                 return f"{nums[0]}-{int(nums[1]):02d}-{int(nums[2]):02d}"
-        if tn in ("date",) and len(parts) >= 2:
+        if tn == "date" and len(parts) >= 2:
             return parts[1]
         return " "
+
     t = re.sub(r"\{\{([^{}]+)\}\}", repl_dt, t)
     t = strip_refs_html(t)
     t = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", t)
     t = re.sub(r"\[\[([^\]]+)\]\]", r"\1", t)
-    t = t.replace("'''", "").replace("''", "").replace("1.º", "1").replace("1°", "1").replace("º", "")
+    t = t.replace("'" * 3, "").replace("'" * 2, "")
+    t = t.replace("1.\u00ba", "1").replace("1\u00b0", "1").replace("\u00ba", "")
     t = re.sub(r"\s+", " ", t).strip()
 
     y1, y2 = y_span
@@ -746,6 +784,7 @@ def extraer_fecha(raw: str, y_span: tuple[int | None, int | None]) -> str | None
     return None
 
 
+
 def validar_marcador_penales(p1: int, p2: int, estricto: bool) -> bool:
     if p1 == p2 or p1 < 0 or p2 < 0:
         return False
@@ -763,15 +802,15 @@ def limpiar_texto_score(raw: str) -> str:
     t = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", t)
     t = re.sub(r"\[\[([^\]]+)\]\]", r"\1", t)
     t = t.replace("'''", "").replace("''", "")
-    t = t.replace("–", "-").replace("—", "-").replace("−", "-").replace("–", "-")
+    t = t.replace("\u2013", "-").replace("\u2014", "-").replace("\u2212", "-").replace("\u2010", "-")
     return re.sub(r"\s+", " ", t).strip()
 
 
 def contar_tanda_individual(raw_p1: str, raw_p2: str) -> tuple[int, int] | None:
     if not (raw_p1 and raw_p2):
         return None
-    pat_g = re.compile(r"\{\{\s*(?:pengoal|penagol|penal\s*gol|penal\s*convertido|penal\s*anotado)\b", re.I)
-    pat_m = re.compile(r"\{\{\s*(?:penmiss|penafallo|penal\s*fallado|penal\s*errado|penal\s*atajado)\b", re.I)
+    pat_g = re.compile(r"\{\{\s*(?:pengol|pengoal|penagol|penal\s*gol|penal\s*convertido|penal\s*anotado|gol\s*penal|penalti\s*\|\s*(?:gol|si|s\xed|ok|1))\b", re.I)
+    pat_m = re.compile(r"\{\{\s*(?:penfallo|penmiss|penafallo|penal\s*fallado|penal\s*errado|penal\s*atajado|fallo\s*penal|penalti\s*\|\s*(?:fallo|no|x|0|atajado))\b", re.I)
     g1, m1 = len(pat_g.findall(raw_p1)), len(pat_m.findall(raw_p1))
     g2, m2 = len(pat_g.findall(raw_p2)), len(pat_m.findall(raw_p2))
     if (g1 + m1) >= 3 and (g2 + m2) >= 3 and validar_marcador_penales(g1, g2, estricto=False):
@@ -894,6 +933,26 @@ def extraer_subpaginas(wtxt: str, lang: str, seed_title: str, categoria: str) ->
     return out
 
 
+def existe_cerca(idx_pair: dict[frozenset[str], set[str]], pair: frozenset[str], f_iso: str) -> bool:
+    fechas = idx_pair.get(pair)
+    if not fechas:
+        return False
+    if f_iso in fechas:
+        return True
+    try:
+        dt = datetime.strptime(f_iso[:10], "%Y-%m-%d")
+    except ValueError:
+        return False
+    return (
+        (dt - timedelta(days=1)).strftime("%Y-%m-%d") in fechas
+        or (dt + timedelta(days=1)).strftime("%Y-%m-%d") in fechas
+    )
+
+
+def registrar_cerca(idx_pair: dict[frozenset[str], set[str]], pair: frozenset[str], f_iso: str) -> None:
+    idx_pair.setdefault(pair, set()).add(f_iso[:10])
+
+
 def parsear_pagina(wtxt: str, title: str, lang: str, categoria: str) -> tuple[list[dict], dict[str, int]]:
     clean = pre_limpiar_wiki(wtxt)
     y_span = parse_year_span(title)
@@ -976,7 +1035,60 @@ def canon_arg(nombre: str, mapa: dict[str, str], eq_canon: set[str]) -> tuple[st
     n2 = mapa.get(norm_eq(nombre))
     if n2 and n2 in eq_canon:
         return n2, True
+    n3 = mapa.get("__nk__" + norm_key(nombre))
+    if n3 and n3 in eq_canon:
+        return n3, True
     return nombre, False
+
+
+
+def _dt_ordinal(f_iso: str) -> int | None:
+    try:
+        return datetime.strptime(str(f_iso)[:10], "%Y-%m-%d").toordinal()
+    except ValueError:
+        return None
+
+
+def _mismo_partido(a: dict, b: dict) -> bool:
+    ag, ap = norm_key(a.get("ganador") or ""), norm_key(a.get("perdedor") or "")
+    bg, bp = norm_key(b.get("ganador") or ""), norm_key(b.get("perdedor") or "")
+    if ag and ap and {ag, ap} == {bg, bp}:
+        return True
+    mismo_lado = (ag and ag == bg) or (ap and ap == bp)
+    if not mismo_lado:
+        return False
+    return (str(a.get("marcador") or "") == str(b.get("marcador") or "")) or (
+        str(a.get("torneo") or "") == str(b.get("torneo") or "")
+    )
+
+
+def _calidad_tanda(r: dict, eq_canon: set[str]) -> tuple[int, int, int]:
+    n_canon = (1 if r.get("ganador") in eq_canon else 0) + (1 if r.get("perdedor") in eq_canon else 0)
+    en_pref = 1 if str(r.get("fuente") or "").startswith("en:") else 0
+    return (n_canon, en_pref, -(len(str(r.get("ganador") or "")) + len(str(r.get("perdedor") or ""))))
+
+
+def deduplicar_tandas(registros: list[dict], eq_canon: set[str]) -> list[dict]:
+    ordenados = sorted(registros, key=lambda r: _calidad_tanda(r, eq_canon), reverse=True)
+    por_ord: dict[int, list[dict]] = {}
+    out: list[dict] = []
+    for r in ordenados:
+        od = _dt_ordinal(str(r.get("fecha") or ""))
+        if od is None:
+            continue
+        dup = False
+        for d in (od - 1, od, od + 1):
+            for prev in por_ord.get(d, ()):
+                if _mismo_partido(r, prev):
+                    dup = True
+                    break
+            if dup:
+                break
+        if dup:
+            continue
+        por_ord.setdefault(od, []).append(r)
+        out.append(r)
+    return out
 
 
 def fusionar_tandas_arg(tandas_arg: list[dict], mapa: dict[str, str], eq_canon: set[str]) -> tuple[int, int]:
@@ -994,38 +1106,45 @@ def fusionar_tandas_arg(tandas_arg: list[dict], mapa: dict[str, str], eq_canon: 
         except Exception:
             pass
 
-    lista: list[dict] = raw_doc["tandas"]
-    vistos: set[tuple[str, frozenset[str]]] = set()
-    for x in lista:
+    previos: list[dict] = []
+    for x in raw_doc["tandas"]:
         if not isinstance(x, dict):
             continue
-        f_s = str(x.get("fecha") or "")[:10]
-        g, _ = canon_arg(str(x.get("ganador") or ""), mapa, eq_canon)
-        p, _ = canon_arg(str(x.get("perdedor") or ""), mapa, eq_canon)
-        if f_s and g and p:
-            vistos.add((f_s, frozenset({norm_club(g), norm_club(p)})))
+        cg, _ = canon_arg(str(x.get("ganador") or ""), mapa, eq_canon)
+        cp, _ = canon_arg(str(x.get("perdedor") or ""), mapa, eq_canon)
+        previos.append({
+            "fecha": str(x.get("fecha") or "")[:10],
+            "torneo": str(x.get("torneo") or ""),
+            "ganador": cg,
+            "perdedor": cp,
+            "marcador": str(x.get("marcador") or ""),
+            "fuente": "",
+        })
 
-    agregadas = 0
-    for r in tandas_arg:
-        firma = (r["fecha"], frozenset({norm_club(r["ganador"]), norm_club(r["perdedor"])}))
-        if firma in vistos:
-            continue
-        vistos.add(firma)
-        lista.append({
+    prev_limpios = deduplicar_tandas(previos, eq_canon)
+    eliminados_prev = len(previos) - len(prev_limpios)
+    combinados = deduplicar_tandas(prev_limpios + list(tandas_arg), eq_canon)
+    nuevas = max(0, len(combinados) - len(prev_limpios))
+
+    lista_out = [
+        {
             "fecha": r["fecha"],
             "torneo": r["torneo"],
             "ganador": r["ganador"],
             "perdedor": r["perdedor"],
             "marcador": r["marcador"],
-        })
-        agregadas += 1
-
-    lista.sort(key=lambda x: (str(x.get("fecha") or ""), str(x.get("ganador") or "").lower()))
+        }
+        for r in combinados
+    ]
+    lista_out.sort(key=lambda x: (x["fecha"], x["ganador"].lower()))
+    raw_doc["tandas"] = lista_out
     P_OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     tmp = P_OUT_JSON.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(raw_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(P_OUT_JSON)
-    return agregadas, len(lista)
+    print(f"  [LIMPIEZA JSON] previos={len(previos)} | dup_eliminados={eliminados_prev} | nuevas={nuevas} | total={len(lista_out)}")
+    return nuevas, len(lista_out)
+
 
 
 def main() -> None:
@@ -1048,6 +1167,8 @@ def main() -> None:
     tot_stats = Counter()
     por_cat = Counter()
     tandas_dedup: dict[tuple[str, frozenset[str]], dict] = {}
+    idx_dedup: dict[frozenset[str], set[str]] = {}
+    por_lang = Counter()
     paginas_ok = 0
     paginas_miss = 0
     paginas_proc = 0
@@ -1091,9 +1212,7 @@ def main() -> None:
                     cg, ok_g = canon_arg(r["ganador"], mapa, eq_canon)
                     cp, ok_p = canon_arg(r["perdedor"], mapa, eq_canon)
                     es_arg = ok_g or ok_p
-                    firma = (r["fecha"], frozenset({norm_club(cg), norm_club(cp)}))
-                    if firma in tandas_dedup:
-                        continue
+                    firma = (len(tandas_dedup), frozenset())
                     rec_out = {
                         "fecha": r["fecha"],
                         "torneo": r["torneo"],
@@ -1105,6 +1224,7 @@ def main() -> None:
                     }
                     tandas_dedup[firma] = rec_out
                     por_cat[r["torneo"]] += 1
+                    por_lang[lang] += 1
 
                 if depth == 0:
                     subs = extraer_subpaginas(wtxt, lang, real_t, cat)
@@ -1119,7 +1239,12 @@ def main() -> None:
                     f"| tandas_unicas={len(tandas_dedup)}"
                 )
 
-    todas = sorted(tandas_dedup.values(), key=lambda x: (x["fecha"], x["torneo"], x["ganador"].lower()))
+    brutas_n = len(tandas_dedup)
+    todas = deduplicar_tandas(list(tandas_dedup.values()), eq_canon)
+    todas.sort(key=lambda x: (x["fecha"], x["torneo"], x["ganador"].lower()))
+    por_cat = Counter(r["torneo"] for r in todas)
+    por_lang = Counter(r["fuente"].split(":", 1)[0] for r in todas)
+    print(f"  [DEDUP] brutas={brutas_n} -> unicas={len(todas)} (duplicados ES/EN eliminados={brutas_n - len(todas)})")
     if not todas:
         print("[WIKI] No se extrajeron tandas. Revisa red o el cache.")
         sys.exit(1)
@@ -1143,6 +1268,7 @@ def main() -> None:
     )
     print(f"  Tandas UNICAS totales -> {P_OUT_CSV}: {len(todas)} ({todas[0]['fecha']} -> {todas[-1]['fecha']})")
     print(f"  Tandas con clubes ARG -> nuevas={nuevas_arg} | total en {P_OUT_JSON.name}={total_arg_json}")
+    print("  Por idioma: ES=%d | EN=%d" % (por_lang["es"], por_lang["en"]))
     print("\n  Por competencia:")
     for cat, cnt in por_cat.most_common():
         print(f"    - {cat:<20} {cnt}")
@@ -1158,6 +1284,11 @@ def main() -> None:
             if r["perdedor"] in eq_canon:
                 cnt_arg[r["perdedor"]] += 1
                 l_arg[r["perdedor"]] += 1
+        print("\n  Clubes clave:")
+        for clv in ("Boca Juniors", "River Plate", "Racing Club", "Independiente", "San Lorenzo", "Huracan", "Rosario Central", "Newells Old Boys"):
+            tot_c = cnt_arg[clv]
+            gv, pd_ = w_arg[clv], l_arg[clv]
+            print(f"    - {clv:<22} {gv:>2}G - {pd_:>2}P ({100*gv/max(1,tot_c):5.1f}% | n={tot_c})")
         print("\n  Top 15 clubes ARG por tandas encontradas:")
         for club, tot in cnt_arg.most_common(15):
             gv, pd_ = w_arg[club], l_arg[club]

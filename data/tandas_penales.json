@@ -9,6 +9,118 @@
   },
   "tandas": [
     {
+      "fecha": "2000-05-09",
+      "torneo": "Libertadores",
+      "ganador": "Sport Club Corinthians Paulista",
+      "perdedor": "Rosario Central",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2000-06-21",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Sociedade Esportiva Palmeiras",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2001-05-29",
+      "torneo": "Libertadores",
+      "ganador": "Rosario Central",
+      "perdedor": "América de Cali",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2001-06-13",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Sociedade Esportiva Palmeiras",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2001-06-28",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club de Fútbol Cruz Azul",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2002-10-23",
+      "torneo": "Sudamericana",
+      "ganador": "San Lorenzo",
+      "perdedor": "Racing Club",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2003-05-13",
+      "torneo": "Libertadores",
+      "ganador": "América de Cali",
+      "perdedor": "Racing Club",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2003-12-03",
+      "torneo": "Sudamericana",
+      "ganador": "River Plate",
+      "perdedor": "São Paulo Futebol Clube",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2004-04-28",
+      "torneo": "Libertadores",
+      "ganador": "Associação Desportiva São Caetano",
+      "perdedor": "Independiente",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2004-05-11",
+      "torneo": "Libertadores",
+      "ganador": "River Plate",
+      "perdedor": "Club Santos Laguna",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2004-05-12",
+      "torneo": "Libertadores",
+      "ganador": "São Paulo Futebol Clube",
+      "perdedor": "Rosario Central",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2004-05-25",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Associação Desportiva São Caetano",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2004-06-17",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "River Plate",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2004-07-01",
+      "torneo": "Libertadores",
+      "ganador": "Once Caldas",
+      "perdedor": "Boca Juniors",
+      "marcador": "2-0"
+    },
+    {
+      "fecha": "2004-09-29",
+      "torneo": "Sudamericana",
+      "ganador": "Boca Juniors",
+      "perdedor": "San Lorenzo",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2004-11-10",
+      "torneo": "Sudamericana",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club Cerro Porteño",
+      "marcador": "8-7"
+    },
+    {
       "fecha": "2005-12-18",
       "torneo": "Sudamericana",
       "ganador": "Boca Juniors",
@@ -16,11 +128,39 @@
       "marcador": "4-3"
     },
     {
+      "fecha": "2006-07-19",
+      "torneo": "Libertadores",
+      "ganador": "São Paulo Futebol Clube",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2006-10-12",
+      "torneo": "Sudamericana",
+      "ganador": "Club Nacional de Football",
+      "perdedor": "Boca Juniors",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2007-11-14",
+      "torneo": "Sudamericana",
+      "ganador": "Arsenal Sarandi",
+      "perdedor": "River Plate",
+      "marcador": "4-2"
+    },
+    {
       "fecha": "2008-05-22",
       "torneo": "Libertadores",
       "ganador": "LDU Quito",
       "perdedor": "San Lorenzo",
       "marcador": "5-3"
+    },
+    {
+      "fecha": "2009-11-04",
+      "torneo": "Sudamericana",
+      "ganador": "Club Atlético River Plate (Uruguay)",
+      "perdedor": "San Lorenzo",
+      "marcador": "7-6"
     },
     {
       "fecha": "2010-02-09",
@@ -44,6 +184,139 @@
       "marcador": "5-3"
     },
     {
+      "fecha": "2011-10-20",
+      "torneo": "Sudamericana",
+      "ganador": "Club Universitario de Deportes",
+      "perdedor": "Godoy Cruz",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2011-11-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Aldosivi",
+      "perdedor": "Ind. Rivadavia",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2011-11-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Atlanta",
+      "perdedor": "All Boys",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2011-11-24",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Sportivo Italiano",
+      "perdedor": "Godoy Cruz",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2011-11-29",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Newells Old Boys",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2011-11-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Rafaela",
+      "perdedor": "Club Ferro Carril Oeste",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2011-11-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Excursionistas",
+      "perdedor": "Huracan",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2011-12-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Quilmes",
+      "perdedor": "Dep. Riestra",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2012-02-02",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club Deportivo Santamarina",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2012-02-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Barracas Central",
+      "perdedor": "Lanus",
+      "marcador": "8-7"
+    },
+    {
+      "fecha": "2012-03-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Social y Deportivo Merlo",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2012-03-14",
+      "torneo": "Copa Argentina",
+      "ganador": "San Lorenzo",
+      "perdedor": "Chacarita Juniors",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2012-03-20",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Tucuman",
+      "perdedor": "Club Sportivo Italiano",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2012-03-20",
+      "torneo": "Copa Argentina",
+      "ganador": "Tigre",
+      "perdedor": "Gimnasia L.P.",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2012-03-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Olimpo Bahia Blanca",
+      "perdedor": "Club Atlético Excursionistas",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2012-03-29",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2012-04-12",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Tucuman",
+      "perdedor": "Atl. Rafaela",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2012-04-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Olimpo Bahia Blanca",
+      "marcador": "11-10"
+    },
+    {
+      "fecha": "2012-05-02",
+      "torneo": "Copa Argentina",
+      "ganador": "San Lorenzo",
+      "perdedor": "Barracas Central",
+      "marcador": "5-4"
+    },
+    {
       "fecha": "2012-05-09",
       "torneo": "Libertadores",
       "ganador": "CR Vasco da Gama",
@@ -55,6 +328,13 @@
       "torneo": "Libertadores",
       "ganador": "Santos FC",
       "perdedor": "Velez Sarsfield",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2012-05-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Rosario Central",
       "marcador": "4-2"
     },
     {
@@ -72,10 +352,437 @@
       "marcador": "3-2"
     },
     {
+      "fecha": "2014-04-16",
+      "torneo": "Copa Argentina",
+      "ganador": "Defensa y Justicia",
+      "perdedor": "Club Atlético Brown",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2014-04-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Juventud Unida Universitario",
+      "perdedor": "Union de Santa Fe",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2014-04-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Instituto",
+      "perdedor": "Patronato",
+      "marcador": "5-4"
+    },
+    {
       "fecha": "2014-04-30",
       "torneo": "Libertadores",
       "ganador": "San Lorenzo",
       "perdedor": "Grêmio Foot-Ball Porto Alegrense",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2014-05-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Huracan",
+      "perdedor": "Crucero del Norte",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2014-07-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Rafaela",
+      "perdedor": "Olimpo Bahia Blanca",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2014-07-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Defensa y Justicia",
+      "perdedor": "Godoy Cruz",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2014-07-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "Gimnasia L.P.",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2014-07-27",
+      "torneo": "Copa Argentina",
+      "ganador": "River Plate",
+      "perdedor": "Club Ferro Carril Oeste",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2014-07-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Tigre",
+      "perdedor": "All Boys",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2014-08-20",
+      "torneo": "Copa Argentina",
+      "ganador": "River Plate",
+      "perdedor": "Colon Santa Fe",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2014-09-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Huracan",
+      "perdedor": "Banfield",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2014-10-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Huracan",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2014-10-09",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "River Plate",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2014-10-16",
+      "torneo": "Copa Argentina",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "Estudiantes de Caseros",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2014-10-22",
+      "torneo": "Sudamericana",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Club Atlético Peñarol",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2014-10-23",
+      "torneo": "Sudamericana",
+      "ganador": "Boca Juniors",
+      "perdedor": "Deportivo Capiatá",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2014-11-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Huracan",
+      "perdedor": "Rosario Central",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2015-03-19",
+      "torneo": "Copa Argentina",
+      "ganador": "Temperley",
+      "perdedor": "Patronato",
+      "marcador": "2-0"
+    },
+    {
+      "fecha": "2015-04-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atletico Atlanta",
+      "perdedor": "Olimpo Bahia Blanca",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2015-04-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Instituto",
+      "perdedor": "Belgrano",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2015-04-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Independiente",
+      "perdedor": "Alianza Coronel Moldes",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2015-05-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Rafaela",
+      "perdedor": "Club Social y Deportivo Flandria",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2015-05-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Acassuso",
+      "perdedor": "Colon Santa Fe",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2015-06-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Comunicaciones (Buenos Aires)",
+      "perdedor": "Aldosivi",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2015-06-11",
+      "torneo": "Copa Argentina",
+      "ganador": "San Martin S.J.",
+      "perdedor": "Club Atlético Estudiantes",
+      "marcador": "7-6"
+    },
+    {
+      "fecha": "2015-07-15",
+      "torneo": "Copa Argentina",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "San Martin S.J.",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2015-07-15",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia L.P.",
+      "perdedor": "Union de Santa Fe",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2015-08-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Defensa y Justicia",
+      "perdedor": "Temperley",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2015-08-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Racing Club",
+      "perdedor": "Club Atlético Atlanta",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2015-08-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Club Ferro Carril Oeste",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2015-09-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Quilmes",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2015-09-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Union de Santa Fe",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2015-09-09",
+      "torneo": "Copa Argentina",
+      "ganador": "Lanus",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2015-09-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Lanus",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2015-10-01",
+      "torneo": "Sudamericana",
+      "ganador": "Defensor Sporting Club",
+      "perdedor": "Lanus",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2015-11-17",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia L.P.",
+      "perdedor": "San Lorenzo",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2015-12-09",
+      "torneo": "Sudamericana",
+      "ganador": "Independiente Santa Fe",
+      "perdedor": "Huracan",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2016-05-05",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Deportivo Morón",
+      "perdedor": "Aldosivi",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2016-05-17",
+      "torneo": "Copa Argentina",
+      "ganador": "Union de Santa Fe",
+      "perdedor": "Club Atlético Paraná",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2016-05-19",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club Nacional de Football",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2016-05-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Douglas Haig",
+      "perdedor": "Tigre",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2016-06-01",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Gimnasia y Esgrima (Jujuy)",
+      "perdedor": "Olimpo Bahia Blanca",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2016-06-02",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Rafaela",
+      "perdedor": "Club Ferro Carril Oeste",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2016-06-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Deportivo Juventud Unida",
+      "perdedor": "Crucero del Norte",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2016-07-19",
+      "torneo": "Copa Argentina",
+      "ganador": "Lanus",
+      "perdedor": "Club Sportivo General San Martin",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2016-07-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Club Villa Dálmine",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2016-07-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Unión Aconquija",
+      "perdedor": "Quilmes",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2016-07-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Social y Cultural Deportivo Laferrere",
+      "perdedor": "Argentinos Jrs",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2016-08-12",
+      "torneo": "Copa Argentina",
+      "ganador": "Belgrano",
+      "perdedor": "Huracan",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2016-08-16",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Deportivo Juventud Unida",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2016-08-31",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Atl. Rafaela",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2016-09-28",
+      "torneo": "Sudamericana",
+      "ganador": "Associação Chapecoense de Futebol",
+      "perdedor": "Independiente",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2016-09-28",
+      "torneo": "Sudamericana",
+      "ganador": "Coritiba Foot Ball Club",
+      "perdedor": "Belgrano",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2017-05-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Huracan",
+      "perdedor": "Club Atlético Defensores Unidos",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2017-05-09",
+      "torneo": "Copa Argentina",
+      "ganador": "Dep. Riestra",
+      "perdedor": "Tigre",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2017-05-10",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia Mendoza",
+      "perdedor": "Quilmes",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2017-05-17",
+      "torneo": "Copa Argentina",
+      "ganador": "Independiente",
+      "perdedor": "Club Atlético Social y Deportivo Camioneros",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2017-05-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Sacachispas Fútbol Club",
+      "perdedor": "Arsenal Sarandi",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2017-05-24",
+      "torneo": "Copa Argentina",
+      "ganador": "Belgrano",
+      "perdedor": "Club Atlético Estudiantes",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2017-06-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Tucuman",
+      "perdedor": "All Boys",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2017-06-29",
+      "torneo": "Copa Argentina",
+      "ganador": "Union de Santa Fe",
+      "perdedor": "Nueva Chicago",
       "marcador": "4-2"
     },
     {
@@ -86,6 +793,174 @@
       "marcador": "4-2"
     },
     {
+      "fecha": "2017-08-10",
+      "torneo": "Libertadores",
+      "ganador": "San Lorenzo",
+      "perdedor": "Club Sport Emelec",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2017-08-15",
+      "torneo": "Copa Argentina",
+      "ganador": "San Lorenzo",
+      "perdedor": "Club Cipolletti",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2017-09-01",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia Mendoza",
+      "perdedor": "Talleres Cordoba",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2017-09-02",
+      "torneo": "Copa Argentina",
+      "ganador": "Belgrano",
+      "perdedor": "Club Atlético y Social Defensores de Belgrano",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2017-09-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Newells Old Boys",
+      "perdedor": "Atl. Tucuman",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2017-09-21",
+      "torneo": "Libertadores",
+      "ganador": "Lanus",
+      "perdedor": "San Lorenzo",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2017-10-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Club Almagro",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2017-10-04",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Deportivo Morón",
+      "perdedor": "Union de Santa Fe",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2017-10-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Velez Sarsfield",
+      "perdedor": "Huracan",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2017-10-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia L.P.",
+      "perdedor": "Central Cordoba",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2017-10-31",
+      "torneo": "Copa Argentina",
+      "ganador": "Temperley",
+      "perdedor": "San Lorenzo",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2017-11-10",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Tucuman",
+      "perdedor": "Rosario Central",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2017-11-18",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Temperley",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2017-11-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia L.P.",
+      "perdedor": "River Plate",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2018-05-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Cipolletti",
+      "perdedor": "Arsenal Sarandi",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2018-07-17",
+      "torneo": "Copa Argentina",
+      "ganador": "Central Cordoba",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2018-07-18",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético General Lamadrid",
+      "perdedor": "Banfield",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2018-07-20",
+      "torneo": "Copa Argentina",
+      "ganador": "Olimpo Bahia Blanca",
+      "perdedor": "Aldosivi",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2018-07-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Brown",
+      "perdedor": "San Martin S.J.",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2018-07-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Colon Santa Fe",
+      "perdedor": "Club Deportivo Morón",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2018-07-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Defensores Unidos",
+      "perdedor": "Godoy Cruz",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2018-07-24",
+      "torneo": "Sudamericana",
+      "ganador": "Junior de Barranquilla",
+      "perdedor": "Lanus",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2018-07-30",
+      "torneo": "Copa Argentina",
+      "ganador": "Lanus",
+      "perdedor": "Club Atlético Douglas Haig",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2018-08-05",
+      "torneo": "Copa Argentina",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "Defensa y Justicia",
+      "marcador": "4-3"
+    },
+    {
       "fecha": "2018-08-16",
       "torneo": "Sudamericana",
       "ganador": "Colon Santa Fe",
@@ -93,11 +968,228 @@
       "marcador": "5-3"
     },
     {
+      "fecha": "2018-08-28",
+      "torneo": "Libertadores",
+      "ganador": "Grêmio Foot-Ball Porto Alegrense",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2018-09-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Club Luján",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2018-09-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Talleres Cordoba",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2018-09-07",
+      "torneo": "Copa Argentina",
+      "ganador": "San Lorenzo",
+      "perdedor": "Colon Santa Fe",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2018-09-10",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Brown",
+      "perdedor": "Independiente",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2018-12-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Gimnasia L.P.",
+      "marcador": "4-1"
+    },
+    {
       "fecha": "2018-12-18",
       "torneo": "Mundial de Clubes",
       "ganador": "Al Ain FC",
       "perdedor": "River Plate",
       "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-02-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Sol de Mayo",
+      "perdedor": "Rosario Central",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-02-27",
+      "torneo": "Sudamericana",
+      "ganador": "Sport Club Corinthians Paulista",
+      "perdedor": "Racing Club",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-03-06",
+      "torneo": "Copa Argentina",
+      "ganador": "San Martin T.",
+      "perdedor": "Club Agropecuario Argentino",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-03-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Almagro",
+      "perdedor": "Atl. Rafaela",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2019-03-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Club Sportivo Dock Sud",
+      "marcador": "2-1"
+    },
+    {
+      "fecha": "2019-03-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Gimnasia L.P.",
+      "perdedor": "Club Atlético y Social Defensores de Belgrano",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2019-04-17",
+      "torneo": "Sudamericana",
+      "ganador": "Independiente del Valle",
+      "perdedor": "Union de Santa Fe",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2019-04-19",
+      "torneo": "Torneos ARG",
+      "ganador": "San Lorenzo",
+      "perdedor": "Huracan",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-04-20",
+      "torneo": "Torneos ARG",
+      "ganador": "Godoy Cruz",
+      "perdedor": "Patronato",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-04-20",
+      "torneo": "Torneos ARG",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "San Martin S.J.",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2019-05-16",
+      "torneo": "Torneos ARG",
+      "ganador": "Boca Juniors",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-07-14",
+      "torneo": "Copa Argentina",
+      "ganador": "Godoy Cruz",
+      "perdedor": "Huracan",
+      "marcador": "2-1"
+    },
+    {
+      "fecha": "2019-07-16",
+      "torneo": "Copa Argentina",
+      "ganador": "River Plate",
+      "perdedor": "Gimnasia Mendoza",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-07-18",
+      "torneo": "Sudamericana",
+      "ganador": "Colon Santa Fe",
+      "perdedor": "Argentinos Jrs",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-07-20",
+      "torneo": "Copa Argentina",
+      "ganador": "Defensa y Justicia",
+      "perdedor": "Gimnasia L.P.",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-07-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Boca Unidos",
+      "perdedor": "Racing Club",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-07-30",
+      "torneo": "Libertadores",
+      "ganador": "River Plate",
+      "perdedor": "Cruzeiro Esporte Clube",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2019-08-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Almagro",
+      "perdedor": "Boca Juniors",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2019-08-21",
+      "torneo": "Copa Argentina",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "San Martin T.",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2019-09-04",
+      "torneo": "Copa Argentina",
+      "ganador": "Atl. Tucuman",
+      "perdedor": "Club Atlético Boca Unidos",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2019-09-10",
+      "torneo": "Copa Argentina",
+      "ganador": "Colon Santa Fe",
+      "perdedor": "Atl. Tucuman",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-09-18",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Banfield",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2019-09-26",
+      "torneo": "Sudamericana",
+      "ganador": "Colon Santa Fe",
+      "perdedor": "Clube Atlético Mineiro",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2019-10-10",
+      "torneo": "Copa Argentina",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Club Sportivo Estudiantes (San Luis)",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2019-10-16",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Estudiantes",
+      "perdedor": "Colon Santa Fe",
+      "marcador": "7-6"
     },
     {
       "fecha": "2020-02-12",
@@ -112,6 +1204,342 @@
       "ganador": "Independiente Medellín",
       "perdedor": "Atl. Tucuman",
       "marcador": "4-2"
+    },
+    {
+      "fecha": "2020-02-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Instituto",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2020-03-04",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Social y Cultural Deportivo Laferrere",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2020-03-05",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Sportivo Dock Sud",
+      "perdedor": "Union de Santa Fe",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2020-12-01",
+      "torneo": "Libertadores",
+      "ganador": "Racing Club",
+      "perdedor": "Clube de Regatas do Flamengo",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2020-12-09",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Sport Club Internacional",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2021-01-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Temperley",
+      "perdedor": "Dep. Riestra",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2021-01-17",
+      "torneo": "Torneos ARG",
+      "ganador": "Boca Juniors",
+      "perdedor": "Banfield",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2021-02-20",
+      "torneo": "Copa Argentina",
+      "ganador": "Tigre",
+      "perdedor": "Club Atlético Alvarado",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2021-02-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Sportivo Estudiantes",
+      "perdedor": "Huracan",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2021-03-02",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Atl. Rafaela",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2021-04-06",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Lanus",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2021-04-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2021-04-14",
+      "torneo": "Copa Argentina",
+      "ganador": "Racing Club",
+      "perdedor": "San Martin S.J.",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2021-05-11",
+      "torneo": "Torneos ARG",
+      "ganador": "Independiente",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2021-05-15",
+      "torneo": "Torneos ARG",
+      "ganador": "Colon Santa Fe",
+      "perdedor": "Talleres Cordoba",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2021-05-16",
+      "torneo": "Torneos ARG",
+      "ganador": "Boca Juniors",
+      "perdedor": "River Plate",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2021-05-16",
+      "torneo": "Torneos ARG",
+      "ganador": "Racing Club",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2021-05-31",
+      "torneo": "Torneos ARG",
+      "ganador": "Racing Club",
+      "perdedor": "Boca Juniors",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2021-07-20",
+      "torneo": "Libertadores",
+      "ganador": "Clube Atlético Mineiro",
+      "perdedor": "Boca Juniors",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2021-08-04",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "River Plate",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2021-08-11",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Estudiantes Rio Cuarto",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2021-09-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Tigre",
+      "perdedor": "Defensa y Justicia",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2021-09-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Patronato",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2021-09-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Godoy Cruz",
+      "perdedor": "Racing Club",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2021-12-08",
+      "torneo": "Copa Argentina",
+      "ganador": "Boca Juniors",
+      "perdedor": "Talleres Cordoba",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2022-03-15",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Chaco For Ever",
+      "perdedor": "Arsenal Sarandi",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2022-03-23",
+      "torneo": "Copa Argentina",
+      "ganador": "Union de Santa Fe",
+      "perdedor": "Sportivo Atlético Club",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-03-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Independiente",
+      "perdedor": "Club Atlético Central Norte (Salta)",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-04-05",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Gimnasia y Esgrima (Jujuy)",
+      "perdedor": "Central Cordoba",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-04-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Atlético Racing",
+      "perdedor": "San Lorenzo",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2022-05-03",
+      "torneo": "Copa Argentina",
+      "ganador": "Aldosivi",
+      "perdedor": "Club Atlético Colegiales (Munro)",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2022-05-11",
+      "torneo": "Torneos ARG",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-05-13",
+      "torneo": "Copa Argentina",
+      "ganador": "Rosario Central",
+      "perdedor": "Club Social y Deportivo Sol de Mayo",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2022-05-14",
+      "torneo": "Torneos ARG",
+      "ganador": "Boca Juniors",
+      "perdedor": "Racing Club",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2022-05-15",
+      "torneo": "Torneos ARG",
+      "ganador": "Tigre",
+      "perdedor": "Argentinos Jrs",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2022-05-24",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Social y Deportivo Madryn",
+      "perdedor": "Huracan",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-05-25",
+      "torneo": "Copa Argentina",
+      "ganador": "Belgrano",
+      "perdedor": "Platense",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2022-06-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Colon Santa Fe",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2022-06-22",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Club Atlético Chaco For Ever",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-07-05",
+      "torneo": "Libertadores",
+      "ganador": "Sport Club Corinthians Paulista",
+      "perdedor": "Boca Juniors",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2022-07-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Club Social y Deportivo Madryn",
+      "perdedor": "Tigre",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2022-08-04",
+      "torneo": "Copa Argentina",
+      "ganador": "Quilmes",
+      "perdedor": "Rosario Central",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2022-08-31",
+      "torneo": "Copa Argentina",
+      "ganador": "Godoy Cruz",
+      "perdedor": "Belgrano",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2022-09-07",
+      "torneo": "Copa Argentina",
+      "ganador": "Quilmes",
+      "perdedor": "Club Social y Deportivo Madryn",
+      "marcador": "4-1"
+    },
+    {
+      "fecha": "2022-09-27",
+      "torneo": "Copa Argentina",
+      "ganador": "Banfield",
+      "perdedor": "Godoy Cruz",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2022-09-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "River Plate",
+      "marcador": "4-3"
+    },
+    {
+      "fecha": "2022-09-28",
+      "torneo": "Copa Argentina",
+      "ganador": "Talleres Cordoba",
+      "perdedor": "Independiente",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2022-10-26",
+      "torneo": "Copa Argentina",
+      "ganador": "Patronato",
+      "perdedor": "Boca Juniors",
+      "marcador": "3-2"
     },
     {
       "fecha": "2023-02-08",
@@ -177,11 +1605,39 @@
       "marcador": "4-3"
     },
     {
+      "fecha": "2023-08-08",
+      "torneo": "Libertadores",
+      "ganador": "Sport Club Internacional",
+      "perdedor": "River Plate",
+      "marcador": "9-8"
+    },
+    {
+      "fecha": "2023-08-09",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club Nacional de Football",
+      "marcador": "4-2"
+    },
+    {
       "fecha": "2023-08-15",
       "torneo": "Copa Argentina",
       "ganador": "Independiente",
       "perdedor": "Central Cordoba",
       "marcador": "7-6"
+    },
+    {
+      "fecha": "2023-08-29",
+      "torneo": "Sudamericana",
+      "ganador": "Sport Club Corinthians Paulista",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2023-08-30",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Racing Club",
+      "marcador": "4-1"
     },
     {
       "fecha": "2023-08-30",
@@ -212,6 +1668,13 @@
       "marcador": "4-3"
     },
     {
+      "fecha": "2023-10-05",
+      "torneo": "Libertadores",
+      "ganador": "Boca Juniors",
+      "perdedor": "Sociedade Esportiva Palmeiras",
+      "marcador": "4-2"
+    },
+    {
       "fecha": "2023-10-11",
       "torneo": "Copa Argentina",
       "ganador": "Defensa y Justicia",
@@ -224,6 +1687,41 @@
       "ganador": "Boca Juniors",
       "perdedor": "Talleres Cordoba",
       "marcador": "4-1"
+    },
+    {
+      "fecha": "2023-12-02",
+      "torneo": "Torneos ARG",
+      "ganador": "Godoy Cruz",
+      "perdedor": "Banfield",
+      "marcador": "5-3"
+    },
+    {
+      "fecha": "2023-12-02",
+      "torneo": "Torneos ARG",
+      "ganador": "Platense",
+      "perdedor": "Huracan",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2023-12-03",
+      "torneo": "Torneos ARG",
+      "ganador": "Rosario Central",
+      "perdedor": "Racing Club",
+      "marcador": "7-6"
+    },
+    {
+      "fecha": "2023-12-09",
+      "torneo": "Torneos ARG",
+      "ganador": "Platense",
+      "perdedor": "Godoy Cruz",
+      "marcador": "6-5"
+    },
+    {
+      "fecha": "2023-12-09",
+      "torneo": "Torneos ARG",
+      "ganador": "Rosario Central",
+      "perdedor": "River Plate",
+      "marcador": "2-0"
     },
     {
       "fecha": "2024-02-21",
@@ -275,6 +1773,34 @@
       "marcador": "4-2"
     },
     {
+      "fecha": "2024-04-20",
+      "torneo": "Torneos ARG",
+      "ganador": "Argentinos Jrs",
+      "perdedor": "Defensa y Justicia",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2024-04-28",
+      "torneo": "Torneos ARG",
+      "ganador": "Velez Sarsfield",
+      "perdedor": "Argentinos Jrs",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2024-04-30",
+      "torneo": "Torneos ARG",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Boca Juniors",
+      "marcador": "3-1"
+    },
+    {
+      "fecha": "2024-05-05",
+      "torneo": "Torneos ARG",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Velez Sarsfield",
+      "marcador": "4-3"
+    },
+    {
       "fecha": "2024-05-15",
       "torneo": "Copa Argentina",
       "ganador": "Club Almirante Brown",
@@ -324,11 +1850,25 @@
       "marcador": "3-2"
     },
     {
+      "fecha": "2024-08-22",
+      "torneo": "Sudamericana",
+      "ganador": "Cruzeiro Esporte Clube",
+      "perdedor": "Boca Juniors",
+      "marcador": "5-4"
+    },
+    {
       "fecha": "2024-09-07",
       "torneo": "Copa Argentina",
       "ganador": "Boca Juniors",
       "perdedor": "Talleres Cordoba",
       "marcador": "8-7"
+    },
+    {
+      "fecha": "2024-09-25",
+      "torneo": "Sudamericana",
+      "ganador": "Lanus",
+      "perdedor": "Deportivo Independiente Medellín",
+      "marcador": "6-5"
     },
     {
       "fecha": "2024-10-23",
@@ -443,11 +1983,32 @@
       "marcador": "4-3"
     },
     {
+      "fecha": "2025-08-21",
+      "torneo": "Sudamericana",
+      "ganador": "Lanus",
+      "perdedor": "Central Cordoba",
+      "marcador": "4-2"
+    },
+    {
+      "fecha": "2025-08-21",
+      "torneo": "Libertadores",
+      "ganador": "River Plate",
+      "perdedor": "Club Libertad",
+      "marcador": "3-1"
+    },
+    {
       "fecha": "2025-08-28",
       "torneo": "Copa Argentina",
       "ganador": "River Plate",
       "perdedor": "Union de Santa Fe",
       "marcador": "4-3"
+    },
+    {
+      "fecha": "2025-09-25",
+      "torneo": "Libertadores",
+      "ganador": "Clube de Regatas do Flamengo",
+      "perdedor": "Estudiantes L.P.",
+      "marcador": "4-2"
     },
     {
       "fecha": "2025-10-24",
@@ -462,6 +2023,13 @@
       "ganador": "Ind. Rivadavia",
       "perdedor": "Argentinos Jrs",
       "marcador": "5-3"
+    },
+    {
+      "fecha": "2025-11-22",
+      "torneo": "Sudamericana",
+      "ganador": "Lanus",
+      "perdedor": "Clube Atlético Mineiro",
+      "marcador": "5-4"
     },
     {
       "fecha": "2026-01-21",
@@ -534,6 +2102,13 @@
       "marcador": "5-4"
     },
     {
+      "fecha": "2026-07-30",
+      "torneo": "Sudamericana",
+      "ganador": "Boca Juniors",
+      "perdedor": "Club Deportivo O'Higgins",
+      "marcador": "4-3"
+    },
+    {
       "fecha": "2026-08-18",
       "torneo": "Copa Argentina",
       "ganador": "Banfield",
@@ -546,6 +2121,27 @@
       "ganador": "Dep. Riestra",
       "perdedor": "Gimnasia L.P.",
       "marcador": "4-2"
+    },
+    {
+      "fecha": "2026-08-18",
+      "torneo": "Libertadores",
+      "ganador": "Fluminense Football Club",
+      "perdedor": "Ind. Rivadavia",
+      "marcador": "5-4"
+    },
+    {
+      "fecha": "2026-08-19",
+      "torneo": "Libertadores",
+      "ganador": "Platense",
+      "perdedor": "Coquimbo Unido",
+      "marcador": "7-6"
+    },
+    {
+      "fecha": "2026-08-26",
+      "torneo": "Sudamericana",
+      "ganador": "Club Independiente Santa Fe",
+      "perdedor": "River Plate",
+      "marcador": "8-7"
     },
     {
       "fecha": "2026-08-27",
@@ -573,6 +2169,13 @@
       "torneo": "Copa Argentina",
       "ganador": "Atl. Tucuman",
       "perdedor": "Ind. Rivadavia",
+      "marcador": "3-2"
+    },
+    {
+      "fecha": "2026-10-22",
+      "torneo": "Libertadores",
+      "ganador": "Estudiantes L.P.",
+      "perdedor": "Clube de Regatas do Flamengo",
       "marcador": "3-2"
     },
     {
